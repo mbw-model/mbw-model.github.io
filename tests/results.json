@@ -995,5 +995,8 @@
    ],
    "log": "test_bottom_inflow (test_sluice.TestSluice.test_bottom_inflow) ... ok\ntest_closed_gate (test_sluice.TestSluice.test_closed_gate) ... ok\ntest_conservation_and_flow (test_sluice.TestSluice.test_conservation_and_flow) ... ok\ntest_flap_gate (test_sluice.TestSluice.test_flap_gate) ... ok\ntest_outflow_to_air (test_sluice.TestSluice.test_outflow_to_air) ... ok\ntest_pipe_in_dam (test_sluice.TestSluice.test_pipe_in_dam) ... ok\ntest_restart (test_sluice.TestSluice.test_restart) ... ok\ntest_shallow_donor (test_sluice.TestSluice.test_shallow_donor) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 9.605s\n\nOK"
   }
- ]
+ ],
+ "checked": "2026-11-28 18:39 UTC",
+ "unchanged_days": 0,
+ "newest_commit": "2026-11-28"
 }
