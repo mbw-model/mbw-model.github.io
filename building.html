@@ -28,12 +28,14 @@ repositories are private for now.</p>
 git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>git@github.com:mbw-model/mbw.git
 git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>git@github.com:mbw-model/mbw-fabm.git<span class="w">      </span><span class="c1"># optional: biogeochemistry</span>
 git<span class="w"> </span>clone<span class="w"> </span>git@github.com:mbw-model/mbw-nesting.git<span class="w">               </span><span class="c1"># optional: nesting</span>
+git<span class="w"> </span>clone<span class="w"> </span>git@github.com:mbw-model/mbw-structures.git<span class="w">            </span><span class="c1"># optional: sluices, dams</span>
 
 <span class="nb">cd</span><span class="w"> </span>mbw
 conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>environment.yml<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>conda<span class="w"> </span>activate<span class="w"> </span>mbw
 <span class="nb">source</span><span class="w"> </span>./install<span class="w">                         </span><span class="c1"># Windows: install.bat</span>
 <span class="nb">cd</span><span class="w"> </span>../mbw-fabm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>./install<span class="w">       </span><span class="c1"># optional</span>
 <span class="nb">cd</span><span class="w"> </span>../mbw-nesting<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>./install<span class="w">    </span><span class="c1"># optional</span>
+<span class="nb">cd</span><span class="w"> </span>../mbw-structures<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>./install<span class="w"> </span><span class="c1"># optional</span>
 </code></pre></div>
 
 <p><code>python -c "import mbw; print(mbw.component.available_components())"</code> lists the installed
@@ -67,6 +69,6 @@ components.</p>
 </tbody>
 </table>
 <p>Test repositories are plugged in with
-<code>cmake build "-DMBW_TEST_DIRS=../mbw-fabm;../mbw-nesting;../mbw-validation"</code>.</p></article></div></main>
+<code>cmake build "-DMBW_TEST_DIRS=../mbw-fabm;../mbw-nesting;../mbw-structures;../mbw-validation"</code>.</p></article></div></main>
 <footer class="foot"><div class="footin"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"><div><p>Bolding &amp; Bruggeman · <a href="https://www.bolding-bruggeman.com">www.bolding-bruggeman.com</a></p><p class="bb-related" data-self="mbw-docs"></p><p class="note">MBW: Model for Bodies of Water. Built from the MBW repository (docs/site). The code repositories are private for now.</p></div></div></footer><script src="theme/related.js" defer></script>
 </body></html>

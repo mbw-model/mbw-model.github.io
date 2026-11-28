@@ -7,7 +7,7 @@
 <body>
 <header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="components.html">Pluggable core</a><a href="packages.html" aria-current="page">Components</a><a href="building.html">Building</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Components</h1><p>The packages of the mbw-model organisation, next to the core</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><table>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><table>
 <thead>
 <tr>
 <th>Repository</th>
@@ -26,6 +26,10 @@
 <tr>
 <td><strong>mbw-nesting</strong></td>
 <td>two-way, multi-level nesting as a component</td>
+</tr>
+<tr>
+<td><strong>mbw-structures</strong></td>
+<td>hydraulic structures: sluices and dams</td>
 </tr>
 <tr>
 <td><strong>mbw-validation</strong></td>
@@ -59,6 +63,18 @@ FABM's own installation. The component uses the hooks <code>configure</code>, <c
 brought into mbw-nesting automatically. The outputs of 13 test cases (2D and 3D, the remap
 options, rivers, dams, sluices, drying and FABM) are bit-identical to the nesting as it ran
 before it became a component.</p>
+<h2 id="mbw-structures">mbw-structures</h2>
+<p>Hydraulic structures:</p>
+<ul>
+<li><strong>Sluices</strong> connect two cells, or a cell and the outside of the model. The flow follows
+  the level difference, with a discharge coefficient, a gate opening that may vary in time,
+  a flow direction (both ways, or a flap gate) and an optional outlet height. Water and
+  tracers are moved conservatively. A sluice is a component, and in a nested run its ends
+  may lie on two levels.</li>
+<li><strong>Dams</strong> are lines of zero width that close the faces they cross.</li>
+</ul>
+<p>Both were developed on the nesting fork, and its new work flows into mbw-structures
+automatically.</p>
 <h2 id="mbw-validation">mbw-validation</h2>
 <p>Tests that need the GETM test setups, and benchmarks against pyGETM:</p>
 <ul>
