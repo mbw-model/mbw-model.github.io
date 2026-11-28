@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building and installing</title><meta name="description" content="One CMake project, an editable install, and rebuilds of only what changed">
+<link rel="icon" href="theme/logo_stacked.png">
+<link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css">
+<script src="theme/mode.js"></script></head>
+<body>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="components.html">Pluggable core</a><a href="packages.html">Components</a><a href="building.html" aria-current="page">Building</a></nav></div></header>
+<section class="band"><div class="bandin"><h1>Building and installing</h1><p>One CMake project, an editable install, and rebuilds of only what changed</p></div></section>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#installing">Installing</a></li><li><a href="#development-targets">Development targets</a></li></ul></aside><article class="doc"><p>pyGETM was built by an install script that ran several separate builds. Two of its
+libraries were rebuilt from scratch on every install, and every change, even to a Python
+file, needed a full reinstall. MBW builds all its compiled parts in one CMake project,
+driven by scikit-build-core:</p>
+<p><img alt="The pyGETM install script and MBW's single CMake project" src="fig/build.png" /></p>
+<p><img alt="Build times of pyGETM and MBW" src="fig/build_times.png" /></p>
+<ul>
+<li><strong>Python edits</strong> take effect at once, with no rebuild.</li>
+<li><strong>Fortran or Cython edits</strong> are recompiled on the next <code>import mbw</code>, one object per
+  changed file.</li>
+<li><strong>Components with compiled code</strong>, such as mbw-fabm, use the same build system in their
+  own repository.</li>
+</ul>
+<h2 id="installing">Installing</h2>
+<p>There are no prebuilt packages yet; wheels on PyPI and a conda-forge package are planned.
+MBW is built from source in a conda environment, which provides the compilers too. The
+repositories are private for now.</p>
+<div class="codehilite"><pre><span></span><code>mkdir<span class="w"> </span>mbw-model<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>mbw-model
+git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>git@github.com:mbw-model/mbw.git
+git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>git@github.com:mbw-model/mbw-fabm.git<span class="w">      </span><span class="c1"># optional: biogeochemistry</span>
+git<span class="w"> </span>clone<span class="w"> </span>git@github.com:mbw-model/mbw-nesting.git<span class="w">               </span><span class="c1"># optional: nesting</span>
+
+<span class="nb">cd</span><span class="w"> </span>mbw
+conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>environment.yml<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>conda<span class="w"> </span>activate<span class="w"> </span>mbw
+<span class="nb">source</span><span class="w"> </span>./install<span class="w">                         </span><span class="c1"># Windows: install.bat</span>
+<span class="nb">cd</span><span class="w"> </span>../mbw-fabm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>./install<span class="w">       </span><span class="c1"># optional</span>
+<span class="nb">cd</span><span class="w"> </span>../mbw-nesting<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>./install<span class="w">    </span><span class="c1"># optional</span>
+</code></pre></div>
+
+<p><code>python -c "import mbw; print(mbw.component.available_components())"</code> lists the installed
+components.</p>
+<h2 id="development-targets">Development targets</h2>
+<p>The build directory is an ordinary CMake build tree with extra targets:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cmake --build build --target mbw_update</code></td>
+<td>recompile what changed (before an MPI run)</td>
+</tr>
+<tr>
+<td><code>cmake --build build --target mbw_check</code></td>
+<td>check imports and where the libraries are found</td>
+</tr>
+<tr>
+<td><code>cmake --build build --target mbw_test</code></td>
+<td>the unit tests, including those of plugged-in components</td>
+</tr>
+<tr>
+<td><code>cmake --build build --target mbw_validate</code></td>
+<td>the validation tests (with mbw-validation plugged in)</td>
+</tr>
+</tbody>
+</table>
+<p>Test repositories are plugged in with
+<code>cmake build "-DMBW_TEST_DIRS=../mbw-fabm;../mbw-nesting;../mbw-validation"</code>.</p></article></div></main>
+<footer class="foot"><div class="footin"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"><div><p>Bolding &amp; Bruggeman · <a href="https://www.bolding-bruggeman.com">www.bolding-bruggeman.com</a></p><p class="bb-related" data-self="mbw-docs"></p><p class="note">MBW: Model for Bodies of Water. Built from the MBW repository (docs/site). The code repositories are private for now.</p></div></div></footer><script src="theme/related.js" defer></script>
+</body></html>

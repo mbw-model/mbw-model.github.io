@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MBW: Model for Bodies of Water</title><meta name="description" content="A three-dimensional numerical model for lakes, reservoirs, estuaries, and coastal and shelf seas">
+<link rel="icon" href="theme/logo_stacked.png">
+<link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css">
+<script src="theme/mode.js"></script></head>
+<body>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html" aria-current="page">Overview</a><a href="history.html">From pyGETM</a><a href="components.html">Pluggable core</a><a href="packages.html">Components</a><a href="building.html">Building</a></nav></div></header>
+<section class="band"><div class="bandin"><h1>MBW: Model for Bodies of Water</h1><p>A three-dimensional numerical model for lakes, reservoirs, estuaries, and coastal and shelf seas</p></div></section>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#status">Status</a></li><li><a href="#pages">Pages</a></li></ul></aside><article class="doc"><p class="hero" style="text-align:center"><img src="fig/mbw_logo.png" alt="MBW: Model for Bodies of Water" width="480"></p>
+
+<p>MBW is a three-dimensional hydrodynamic model for bodies of water. It is written mostly
+in Python, with the performance-critical parts in Fortran. It uses the numerics of the
+<a href="https://getm.eu">General Estuarine Transport Model (GETM)</a> and
+<a href="https://gotm.net">GOTM</a> for turbulence.</p>
+<p>MBW continues <strong>pyGETM</strong> (the Python rewrite of GETM) under a new name, with two goals:</p>
+<ul>
+<li><strong>A pluggable core.</strong> Components such as biogeochemistry (<a href="https://fabm.net">FABM</a>) and
+  two-way nesting live in their own packages and plug into fixed hook points of the time
+  loop. Anyone can write a component in their own repository, and MBW finds it once it is
+  installed.</li>
+<li><strong>A standard, fast build.</strong> One CMake project driven by
+  <a href="https://scikit-build-core.readthedocs.io">scikit-build-core</a>, with an editable
+  install. Python edits need no rebuild, and a changed Fortran file costs one recompiled
+  object.</li>
+</ul>
+<h2 id="status">Status</h2>
+<p>MBW started on 28 November 2026 from pyGETM's development branch, with its full history.
+These are the very first steps: the repositories in the GitHub organisation
+<a href="https://github.com/mbw-model">mbw-model</a> are private for now, and the working branch is
+<code>pre-main</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Numerics</td>
+<td>GETM's, unchanged: results are bit-identical to pyGETM</td>
+</tr>
+<tr>
+<td>Run time</td>
+<td>the same as pyGETM</td>
+</tr>
+<tr>
+<td>Pluggable core</td>
+<td>in place (<code>mbw.component</code>)</td>
+</tr>
+<tr>
+<td>FABM</td>
+<td>the component <strong>mbw-fabm</strong>, bit-identical to FABM built into the model</td>
+</tr>
+<tr>
+<td>Two-way, multi-level nesting</td>
+<td>the component <strong>mbw-nesting</strong>, bit-identical to the nesting fork</td>
+</tr>
+<tr>
+<td>License</td>
+<td>GNU GPL v3 or later (under review before the first public release)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pages">Pages</h2>
+<ul>
+<li><a href="history.html">From pyGETM to MBW</a>: where MBW comes from, and how to move a pyGETM setup.</li>
+<li><a href="components.html">Pluggable core</a>: how components plug in, and how to write your own.</li>
+<li><a href="packages.html">Components</a>: mbw-fabm, mbw-nesting and the validation suite.</li>
+<li><a href="building.html">Building and installing</a>: the build system and the installation.</li>
+</ul></article></div></main>
+<footer class="foot"><div class="footin"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"><div><p>Bolding &amp; Bruggeman · <a href="https://www.bolding-bruggeman.com">www.bolding-bruggeman.com</a></p><p class="bb-related" data-self="mbw-docs"></p><p class="note">MBW: Model for Bodies of Water. Built from the MBW repository (docs/site). The code repositories are private for now.</p></div></div></footer><script src="theme/related.js" defer></script>
+</body></html>

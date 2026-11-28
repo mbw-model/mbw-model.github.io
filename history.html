@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From pyGETM to MBW</title><meta name="description" content="Where MBW comes from, what changes, and how to move a pyGETM setup">
+<link rel="icon" href="theme/logo_stacked.png">
+<link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css">
+<script src="theme/mode.js"></script></head>
+<body>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html" aria-current="page">From pyGETM</a><a href="components.html">Pluggable core</a><a href="packages.html">Components</a><a href="building.html">Building</a></nav></div></header>
+<section class="band"><div class="bandin"><h1>From pyGETM to MBW</h1><p>Where MBW comes from, what changes, and how to move a pyGETM setup</p></div></section>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#what-changes">What changes</a></li><li><a href="#moving-a-pygetm-setup">Moving a pyGETM setup</a></li></ul></aside><article class="doc"><p><img alt="GETM, pyGETM and MBW" src="fig/lineage.png" /></p>
+<ul>
+<li><strong>GETM</strong> is the original Fortran model for estuaries, and coastal and shelf seas.</li>
+<li><strong>pyGETM</strong> rewrote GETM as a Python package with Fortran kernels, coupled to FABM for
+  biogeochemistry and to GOTM for turbulence.</li>
+<li><strong>MBW</strong> started from pyGETM's development branch (commit 8022bde) with its full git
+  history.</li>
+</ul>
+<p>The Fortran numerics are unchanged. A side-by-side run of pyGETM and MBW (3D, baroclinic,
+GOTM turbulence, FABM NPZD with light feedback) gives <strong>bit-identical results and the same
+run time</strong>: the differences are within the noise of the measurement.</p>
+<h2 id="what-changes">What changes</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>pyGETM</th>
+<th>MBW</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Package</td>
+<td><code>pygetm</code>, <code>_pygetm</code></td>
+<td><code>mbw</code>, <code>_mbw</code></td>
+</tr>
+<tr>
+<td>Command-line tools</td>
+<td><code>pygetm-subdiv</code>, <code>pygetm-test-scaling</code>, <code>pygetm-compare-nc</code></td>
+<td><code>mbw-subdiv</code>, <code>mbw-test-scaling</code>, <code>mbw-compare-nc</code></td>
+</tr>
+<tr>
+<td>Build</td>
+<td><code>setup.py</code> and an install script</td>
+<td>scikit-build-core, one CMake project</td>
+</tr>
+<tr>
+<td>Development install</td>
+<td>reinstall after every change</td>
+<td>editable, rebuilds on import</td>
+</tr>
+<tr>
+<td>Repository layout</td>
+<td><code>python/</code>, <code>src/</code>, <code>doc/</code></td>
+<td><code>src/mbw</code>, <code>src/fortran</code>, <code>tests</code>, <code>docs</code></td>
+</tr>
+<tr>
+<td>FABM</td>
+<td>built into the model</td>
+<td>the component package mbw-fabm</td>
+</tr>
+<tr>
+<td>TEOS-10 (seawater)</td>
+<td>the separate package pygsw</td>
+<td><code>mbw.teos10</code>, built against the official GSW-Fortran</td>
+</tr>
+<tr>
+<td>Two-way nesting</td>
+<td>a fork of the model</td>
+<td>the component package mbw-nesting</td>
+</tr>
+</tbody>
+</table>
+<h2 id="moving-a-pygetm-setup">Moving a pyGETM setup</h2>
+<p>MBW is pyGETM with a new name: the classes, methods and arguments are the same. Setups,
+input data, FABM configurations, restart files and saved subdomain divisions can be used as
+they are.</p>
+<p>The quickest test: change only the import line.</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span> <span class="nn">mbw</span> <span class="k">as</span> <span class="nn">pygetm</span>
+</code></pre></div>
+
+<p>To convert properly, replace the whole word <code>pygetm</code> by <code>mbw</code> in your run scripts and
+notebooks. A few things changed beyond the name:</p>
+<table>
+<thead>
+<tr>
+<th>pyGETM</th>
+<th>MBW</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pygetm.pygsw</code></td>
+<td><code>mbw.teos10</code> (<code>mbw.pygsw</code> still works, with a deprecation warning)</td>
+</tr>
+<tr>
+<td><code>Simulation(fabm=...)</code>, <code>pygetm.fabm.FABM</code></td>
+<td><code>Simulation(components=[mbw_fabm.FABM(...)])</code> (the old forms still work while mbw-fabm is installed, with a deprecation warning)</td>
+</tr>
+<tr>
+<td><code>sim.fabm.update_sources(seconds, time)</code></td>
+<td><code>sim.fabm.get_sources(seconds, time)</code></td>
+</tr>
+<tr>
+<td>nesting fork: <code>pygetm.nesting</code></td>
+<td><code>mbw_nesting</code></td>
+</tr>
+<tr>
+<td>nesting fork: <code>sim.add_coupler(c)</code></td>
+<td><code>sim.add_component(c)</code> (<code>add_coupler</code> still works)</td>
+</tr>
+</tbody>
+</table>
+<p>Output files say <code>source = "mbw &lt;version&gt;"</code>, and the loggers are called <code>mbw.*</code>.</p></article></div></main>
+<footer class="foot"><div class="footin"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"><div><p>Bolding &amp; Bruggeman · <a href="https://www.bolding-bruggeman.com">www.bolding-bruggeman.com</a></p><p class="bb-related" data-self="mbw-docs"></p><p class="note">MBW: Model for Bodies of Water. Built from the MBW repository (docs/site). The code repositories are private for now.</p></div></div></footer><script src="theme/related.js" defer></script>
+</body></html>

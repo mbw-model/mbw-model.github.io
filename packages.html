@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Components</title><meta name="description" content="The packages of the mbw-model organisation, next to the core">
+<link rel="icon" href="theme/logo_stacked.png">
+<link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css">
+<script src="theme/mode.js"></script></head>
+<body>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="components.html">Pluggable core</a><a href="packages.html" aria-current="page">Components</a><a href="building.html">Building</a></nav></div></header>
+<section class="band"><div class="bandin"><h1>Components</h1><p>The packages of the mbw-model organisation, next to the core</p></div></section>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>mbw</strong></td>
+<td>the core: domain, grids, momentum, tracers, turbulence (GOTM), air-sea exchange, radiation, rivers, open boundaries, input and output</td>
+</tr>
+<tr>
+<td><strong>mbw-fabm</strong></td>
+<td>FABM (biogeochemistry) as a component</td>
+</tr>
+<tr>
+<td><strong>mbw-nesting</strong></td>
+<td>two-way, multi-level nesting as a component</td>
+</tr>
+<tr>
+<td><strong>mbw-validation</strong></td>
+<td>slow tests on real setups, and benchmarks against pyGETM</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mbw-fabm">mbw-fabm</h2>
+<p><a href="https://fabm.net">FABM</a> couples biogeochemical models to MBW:</p>
+<ul>
+<li>FABM's state variables become MBW tracers, which are transported and mixed by the core;</li>
+<li>FABM's diagnostics are available for output;</li>
+<li>with <code>bioshade_feedback=True</code>, FABM's light attenuation feeds back on the heat budget.</li>
+</ul>
+<p>The package builds FABM's library with MBW's three-dimensional array layout. FABM's options
+can be given on the command line, or in a <code>setup.cfg</code> (<code>[build_ext] cmake_opts=...</code>) as in
+FABM's own installation. The component uses the hooks <code>configure</code>, <code>start</code>,
+<code>before_transport</code>, <code>light_attenuation</code>, <code>update_sources</code> and <code>totals</code>.</p>
+<p>MBW with mbw-fabm gives results bit-identical to pyGETM with FABM built in.</p>
+<h2 id="mbw-nesting">mbw-nesting</h2>
+<p>The two-way, multi-level nesting:</p>
+<ul>
+<li>Each level of a nested setup is an ordinary MBW simulation on its own processes, and the
+  levels run together as one MPI job.</li>
+<li><code>Nested2D</code> exchanges elevation and transports between parent and child.</li>
+<li><code>Nested3D</code> exchanges tracers and 3D transports. It remaps vertically between levels with
+  different layers, and its flux matching conserves the tracer amounts.</li>
+</ul>
+<p><img alt="Where the nesting acts in one time step" src="fig/nesting_loop.png" /></p>
+<p>The nesting was developed on a fork of pyGETM. It continues there, and its new work is
+brought into mbw-nesting automatically. The outputs of 13 test cases (2D and 3D, the remap
+options, rivers, dams, sluices, drying and FABM) are bit-identical to the nesting as it ran
+before it became a component.</p>
+<h2 id="mbw-validation">mbw-validation</h2>
+<p>Tests that need the GETM test setups, and benchmarks against pyGETM:</p>
+<ul>
+<li>full runs compared field by field for bit-identity;</li>
+<li>timing in alternating order.</li>
+</ul>
+<p>The tests of the core and of each component live with their code. Any repository with tests
+can be plugged into MBW's test run.</p></article></div></main>
+<footer class="foot"><div class="footin"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"><div><p>Bolding &amp; Bruggeman · <a href="https://www.bolding-bruggeman.com">www.bolding-bruggeman.com</a></p><p class="bb-related" data-self="mbw-docs"></p><p class="note">MBW: Model for Bodies of Water. Built from the MBW repository (docs/site). The code repositories are private for now.</p></div></div></footer><script src="theme/related.js" defer></script>
+</body></html>

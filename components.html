@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pluggable core</title><meta name="description" content="Components plug into fixed hook points; the core is never edited to add one">
+<link rel="icon" href="theme/logo_stacked.png">
+<link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css">
+<script src="theme/mode.js"></script></head>
+<body>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="components.html" aria-current="page">Pluggable core</a><a href="packages.html">Components</a><a href="building.html">Building</a></nav></div></header>
+<section class="band"><div class="bandin"><h1>Pluggable core</h1><p>Components plug into fixed hook points; the core is never edited to add one</p></div></section>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#composing-a-model">Composing a model</a></li><li><a href="#writing-your-own-component">Writing your own component</a></li></ul></aside><article class="doc"><p>In a compiled model, optional modules are often switched on and off with <code>#ifdef</code>. The core
+then contains every module, and it has to be edited for each new one. MBW does the same job
+in Python, at run time and without editing the core:</p>
+<p><img alt="#ifdef in Fortran and hooks in MBW" src="fig/ifdef.png" /></p>
+<h2 id="how-it-works">How it works</h2>
+<p>The core names <em>places</em> in the time loop: the hook points. Components fill them.</p>
+<ul>
+<li><strong>Building the table.</strong> When a simulation is created, MBW builds a hook table once. For
+  every hook point it holds the methods of the components that implement it, in dependency
+  order.</li>
+<li><strong>No cost when unused.</strong> A hook nobody uses is an empty tuple, so the loop
+  <code>for f in self.hooks.update_sources: f(self)</code> does nothing.</li>
+</ul>
+<p><img alt="The core with its hook points, and components" src="fig/pluggable.png" /></p>
+<p>There are three kinds of hooks:</p>
+<ul>
+<li><strong>Notifications</strong> tell components that a point in the time loop was reached:<ul>
+<li>set-up: <code>configure</code>, <code>start</code>, <code>after_start</code>;</li>
+<li>every microstep: <code>before_state_update</code>, <code>transports_2d</code>, <code>elevation</code>,
+<code>after_state_update</code>;</li>
+<li>every 3D macrostep: <code>transports_before_diagnostics</code>, <code>momentum_3d</code>, <code>tracers_updated</code>,
+<code>before_transport</code>, <code>update_sources</code>;</li>
+<li>reporting and the end of the run: <code>totals</code>, <code>finish</code>.</li>
+</ul>
+</li>
+<li><strong>Contributions</strong> ask components for a value, and the core combines the answers.
+  <code>light_attenuation</code> is summed into the light attenuation used by the radiation model.</li>
+<li><strong>Providers</strong> ask once, after start, and at most one component may answer.
+  <code>tracer_boundary_flux</code> gives arrays that collect the tracer amounts through the cell
+  faces. <code>advection_between_sweeps</code> gives a function called between the sweeps of the
+  advection.</li>
+</ul>
+<p>Components also declare what they do to the model state:</p>
+<ul>
+<li><code>replaces_transports</code>: the component may replace transports, so the core recomputes the
+  diagnostics from them;</li>
+<li><code>needs_exact_restart</code>: restarts continue exactly as the unbroken run.</li>
+</ul>
+<p>A component lists the components that must run before it (<code>after</code>), and the hook API
+versions it supports (<code>hook_api</code>).</p>
+<h2 id="composing-a-model">Composing a model</h2>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span> <span class="nn">mbw</span><span class="o">,</span> <span class="nn">mbw_fabm</span>
+
+<span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">mbw_fabm</span><span class="o">.</span><span class="n">FABM</span><span class="p">(</span><span class="s2">&quot;fabm.yaml&quot;</span><span class="p">,</span> <span class="n">bioshade_feedback</span><span class="o">=</span><span class="kc">True</span><span class="p">)])</span>
+</code></pre></div>
+
+<p>Installed components can also be found by name:</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span> <span class="nn">mbw.component</span> <span class="kn">import</span> <span class="n">available_components</span><span class="p">,</span> <span class="n">load_component</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">available_components</span><span class="p">())</span>          <span class="c1"># {&#39;fabm&#39;: &#39;mbw_fabm:FABM&#39;, ...}</span>
+<span class="n">fabm</span> <span class="o">=</span> <span class="n">load_component</span><span class="p">(</span><span class="s2">&quot;fabm&quot;</span><span class="p">,</span> <span class="s2">&quot;fabm.yaml&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<h2 id="writing-your-own-component">Writing your own component</h2>
+<p>A component is a Python package, and it can live in <strong>any repository, owned by anyone</strong>.
+MBW finds it through a standard Python entry point once it is installed. Nothing has to be
+registered with MBW. This complete example adds water age, a tracer that ages by one second
+per second and is transported by MBW like any other tracer:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># src/mbw_water_age/__init__.py</span>
+<span class="kn">import</span> <span class="nn">mbw</span>
+
+
+<span class="k">class</span> <span class="nc">WaterAge</span><span class="p">(</span><span class="n">mbw</span><span class="o">.</span><span class="n">Component</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;water_age&quot;</span>
+
+    <span class="k">def</span> <span class="nf">configure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sim</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">age</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">tracers</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;water_age&quot;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">&quot;s&quot;</span><span class="p">,</span> <span class="n">long_name</span><span class="o">=</span><span class="s2">&quot;water age&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">age</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">before_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sim</span><span class="p">,</span> <span class="n">timestep</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">age</span><span class="o">.</span><span class="n">all_values</span> <span class="o">+=</span> <span class="n">timestep</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="c1"># pyproject.toml</span>
+<span class="k">[project]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;mbw-water-age&quot;</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;0.1.0&quot;</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;mbw&quot;</span><span class="p">]</span>
+
+<span class="k">[project.entry-points.</span><span class="s2">&quot;mbw.components&quot;</span><span class="k">]</span>
+<span class="n">water_age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;mbw_water_age:WaterAge&quot;</span>
+</code></pre></div>
+
+<p>After <code>pip install git+https://github.com/&lt;someone&gt;/mbw-water-age</code>, the component appears in
+<code>available_components()</code>, and <code>load_component("water_age")</code> adds it to a simulation. In a
+test with the example above, the water age after six hours of simulation was exactly
+21,600 s everywhere.</p>
+<p>Rules for a component that keeps working:</p>
+<ul>
+<li>Use the hooks and the public classes of <code>mbw</code>.</li>
+<li>State the hook API versions you support.</li>
+<li>Make sure the component's state is written to and read from restart files. Its tracers
+  are, automatically.</li>
+</ul></article></div></main>
+<footer class="foot"><div class="footin"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"><div><p>Bolding &amp; Bruggeman · <a href="https://www.bolding-bruggeman.com">www.bolding-bruggeman.com</a></p><p class="bb-related" data-self="mbw-docs"></p><p class="note">MBW: Model for Bodies of Water. Built from the MBW repository (docs/site). The code repositories are private for now.</p></div></div></footer><script src="theme/related.js" defer></script>
+</body></html>
