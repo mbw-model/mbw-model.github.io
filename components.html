@@ -63,9 +63,18 @@ versions it supports (<code>hook_api</code>).</p>
 <h2 id="writing-your-own-component">Writing your own component</h2>
 <p>A component is a Python package, and it can live in <strong>any repository, owned by anyone</strong>.
 MBW finds it through a standard Python entry point once it is installed. Nothing has to be
-registered with MBW. This complete example adds water age, a tracer that ages by one second
-per second and is transported by MBW like any other tracer:</p>
-<div class="codehilite"><pre><span></span><code><span class="c1"># src/mbw_water_age/__init__.py</span>
+registered with MBW, and nothing in MBW has to change.</p>
+<p>This complete example adds water age, a tracer that ages by one second per second and is
+transported and mixed by MBW like any other tracer. It is also in the MBW repository
+(<code>examples/components/mbw-water-age</code>), where a unit test keeps it working.</p>
+<div class="codehilite"><pre><span></span><code>mbw-water-age/
+  pyproject.toml
+  src/mbw_water_age/__init__.py
+</code></pre></div>
+
+<p><code>src/mbw_water_age/__init__.py</code>, the component:</p>
+<div class="codehilite"><pre><span></span><code><span class="sd">&quot;&quot;&quot;Water age as an MBW component: a tracer that ages by one second per second and is</span>
+<span class="sd">transported and mixed by MBW like any other tracer (a minimal third-party example).&quot;&quot;&quot;</span>
 <span class="kn">import</span> <span class="nn">mbw</span>
 
 
@@ -73,31 +82,51 @@ per second and is transported by MBW like any other tracer:</p>
     <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;water_age&quot;</span>
 
     <span class="k">def</span> <span class="nf">configure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sim</span><span class="p">):</span>
+        <span class="c1"># a tracer of the core: transported and mixed by MBW, written to output by name</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">age</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">tracers</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;water_age&quot;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">&quot;s&quot;</span><span class="p">,</span> <span class="n">long_name</span><span class="o">=</span><span class="s2">&quot;water age&quot;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">age</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
 
     <span class="k">def</span> <span class="nf">before_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sim</span><span class="p">,</span> <span class="n">timestep</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">age</span><span class="o">.</span><span class="n">all_values</span> <span class="o">+=</span> <span class="n">timestep</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">age</span><span class="o">.</span><span class="n">all_values</span> <span class="o">+=</span> <span class="n">timestep</span>    <span class="c1"># ages during the macrostep</span>
 </code></pre></div>
 
-<div class="codehilite"><pre><span></span><code><span class="c1"># pyproject.toml</span>
+<p><code>pyproject.toml</code>, the package and its entry point:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">[build-system]</span>
+<span class="n">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;setuptools &gt;= 64&quot;</span><span class="p">]</span>
+<span class="n">build-backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;setuptools.build_meta&quot;</span>
+
 <span class="k">[project]</span>
 <span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;mbw-water-age&quot;</span>
 <span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;0.1.0&quot;</span>
+<span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Water age as an MBW component (a third-party example, not part of mbw-model)&quot;</span>
 <span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;mbw&quot;</span><span class="p">]</span>
 
 <span class="k">[project.entry-points.</span><span class="s2">&quot;mbw.components&quot;</span><span class="k">]</span>
 <span class="n">water_age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;mbw_water_age:WaterAge&quot;</span>
+
+<span class="k">[tool.setuptools.packages.find]</span>
+<span class="n">where</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;src&quot;</span><span class="p">]</span>
 </code></pre></div>
 
-<p>After <code>pip install git+https://github.com/&lt;someone&gt;/mbw-water-age</code>, the component appears in
-<code>available_components()</code>, and <code>load_component("water_age")</code> adds it to a simulation. In a
-test with the example above, the water age after six hours of simulation was exactly
-21,600 s everywhere.</p>
+<p>Install it from its folder, or straight from its repository, and use it by name:</p>
+<div class="codehilite"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>.<span class="w">                                            </span><span class="c1"># in the mbw-water-age folder</span>
+pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/&lt;owner&gt;/mbw-water-age<span class="w">  </span><span class="c1"># or from its repository</span>
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import mbw; print(mbw.component.available_components())&quot;</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span> <span class="nn">mbw</span>
+<span class="kn">from</span> <span class="nn">mbw.component</span> <span class="kn">import</span> <span class="n">load_component</span>
+
+<span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">load_component</span><span class="p">(</span><span class="s2">&quot;water_age&quot;</span><span class="p">)])</span>
+</code></pre></div>
+
+<p>The hook table then lists <code>water_age</code> under <code>configure</code> and <code>before_transport</code>, and every
+other hook stays empty. In a closed basin, the water age after six hours of simulation is
+21,600 s everywhere, up to round-off.</p>
 <p>Rules for a component that keeps working:</p>
 <ul>
 <li>Use the hooks and the public classes of <code>mbw</code>.</li>
-<li>State the hook API versions you support.</li>
+<li>State the hook API versions you support (<code>hook_api</code>).</li>
 <li>Make sure the component's state is written to and read from restart files. Its tracers
   are, automatically.</li>
 </ul></article></div></main>
