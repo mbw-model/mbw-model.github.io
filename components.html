@@ -5,9 +5,9 @@
 <link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css">
 <script src="theme/mode.js"></script></head>
 <body>
-<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="components.html" aria-current="page">Pluggable core</a><a href="packages.html">Components</a><a href="building.html">Building</a></nav></div></header>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="components.html" aria-current="page">Pluggable core</a><a href="packages.html">Components</a><a href="building.html">Building</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Pluggable core</h1><p>Components plug into fixed hook points; the core is never edited to add one</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#composing-a-model">Composing a model</a></li><li><a href="#writing-your-own-component">Writing your own component</a></li></ul></aside><article class="doc"><p>In a compiled model, optional modules are often switched on and off with <code>#ifdef</code>. The core
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#composing-a-model">Composing a model</a></li><li><a href="#further-components">Further components</a></li><li><a href="#writing-your-own-component">Writing your own component</a></li></ul></aside><article class="doc"><p>In a compiled model, optional modules are often switched on and off with <code>#ifdef</code>. The core
 then contains every module, and it has to be edited for each new one. MBW does the same job
 in Python, at run time and without editing the core:</p>
 <p><img alt="#ifdef in Fortran and hooks in MBW" src="fig/ifdef.png" /></p>
@@ -60,6 +60,16 @@ versions it supports (<code>hook_api</code>).</p>
 <span class="n">fabm</span> <span class="o">=</span> <span class="n">load_component</span><span class="p">(</span><span class="s2">&quot;fabm&quot;</span><span class="p">,</span> <span class="s2">&quot;fabm.yaml&quot;</span><span class="p">)</span>
 </code></pre></div>
 
+<h2 id="further-components">Further components</h2>
+<p>Biogeochemistry, nesting and hydraulic structures are components already. Other candidates:</p>
+<ul>
+<li><strong>air-sea exchange schemes</strong> (bulk formulae), chosen by name;</li>
+<li><strong>input readers</strong> for forcing and data sets: ERA5, CMIP6, World Ocean Atlas, GLODAP, TPXO
+  tides, and others;</li>
+<li><strong>output writers</strong> such as zarr, next to netCDF;</li>
+<li><strong>ice</strong>, and <strong>radiation models</strong>.</li>
+</ul>
+<p>The core then keeps the interfaces and the simplest choices, and the rest becomes optional.</p>
 <h2 id="writing-your-own-component">Writing your own component</h2>
 <p>A component is a Python package, and it can live in <strong>any repository, owned by anyone</strong>.
 MBW finds it through a standard Python entry point once it is installed. Nothing has to be

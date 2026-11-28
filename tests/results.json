@@ -1,0 +1,216 @@
+{
+ "time": "2026-11-28 18:00 UTC",
+ "python": "3.12.16",
+ "platform": "Linux x86_64",
+ "repositories": [
+  {
+   "name": "mbw",
+   "branch": "pre-main",
+   "commit": "07a3dc7",
+   "subject": "Docs for mbw-structures: README, CLAUDE.md, sync README (moving more parts out), plan \u00a714, site pages",
+   "date": "2026-11-28",
+   "local_changes": true
+  },
+  {
+   "name": "mbw-fabm",
+   "branch": "pre-main",
+   "commit": "157607c",
+   "subject": "FABM options from setup.cfg ([build_ext] cmake_opts), as in FABM's own pip build; README: GitHub URL, side-by-side clones",
+   "date": "2026-11-28",
+   "local_changes": false
+  },
+  {
+   "name": "mbw-nesting",
+   "branch": "pre-main",
+   "commit": "96073a3",
+   "subject": "Merge nesting-mpmd 48f580c into pre-main",
+   "date": "2026-11-28",
+   "local_changes": false
+  },
+  {
+   "name": "mbw-structures",
+   "branch": "pre-main",
+   "commit": "e1179f4",
+   "subject": "README",
+   "date": "2026-11-28",
+   "local_changes": false
+  },
+  {
+   "name": "mbw-validation",
+   "branch": "pre-main",
+   "commit": "307ba8d",
+   "subject": "README: GitHub URL, clone next to MBW, relative MBW_TEST_DIRS",
+   "date": "2026-11-28",
+   "local_changes": false
+  }
+ ],
+ "summary": {
+  "passed": 27,
+  "failed": 0,
+  "skipped": 0
+ },
+ "tests": [
+  {
+   "name": "test_2d_flow_symmetry",
+   "state": "passed",
+   "seconds": 4.4,
+   "log": "<mbw>/src/mbw/core.py:1220: RuntimeWarning: invalid value encountered in add\n  result = getattr(ufunc, method)(*inputs, **kwargs)\n<mbw>/src/mbw/core.py:1220: RuntimeWarning: invalid value encountered in multiply\n  result = getattr(ufunc, method)(*inputs, **kwargs)\n----------------------------------------------------------------------\nRan 2 tests in 1.976s\n\nOK"
+  },
+  {
+   "name": "test_2d_transport",
+   "state": "passed",
+   "seconds": 4.3,
+   "log": "----------------------------------------------------------------------\nRan 1 test in 1.839s\n\nOK"
+  },
+  {
+   "name": "test_3d_barotropic",
+   "state": "passed",
+   "seconds": 32.6,
+   "log": "----------------------------------------------------------------------\nRan 1 test in 30.140s\n\nOK"
+  },
+  {
+   "name": "test_advection",
+   "state": "passed",
+   "seconds": 2.6,
+   "log": "----------------------------------------------------------------------\nRan 1 test in 0.251s\n\nOK"
+  },
+  {
+   "name": "test_component_example",
+   "state": "passed",
+   "seconds": 2.6,
+   "log": "----------------------------------------------------------------------\nRan 1 test in 0.237s\n\nOK"
+  },
+  {
+   "name": "test_coriolis",
+   "state": "passed",
+   "seconds": 7.9,
+   "log": "----------------------------------------------------------------------\nRan 1 test in 5.470s\n\nOK"
+  },
+  {
+   "name": "test_curvature",
+   "state": "passed",
+   "seconds": 2.9,
+   "log": "INFO:root:mbw v0.9.29-48-gc05be74\nINFO:root:mbw v0.9.29-48-gc05be74\nINFO:root:mbw v0.9.29-48-gc05be74\nINFO:root:mbw v0.9.29-48-gc05be74\nINFO:root:mbw v0.9.29-48-gc05be74\nINFO:root:mbw v0.9.29-48-gc05be74\nINFO:root:mbw v0.9.29-48-gc05be74\nINFO:root:mbw v0.9.29-48-gc05be74\nINFO:root:mbw v0.9.29-48-gc05be74\nINFO:root:mbw v0.9.29-48-gc05be74\nINFO:root:mbw v0.9.29-48-gc05be74\nINFO:root:mbw v0.9.29-48-gc05be74\nINFO:root:mbw v0.9.29-48-gc05be74\nINFO:root:mbw v0.9.29-48-gc05be74\nINFO:root:mbw v0.9.29-48-gc05be74\nINFO:root:mbw v0.9.29-48-gc05be74\nINFO:root:mbw v0.9.29-48-gc05be74\n----------------------------------------------------------------------\nRan 8 tests in 0.469s\n\nOK"
+  },
+  {
+   "name": "test_freshwater_fluxes",
+   "state": "passed",
+   "seconds": 116.2,
+   "log": "----------------------------------------------------------------------\nRan 13 tests in 113.823s\n\nOK"
+  },
+  {
+   "name": "test_grid",
+   "state": "passed",
+   "seconds": 2.6,
+   "log": "----------------------------------------------------------------------\nRan 1 test in 0.220s\n\nOK"
+  },
+  {
+   "name": "test_ice",
+   "state": "passed",
+   "seconds": 2.4,
+   "log": "----------------------------------------------------------------------\nRan 1 test in 0.008s\n\nOK"
+  },
+  {
+   "name": "test_input",
+   "state": "passed",
+   "seconds": 2.9,
+   "log": "----------------------------------------------------------------------\nRan 3 tests in 0.411s\n\nOK"
+  },
+  {
+   "name": "test_internal_pressure",
+   "state": "passed",
+   "seconds": 4.7,
+   "log": "----------------------------------------------------------------------\nRan 2 tests in 2.412s\n\nOK"
+  },
+  {
+   "name": "test_interpolate",
+   "state": "passed",
+   "seconds": 2.6,
+   "log": "----------------------------------------------------------------------\nRan 8 tests in 0.038s\n\nOK"
+  },
+  {
+   "name": "test_output",
+   "state": "passed",
+   "seconds": 12.5,
+   "log": "----------------------------------------------------------------------\nRan 4 tests in 10.016s\n\nOK"
+  },
+  {
+   "name": "test_parallel_advection",
+   "state": "passed",
+   "seconds": 21.5,
+   "log": "----------------------------------------------------------------------\nRan 1 test in 19.027s\n\nOK"
+  },
+  {
+   "name": "test_radiation",
+   "state": "passed",
+   "seconds": 2.4,
+   "log": "ERROR:radiation:A is masked (-2e+20) in 2450 active grid cells.\nERROR:radiation:kc1 is masked (-2e+20) in 2450 active grid cells.\nERROR:radiation:kc2 is masked (-2e+20) in 2450 active grid cells.\n----------------------------------------------------------------------\nRan 2 tests in 0.048s\n\nOK"
+  },
+  {
+   "name": "test_smagorinsky",
+   "state": "passed",
+   "seconds": 2.7,
+   "log": "----------------------------------------------------------------------\nRan 5 tests in 0.203s\n\nOK"
+  },
+  {
+   "name": "test_vertical_coordinates",
+   "state": "passed",
+   "seconds": 2.7,
+   "log": "<mbw>/src/mbw/vertical_coordinates.py:536: RuntimeWarning: divide by zero encountered in divide\n  self.ga.all_values *= -1.0 / self.ga.all_values[0]\n<mbw>/src/mbw/vertical_coordinates.py:536: RuntimeWarning: invalid value encountered in multiply\n  self.ga.all_values *= -1.0 / self.ga.all_values[0]\n<mbw>/src/mbw/vertical_coordinates.py:507: RuntimeWarning: invalid value encountered in divide\n  self.nug.all_values += np.divide(\n----------------------------------------------------------------------\nRan 4 tests in 0.287s\n\nOK"
+  },
+  {
+   "name": "test_vertical_diffusion",
+   "state": "passed",
+   "seconds": 22.8,
+   "log": "----------------------------------------------------------------------\nRan 10 tests in 20.331s\n\nOK"
+  },
+  {
+   "name": "fabm.test_fabm",
+   "state": "passed",
+   "seconds": 47.7,
+   "log": "----------------------------------------------------------------------\nRan 11 tests in 45.272s\n\nOK"
+  },
+  {
+   "name": "nesting.test_nesting",
+   "state": "passed",
+   "seconds": 98.1,
+   "log": "----------------------------------------------------------------------\nRan 59 tests in 95.636s\n\nOK (skipped=8)"
+  },
+  {
+   "name": "nesting.test_nesting_curvilinear",
+   "state": "passed",
+   "seconds": 2.4,
+   "log": "----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nOK"
+  },
+  {
+   "name": "nesting.test_nesting_launch",
+   "state": "passed",
+   "seconds": 2.6,
+   "log": ".....                                                                    [100%]\n5 passed in 2.28s"
+  },
+  {
+   "name": "nesting.test_nesting_rivers",
+   "state": "passed",
+   "seconds": 2.4,
+   "log": "----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK"
+  },
+  {
+   "name": "nesting.test_nesting_vremap",
+   "state": "passed",
+   "seconds": 2.7,
+   "log": ".............                                                            [100%]\n13 passed in 2.36s"
+  },
+  {
+   "name": "structures.test_dams",
+   "state": "passed",
+   "seconds": 4.1,
+   "log": "----------------------------------------------------------------------\nRan 7 tests in 1.680s\n\nOK"
+  },
+  {
+   "name": "structures.test_sluice",
+   "state": "passed",
+   "seconds": 12.8,
+   "log": "----------------------------------------------------------------------\nRan 8 tests in 10.282s\n\nOK"
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tests</title><meta name="description" content="The last run of the unit tests of MBW and its components">
+<link rel="icon" href="theme/logo_stacked.png">
+<link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css">
+<script src="theme/mode.js"></script></head>
+<body>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="components.html">Pluggable core</a><a href="packages.html">Components</a><a href="building.html">Building</a><a href="tests.html" aria-current="page">Tests</a></nav></div></header>
+<section class="band"><div class="bandin"><h1>Tests</h1><p>The last run of the unit tests of MBW and its components</p></div></section>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#code-tested">Code tested</a></li><li><a href="#tests">Tests</a></li><li><a href="#logs">Logs</a></li></ul></aside><article class="doc"><p class="teststatus" style="font-size:1.2em"><strong>All tests passed</strong>: 27 passed, 0 failed, 0 skipped (2026-11-28 18:00 UTC, Python 3.12.16, Linux x86_64).</p>
+
+<p>The unit tests of the core and of the installed components, run with CTest (<code>cmake --build build --target mbw_test</code>). The page is updated by a scheduled job; logs are shortened, and local paths are replaced by names such as <code>&lt;mbw&gt;</code>.</p>
+<h2 id="code-tested">Code tested</h2>
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Branch</th>
+<th>Commit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mbw</code></td>
+<td>pre-main</td>
+<td><code>07a3dc7</code> Docs for mbw-structures: README, CLAUDE.md, sync README (moving more parts out), plan §14, site pages (2026-11-28) <strong>+ local changes</strong></td>
+</tr>
+<tr>
+<td><code>mbw-fabm</code></td>
+<td>pre-main</td>
+<td><code>157607c</code> FABM options from setup.cfg ([build_ext] cmake_opts), as in FABM&#x27;s own pip build; README: GitHub URL, side-by-side clones (2026-11-28)</td>
+</tr>
+<tr>
+<td><code>mbw-nesting</code></td>
+<td>pre-main</td>
+<td><code>96073a3</code> Merge nesting-mpmd 48f580c into pre-main (2026-11-28)</td>
+</tr>
+<tr>
+<td><code>mbw-structures</code></td>
+<td>pre-main</td>
+<td><code>e1179f4</code> README (2026-11-28)</td>
+</tr>
+<tr>
+<td><code>mbw-validation</code></td>
+<td>pre-main</td>
+<td><code>307ba8d</code> README: GitHub URL, clone next to MBW, relative MBW_TEST_DIRS (2026-11-28)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tests">Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+<th>Time (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#log-0"><code>test_2d_flow_symmetry</code></a></td>
+<td>passed</td>
+<td>4.4</td>
+</tr>
+<tr>
+<td><a href="#log-1"><code>test_2d_transport</code></a></td>
+<td>passed</td>
+<td>4.3</td>
+</tr>
+<tr>
+<td><a href="#log-2"><code>test_3d_barotropic</code></a></td>
+<td>passed</td>
+<td>32.6</td>
+</tr>
+<tr>
+<td><a href="#log-3"><code>test_advection</code></a></td>
+<td>passed</td>
+<td>2.6</td>
+</tr>
+<tr>
+<td><a href="#log-4"><code>test_component_example</code></a></td>
+<td>passed</td>
+<td>2.6</td>
+</tr>
+<tr>
+<td><a href="#log-5"><code>test_coriolis</code></a></td>
+<td>passed</td>
+<td>7.9</td>
+</tr>
+<tr>
+<td><a href="#log-6"><code>test_curvature</code></a></td>
+<td>passed</td>
+<td>2.9</td>
+</tr>
+<tr>
+<td><a href="#log-7"><code>test_freshwater_fluxes</code></a></td>
+<td>passed</td>
+<td>116.2</td>
+</tr>
+<tr>
+<td><a href="#log-8"><code>test_grid</code></a></td>
+<td>passed</td>
+<td>2.6</td>
+</tr>
+<tr>
+<td><a href="#log-9"><code>test_ice</code></a></td>
+<td>passed</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td><a href="#log-10"><code>test_input</code></a></td>
+<td>passed</td>
+<td>2.9</td>
+</tr>
+<tr>
+<td><a href="#log-11"><code>test_internal_pressure</code></a></td>
+<td>passed</td>
+<td>4.7</td>
+</tr>
+<tr>
+<td><a href="#log-12"><code>test_interpolate</code></a></td>
+<td>passed</td>
+<td>2.6</td>
+</tr>
+<tr>
+<td><a href="#log-13"><code>test_output</code></a></td>
+<td>passed</td>
+<td>12.5</td>
+</tr>
+<tr>
+<td><a href="#log-14"><code>test_parallel_advection</code></a></td>
+<td>passed</td>
+<td>21.5</td>
+</tr>
+<tr>
+<td><a href="#log-15"><code>test_radiation</code></a></td>
+<td>passed</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td><a href="#log-16"><code>test_smagorinsky</code></a></td>
+<td>passed</td>
+<td>2.7</td>
+</tr>
+<tr>
+<td><a href="#log-17"><code>test_vertical_coordinates</code></a></td>
+<td>passed</td>
+<td>2.7</td>
+</tr>
+<tr>
+<td><a href="#log-18"><code>test_vertical_diffusion</code></a></td>
+<td>passed</td>
+<td>22.8</td>
+</tr>
+<tr>
+<td><a href="#log-19"><code>fabm.test_fabm</code></a></td>
+<td>passed</td>
+<td>47.7</td>
+</tr>
+<tr>
+<td><a href="#log-20"><code>nesting.test_nesting</code></a></td>
+<td>passed</td>
+<td>98.1</td>
+</tr>
+<tr>
+<td><a href="#log-21"><code>nesting.test_nesting_curvilinear</code></a></td>
+<td>passed</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td><a href="#log-22"><code>nesting.test_nesting_launch</code></a></td>
+<td>passed</td>
+<td>2.6</td>
+</tr>
+<tr>
+<td><a href="#log-23"><code>nesting.test_nesting_rivers</code></a></td>
+<td>passed</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td><a href="#log-24"><code>nesting.test_nesting_vremap</code></a></td>
+<td>passed</td>
+<td>2.7</td>
+</tr>
+<tr>
+<td><a href="#log-25"><code>structures.test_dams</code></a></td>
+<td>passed</td>
+<td>4.1</td>
+</tr>
+<tr>
+<td><a href="#log-26"><code>structures.test_sluice</code></a></td>
+<td>passed</td>
+<td>12.8</td>
+</tr>
+</tbody>
+</table>
+<h2 id="logs">Logs</h2>
+<details id="log-0"><summary><code>test_2d_flow_symmetry</code>: passed, 4.4 s</summary><pre><code>&lt;mbw&gt;/src/mbw/core.py:1220: RuntimeWarning: invalid value encountered in add&#10;  result = getattr(ufunc, method)(*inputs, **kwargs)&#10;&lt;mbw&gt;/src/mbw/core.py:1220: RuntimeWarning: invalid value encountered in multiply&#10;  result = getattr(ufunc, method)(*inputs, **kwargs)&#10;----------------------------------------------------------------------&#10;Ran 2 tests in 1.976s&#10;&#10;OK</code></pre></details>
+<details id="log-1"><summary><code>test_2d_transport</code>: passed, 4.3 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 1 test in 1.839s&#10;&#10;OK</code></pre></details>
+<details id="log-2"><summary><code>test_3d_barotropic</code>: passed, 32.6 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 1 test in 30.140s&#10;&#10;OK</code></pre></details>
+<details id="log-3"><summary><code>test_advection</code>: passed, 2.6 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 1 test in 0.251s&#10;&#10;OK</code></pre></details>
+<details id="log-4"><summary><code>test_component_example</code>: passed, 2.6 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 1 test in 0.237s&#10;&#10;OK</code></pre></details>
+<details id="log-5"><summary><code>test_coriolis</code>: passed, 7.9 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 1 test in 5.470s&#10;&#10;OK</code></pre></details>
+<details id="log-6"><summary><code>test_curvature</code>: passed, 2.9 s</summary><pre><code>INFO:root:mbw v0.9.29-48-gc05be74&#10;INFO:root:mbw v0.9.29-48-gc05be74&#10;INFO:root:mbw v0.9.29-48-gc05be74&#10;INFO:root:mbw v0.9.29-48-gc05be74&#10;INFO:root:mbw v0.9.29-48-gc05be74&#10;INFO:root:mbw v0.9.29-48-gc05be74&#10;INFO:root:mbw v0.9.29-48-gc05be74&#10;INFO:root:mbw v0.9.29-48-gc05be74&#10;INFO:root:mbw v0.9.29-48-gc05be74&#10;INFO:root:mbw v0.9.29-48-gc05be74&#10;INFO:root:mbw v0.9.29-48-gc05be74&#10;INFO:root:mbw v0.9.29-48-gc05be74&#10;INFO:root:mbw v0.9.29-48-gc05be74&#10;INFO:root:mbw v0.9.29-48-gc05be74&#10;INFO:root:mbw v0.9.29-48-gc05be74&#10;INFO:root:mbw v0.9.29-48-gc05be74&#10;INFO:root:mbw v0.9.29-48-gc05be74&#10;----------------------------------------------------------------------&#10;Ran 8 tests in 0.469s&#10;&#10;OK</code></pre></details>
+<details id="log-7"><summary><code>test_freshwater_fluxes</code>: passed, 116.2 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 13 tests in 113.823s&#10;&#10;OK</code></pre></details>
+<details id="log-8"><summary><code>test_grid</code>: passed, 2.6 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 1 test in 0.220s&#10;&#10;OK</code></pre></details>
+<details id="log-9"><summary><code>test_ice</code>: passed, 2.4 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 1 test in 0.008s&#10;&#10;OK</code></pre></details>
+<details id="log-10"><summary><code>test_input</code>: passed, 2.9 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 3 tests in 0.411s&#10;&#10;OK</code></pre></details>
+<details id="log-11"><summary><code>test_internal_pressure</code>: passed, 4.7 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 2 tests in 2.412s&#10;&#10;OK</code></pre></details>
+<details id="log-12"><summary><code>test_interpolate</code>: passed, 2.6 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 8 tests in 0.038s&#10;&#10;OK</code></pre></details>
+<details id="log-13"><summary><code>test_output</code>: passed, 12.5 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 4 tests in 10.016s&#10;&#10;OK</code></pre></details>
+<details id="log-14"><summary><code>test_parallel_advection</code>: passed, 21.5 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 1 test in 19.027s&#10;&#10;OK</code></pre></details>
+<details id="log-15"><summary><code>test_radiation</code>: passed, 2.4 s</summary><pre><code>ERROR:radiation:A is masked (-2e+20) in 2450 active grid cells.&#10;ERROR:radiation:kc1 is masked (-2e+20) in 2450 active grid cells.&#10;ERROR:radiation:kc2 is masked (-2e+20) in 2450 active grid cells.&#10;----------------------------------------------------------------------&#10;Ran 2 tests in 0.048s&#10;&#10;OK</code></pre></details>
+<details id="log-16"><summary><code>test_smagorinsky</code>: passed, 2.7 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 5 tests in 0.203s&#10;&#10;OK</code></pre></details>
+<details id="log-17"><summary><code>test_vertical_coordinates</code>: passed, 2.7 s</summary><pre><code>&lt;mbw&gt;/src/mbw/vertical_coordinates.py:536: RuntimeWarning: divide by zero encountered in divide&#10;  self.ga.all_values *= -1.0 / self.ga.all_values[0]&#10;&lt;mbw&gt;/src/mbw/vertical_coordinates.py:536: RuntimeWarning: invalid value encountered in multiply&#10;  self.ga.all_values *= -1.0 / self.ga.all_values[0]&#10;&lt;mbw&gt;/src/mbw/vertical_coordinates.py:507: RuntimeWarning: invalid value encountered in divide&#10;  self.nug.all_values += np.divide(&#10;----------------------------------------------------------------------&#10;Ran 4 tests in 0.287s&#10;&#10;OK</code></pre></details>
+<details id="log-18"><summary><code>test_vertical_diffusion</code>: passed, 22.8 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 10 tests in 20.331s&#10;&#10;OK</code></pre></details>
+<details id="log-19"><summary><code>fabm.test_fabm</code>: passed, 47.7 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 11 tests in 45.272s&#10;&#10;OK</code></pre></details>
+<details id="log-20"><summary><code>nesting.test_nesting</code>: passed, 98.1 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 59 tests in 95.636s&#10;&#10;OK (skipped=8)</code></pre></details>
+<details id="log-21"><summary><code>nesting.test_nesting_curvilinear</code>: passed, 2.4 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 5 tests in 0.015s&#10;&#10;OK</code></pre></details>
+<details id="log-22"><summary><code>nesting.test_nesting_launch</code>: passed, 2.6 s</summary><pre><code>.....                                                                    [100%]&#10;5 passed in 2.28s</code></pre></details>
+<details id="log-23"><summary><code>nesting.test_nesting_rivers</code>: passed, 2.4 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 4 tests in 0.001s&#10;&#10;OK</code></pre></details>
+<details id="log-24"><summary><code>nesting.test_nesting_vremap</code>: passed, 2.7 s</summary><pre><code>.............                                                            [100%]&#10;13 passed in 2.36s</code></pre></details>
+<details id="log-25"><summary><code>structures.test_dams</code>: passed, 4.1 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 7 tests in 1.680s&#10;&#10;OK</code></pre></details>
+<details id="log-26"><summary><code>structures.test_sluice</code>: passed, 12.8 s</summary><pre><code>----------------------------------------------------------------------&#10;Ran 8 tests in 10.282s&#10;&#10;OK</code></pre></details></article></div></main>
+<footer class="foot"><div class="footin"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"><div><p>Bolding &amp; Bruggeman · <a href="https://www.bolding-bruggeman.com">www.bolding-bruggeman.com</a></p><p class="bb-related" data-self="mbw-docs"></p><p class="note">MBW: Model for Bodies of Water. Built from the MBW repository (docs/site). The code repositories are private for now.</p></div></div></footer><script src="theme/related.js" defer></script>
+</body></html>
