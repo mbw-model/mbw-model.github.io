@@ -21,7 +21,7 @@ in Python, at run time and without editing the core:</p>
   <code>for f in self.hooks.update_sources: f(self)</code> does nothing.</li>
 </ul>
 <p><img alt="The core with its hook points, and components" src="fig/pluggable.png" /></p>
-<p>There are three kinds of hooks:</p>
+<p>There are four kinds of hooks:</p>
 <ul>
 <li><strong>Notifications</strong> tell components that a point in the time loop was reached:<ul>
 <li>set-up: <code>configure</code>, <code>start</code>, <code>after_start</code>;</li>
@@ -29,15 +29,25 @@ in Python, at run time and without editing the core:</p>
 <code>after_state_update</code>;</li>
 <li>every 3D macrostep: <code>transports_before_diagnostics</code>, <code>momentum_3d</code>, <code>tracers_updated</code>,
 <code>before_transport</code>, <code>update_sources</code>;</li>
+<li>after the core's air-sea exchange: <code>surface_fluxes</code>, to change or replace the fluxes;</li>
 <li>reporting and the end of the run: <code>totals</code>, <code>finish</code>.</li>
 </ul>
 </li>
-<li><strong>Contributions</strong> ask components for a value, and the core combines the answers.
-  <code>light_attenuation</code> is summed into the light attenuation used by the radiation model.</li>
+<li><strong>Contributions</strong> ask components for a value, and the core combines the answers:<ul>
+<li><code>light_attenuation</code>: summed into the light attenuation of the radiation model;</li>
+<li><code>momentum_forcing</code>: a forcing of the layer transports, added to the 3D momentum and its
+depth integral to the 2D momentum, so that both see it;</li>
+<li><code>momentum_drag</code>: an implicit drag in every layer, such as wind farm piles;</li>
+<li><code>turbulence_production</code>: extra production of turbulence, such as in pile wakes.</li>
+</ul>
+</li>
 <li><strong>Providers</strong> ask once, after start, and at most one component may answer.
   <code>tracer_boundary_flux</code> gives arrays that collect the tracer amounts through the cell
   faces. <code>advection_between_sweeps</code> gives a function called between the sweeps of the
   advection.</li>
+<li><strong>Registrations</strong> ask once, after start, and all answers are used. <code>volume_sources</code>: water
+  entering or leaving per cell and layer, applied like the rivers (seepage, diffuse
+  sources).</li>
 </ul>
 <p>Components also declare what they do to the model state:</p>
 <ul>
@@ -68,10 +78,11 @@ mbw<span class="w"> </span>graph<span class="w"> </span>--components<span class=
 </code></pre></div>
 
 <p>From a script or a notebook: <code>sim.hooks.graph("step.svg")</code>.</p>
-<p>An example: an idealized reservoir with three components (MBW's
+<p>An example: an idealized reservoir with four components (MBW's
 <code>examples/call_graph/reservoir.py</code>):</p>
 <ul>
 <li>a spillway over the dam (mbw-structures);</li>
+<li>seepage out through its bed (mbw-freshwater), a registration;</li>
 <li>the age of the river water (mbw-water-age);</li>
 <li>FABM's NPZD model, with its light attenuation fed back on the heat budget (mbw-fabm).</li>
 </ul>
@@ -79,15 +90,17 @@ mbw<span class="w"> </span>graph<span class="w"> </span>--components<span class=
 <ul>
 <li><strong>notifications</strong> tell a component that a stage has been reached;</li>
 <li><strong>contributions</strong> add to a quantity of the core (here FABM's light attenuation);</li>
-<li><strong>providers</strong> supply one function the core uses.</li>
+<li><strong>providers</strong> supply one function the core uses;</li>
+<li><strong>registrations</strong> add something the core then applies itself (here the seepage).</li>
 </ul>
 <p>The core's own stages (2D and 3D momentum, turbulence, tracer transport, air-sea exchange)
 run whether or not any component is present.</p>
 <p><img alt="One time step of the reservoir example" src="fig/reservoir_step.svg" /></p>
 <h2 id="further-components">Further components</h2>
-<p>Biogeochemistry, nesting and hydraulic structures are components already. Other candidates:</p>
+<p>Biogeochemistry, nesting, hydraulic structures and wind farms, seepage and diffuse sources,
+water age and the Stokes drift are components already. Other candidates:</p>
 <ul>
-<li><strong>air-sea exchange schemes</strong> (bulk formulae), chosen by name;</li>
+<li><strong>air-sea exchange</strong> (the bulk formulae), planned as the next to move out of the core;</li>
 <li><strong>input readers</strong> for forcing and data sets: ERA5, CMIP6, World Ocean Atlas, GLODAP, TPXO
   tides, and others;</li>
 <li><strong>output writers</strong> such as zarr, next to netCDF;</li>
@@ -99,8 +112,9 @@ run whether or not any component is present.</p>
 MBW finds it through a standard Python entry point once it is installed. Nothing has to be
 registered with MBW, and nothing in MBW has to change.</p>
 <p>This complete example adds water age, a tracer that ages by one second per second and is
-transported and mixed by MBW like any other tracer. It is also in the MBW repository
-(<code>examples/components/mbw-water-age</code>), where a unit test keeps it working.</p>
+transported and mixed by MBW like any other tracer. It is the starting point of the
+repository <strong>mbw-water-age</strong> (see Packages), which adds the age of the water since it left
+a river or the open boundaries, and an idealized fjord as an example.</p>
 <div class="codehilite"><pre><span></span><code>mbw-water-age/
   pyproject.toml
   src/mbw_water_age/__init__.py

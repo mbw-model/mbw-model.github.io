@@ -7,7 +7,7 @@
 <body>
 <header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="components.html">Pluggable core</a><a href="packages.html" aria-current="page">Components</a><a href="building.html">Building</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Components</h1><p>The packages of the mbw-model organisation, next to the core</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><table>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><table>
 <thead>
 <tr>
 <th>Repository</th>
@@ -29,7 +29,19 @@
 </tr>
 <tr>
 <td><strong>mbw-structures</strong></td>
-<td>hydraulic structures: sluices and dams</td>
+<td>hydraulic structures: sluices, weirs and spillways, dams, wind farms</td>
+</tr>
+<tr>
+<td><strong>mbw-freshwater</strong></td>
+<td>water without a river mouth: seepage through the bed, diffuse runoff along a coast</td>
+</tr>
+<tr>
+<td><strong>mbw-waves</strong></td>
+<td>surface waves: the Stokes drift</td>
+</tr>
+<tr>
+<td><strong>mbw-water-age</strong></td>
+<td>water age: of all water, or since it left a river or the open boundaries</td>
 </tr>
 <tr>
 <td><strong>mbw-validation</strong></td>
@@ -71,10 +83,51 @@ before it became a component.</p>
   a flow direction (both ways, or a flap gate) and an optional outlet height. Water and
   tracers are moved conservatively. A sluice is a component, and in a nested run its ends
   may lie on two levels.</li>
+<li><strong>Weirs and spillways</strong> take water over a crest: free flow, drowned flow, and flow under a
+  gate once the water reaches it. A weir is a sluice with another flow law, so it shares the
+  sluice's code.</li>
 <li><strong>Dams</strong> are lines of zero width that close the faces they cross.</li>
+<li><strong>Wind farms:</strong><ul>
+<li>the piles of the turbines act as a drag on the flow;</li>
+<li>the work against that drag makes turbulence in their wakes.</li>
 </ul>
-<p>Both were developed on the nesting fork, and its new work flows into mbw-structures
-automatically.</p>
+</li>
+</ul>
+<p>Sluices and dams were developed on the nesting fork, and its new work flows into
+mbw-structures automatically. Weirs and wind farms are MBW's own.</p>
+<p>An example compares a tidal coastal channel with and without a farm, after 5 days.</p>
+<ul>
+<li><strong>Currents:</strong> the piles hardly slow the tide, by 0.06%.</li>
+<li><strong>Stratification:</strong> the mixing in their wakes erodes it, by 0.4 °C within the farm and over
+  a patch of about one tidal excursion around it.</li>
+</ul>
+<p><img alt="Change of the stratification by a wind farm of 100 and of 500 turbines" src="fig/windfarm_stratification.png" /></p>
+<h2 id="mbw-freshwater">mbw-freshwater</h2>
+<p>Water that enters or leaves without a river mouth:</p>
+<ul>
+<li><strong>seepage</strong> through the bed or the banks of a lake or reservoir, into the bottom layer;</li>
+<li><strong>diffuse sources</strong> along a stretch of coast, such as runoff from ungauged catchments, into
+  the surface layer.</li>
+</ul>
+<p>The amount is a total flow or a rate per area, constant or changing in time, and in or out.
+The cells are chosen with a mask, a polygon or a condition on position and depth. The water
+goes through the core's <code>volume_sources</code> hook, the same way as the rivers: it enters the
+surface elevation every time step, and the layers and tracers every 3D step.</p>
+<h2 id="mbw-waves">mbw-waves</h2>
+<p>The Stokes drift of surface waves, from their height, period and direction, with linear wave
+theory. Its share in each layer sums exactly to the depth-integrated transport. For now it is
+computed and written as output; its effect on the tracers and the momentum is planned.</p>
+<h2 id="mbw-water-age">mbw-water-age</h2>
+<p>The age of water, as a component that lives entirely outside MBW:</p>
+<ul>
+<li>the age of all water;</li>
+<li>the mean age of the water since it left given rivers or the open boundaries (the
+  age-concentration method: a fraction and an age concentration are transported, and the
+  age is their ratio).</li>
+</ul>
+<p>Its example is an idealized fjord: a river at the head, a sill, and the sea with a tide at
+the mouth. It follows the river water and the sea water through the fjord.</p>
+<p><img alt="The fjord after 20 days: salinity, river water, and the age of the river and the sea water" src="fig/fjord_sections.png" /></p>
 <h2 id="mbw-validation">mbw-validation</h2>
 <p>Tests that need the GETM test setups, and benchmarks against pyGETM:</p>
 <ul>
