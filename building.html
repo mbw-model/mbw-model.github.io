@@ -38,8 +38,38 @@ conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> <
 <span class="nb">cd</span><span class="w"> </span>../mbw-structures<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>./install<span class="w"> </span><span class="c1"># optional</span>
 </code></pre></div>
 
-<p><code>python -c "import mbw; print(mbw.component.available_components())"</code> lists the installed
-components.</p>
+<p>The <code>mbw</code> command shows what is installed and where it comes from:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mbw info</code></td>
+<td>MBW's version and build, its clone and commit, the compilers, Python and MPI</td>
+</tr>
+<tr>
+<td><code>mbw components</code></td>
+<td>the installed components, with their versions and commits</td>
+</tr>
+<tr>
+<td><code>mbw components -v</code></td>
+<td>the same, plus each component's clone, origin and hooks</td>
+</tr>
+<tr>
+<td><code>mbw check</code></td>
+<td>whether the compiled libraries and all components load</td>
+</tr>
+<tr>
+<td><code>mbw graph run.py -o step.svg</code></td>
+<td>the call graph of one time step of a configured simulation (see Components)</td>
+</tr>
+</tbody>
+</table>
+<p><code>--json</code> gives machine-readable output.</p>
 <h2 id="development-targets">Development targets</h2>
 <p>The build directory is an ordinary CMake build tree with extra targets:</p>
 <table>
