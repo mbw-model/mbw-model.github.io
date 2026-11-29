@@ -55,6 +55,7 @@ core's stages in order, and at each hook point the components that act there. He
 an idealized reservoir with four of the packages below. The page
 <a href="components.html#the-call-graph-of-a-configured-model">Pluggable core</a> explains the hooks.</p>
 <p><img alt="One time step of the reservoir example: the core's stages and the components at their hook points" src="fig/reservoir_step.svg" /></p>
+<p>The run script: <a href="fig/reservoir.py">reservoir.py</a>. With the packages installed, <code>python reservoir.py --days 2</code> runs it, and <code>mbw graph reservoir.py -o reservoir_step.svg</code> draws this graph.</p>
 <h2 id="mbw-fabm">mbw-fabm</h2>
 <p><a href="https://fabm.net">FABM</a> couples biogeochemical models to MBW:</p>
 <ul>
