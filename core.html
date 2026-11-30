@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css">
 <script src="theme/mode.js"></script></head>
 <body>
-<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="core.html" aria-current="page">Pluggable core</a><a href="components.html">Components</a><a href="building.html">Building</a><a href="tests.html">Tests</a></nav></div></header>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="core.html" aria-current="page">Pluggable core</a><a href="components.html">Components</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Pluggable core</h1><p>Components plug into fixed hook points; the core is never edited to add one</p></div></section>
 <main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#composing-a-model">Composing a model</a></li><li><a href="#the-call-graph-of-a-configured-model">The call graph of a configured model</a></li><li><a href="#competing-components">Competing components</a></li><li><a href="#further-components">Further components</a></li><li><a href="#writing-your-own-component">Writing your own component</a></li></ul></aside><article class="doc"><p>In a compiled model, optional modules are often switched on and off with <code>#ifdef</code>. The core
 then contains every module, and it has to be edited for each new one. MBW does the same job
@@ -58,13 +58,13 @@ depth integral to the 2D momentum, so that both see it;</li>
 <p>A component lists the components that must run before it (<code>after</code>), and the hook API
 versions it supports (<code>hook_api</code>).</p>
 <h2 id="composing-a-model">Composing a model</h2>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">mbw</span><span class="o">,</span><span class="w"> </span><span class="nn">mbw_fabm</span>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span> <span class="nn">mbw</span><span class="o">,</span> <span class="nn">mbw_fabm</span>
 
 <span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">mbw_fabm</span><span class="o">.</span><span class="n">FABM</span><span class="p">(</span><span class="s2">&quot;fabm.yaml&quot;</span><span class="p">,</span> <span class="n">bioshade_feedback</span><span class="o">=</span><span class="kc">True</span><span class="p">)])</span>
 </code></pre></div>
 
 <p>Installed components can also be found by name:</p>
-<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">mbw.component</span><span class="w"> </span><span class="kn">import</span> <span class="n">available_components</span><span class="p">,</span> <span class="n">load_component</span>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span> <span class="nn">mbw.component</span> <span class="kn">import</span> <span class="n">available_components</span><span class="p">,</span> <span class="n">load_component</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">available_components</span><span class="p">())</span>          <span class="c1"># {&#39;fabm&#39;: &#39;mbw_fabm:FABM&#39;, ...}</span>
 <span class="n">fabm</span> <span class="o">=</span> <span class="n">load_component</span><span class="p">(</span><span class="s2">&quot;fabm&quot;</span><span class="p">,</span> <span class="s2">&quot;fabm.yaml&quot;</span><span class="p">)</span>
@@ -119,7 +119,7 @@ three ways.</p>
 mbw<span class="w"> </span>components<span class="w"> </span>--role<span class="w"> </span>airsea<span class="w">                  </span><span class="c1"># who provides air-sea exchange</span>
 </code></pre></div>
 
-<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">mbw.component</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_component</span>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span> <span class="nn">mbw.component</span> <span class="kn">import</span> <span class="n">load_component</span>
 <span class="n">airsea</span> <span class="o">=</span> <span class="n">load_component</span><span class="p">(</span><span class="s2">&quot;othergroup/coare-airsea:airsea&quot;</span><span class="p">)</span>
 </code></pre></div>
 
@@ -150,18 +150,18 @@ a river or the open boundaries, and an idealized fjord as an example.</p>
 <p><code>src/mbw_water_age/__init__.py</code>, the component:</p>
 <div class="codehilite"><pre><span></span><code><span class="sd">&quot;&quot;&quot;Water age as an MBW component: a tracer that ages by one second per second and is</span>
 <span class="sd">transported and mixed by MBW like any other tracer (a minimal third-party example).&quot;&quot;&quot;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">mbw</span>
+<span class="kn">import</span> <span class="nn">mbw</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">WaterAge</span><span class="p">(</span><span class="n">mbw</span><span class="o">.</span><span class="n">Component</span><span class="p">):</span>
+<span class="k">class</span> <span class="nc">WaterAge</span><span class="p">(</span><span class="n">mbw</span><span class="o">.</span><span class="n">Component</span><span class="p">):</span>
     <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;water_age&quot;</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">configure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sim</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">configure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sim</span><span class="p">):</span>
         <span class="c1"># a tracer of the core: transported and mixed by MBW, written to output by name</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">age</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">tracers</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;water_age&quot;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">&quot;s&quot;</span><span class="p">,</span> <span class="n">long_name</span><span class="o">=</span><span class="s2">&quot;water age&quot;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">age</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">before_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sim</span><span class="p">,</span> <span class="n">timestep</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">before_transport</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sim</span><span class="p">,</span> <span class="n">timestep</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">age</span><span class="o">.</span><span class="n">all_values</span> <span class="o">+=</span> <span class="n">timestep</span>    <span class="c1"># ages during the macrostep</span>
 </code></pre></div>
 
@@ -189,8 +189,8 @@ pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com
 python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import mbw; print(mbw.component.available_components())&quot;</span>
 </code></pre></div>
 
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">mbw</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">mbw.component</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_component</span>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span> <span class="nn">mbw</span>
+<span class="kn">from</span> <span class="nn">mbw.component</span> <span class="kn">import</span> <span class="n">load_component</span>
 
 <span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">load_component</span><span class="p">(</span><span class="s2">&quot;water_age&quot;</span><span class="p">)])</span>
 </code></pre></div>

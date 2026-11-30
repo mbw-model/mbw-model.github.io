@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide</title><meta name="description" content="The commands, ready to copy and paste: install, a new setup with its own environment, adding components, development">
+<link rel="icon" href="theme/logo_stacked.png">
+<link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css">
+<script src="theme/mode.js"></script></head>
+<body>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="building.html">Building</a><a href="guide.html" aria-current="page">Guide</a><a href="tests.html">Tests</a></nav></div></header>
+<section class="band"><div class="bandin"><h1>Guide</h1><p>The commands, ready to copy and paste: install, a new setup with its own environment, adding components, development</p></div></section>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#install-mbw">Install MBW</a></li><li><a href="#what-is-installed">What is installed</a></li><li><a href="#a-new-setup-with-its-own-environment">A new setup with its own environment</a></li><li><a href="#add-remove-and-rebuild-components">Add, remove and rebuild components</a></li><li><a href="#the-call-graph-of-a-setup">The call graph of a setup</a></li><li><a href="#examples">Examples</a></li><li><a href="#development">Development</a></li><li><a href="#older-commands">Older commands</a></li></ul></aside><article class="doc"><p>Each block can be copied as it is. The <code>mbw-model</code> repositories are private for now, so
+cloning and installing from GitHub needs ssh access to them (<code>--ssh</code> below).</p>
+<h2 id="install-mbw">Install MBW</h2>
+<p>MBW is built from source in a conda environment, which also provides the compilers.</p>
+<div class="codehilite"><pre><span></span><code>mkdir<span class="w"> </span>mbw-model<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>mbw-model
+git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>git@github.com:mbw-model/mbw-dev.git<span class="w"> </span>mbw
+<span class="nb">cd</span><span class="w"> </span>mbw
+conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>environment.yml<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>conda<span class="w"> </span>activate<span class="w"> </span>mbw
+<span class="nb">source</span><span class="w"> </span>./install<span class="w">                     </span><span class="c1"># Windows: install.bat</span>
+</code></pre></div>
+
+<p>This is an editable install. After a Python edit nothing needs to be done. After a Fortran
+or Cython edit, the changed files are recompiled on the next <code>import mbw</code>. Re-run
+<code>source ./install</code> only after changing <code>pyproject.toml</code> or <code>CMakeLists.txt</code>.</p>
+<h2 id="what-is-installed">What is installed</h2>
+<div class="codehilite"><pre><span></span><code>mbw<span class="w"> </span>info<span class="w">                 </span><span class="c1"># version, build, clone and commit, compilers, Python, MPI</span>
+mbw<span class="w"> </span>components<span class="w">           </span><span class="c1"># the installed components, their versions and commits</span>
+mbw<span class="w"> </span>components<span class="w"> </span>-v<span class="w">        </span><span class="c1"># ... plus clone, origin, roles and hooks of each</span>
+mbw<span class="w"> </span>check<span class="w">                </span><span class="c1"># do the compiled libraries and all components load?</span>
+mbw<span class="w"> </span>info<span class="w"> </span>--json<span class="w">          </span><span class="c1"># machine-readable (also components, check)</span>
+</code></pre></div>
+
+<h2 id="a-new-setup-with-its-own-environment">A new setup with its own environment</h2>
+<p>A setup gets its own directory and its own conda environment, both named after it. The
+environment holds the setup's MBW packages. MBW has a starting point for each type of body
+of water:</p>
+<div class="codehilite"><pre><span></span><code>mbw<span class="w"> </span>profiles<span class="w">                              </span><span class="c1"># the types: lake, reservoir, fjord, shelf, ...</span>
+mbw<span class="w"> </span>new<span class="w"> </span>shelf<span class="w"> </span>north-sea<span class="w"> </span>--env<span class="w"> </span>north-sea<span class="w">   </span><span class="c1"># run.py, environment.yml, components.yaml, README.md</span>
+</code></pre></div>
+
+<p><code>components.yaml</code> lists the MBW packages of the setup. For a shelf sea these are MBW and
+mbw-fabm:</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">packages</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mbw</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mbw-model/mbw-dev</span>
+<span class="w">  </span><span class="nt">ref</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pre-main</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mbw-fabm</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mbw-model/mbw-fabm</span>
+<span class="w">  </span><span class="nt">ref</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pre-main</span>
+</code></pre></div>
+
+<p>Create the environment, record the packages in it, install them, and run. The run script
+is idealized and runs at once; replace its geometry and forcing with your own.</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>north-sea
+conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>environment.yml<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>conda<span class="w"> </span>activate<span class="w"> </span>north-sea
+mbw<span class="w"> </span>env<span class="w"> </span>init<span class="w"> </span>components.yaml<span class="w">       </span><span class="c1"># the record: $CONDA_PREFIX/share/mbw/components.yaml</span>
+mbw<span class="w"> </span>env<span class="w"> </span>sync<span class="w"> </span>--ssh<span class="w">                 </span><span class="c1"># install what the record lists and is missing</span>
+python<span class="w"> </span>run.py<span class="w">                      </span><span class="c1"># idealized: runs at once</span>
+</code></pre></div>
+
+<p>If MBW is installed in the environment by hand instead (as in <em>Install MBW</em>), record what
+is there with <code>mbw env init</code>, without a file.</p>
+<h2 id="add-remove-and-rebuild-components">Add, remove and rebuild components</h2>
+<p>All of these act on the active environment and keep its record up to date.</p>
+<div class="codehilite"><pre><span></span><code>mbw<span class="w"> </span>env<span class="w"> </span>show<span class="w">                                   </span><span class="c1"># the record, and what is installed</span>
+mbw<span class="w"> </span>env<span class="w"> </span>add<span class="w"> </span>mbw-model/mbw-structures<span class="w"> </span>--ssh<span class="w">     </span><span class="c1"># from GitHub: clean the builds, install, record</span>
+mbw<span class="w"> </span>env<span class="w"> </span>add<span class="w"> </span>mbw-model/mbw-waves@pre-main<span class="w"> </span>--ssh<span class="w"> </span><span class="c1"># a branch, tag or commit after @</span>
+mbw<span class="w"> </span>env<span class="w"> </span>add<span class="w"> </span>../mbw-structures<span class="w">                  </span><span class="c1"># a local clone: an editable install</span>
+mbw<span class="w"> </span>env<span class="w"> </span>add<span class="w"> </span>../mbw-structures<span class="w"> </span>--no-clean<span class="w">       </span><span class="c1"># without cleaning the builds first</span>
+mbw<span class="w"> </span>env<span class="w"> </span>remove<span class="w"> </span>mbw-structures<span class="w">                  </span><span class="c1"># uninstall, and drop it from the record</span>
+mbw<span class="w"> </span>env<span class="w"> </span>clean<span class="w">                                  </span><span class="c1"># remove the build trees, reinstall all</span>
+mbw<span class="w"> </span>env<span class="w"> </span>sync<span class="w">                                   </span><span class="c1"># install what the record lists and is missing</span>
+</code></pre></div>
+
+<p><code>mbw env add</code> first cleans: it removes the CMake build trees of the editable installs and
+reinstalls the recorded packages, MBW first, so that every compiled component is built
+against the same MBW. It removes only a directory named <code>build</code> inside a package's clone
+that has a <code>CMakeCache.txt</code> in it. To see the commands without running them, add
+<code>--dry-run</code> after the subcommand:</p>
+<div class="codehilite"><pre><span></span><code>mbw<span class="w"> </span>env<span class="w"> </span>add<span class="w"> </span>--dry-run<span class="w"> </span>mbw-model/mbw-waves<span class="w"> </span>--ssh
+mbw<span class="w"> </span>env<span class="w"> </span>clean<span class="w"> </span>--dry-run
+</code></pre></div>
+
+<p>The record is plain YAML, so it can be copied to another machine and installed there:</p>
+<div class="codehilite"><pre><span></span><code>cp<span class="w"> </span><span class="nv">$CONDA_PREFIX</span>/share/mbw/components.yaml<span class="w"> </span>north-sea-components.yaml
+<span class="c1"># on the other machine, in a new environment:</span>
+mbw<span class="w"> </span>env<span class="w"> </span>init<span class="w"> </span>north-sea-components.yaml<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>mbw<span class="w"> </span>env<span class="w"> </span>sync<span class="w"> </span>--ssh
+</code></pre></div>
+
+<p>To install a component once, without the record:</p>
+<div class="codehilite"><pre><span></span><code>mbw<span class="w"> </span>install<span class="w"> </span>mbw-model/mbw-structures@pre-main<span class="w"> </span>--ssh<span class="w"> </span>--no-build-isolation
+mbw<span class="w"> </span>install<span class="w"> </span>owner/repo<span class="w"> </span>--host<span class="w"> </span>codeberg.org<span class="w">     </span><span class="c1"># other hosts: gitlab.com, codeberg.org, ...</span>
+</code></pre></div>
+
+<h2 id="the-call-graph-of-a-setup">The call graph of a setup</h2>
+<div class="codehilite"><pre><span></span><code>mbw<span class="w"> </span>graph<span class="w"> </span>run.py<span class="w"> </span>-o<span class="w"> </span>step.svg<span class="w">                       </span><span class="c1"># stops the script at sim.start()</span>
+mbw<span class="w"> </span>graph<span class="w"> </span>run.py<span class="w"> </span>-o<span class="w"> </span>step.svg<span class="w"> </span>--all-hooks<span class="w">           </span><span class="c1"># also the hook points no component uses</span>
+mbw<span class="w"> </span>graph<span class="w"> </span>--components<span class="w"> </span>weir,windfarm<span class="w"> </span>-o<span class="w"> </span>farm.svg<span class="w">   </span><span class="c1"># installed components, no script</span>
+</code></pre></div>
+
+<p>From Python, after <code>sim.start()</code>: <code>sim.hooks.graph("step.svg")</code>.</p>
+<h2 id="examples">Examples</h2>
+<p>The examples are in MBW's <code>examples</code> directory and in the components' repositories:</p>
+<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>examples/call_graph/reservoir.py<span class="w">                    </span><span class="c1"># a reservoir with a dam (needs mbw-structures)</span>
+python<span class="w"> </span>examples/ice/lake_ice.py<span class="w"> </span>--model<span class="w"> </span>winton<span class="w"> </span>--out<span class="w"> </span>output/winton<span class="w">    </span><span class="c1"># a lake through a winter (needs mbw-stim)</span>
+python<span class="w"> </span>examples/ice/plot_lake_ice.py<span class="w"> </span>output
+python<span class="w"> </span>examples/north_sea.py<span class="w"> </span>--help<span class="w">                        </span><span class="c1"># the North Sea (needs its input data)</span>
+</code></pre></div>
+
+<h2 id="development">Development</h2>
+<p>The build directory is an ordinary CMake build tree with extra targets:</p>
+<div class="codehilite"><pre><span></span><code>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>mbw_update<span class="w">      </span><span class="c1"># recompile what changed (before an MPI run)</span>
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>mbw_check<span class="w">       </span><span class="c1"># imports, and where the libraries are found</span>
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>mbw_test<span class="w">        </span><span class="c1"># the unit tests, with those of plugged-in components</span>
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>mbw_validate<span class="w">    </span><span class="c1"># the validation tests (mbw-validation plugged in)</span>
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>mbw_pull<span class="w">        </span><span class="c1"># git pull --ff-only of MBW and the plugged-in repositories</span>
+</code></pre></div>
+
+<p>Plug in the tests of other repositories, and run selected tests:</p>
+<div class="codehilite"><pre><span></span><code>cmake<span class="w"> </span>build<span class="w"> </span><span class="s2">&quot;-DMBW_TEST_DIRS=../mbw-fabm;../mbw-nesting;../mbw-structures;../mbw-validation&quot;</span>
+ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>-L<span class="w"> </span>unit<span class="w">               </span><span class="c1"># or: -L fabm, -L validation</span>
+python<span class="w"> </span>tools/check_build.py<span class="w"> </span>--wheel<span class="w"> </span>--tests<span class="w">  </span><span class="c1"># imports, libraries, rebuild timings, wheel contents</span>
+</code></pre></div>
+
+<p>After moving a clone, delete its <code>build</code> directory (CMake keeps absolute paths), or run
+<code>mbw env clean</code>.</p>
+<h2 id="older-commands">Older commands</h2>
+<p>pyGETM's command-line tools are subcommands of <code>mbw</code>:</p>
+<div class="codehilite"><pre><span></span><code>mbw<span class="w"> </span>subdiv<span class="w"> </span>--help<span class="w">         </span><span class="c1"># subdomain decomposition for parallel runs</span>
+mbw<span class="w"> </span>test-scaling<span class="w"> </span>--help<span class="w">   </span><span class="c1"># parallel scaling test</span>
+mbw<span class="w"> </span>compare-nc<span class="w"> </span>a.nc<span class="w"> </span>b.nc<span class="w">  </span><span class="c1"># compare two NetCDF output files</span>
+</code></pre></div></article></div></main>
+<footer class="foot"><div class="footin"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"><div><p>Bolding &amp; Bruggeman · <a href="https://www.bolding-bruggeman.com">www.bolding-bruggeman.com</a></p><p class="bb-related" data-self="mbw-docs"></p><p class="note">MBW: Model for Bodies of Water. Built from the MBW repository (docs/site). The code repositories are private for now.</p></div></div></footer><script src="theme/related.js" defer></script>
+</body></html>

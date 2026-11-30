@@ -5,9 +5,9 @@
 <link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css">
 <script src="theme/mode.js"></script></head>
 <body>
-<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="core.html">Pluggable core</a><a href="components.html" aria-current="page">Components</a><a href="building.html">Building</a><a href="tests.html">Tests</a></nav></div></header>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="core.html">Pluggable core</a><a href="components.html" aria-current="page">Components</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Components</h1><p>The packages of the mbw-model organisation, next to the core</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><table>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><table>
 <thead>
 <tr>
 <th>Repository</th>
@@ -46,6 +46,25 @@
 <tr>
 <td><strong>mbw-validation</strong></td>
 <td>slow tests on real setups, and benchmarks against pyGETM</td>
+</tr>
+</tbody>
+</table>
+<p>Two packages live outside MBW, shared with the water-column model GOTM:</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>STIM</strong></td>
+<td>sea and lake ice: several thermodynamic ice models, with an MBW component (<code>mbw_stim</code>, role <code>ice</code>)</td>
+</tr>
+<tr>
+<td><strong>airsea</strong></td>
+<td>air-sea exchange: the bulk formulae for a column and a grid, optionally AeroBulk's algorithms (in preparation)</td>
 </tr>
 </tbody>
 </table>
@@ -135,6 +154,28 @@ computed and written as output; its effect on the tracers and the momentum is pl
 <p>Its example is an idealized fjord: a river at the head, a sill, and the sea with a tide at
 the mouth. It follows the river water and the sea water through the fjord.</p>
 <p><img alt="The fjord after 20 days: salinity, river water, and the age of the river and the sea water" src="fig/fjord_sections.png" /></p>
+<h2 id="sea-ice-stim">Sea ice: STIM</h2>
+<p>STIM holds several thermodynamic ice models: Winton, Lebedev, MyLake and simpler ones. It is
+its own package, used by GOTM and by MBW. Its MBW component provides the role <code>ice</code>: under
+the ice it takes over the heat and momentum fluxes into the water.</p>
+<p>The example <code>examples/ice/lake_ice.py</code> takes a 20 m deep lake through a winter. The lake
+cools to the temperature of maximum density (4 °C) and mixes down. Then ice forms, and
+under it the water is stratified the other way round: 0 °C at the top, warmer below. In
+spring the ice melts. Each STIM model can be run and compared:</p>
+<p><img alt="A lake through a winter: air temperature, ice thickness, water temperature and heat flux for three STIM models" src="fig/lake_ice_timeseries.png" /></p>
+<h2 id="air-sea-exchange-airsea">Air-sea exchange: airsea</h2>
+<p>The bulk formulae of the air-sea exchange are moving into a package of their own, like
+STIM, so that GOTM and MBW compute the same fluxes from the same code:</p>
+<ul>
+<li>humidity, transfer coefficients (Kondo, constant), long-wave radiation (six methods),
+  the sun's position, albedo and shortwave radiation, for one column and for a grid;</li>
+<li>optionally the bulk algorithms of AeroBulk (COARE 3.0 and 3.6, ECMWF, NCAR, Andreas);</li>
+<li>a Python class that computes the surface fluxes for a host's arrays of any shape.</li>
+</ul>
+<p>It reproduces MBW's present air-sea exchange bit for bit and is tested extensively
+against independent calculations and the earlier implementation. In MBW it will become
+a component that provides the role <code>airsea</code>. In GOTM, its air-sea driver calls the same
+library.</p>
 <h2 id="mbw-validation">mbw-validation</h2>
 <p>Tests that need the GETM test setups, and benchmarks against pyGETM:</p>
 <ul>
