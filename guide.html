@@ -7,8 +7,12 @@
 <body>
 <header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="building.html">Building</a><a href="guide.html" aria-current="page">Guide</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Guide</h1><p>The commands, ready to copy and paste: install, a new setup with its own environment, adding components, development</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#install-mbw">Install MBW</a></li><li><a href="#what-is-installed">What is installed</a></li><li><a href="#a-new-setup-with-its-own-environment">A new setup with its own environment</a></li><li><a href="#add-remove-and-rebuild-components">Add, remove and rebuild components</a></li><li><a href="#the-call-graph-of-a-setup">The call graph of a setup</a></li><li><a href="#examples">Examples</a></li><li><a href="#development">Development</a></li><li><a href="#older-commands">Older commands</a></li></ul></aside><article class="doc"><p>Each block can be copied as it is. The <code>mbw-model</code> repositories are private for now, so
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#install-mbw">Install MBW</a></li><li><a href="#update-an-existing-installation">Update an existing installation</a></li><li><a href="#what-is-installed">What is installed</a></li><li><a href="#a-new-setup-with-its-own-environment">A new setup with its own environment</a></li><li><a href="#add-remove-and-rebuild-components">Add, remove and rebuild components</a></li><li><a href="#configure-a-component-from-a-yaml-file">Configure a component from a YAML file</a></li><li><a href="#tides-from-tpxo">Tides from TPXO</a></li><li><a href="#the-call-graph-of-a-setup">The call graph of a setup</a></li><li><a href="#examples">Examples</a></li><li><a href="#development">Development</a></li><li><a href="#older-commands-and-commands-of-components">Older commands, and commands of components</a></li></ul></aside><article class="doc"><p>Each block can be copied as it is. The <code>mbw-model</code> repositories are private for now, so
 cloning and installing from GitHub needs ssh access to them (<code>--ssh</code> below).</p>
+<p><strong>Status (2026-12-01):</strong> this page describes the development branches. The <code>mbw</code> command,
+the setups (<code>mbw new</code>, <code>mbw env</code>), YAML configuration of components and the TPXO component
+are not yet merged into the branch <code>pre-main</code> that a fresh clone gets. Until then a fresh
+install has MBW itself, but not the <code>mbw</code> command.</p>
 <h2 id="install-mbw">Install MBW</h2>
 <p>MBW is built from source in a conda environment, which also provides the compilers.</p>
 <div class="codehilite"><pre><span></span><code>mkdir<span class="w"> </span>mbw-model<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>mbw-model
@@ -21,6 +25,22 @@ conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> <
 <p>This is an editable install. After a Python edit nothing needs to be done. After a Fortran
 or Cython edit, the changed files are recompiled on the next <code>import mbw</code>. Re-run
 <code>source ./install</code> only after changing <code>pyproject.toml</code> or <code>CMakeLists.txt</code>.</p>
+<h2 id="update-an-existing-installation">Update an existing installation</h2>
+<p>Pull, then re-run the install script if <code>pyproject.toml</code> or <code>CMakeLists.txt</code> changed. pip
+records commands and components only when it installs a package, so a new command (or a
+new component of a package) appears after <code>source ./install</code>:</p>
+<div class="codehilite"><pre><span></span><code>conda<span class="w"> </span>activate<span class="w"> </span>mbw
+<span class="nb">cd</span><span class="w"> </span>mbw
+git<span class="w"> </span>pull
+<span class="nb">source</span><span class="w"> </span>./install<span class="w">          </span><span class="c1"># after changes to pyproject.toml or CMakeLists.txt</span>
+<span class="nb">hash</span><span class="w"> </span>-r<span class="w">                   </span><span class="c1"># the shell finds new commands</span>
+mbw<span class="w"> </span>check
+</code></pre></div>
+
+<p>A Python edit needs nothing, and a Fortran or Cython edit is recompiled on the next
+<code>import mbw</code>. If the externals changed (in December 2026 the TPXO tide library left the
+core), delete the <code>build</code> directory once before <code>source ./install</code>. Do the same in every
+component's clone after its <code>pyproject.toml</code> changed, or use <code>mbw env clean</code> (below).</p>
 <h2 id="what-is-installed">What is installed</h2>
 <div class="codehilite"><pre><span></span><code>mbw<span class="w"> </span>info<span class="w">                 </span><span class="c1"># version, build, clone and commit, compilers, Python, MPI</span>
 mbw<span class="w"> </span>components<span class="w">           </span><span class="c1"># the installed components, their versions and commits</span>
@@ -91,6 +111,41 @@ mbw<span class="w"> </span>env<span class="w"> </span>init<span class="w"> </spa
 mbw<span class="w"> </span>install<span class="w"> </span>owner/repo<span class="w"> </span>--host<span class="w"> </span>codeberg.org<span class="w">     </span><span class="c1"># other hosts: gitlab.com, codeberg.org, ...</span>
 </code></pre></div>
 
+<h2 id="configure-a-component-from-a-yaml-file">Configure a component from a YAML file</h2>
+<p>Every component can be configured from a YAML file of its own, as FABM has <code>fabm.yaml</code>. The
+file holds the component's settings and can have any name, so a test can use another one.
+It is linked to its component in the list:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">[</span>
+    <span class="p">(</span><span class="s2">&quot;tpxo&quot;</span><span class="p">,</span> <span class="s2">&quot;tides.yaml&quot;</span><span class="p">),</span>                     <span class="c1"># (component, YAML file)</span>
+    <span class="n">mbw_tpxo</span><span class="o">.</span><span class="n">TPXO</span><span class="o">.</span><span class="n">from_yaml</span><span class="p">(</span><span class="s2">&quot;tides_test.yaml&quot;</span><span class="p">),</span>  <span class="c1"># the same, on the class</span>
+    <span class="n">mbw_fabm</span><span class="o">.</span><span class="n">FABM</span><span class="p">(</span><span class="s2">&quot;fabm.yaml&quot;</span><span class="p">),</span>
+<span class="p">])</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="c1"># tides.yaml: relative paths are relative to this file</span>
+<span class="nt">root</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../data/TPXO10</span><span class="w">          </span><span class="c1"># TPXO9 or TPXO10</span>
+<span class="nt">components</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">all</span><span class="w">               </span><span class="c1"># or a list: [m2, s2, k1, o1]</span>
+<span class="nt">transports</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</code></pre></div>
+
+<p>Unknown settings give an error that lists the known ones. A template with every setting and
+its default:</p>
+<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import mbw_tpxo; print(mbw_tpxo.TPXO.yaml_template())&quot;</span>
+</code></pre></div>
+
+<h2 id="tides-from-tpxo">Tides from TPXO</h2>
+<p>The component <code>tpxo</code> (package mbw-tpxo) sets the tidal elevation and transports at the open
+boundaries from the TPXO9 or TPXO10 atlas, during the run. The same tide as a boundary file,
+for a list of points and a period:</p>
+<div class="codehilite"><pre><span></span><code>mbw<span class="w"> </span>tpxo<span class="w"> </span>bdy_T.csv<span class="w"> </span>--tpxo<span class="w"> </span>../data/TPXO10<span class="w"> </span>--start<span class="w"> </span><span class="m">2016</span>-01-01<span class="w"> </span>--stop<span class="w"> </span><span class="m">2016</span>-12-31T23:00<span class="w"> </span>-o<span class="w"> </span>bdy_2d_tpxo.nc
+mbw<span class="w"> </span>tpxo<span class="w"> </span>--help<span class="w">    </span><span class="c1"># points as CSV or NetCDF, time step, constituents</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="n">sim</span><span class="o">.</span><span class="n">open_boundaries</span><span class="o">.</span><span class="n">z</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">mbw</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">from_nc</span><span class="p">(</span><span class="s2">&quot;bdy_2d_tpxo.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;zos&quot;</span><span class="p">))</span>
+<span class="n">sim</span><span class="o">.</span><span class="n">open_boundaries</span><span class="o">.</span><span class="n">u</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">mbw</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">from_nc</span><span class="p">(</span><span class="s2">&quot;bdy_2d_tpxo.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;uo&quot;</span><span class="p">))</span>
+<span class="n">sim</span><span class="o">.</span><span class="n">open_boundaries</span><span class="o">.</span><span class="n">v</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">mbw</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">from_nc</span><span class="p">(</span><span class="s2">&quot;bdy_2d_tpxo.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;vo&quot;</span><span class="p">))</span>
+</code></pre></div>
+
 <h2 id="the-call-graph-of-a-setup">The call graph of a setup</h2>
 <div class="codehilite"><pre><span></span><code>mbw<span class="w"> </span>graph<span class="w"> </span>run.py<span class="w"> </span>-o<span class="w"> </span>step.svg<span class="w">                       </span><span class="c1"># stops the script at sim.start()</span>
 mbw<span class="w"> </span>graph<span class="w"> </span>run.py<span class="w"> </span>-o<span class="w"> </span>step.svg<span class="w"> </span>--all-hooks<span class="w">           </span><span class="c1"># also the hook points no component uses</span>
@@ -107,6 +162,21 @@ python<span class="w"> </span>examples/north_sea.py<span class="w"> </span>--hel
 </code></pre></div>
 
 <h2 id="development">Development</h2>
+<p>For work on MBW and its components, the profile <code>devel</code> sets up every repository side by
+side in one environment, <code>mbw-devel</code>: MBW, the components (installed editable, so edits are
+picked up) and mbw-validation (cloned only, for the slow tests):</p>
+<div class="codehilite"><pre><span></span><code>mkdir<span class="w"> </span>mbw-model<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>mbw-model
+git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>-b<span class="w"> </span>pre-main<span class="w"> </span>git@github.com:mbw-model/mbw-dev.git<span class="w"> </span>mbw
+conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>mbw-devel<span class="w"> </span>-f<span class="w"> </span>mbw/environment.yml<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>conda<span class="w"> </span>activate<span class="w"> </span>mbw-devel
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>mbw<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>./install<span class="o">)</span><span class="w">        </span><span class="c1"># MBW, so that the mbw command exists</span>
+mbw<span class="w"> </span>new<span class="w"> </span>devel<span class="w"> </span>.<span class="w">                     </span><span class="c1"># components.yaml, environment.yml, README.md</span>
+mbw<span class="w"> </span>env<span class="w"> </span>init<span class="w"> </span>components.yaml<span class="w">        </span><span class="c1"># record the repositories in the environment</span>
+mbw<span class="w"> </span>env<span class="w"> </span>sync<span class="w"> </span>--ssh<span class="w">                  </span><span class="c1"># clone the others next to mbw, install them editable</span>
+mbw<span class="w"> </span>env<span class="w"> </span>show
+</code></pre></div>
+
+<p>In a <code>components.yaml</code>, an entry with <code>clone: DIR</code> is cloned into that directory (relative to
+the file) where it is missing and installed from it; <code>install: false</code> clones only.</p>
 <p>The build directory is an ordinary CMake build tree with extra targets:</p>
 <div class="codehilite"><pre><span></span><code>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>mbw_update<span class="w">      </span><span class="c1"># recompile what changed (before an MPI run)</span>
 cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>mbw_check<span class="w">       </span><span class="c1"># imports, and where the libraries are found</span>
@@ -123,11 +193,14 @@ python<span class="w"> </span>tools/check_build.py<span class="w"> </span>--whee
 
 <p>After moving a clone, delete its <code>build</code> directory (CMake keeps absolute paths), or run
 <code>mbw env clean</code>.</p>
-<h2 id="older-commands">Older commands</h2>
-<p>pyGETM's command-line tools are subcommands of <code>mbw</code>:</p>
-<div class="codehilite"><pre><span></span><code>mbw<span class="w"> </span>subdiv<span class="w"> </span>--help<span class="w">         </span><span class="c1"># subdomain decomposition for parallel runs</span>
-mbw<span class="w"> </span>test-scaling<span class="w"> </span>--help<span class="w">   </span><span class="c1"># parallel scaling test</span>
-mbw<span class="w"> </span>compare-nc<span class="w"> </span>a.nc<span class="w"> </span>b.nc<span class="w">  </span><span class="c1"># compare two NetCDF output files</span>
+<h2 id="older-commands-and-commands-of-components">Older commands, and commands of components</h2>
+<p><code>mbw</code> is the one command of MBW. pyGETM's command-line tools are subcommands of it (and keep
+their own names, <code>mbw-subdiv</code> and so on), and so are the commands that component packages
+add. <code>mbw --help</code> lists all that are installed.</p>
+<div class="codehilite"><pre><span></span><code>mbw<span class="w"> </span>subdiv<span class="w"> </span>--help<span class="w">            </span><span class="c1"># subdomain decomposition for parallel runs</span>
+mbw<span class="w"> </span>test-scaling<span class="w"> </span>--help<span class="w">      </span><span class="c1"># parallel scaling test</span>
+mbw<span class="w"> </span>compare-nc<span class="w"> </span>a.nc<span class="w"> </span>b.nc<span class="w">     </span><span class="c1"># compare two NetCDF output files</span>
+mbw<span class="w"> </span>tpxo<span class="w"> </span>--help<span class="w">   </span><span class="c1"># from mbw-tpxo: tidal boundary files</span>
 </code></pre></div></article></div></main>
 <footer class="foot"><div class="footin"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"><div><p>Bolding &amp; Bruggeman · <a href="https://www.bolding-bruggeman.com">www.bolding-bruggeman.com</a></p><p class="bb-related" data-self="mbw-docs"></p><p class="note">MBW: Model for Bodies of Water. Built from the MBW repository (docs/site). The code repositories are private for now.</p></div></div></footer><script src="theme/related.js" defer></script>
 </body></html>

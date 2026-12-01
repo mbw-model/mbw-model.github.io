@@ -7,7 +7,9 @@
 <body>
 <header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="core.html">Pluggable core</a><a href="components.html" aria-current="page">Components</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Components</h1><p>The packages of the mbw-model organisation, next to the core</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><table>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>Linked names are repositories on GitHub (private for now; ask for access). The others are
+not on GitHub yet.</p>
+<table>
 <thead>
 <tr>
 <th>Repository</th>
@@ -16,19 +18,19 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>mbw</strong></td>
+<td><strong><a href="https://github.com/mbw-model/mbw-dev">mbw</a></strong></td>
 <td>the core: domain, grids, momentum, tracers, turbulence (GOTM), air-sea exchange, radiation, rivers, open boundaries, input and output</td>
 </tr>
 <tr>
-<td><strong>mbw-fabm</strong></td>
+<td><strong><a href="https://github.com/mbw-model/mbw-fabm">mbw-fabm</a></strong></td>
 <td>FABM (biogeochemistry) as a component</td>
 </tr>
 <tr>
-<td><strong>mbw-nesting</strong></td>
+<td><strong><a href="https://github.com/mbw-model/mbw-nesting">mbw-nesting</a></strong></td>
 <td>two-way, multi-level nesting as a component</td>
 </tr>
 <tr>
-<td><strong>mbw-structures</strong></td>
+<td><strong><a href="https://github.com/mbw-model/mbw-structures">mbw-structures</a></strong></td>
 <td>hydraulic structures: sluices, weirs and spillways, dams, wind farms</td>
 </tr>
 <tr>
@@ -44,7 +46,11 @@
 <td>water age: of all water, or since it left a river or the open boundaries</td>
 </tr>
 <tr>
-<td><strong>mbw-validation</strong></td>
+<td><strong>mbw-tpxo</strong></td>
+<td>tides at the open boundaries from the TPXO atlas (TPXO9, TPXO10), and tidal boundary files</td>
+</tr>
+<tr>
+<td><strong><a href="https://github.com/mbw-model/mbw-validation">mbw-validation</a></strong></td>
 <td>slow tests on real setups, and benchmarks against pyGETM</td>
 </tr>
 </tbody>
@@ -76,6 +82,7 @@ an idealized reservoir with four of the packages below. The page
 <p><img alt="One time step of the reservoir example: the core's stages and the components at their hook points" src="fig/reservoir_step.svg" /></p>
 <p>The run script: <a href="fig/reservoir.py.txt">reservoir.py</a> (<a href="fig/reservoir.py">download</a>). With the packages installed, <code>python reservoir.py --days 2</code> runs it, and <code>mbw graph reservoir.py -o reservoir_step.svg</code> draws this graph.</p>
 <h2 id="mbw-fabm">mbw-fabm</h2>
+<p>Repository: <a href="https://github.com/mbw-model/mbw-fabm">mbw-model/mbw-fabm</a></p>
 <p><a href="https://fabm.net">FABM</a> couples biogeochemical models to MBW:</p>
 <ul>
 <li>FABM's state variables become MBW tracers, which are transported and mixed by the core;</li>
@@ -88,6 +95,7 @@ FABM's own installation. The component uses the hooks <code>configure</code>, <c
 <code>before_transport</code>, <code>light_attenuation</code>, <code>update_sources</code> and <code>totals</code>.</p>
 <p>MBW with mbw-fabm gives results bit-identical to pyGETM with FABM built in.</p>
 <h2 id="mbw-nesting">mbw-nesting</h2>
+<p>Repository: <a href="https://github.com/mbw-model/mbw-nesting">mbw-model/mbw-nesting</a></p>
 <p>The two-way, multi-level nesting:</p>
 <ul>
 <li>Each level of a nested setup is an ordinary MBW simulation on its own processes, and the
@@ -102,6 +110,7 @@ brought into mbw-nesting automatically. The outputs of 13 test cases (2D and 3D,
 options, rivers, dams, sluices, drying and FABM) are bit-identical to the nesting as it ran
 before it became a component.</p>
 <h2 id="mbw-structures">mbw-structures</h2>
+<p>Repository: <a href="https://github.com/mbw-model/mbw-structures">mbw-model/mbw-structures</a></p>
 <p>Hydraulic structures:</p>
 <ul>
 <li><strong>Sluices</strong> connect two cells, or a cell and the outside of the model. The flow follows
@@ -154,6 +163,24 @@ computed and written as output; its effect on the tracers and the momentum is pl
 <p>Its example is an idealized fjord: a river at the head, a sill, and the sea with a tide at
 the mouth. It follows the river water and the sea water through the fjord.</p>
 <p><img alt="The fjord after 20 days: salinity, river water, and the age of the river and the sea water" src="fig/fjord_sections.png" /></p>
+<h2 id="mbw-tpxo">mbw-tpxo</h2>
+<p>The tides at the open boundaries from the <a href="https://www.tpxo.net">TPXO atlas</a>, predicted in
+time with OTPS, the OSU Tidal Prediction Software, which this package builds. Until December
+2026 this was part of the core (<code>mbw.input.tpxo</code>, which keeps working while mbw-tpxo is
+installed); the core build no longer needs a tide library.</p>
+<ul>
+<li><strong>Atlases:</strong> TPXO9 and TPXO10, recognised from their files.</li>
+<li><strong>Constituents:</strong> all that the atlas has (default; TPXO10 adds mf and mm), or a list. On
+  TPXO9 the results are bit-identical to the core's former reader.</li>
+<li><strong>As a component</strong> (role <code>tides</code>): <code>components=[mbw_tpxo.TPXO("path/to/TPXO10")]</code>, or from a
+  YAML file: <code>components=[("tpxo", "tides.yaml")]</code>.</li>
+<li><strong>As boundary files:</strong> <code>mbw tpxo</code> writes the tide at a list of points over a
+  period (<code>zos</code>, <code>uo</code>, <code>vo</code> on time × boundary point), the layout MBW reads as open-boundary
+  forcing. Its values equal the component's.</li>
+<li><strong>Licences:</strong> OTPS and the TPXO atlas are copyright Oregon State University, free for
+  academic and other non-commercial use; commercial use needs a licence. The package's own
+  code is under MBW's licence.</li>
+</ul>
 <h2 id="sea-ice-stim">Sea ice: STIM</h2>
 <p>STIM holds several thermodynamic ice models: Winton, Lebedev, MyLake and simpler ones. It is
 its own package, used by GOTM and by MBW. Its MBW component provides the role <code>ice</code>: under
@@ -177,6 +204,7 @@ against independent calculations and the earlier implementation. In MBW it will 
 a component that provides the role <code>airsea</code>. In GOTM, its air-sea driver calls the same
 library.</p>
 <h2 id="mbw-validation">mbw-validation</h2>
+<p>Repository: <a href="https://github.com/mbw-model/mbw-validation">mbw-model/mbw-validation</a></p>
 <p>Tests that need the GETM test setups, and benchmarks against pyGETM:</p>
 <ul>
 <li>full runs compared field by field for bit-identity;</li>

@@ -63,6 +63,13 @@ versions it supports (<code>hook_api</code>).</p>
 <span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">mbw_fabm</span><span class="o">.</span><span class="n">FABM</span><span class="p">(</span><span class="s2">&quot;fabm.yaml&quot;</span><span class="p">,</span> <span class="n">bioshade_feedback</span><span class="o">=</span><span class="kc">True</span><span class="p">)])</span>
 </code></pre></div>
 
+<p>Each component can also be configured from a YAML file of its own (any name), linked to it
+in the list:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">[(</span><span class="s2">&quot;tpxo&quot;</span><span class="p">,</span> <span class="s2">&quot;tides.yaml&quot;</span><span class="p">),</span> <span class="n">mbw_fabm</span><span class="o">.</span><span class="n">FABM</span><span class="p">(</span><span class="s2">&quot;fabm.yaml&quot;</span><span class="p">)])</span>
+</code></pre></div>
+
+<p><code>Component.from_yaml(file)</code> reads the file as the component's settings (its constructor
+arguments); paths in it are relative to the file. Every component supports this.</p>
 <p>Installed components can also be found by name:</p>
 <div class="codehilite"><pre><span></span><code><span class="kn">from</span> <span class="nn">mbw.component</span> <span class="kn">import</span> <span class="n">available_components</span><span class="p">,</span> <span class="n">load_component</span>
 
@@ -125,11 +132,12 @@ mbw<span class="w"> </span>components<span class="w"> </span>--role<span class="
 
 <h2 id="further-components">Further components</h2>
 <p>Biogeochemistry, nesting, hydraulic structures and wind farms, seepage and diffuse sources,
-water age and the Stokes drift are components already. Other candidates:</p>
+water age, the Stokes drift, sea ice and the TPXO tides are components already. Other
+candidates:</p>
 <ul>
 <li><strong>air-sea exchange</strong> (the bulk formulae), planned as the next to move out of the core;</li>
-<li><strong>input readers</strong> for forcing and data sets: ERA5, CMIP6, World Ocean Atlas, GLODAP, TPXO
-  tides, and others;</li>
+<li><strong>input readers</strong> for forcing and data sets: ERA5, CMIP6, World Ocean Atlas, GLODAP, and
+  others;</li>
 <li><strong>output writers</strong> such as zarr, next to netCDF;</li>
 <li><strong>ice</strong>, and <strong>radiation models</strong>.</li>
 </ul>
@@ -202,6 +210,12 @@ other hook stays empty. In a closed basin, the water age after six hours of simu
 <ul>
 <li>Use the hooks and the public classes of <code>mbw</code>.</li>
 <li>State the hook API versions you support (<code>hook_api</code>).</li>
+<li>Make the component configurable from a YAML file: this works by itself when the
+  constructor's arguments can be written in YAML. Name the arguments that are paths in
+  <code>yaml_paths</code>, so that they are taken relative to the file.</li>
+<li>Offer command-line tools as subcommands of <code>mbw</code>, not as commands of their own: an entry
+  point <code>[project.entry-points."mbw.commands"] my-tool = "my_package.tool:main"</code> makes
+  <code>mbw my-tool ARGS</code> call <code>main(ARGS)</code>.</li>
 <li>Make sure the component's state is written to and read from restart files. Its tracers
   are, automatically.</li>
 </ul></article></div></main>
