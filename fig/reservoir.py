@@ -24,6 +24,7 @@ import cftime
 import numpy as np
 
 import mbw
+import mbw_airsea  # the air-sea component (fluxes from meteorology)
 
 
 def have(module):
@@ -85,7 +86,7 @@ def create_simulation():
     sim = mbw.Simulation(
         domain,
         components=components,
-        airsea=mbw.airsea.FluxesFromMeteo(),
+        airsea=mbw_airsea.FluxesFromMeteo(),
         radiation=mbw.radiation.TwoBand(jerlov_type=mbw.Jerlov.Type_III),   # turbid water
         vertical_coordinates=mbw.vertical_coordinates.Sigma(15),
     )
