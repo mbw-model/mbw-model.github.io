@@ -20,6 +20,8 @@ conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> <
 <span class="nb">source</span><span class="w"> </span>./install<span class="w">                     </span><span class="c1"># Windows: install.bat</span>
 </code></pre></div>
 
+<p>A 3D run also needs mbw-gotm (turbulence) and mbw-airsea (air-sea exchange), with GOTM's
+and airsea's packages: <a href="building.html#installing">Building and installing</a> has the commands.</p>
 <p>This is an editable install. After a Python edit nothing needs to be done. After a Fortran
 or Cython edit, the changed files are recompiled on the next <code>import mbw</code>. Re-run
 <code>source ./install</code> only after changing <code>pyproject.toml</code> or <code>CMakeLists.txt</code>.</p>

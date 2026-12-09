@@ -23,21 +23,93 @@ driven by scikit-build-core:</p>
 <h2 id="installing">Installing</h2>
 <p>There are no prebuilt packages yet; wheels on PyPI and a conda-forge package are planned.
 MBW is built from source in a conda environment, which provides the compilers too. The
-repositories are private for now.</p>
+repositories are private for now, and some are not on GitHub yet (see the table below).</p>
+<p>The core first:</p>
 <div class="codehilite"><pre><span></span><code>mkdir<span class="w"> </span>mbw-model<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>mbw-model
 git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>git@github.com:mbw-model/mbw-dev.git<span class="w"> </span>mbw
-git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>git@github.com:mbw-model/mbw-fabm.git<span class="w">      </span><span class="c1"># optional: biogeochemistry</span>
-git<span class="w"> </span>clone<span class="w"> </span>git@github.com:mbw-model/mbw-nesting.git<span class="w">               </span><span class="c1"># optional: nesting</span>
-git<span class="w"> </span>clone<span class="w"> </span>git@github.com:mbw-model/mbw-structures.git<span class="w">            </span><span class="c1"># optional: sluices, dams</span>
-
 <span class="nb">cd</span><span class="w"> </span>mbw
 conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>environment.yml<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>conda<span class="w"> </span>activate<span class="w"> </span>mbw
 <span class="nb">source</span><span class="w"> </span>./install<span class="w">                         </span><span class="c1"># Windows: install.bat</span>
-<span class="nb">cd</span><span class="w"> </span>../mbw-fabm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>./install<span class="w">       </span><span class="c1"># optional</span>
-<span class="nb">cd</span><span class="w"> </span>../mbw-nesting<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>./install<span class="w">    </span><span class="c1"># optional</span>
-<span class="nb">cd</span><span class="w"> </span>../mbw-structures<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>./install<span class="w"> </span><span class="c1"># optional</span>
 </code></pre></div>
 
+<p>A 3D run also needs a turbulence component and an air-sea exchange: mbw-gotm with GOTM 8's
+Python package <code>gotm</code>, and mbw-airsea with the air-sea package <code>airsea</code>. GOTM and airsea
+belong to the GOTM project and are built from source until they are packaged:</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>..
+git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>-b<span class="w"> </span>feature/python<span class="w"> </span>&lt;GOTM<span class="w"> </span><span class="nb">source</span><span class="w"> </span>repository&gt;<span class="w"> </span>gotm-source
+pip<span class="w"> </span>install<span class="w"> </span>--no-build-isolation<span class="w"> </span>-e<span class="w"> </span>gotm-source<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-Ccmake.define.NetCDF_CONFIG_EXECUTABLE<span class="o">=</span><span class="nv">$CONDA_PREFIX</span>/bin/nf-config
+git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>git@github.com:gotm-model/airsea.git
+pip<span class="w"> </span>install<span class="w"> </span>--no-build-isolation<span class="w"> </span>-e<span class="w"> </span>airsea
+<span class="nb">cd</span><span class="w"> </span>mbw-gotm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>./install<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..<span class="w">       </span><span class="c1"># clones of mbw-gotm and mbw-airsea</span>
+<span class="nb">cd</span><span class="w"> </span>mbw-airsea<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>./install<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..
+</code></pre></div>
+
+<p>All components, the two above included; the others are optional. Each one is cloned next to <code>mbw</code> and installed with
+<code>source ./install</code> in its clone:</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>For</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mbw-gotm</td>
+<td>turbulence (needed for 3D)</td>
+<td>not on GitHub yet</td>
+</tr>
+<tr>
+<td>mbw-airsea</td>
+<td>air-sea exchange (needed with meteorological forcing)</td>
+<td>not on GitHub yet</td>
+</tr>
+<tr>
+<td>mbw-tpxo</td>
+<td>tides at the open boundaries</td>
+<td>not on GitHub yet</td>
+</tr>
+<tr>
+<td>mbw-fabm</td>
+<td>biogeochemistry (clone with <code>--recursive</code>)</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mbw-model/mbw-fabm">mbw-model/mbw-fabm</a></td>
+</tr>
+<tr>
+<td>mbw-structures</td>
+<td>sluices, weirs, dams, wind farms</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mbw-model/mbw-structures">mbw-model/mbw-structures</a></td>
+</tr>
+<tr>
+<td>mbw-freshwater</td>
+<td>seepage and diffuse sources</td>
+<td>not on GitHub yet</td>
+</tr>
+<tr>
+<td>mbw-nesting</td>
+<td>two-way nesting</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mbw-model/mbw-nesting">mbw-model/mbw-nesting</a></td>
+</tr>
+<tr>
+<td>mbw-water-age</td>
+<td>water age</td>
+<td>not on GitHub yet</td>
+</tr>
+<tr>
+<td>mbw-waves</td>
+<td>the Stokes drift</td>
+<td>not on GitHub yet</td>
+</tr>
+<tr>
+<td>mbw-compose</td>
+<td>the tool <code>mbw compose</code></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-compose">bolding/mbw-compose</a></td>
+</tr>
+</tbody>
+</table>
+<p><code>mbw compose</code> can do all of this for one setup: it creates a conda environment with the
+components the setup uses, from GitHub or from local clones (see the <a href="guide.html">Guide</a>).</p>
 <p>The <code>mbw</code> command shows what is installed and where it comes from:</p>
 <table>
 <thead>
@@ -68,12 +140,28 @@ conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> <
 <td>the call graph of one time step of a configured simulation (see Components)</td>
 </tr>
 <tr>
+<td><code>mbw graph run.py -o step.svg --extended</code></td>
+<td>the same, plus where the core calls each hook, and one graph per hook with the components' methods and their calls</td>
+</tr>
+<tr>
+<td><code>mbw install owner/repo</code></td>
+<td>install a component package from GitHub (<code>owner/repo@branch</code> for a branch)</td>
+</tr>
+<tr>
 <td><code>mbw profiles</code></td>
 <td>the types of body of water MBW has a setup for</td>
 </tr>
 <tr>
 <td><code>mbw new TYPE DIR --env NAME</code></td>
 <td>a setup of that type: a run script (idealized, runs at once), an <code>environment.yml</code> with that name, and a README</td>
+</tr>
+<tr>
+<td><code>mbw env TYPE</code></td>
+<td>the conda environment for that type of body of water</td>
+</tr>
+<tr>
+<td><code>mbw compose</code></td>
+<td>compose a setup from components, each with its own YAML file, and create its environment (package mbw-compose)</td>
 </tr>
 </tbody>
 </table>
@@ -111,6 +199,7 @@ conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> <
 </tbody>
 </table>
 <p>Test repositories are plugged in with
-<code>cmake build "-DMBW_TEST_DIRS=../mbw-fabm;../mbw-nesting;../mbw-structures;../mbw-validation"</code>.</p></article></div></main>
+<code>cmake build "-DMBW_TEST_DIRS=../mbw-gotm;../mbw-airsea;../mbw-fabm;../mbw-structures;../mbw-validation"</code>
+(any clone with an <code>mbw-tests.cmake</code>).</p></article></div></main>
 <footer class="foot"><div class="footin"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"><div><p>Bolding &amp; Bruggeman · <a href="https://www.bolding-bruggeman.com">www.bolding-bruggeman.com</a></p><p class="bb-related" data-self="mbw-docs"></p><p class="note">MBW: Model for Bodies of Water. Built from the MBW repository (docs/site). The code repositories are private for now.</p></div></div></footer><script src="theme/related.js" defer></script>
 </body></html>
