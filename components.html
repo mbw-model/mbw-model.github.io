@@ -7,7 +7,10 @@
 <body>
 <header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="core.html">Pluggable core</a><a href="components.html" aria-current="page">Components</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Components</h1><p>The packages of the mbw-model organisation, next to the core</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#mbw-gotm">mbw-gotm</a></li><li><a href="#mbw-airsea">mbw-airsea</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-compose">mbw-compose</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>The names link to the repositories on GitHub (private for now; ask for access).</p>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#mbw-gotm">mbw-gotm</a></li><li><a href="#mbw-airsea">mbw-airsea</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-compose">mbw-compose</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>The names link to the repositories on GitHub (private for now; ask for access).
+MBW and its components are under the <a href="https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12">EUPL-1.2</a>;
+the EUPL lists the GNU GPL among its compatible licences, so they can be combined with the GPL
+packages they use. The TPXO tides are the exception: their use is non-commercial only.</p>
 <p>The packages are listed in order of need: first what nearly every setup uses, then
 components that many setups use, then those for particular setups or questions, and last the
 tools.</p>
@@ -18,20 +21,24 @@ exchange; when a setup names none, MBW uses these two with their default setting
 <tr>
 <th>Repository</th>
 <th>Contents</th>
+<th>Licence</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong><a target="_blank" rel="noopener" href="https://github.com/mbw-model/mbw-dev">mbw</a></strong></td>
 <td>the core: domain, grids, momentum, tracers, density (TEOS-10), radiation, rivers, open boundaries, input and output, and the hook points the components use</td>
+<td>EUPL-1.2</td>
 </tr>
 <tr>
 <td><strong><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-gotm">mbw-gotm</a></strong></td>
 <td>turbulence: GOTM 8 as the component with the role <code>turbulence</code></td>
+<td>EUPL-1.2; uses GOTM (GPL v2 or later)</td>
 </tr>
 <tr>
 <td><strong><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-airsea">mbw-airsea</a></strong></td>
 <td>air-sea exchange: the surface fluxes from meteorology, with the role <code>airsea</code> (airsea's formulae, optionally AeroBulk's)</td>
+<td>EUPL-1.2; uses airsea (GPL v2), optionally AeroBulk (GPL v3)</td>
 </tr>
 </tbody>
 </table>
@@ -41,24 +48,29 @@ exchange; when a setup names none, MBW uses these two with their default setting
 <tr>
 <th>Repository</th>
 <th>Contents</th>
+<th>Licence</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-tpxo">mbw-tpxo</a></strong></td>
 <td>tides at the open boundaries from the TPXO atlas (TPXO9, TPXO10), and tidal boundary files</td>
+<td>EUPL-1.2; OTPS and the TPXO atlas: OSU, non-commercial use only</td>
 </tr>
 <tr>
 <td><strong><a target="_blank" rel="noopener" href="https://github.com/mbw-model/mbw-fabm">mbw-fabm</a></strong></td>
 <td>FABM (biogeochemistry) as a component</td>
+<td>EUPL-1.2; uses FABM (GPL v2)</td>
 </tr>
 <tr>
 <td><strong><a target="_blank" rel="noopener" href="https://github.com/mbw-model/mbw-structures">mbw-structures</a></strong></td>
 <td>hydraulic structures: sluices, weirs and spillways, dams, wind farms</td>
+<td>EUPL-1.2</td>
 </tr>
 <tr>
 <td><strong><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-freshwater">mbw-freshwater</a></strong></td>
 <td>water without a river mouth: seepage through the bed, diffuse runoff along a coast</td>
+<td>EUPL-1.2</td>
 </tr>
 </tbody>
 </table>
@@ -68,20 +80,24 @@ exchange; when a setup names none, MBW uses these two with their default setting
 <tr>
 <th>Repository</th>
 <th>Contents</th>
+<th>Licence</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong><a target="_blank" rel="noopener" href="https://github.com/mbw-model/mbw-nesting">mbw-nesting</a></strong></td>
 <td>two-way, multi-level nesting as a component</td>
+<td>EUPL-1.2</td>
 </tr>
 <tr>
 <td><strong><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-water-age">mbw-water-age</a></strong></td>
 <td>water age: of all water, or since it left a river or the open boundaries</td>
+<td>EUPL-1.2</td>
 </tr>
 <tr>
 <td><strong><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-waves">mbw-waves</a></strong></td>
 <td>surface waves: the Stokes drift</td>
+<td>EUPL-1.2</td>
 </tr>
 </tbody>
 </table>
@@ -91,16 +107,19 @@ exchange; when a setup names none, MBW uses these two with their default setting
 <tr>
 <th>Repository</th>
 <th>Contents</th>
+<th>Licence</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-compose">mbw-compose</a></strong></td>
 <td>not a component: composes a setup from components and creates its environment (<code>mbw compose</code>)</td>
+<td>EUPL-1.2</td>
 </tr>
 <tr>
 <td><strong><a target="_blank" rel="noopener" href="https://github.com/mbw-model/mbw-validation">mbw-validation</a></strong></td>
 <td>slow tests on real setups, and benchmarks against pyGETM</td>
+<td>EUPL-1.2</td>
 </tr>
 </tbody>
 </table>
@@ -110,16 +129,19 @@ exchange; when a setup names none, MBW uses these two with their default setting
 <tr>
 <th>Package</th>
 <th>Contents</th>
+<th>Licence</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>STIM</strong></td>
 <td>sea and lake ice: several thermodynamic ice models, with an MBW component (<code>mbw_stim</code>, role <code>ice</code>)</td>
+<td>GPL v3 or later</td>
 </tr>
 <tr>
 <td><strong>airsea</strong></td>
 <td>air-sea exchange: the bulk formulae for a column and a grid, optionally AeroBulk's algorithms; MBW's component is mbw-airsea</td>
+<td>GPL v2 (GPL-2.0-only)</td>
 </tr>
 </tbody>
 </table>
@@ -310,5 +332,5 @@ left out of the run, and its file is kept. The <a href="guide.html">Guide</a> ha
 </ul>
 <p>The tests of the core and of each component live with their code. Any repository with tests
 can be plugged into MBW's test run.</p></article></div></main>
-<footer class="foot"><div class="footin"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"><div><p>Bolding &amp; Bruggeman · <a href="https://www.bolding-bruggeman.com">www.bolding-bruggeman.com</a></p><p class="bb-related" data-self="mbw-docs"></p><p class="note">MBW: Model for Bodies of Water. Built from the MBW repository (docs/site). The code repositories are private for now.</p></div></div></footer><script src="theme/related.js" defer></script>
+<footer class="foot"><div class="footin"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"><div><p>Bolding &amp; Bruggeman · <a href="https://www.bolding-bruggeman.com">www.bolding-bruggeman.com</a></p><p class="bb-related" data-self="mbw-docs"></p><p class="note">MBW: Model for Bodies of Water. Built from the MBW repository (docs/site). The code repositories are private for now. Text and figures of this site: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; code on it: EUPL-1.2, as MBW; logos excepted (<a href="LICENSE.md">details</a>).</p></div></div></footer><script src="theme/related.js" defer></script>
 </body></html>
