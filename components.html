@@ -673,7 +673,14 @@ paper, the production is diagnosed from MBW's own discrete transport steps: by t
 diffusion (the paper's discrete form, exactly), in the advection step (numerical, with the
 horizontal diffusion), and by rivers, sources and precipitation. The hook <code>tracers_advected</code>,
 between the advection and the vertical diffusion, makes the split possible. With <em>a = b</em> the
-same terms are the variance decay of one tracer, such as salinity.</p>
+same terms are the variance decay of one tracer, such as salinity. With more than two water
+masses (the paper's Eqs. 7 and 8) it gives the index of every pair (the default), of all of
+them together, or both.</p>
+<p>Its example is a lock exchange, with the component applied to salinity twice: the numerical
+mixing of three advection schemes against the physical mixing by GOTM. At this resolution
+(250 m, 1 m layers) the advection schemes do most of the mixing; the higher-order ones also
+"demix" (negative numerical mixing) at the interface.</p>
+<p><img alt="Lock exchange after 8 hours: salinity, numerical and physical mixing of salinity for three advection schemes, and their totals" src="fig/lock_exchange_mixing.png" /></p>
 <h2 id="mbw-waves">mbw-waves</h2>
 <p>Repository: <a href="https://github.com/bolding/mbw-waves">bolding/mbw-waves</a></p>
 <p>The Stokes drift of surface waves, from their height, period and direction, with linear wave

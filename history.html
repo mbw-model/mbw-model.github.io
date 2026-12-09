@@ -91,6 +91,11 @@ its author.</p>
 <td>a fork of the model</td>
 <td>the component package mbw-nesting</td>
 </tr>
+<tr>
+<td>Bottom roughness <code>z0</code> of a domain</td>
+<td>0 by default: no bottom friction</td>
+<td>0.01 m by default (GETM's); pass <code>z0=0</code> for a frictionless case</td>
+</tr>
 </tbody>
 </table>
 <h2 id="moving-a-pygetm-setup">Moving a pyGETM setup</h2>
@@ -118,6 +123,10 @@ notebooks. A few things changed beyond the name:</p>
 <tr>
 <td><code>vertical_mixing=pygetm.vertical_mixing.GOTM(...)</code></td>
 <td><code>components=[mbw_gotm.GOTM("gotm.yaml")]</code> (package mbw-gotm, GOTM 8, YAML only), or nothing: MBW then uses it with GOTM's defaults</td>
+</tr>
+<tr>
+<td>a domain without <code>z0</code> (pyGETM: frictionless)</td>
+<td><code>z0=0.0</code> keeps it frictionless; without it MBW now uses 0.01 m</td>
 </tr>
 <tr>
 <td><code>pygetm.pygsw</code></td>
