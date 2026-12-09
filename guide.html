@@ -126,6 +126,10 @@ It is linked to its component in the list:</p>
 <span class="nt">transports</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 
+<p>Every component's file may say <code>active: false</code>: the component is then left out of the
+simulation, and its file and settings are kept, so a setup can hold two air-sea components
+and use one. MBW logs what it left out. It is read before the component is created, so it
+also works in a model's own file (<code>gotm.yaml</code>, <code>fabm.yaml</code>).</p>
 <p>Unknown settings give an error that lists the known ones. A template with every setting and
 its default:</p>
 <div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import mbw_tpxo; print(mbw_tpxo.TPXO.yaml_template())"</span>
@@ -209,9 +213,15 @@ mbw<span class="w"> </span>tpxo<span class="w"> </span>--help<span class="w">   
 <div class="codehilite"><pre><span></span><code>mbw<span class="w"> </span>graph<span class="w"> </span>run.py<span class="w"> </span>-o<span class="w"> </span>step.svg<span class="w">                       </span><span class="c1"># stops the script at sim.start()</span>
 mbw<span class="w"> </span>graph<span class="w"> </span>run.py<span class="w"> </span>-o<span class="w"> </span>step.svg<span class="w"> </span>--all-hooks<span class="w">           </span><span class="c1"># also the hook points no component uses</span>
 mbw<span class="w"> </span>graph<span class="w"> </span>--components<span class="w"> </span>weir,windfarm<span class="w"> </span>-o<span class="w"> </span>farm.svg<span class="w">   </span><span class="c1"># installed components, no script</span>
+mbw<span class="w"> </span>graph<span class="w"> </span>run.py<span class="w"> </span>-o<span class="w"> </span>step.svg<span class="w"> </span>--extended<span class="w">            </span><span class="c1"># + where the core calls each hook, one graph per hook</span>
 </code></pre></div>
 
 <p>From Python, after <code>sim.start()</code>: <code>sim.hooks.graph("step.svg")</code>.</p>
+<p><code>--extended</code> shows, at each hook point, where the core calls it (file, line and function),
+and writes one graph per hook used next to the main one (<code>step_update_sources.svg</code>, ...):
+the core's call sites, the hook, each component's method for it, and the calls that method
+makes, read from the code <code>--depth</code> levels deep (default 2); a method that calls nothing
+shows its code. In the SVG, a hook point links to its own graph.</p>
 <h2 id="examples">Examples</h2>
 <p>The examples are in MBW's <code>examples</code> directory and in the components' repositories:</p>
 <div class="codehilite"><pre><span></span><code>python<span class="w"> </span>examples/call_graph/reservoir.py<span class="w">                    </span><span class="c1"># a reservoir with a dam (needs mbw-structures)</span>
