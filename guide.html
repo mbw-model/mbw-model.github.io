@@ -10,7 +10,7 @@
 <main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#install-mbw">Install MBW</a></li><li><a href="#update-an-existing-installation">Update an existing installation</a></li><li><a href="#what-is-installed">What is installed</a></li><li><a href="#a-new-setup-with-its-own-environment">A new setup with its own environment</a></li><li><a href="#add-remove-and-rebuild-components">Add, remove and rebuild components</a></li><li><a href="#configure-a-component-from-a-yaml-file">Configure a component from a YAML file</a></li><li><a href="#compose-a-setup-from-components">Compose a setup from components</a></li><li><a href="#tides-from-tpxo">Tides from TPXO</a></li><li><a href="#the-call-graph-of-a-setup">The call graph of a setup</a></li><li><a href="#examples">Examples</a></li><li><a href="#development">Development</a></li><li><a href="#older-commands-and-commands-of-components">Older commands, and commands of components</a></li></ul></aside><article class="doc"><p>Each block can be copied as it is. The <code>mbw-model</code> repositories are private for now, so
 cloning and installing from GitHub needs ssh access to them (<code>--ssh</code> below).</p>
 <p><strong>Status (2026-12-09):</strong> everything on this page is on the branch <code>pre-main</code> that a fresh
-clone gets, except that mbw-compose is not yet in the GitHub organisation.</p>
+clone gets.</p>
 <h2 id="install-mbw">Install MBW</h2>
 <p>MBW is built from source in a conda environment, which also provides the compilers.</p>
 <div class="codehilite"><pre><span></span><code>mkdir<span class="w"> </span>mbw-model<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>mbw-model
@@ -114,9 +114,9 @@ mbw<span class="w"> </span>install<span class="w"> </span>owner/repo<span class=
 file holds the component's settings and can have any name, so a test can use another one.
 It is linked to its component in the list:</p>
 <div class="codehilite"><pre><span></span><code><span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">[</span>
-    <span class="p">(</span><span class="s2">&quot;tpxo&quot;</span><span class="p">,</span> <span class="s2">&quot;tides.yaml&quot;</span><span class="p">),</span>                     <span class="c1"># (component, YAML file)</span>
-    <span class="n">mbw_tpxo</span><span class="o">.</span><span class="n">TPXO</span><span class="o">.</span><span class="n">from_yaml</span><span class="p">(</span><span class="s2">&quot;tides_test.yaml&quot;</span><span class="p">),</span>  <span class="c1"># the same, on the class</span>
-    <span class="n">mbw_fabm</span><span class="o">.</span><span class="n">FABM</span><span class="p">(</span><span class="s2">&quot;fabm.yaml&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"tpxo"</span><span class="p">,</span> <span class="s2">"tides.yaml"</span><span class="p">),</span>                     <span class="c1"># (component, YAML file)</span>
+    <span class="n">mbw_tpxo</span><span class="o">.</span><span class="n">TPXO</span><span class="o">.</span><span class="n">from_yaml</span><span class="p">(</span><span class="s2">"tides_test.yaml"</span><span class="p">),</span>  <span class="c1"># the same, on the class</span>
+    <span class="n">mbw_fabm</span><span class="o">.</span><span class="n">FABM</span><span class="p">(</span><span class="s2">"fabm.yaml"</span><span class="p">),</span>
 <span class="p">])</span>
 </code></pre></div>
 
@@ -128,11 +128,12 @@ It is linked to its component in the list:</p>
 
 <p>Unknown settings give an error that lists the known ones. A template with every setting and
 its default:</p>
-<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import mbw_tpxo; print(mbw_tpxo.TPXO.yaml_template())&quot;</span>
+<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import mbw_tpxo; print(mbw_tpxo.TPXO.yaml_template())"</span>
 </code></pre></div>
 
 <h2 id="compose-a-setup-from-components">Compose a setup from components</h2>
-<p><code>mbw compose</code> (package mbw-compose, <code>pip install textual</code> for its editor) builds a setup
+<p><code>mbw compose</code> (package mbw-compose: <code>mbw env add mbw-model/mbw-compose --ssh</code>, and
+<code>pip install textual</code> for its editor) builds a setup
 from components: it writes each component's YAML file with every setting, its help and its
 choices, checks the setup, writes the run script and creates a named conda environment with
 exactly the packages the setup needs. It configures the components only; the domain,
@@ -140,8 +141,8 @@ forcing and output stay in <code>run.py</code>.</p>
 <div class="codehilite"><pre><span></span><code>mbw<span class="w"> </span>compose<span class="w"> </span>new<span class="w"> </span>res1<span class="w"> </span>--profile<span class="w"> </span>reservoir<span class="w"> </span>--env<span class="w"> </span>res1-env<span class="w">   </span><span class="c1"># airsea, turbulence come with it</span>
 <span class="nb">cd</span><span class="w"> </span>res1
 mbw<span class="w"> </span>compose<span class="w"> </span>list<span class="w">                     </span><span class="c1"># the components that can go in, with their roles</span>
-mbw<span class="w"> </span>compose<span class="w"> </span>add<span class="w"> </span>water_age<span class="w"> </span>--file<span class="w"> </span>river_age.yaml<span class="w"> </span><span class="s1">&#39;rivers=[river]&#39;</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>river_age
-mbw<span class="w"> </span>compose<span class="w"> </span>add<span class="w"> </span>seepage<span class="w"> </span><span class="nv">rate</span><span class="o">=</span>1e-9<span class="w"> </span><span class="s1">&#39;values={salt: 0.0, temp: 8.0}&#39;</span>
+mbw<span class="w"> </span>compose<span class="w"> </span>add<span class="w"> </span>water_age<span class="w"> </span>--file<span class="w"> </span>river_age.yaml<span class="w"> </span><span class="s1">'rivers=[river]'</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>river_age
+mbw<span class="w"> </span>compose<span class="w"> </span>add<span class="w"> </span>seepage<span class="w"> </span><span class="nv">rate</span><span class="o">=</span>1e-9<span class="w"> </span><span class="s1">'values={salt: 0.0, temp: 8.0}'</span>
 mbw<span class="w"> </span>compose<span class="w"> </span><span class="nb">set</span><span class="w"> </span>airsea<span class="w"> </span><span class="nv">transfer_method</span><span class="o">=</span>constant
 mbw<span class="w"> </span>compose<span class="w"> </span>check<span class="w">                    </span><span class="c1"># exit code 1 on errors</span>
 mbw<span class="w"> </span>compose<span class="w"> </span>write<span class="w">                    </span><span class="c1"># environment.yml, components.yaml, run.py</span>
@@ -153,12 +154,12 @@ to which component; the settings are in the components' own files, which can be 
 hand. A component's settings come from its constructor and docstring
 (<code>mbw components water_age --schema</code> or <code>--template</code>).</p>
 <p>The same in a script, e.g. one setup per method:</p>
-<div class="codehilite"><pre><span></span><code><span class="kn">from</span> <span class="nn">mbw_compose</span> <span class="kn">import</span> <span class="n">Setup</span>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">mbw_compose</span><span class="w"> </span><span class="kn">import</span> <span class="n">Setup</span>
 
-<span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;kondo&quot;</span><span class="p">,</span> <span class="s2">&quot;constant&quot;</span><span class="p">):</span>
-    <span class="n">s</span> <span class="o">=</span> <span class="n">Setup</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;res1-</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">profile</span><span class="o">=</span><span class="s2">&quot;reservoir&quot;</span><span class="p">,</span> <span class="n">environment</span><span class="o">=</span><span class="s2">&quot;res1-env&quot;</span><span class="p">)</span>
-    <span class="n">s</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;seepage&quot;</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;salt&quot;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">&quot;temp&quot;</span><span class="p">:</span> <span class="mf">8.0</span><span class="p">})</span>
-    <span class="n">s</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">&quot;airsea&quot;</span><span class="p">,</span> <span class="n">transfer_method</span><span class="o">=</span><span class="n">method</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"kondo"</span><span class="p">,</span> <span class="s2">"constant"</span><span class="p">):</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">Setup</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="sa">f</span><span class="s2">"res1-</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">profile</span><span class="o">=</span><span class="s2">"reservoir"</span><span class="p">,</span> <span class="n">environment</span><span class="o">=</span><span class="s2">"res1-env"</span><span class="p">)</span>
+    <span class="n">s</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"seepage"</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="p">{</span><span class="s2">"salt"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">"temp"</span><span class="p">:</span> <span class="mf">8.0</span><span class="p">})</span>
+    <span class="n">s</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"airsea"</span><span class="p">,</span> <span class="n">transfer_method</span><span class="o">=</span><span class="n">method</span><span class="p">)</span>
     <span class="n">s</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">raise_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>    <span class="c1"># SetupError on errors</span>
     <span class="n">s</span><span class="o">.</span><span class="n">write</span><span class="p">()</span>
 </code></pre></div>
@@ -181,11 +182,11 @@ environments using them are not touched. Edits made for the setup stay on its br
 come back by merging it, as any feature branch. <code>--base REF</code> starts the branches from REF
 (e.g. <code>pre-main</code>) where a repository has it, otherwise from the clone's current commit;
 existing branches and worktrees are reused. In Python:</p>
-<div class="codehilite"><pre><span></span><code><span class="n">s</span><span class="o">.</span><span class="n">create_environment</span><span class="p">(</span><span class="n">clones</span><span class="o">=</span><span class="s2">&quot;/path/to/clones&quot;</span><span class="p">,</span> <span class="n">branch</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="s2">&quot;pre-main&quot;</span><span class="p">)</span>
+<div class="codehilite"><pre><span></span><code><span class="n">s</span><span class="o">.</span><span class="n">create_environment</span><span class="p">(</span><span class="n">clones</span><span class="o">=</span><span class="s2">"/path/to/clones"</span><span class="p">,</span> <span class="n">branch</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="s2">"pre-main"</span><span class="p">)</span>
 </code></pre></div>
 
 <p>When the setup's work is done:</p>
-<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>-C<span class="w"> </span><span class="nv">$CLONES</span>/mbw-gotm<span class="w"> </span>merge<span class="w"> </span>res1-env<span class="w">      </span><span class="c1"># into the clone&#39;s branch (or a pull request)</span>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>-C<span class="w"> </span><span class="nv">$CLONES</span>/mbw-gotm<span class="w"> </span>merge<span class="w"> </span>res1-env<span class="w">      </span><span class="c1"># into the clone's branch (or a pull request)</span>
 git<span class="w"> </span>-C<span class="w"> </span><span class="nv">$CLONES</span>/mbw-gotm<span class="w"> </span>worktree<span class="w"> </span>remove<span class="w"> </span>../worktrees/res1-env/mbw-gotm
 git<span class="w"> </span>-C<span class="w"> </span><span class="nv">$CLONES</span>/mbw-gotm<span class="w"> </span>branch<span class="w"> </span>-d<span class="w"> </span>res1-env
 conda<span class="w"> </span>env<span class="w"> </span>remove<span class="w"> </span>-n<span class="w"> </span>res1-env
@@ -199,9 +200,9 @@ for a list of points and a period:</p>
 mbw<span class="w"> </span>tpxo<span class="w"> </span>--help<span class="w">    </span><span class="c1"># points as CSV or NetCDF, time step, constituents</span>
 </code></pre></div>
 
-<div class="codehilite"><pre><span></span><code><span class="n">sim</span><span class="o">.</span><span class="n">open_boundaries</span><span class="o">.</span><span class="n">z</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">mbw</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">from_nc</span><span class="p">(</span><span class="s2">&quot;bdy_2d_tpxo.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;zos&quot;</span><span class="p">))</span>
-<span class="n">sim</span><span class="o">.</span><span class="n">open_boundaries</span><span class="o">.</span><span class="n">u</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">mbw</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">from_nc</span><span class="p">(</span><span class="s2">&quot;bdy_2d_tpxo.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;uo&quot;</span><span class="p">))</span>
-<span class="n">sim</span><span class="o">.</span><span class="n">open_boundaries</span><span class="o">.</span><span class="n">v</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">mbw</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">from_nc</span><span class="p">(</span><span class="s2">&quot;bdy_2d_tpxo.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;vo&quot;</span><span class="p">))</span>
+<div class="codehilite"><pre><span></span><code><span class="n">sim</span><span class="o">.</span><span class="n">open_boundaries</span><span class="o">.</span><span class="n">z</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">mbw</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">from_nc</span><span class="p">(</span><span class="s2">"bdy_2d_tpxo.nc"</span><span class="p">,</span> <span class="s2">"zos"</span><span class="p">))</span>
+<span class="n">sim</span><span class="o">.</span><span class="n">open_boundaries</span><span class="o">.</span><span class="n">u</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">mbw</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">from_nc</span><span class="p">(</span><span class="s2">"bdy_2d_tpxo.nc"</span><span class="p">,</span> <span class="s2">"uo"</span><span class="p">))</span>
+<span class="n">sim</span><span class="o">.</span><span class="n">open_boundaries</span><span class="o">.</span><span class="n">v</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">mbw</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">from_nc</span><span class="p">(</span><span class="s2">"bdy_2d_tpxo.nc"</span><span class="p">,</span> <span class="s2">"vo"</span><span class="p">))</span>
 </code></pre></div>
 
 <h2 id="the-call-graph-of-a-setup">The call graph of a setup</h2>
@@ -244,7 +245,7 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"
 </code></pre></div>
 
 <p>Plug in the tests of other repositories, and run selected tests:</p>
-<div class="codehilite"><pre><span></span><code>cmake<span class="w"> </span>build<span class="w"> </span><span class="s2">&quot;-DMBW_TEST_DIRS=../mbw-fabm;../mbw-nesting;../mbw-structures;../mbw-validation&quot;</span>
+<div class="codehilite"><pre><span></span><code>cmake<span class="w"> </span>build<span class="w"> </span><span class="s2">"-DMBW_TEST_DIRS=../mbw-fabm;../mbw-nesting;../mbw-structures;../mbw-validation"</span>
 ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>-L<span class="w"> </span>unit<span class="w">               </span><span class="c1"># or: -L fabm, -L validation</span>
 python<span class="w"> </span>tools/check_build.py<span class="w"> </span>--wheel<span class="w"> </span>--tests<span class="w">  </span><span class="c1"># imports, libraries, rebuild timings, wheel contents</span>
 </code></pre></div>
