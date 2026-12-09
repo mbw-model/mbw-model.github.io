@@ -23,7 +23,7 @@ driven by scikit-build-core:</p>
 <h2 id="installing">Installing</h2>
 <p>There are no prebuilt packages yet; wheels on PyPI and a conda-forge package are planned.
 MBW is built from source in a conda environment, which provides the compilers too. The
-repositories are private for now, and some are not on GitHub yet (see the table below).</p>
+repositories are private for now; ask for access.</p>
 <p>The core first:</p>
 <div class="codehilite"><pre><span></span><code>mkdir<span class="w"> </span>mbw-model<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>mbw-model
 git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>git@github.com:mbw-model/mbw-dev.git<span class="w"> </span>mbw
@@ -41,7 +41,9 @@ pip<span class="w"> </span>install<span class="w"> </span>--no-build-isolation<s
 <span class="w">    </span>-Ccmake.define.NetCDF_CONFIG_EXECUTABLE<span class="o">=</span><span class="nv">$CONDA_PREFIX</span>/bin/nf-config
 git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>git@github.com:gotm-model/airsea.git
 pip<span class="w"> </span>install<span class="w"> </span>--no-build-isolation<span class="w"> </span>-e<span class="w"> </span>airsea
-<span class="nb">cd</span><span class="w"> </span>mbw-gotm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>./install<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..<span class="w">       </span><span class="c1"># clones of mbw-gotm and mbw-airsea</span>
+git<span class="w"> </span>clone<span class="w"> </span>git@github.com:bolding/mbw-gotm.git
+git<span class="w"> </span>clone<span class="w"> </span>git@github.com:bolding/mbw-airsea.git
+<span class="nb">cd</span><span class="w"> </span>mbw-gotm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>./install<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..
 <span class="nb">cd</span><span class="w"> </span>mbw-airsea<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>./install<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..
 </code></pre></div>
 
@@ -59,17 +61,17 @@ pip<span class="w"> </span>install<span class="w"> </span>--no-build-isolation<s
 <tr>
 <td>mbw-gotm</td>
 <td>turbulence (needed for 3D)</td>
-<td>not on GitHub yet</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-gotm">bolding/mbw-gotm</a></td>
 </tr>
 <tr>
 <td>mbw-airsea</td>
 <td>air-sea exchange (needed with meteorological forcing)</td>
-<td>not on GitHub yet</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-airsea">bolding/mbw-airsea</a></td>
 </tr>
 <tr>
 <td>mbw-tpxo</td>
 <td>tides at the open boundaries</td>
-<td>not on GitHub yet</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-tpxo">bolding/mbw-tpxo</a></td>
 </tr>
 <tr>
 <td>mbw-fabm</td>
@@ -84,7 +86,7 @@ pip<span class="w"> </span>install<span class="w"> </span>--no-build-isolation<s
 <tr>
 <td>mbw-freshwater</td>
 <td>seepage and diffuse sources</td>
-<td>not on GitHub yet</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-freshwater">bolding/mbw-freshwater</a></td>
 </tr>
 <tr>
 <td>mbw-nesting</td>
@@ -94,12 +96,12 @@ pip<span class="w"> </span>install<span class="w"> </span>--no-build-isolation<s
 <tr>
 <td>mbw-water-age</td>
 <td>water age</td>
-<td>not on GitHub yet</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-water-age">bolding/mbw-water-age</a></td>
 </tr>
 <tr>
 <td>mbw-waves</td>
 <td>the Stokes drift</td>
-<td>not on GitHub yet</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-waves">bolding/mbw-waves</a></td>
 </tr>
 <tr>
 <td>mbw-compose</td>

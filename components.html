@@ -7,8 +7,7 @@
 <body>
 <header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="core.html">Pluggable core</a><a href="components.html" aria-current="page">Components</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Components</h1><p>The packages of the mbw-model organisation, next to the core</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#mbw-gotm">mbw-gotm</a></li><li><a href="#mbw-airsea">mbw-airsea</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-compose">mbw-compose</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>Linked names are repositories on GitHub (private for now; ask for access). The others are
-not on GitHub yet.</p>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#mbw-gotm">mbw-gotm</a></li><li><a href="#mbw-airsea">mbw-airsea</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-compose">mbw-compose</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>The names link to the repositories on GitHub (private for now; ask for access).</p>
 <p>The packages are listed in order of need: first what nearly every setup uses, then
 components that many setups use, then those for particular setups or questions, and last the
 tools.</p>
@@ -27,11 +26,11 @@ exchange; when a setup names none, MBW uses these two with their default setting
 <td>the core: domain, grids, momentum, tracers, density (TEOS-10), radiation, rivers, open boundaries, input and output, and the hook points the components use</td>
 </tr>
 <tr>
-<td><strong>mbw-gotm</strong></td>
+<td><strong><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-gotm">mbw-gotm</a></strong></td>
 <td>turbulence: GOTM 8 as the component with the role <code>turbulence</code></td>
 </tr>
 <tr>
-<td><strong>mbw-airsea</strong></td>
+<td><strong><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-airsea">mbw-airsea</a></strong></td>
 <td>air-sea exchange: the surface fluxes from meteorology, with the role <code>airsea</code> (airsea's formulae, optionally AeroBulk's)</td>
 </tr>
 </tbody>
@@ -46,7 +45,7 @@ exchange; when a setup names none, MBW uses these two with their default setting
 </thead>
 <tbody>
 <tr>
-<td><strong>mbw-tpxo</strong></td>
+<td><strong><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-tpxo">mbw-tpxo</a></strong></td>
 <td>tides at the open boundaries from the TPXO atlas (TPXO9, TPXO10), and tidal boundary files</td>
 </tr>
 <tr>
@@ -58,7 +57,7 @@ exchange; when a setup names none, MBW uses these two with their default setting
 <td>hydraulic structures: sluices, weirs and spillways, dams, wind farms</td>
 </tr>
 <tr>
-<td><strong>mbw-freshwater</strong></td>
+<td><strong><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-freshwater">mbw-freshwater</a></strong></td>
 <td>water without a river mouth: seepage through the bed, diffuse runoff along a coast</td>
 </tr>
 </tbody>
@@ -77,11 +76,11 @@ exchange; when a setup names none, MBW uses these two with their default setting
 <td>two-way, multi-level nesting as a component</td>
 </tr>
 <tr>
-<td><strong>mbw-water-age</strong></td>
+<td><strong><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-water-age">mbw-water-age</a></strong></td>
 <td>water age: of all water, or since it left a river or the open boundaries</td>
 </tr>
 <tr>
-<td><strong>mbw-waves</strong></td>
+<td><strong><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-waves">mbw-waves</a></strong></td>
 <td>surface waves: the Stokes drift</td>
 </tr>
 </tbody>
@@ -135,6 +134,7 @@ an idealized reservoir with four of the packages below. The page
 hook (file, line and function), and writes one graph per hook: the core's call sites, each
 component's method for the hook, and the calls that method makes, read from the code.</p>
 <h2 id="mbw-gotm">mbw-gotm</h2>
+<p>Repository: <a href="https://github.com/bolding/mbw-gotm">bolding/mbw-gotm</a></p>
 <p>GOTM, the <a href="https://gotm.net">General Ocean Turbulence Model</a>, computes the turbulent
 viscosity and diffusivity in every water column. Until December 2026 it was part of the core
 (through pygotm); now it is the component with the role <code>turbulence</code>, built on the <code>gotm</code>
@@ -152,6 +152,7 @@ package of GOTM 8.</p>
 <li><strong>Results:</strong> bit-identical to the pygotm MBW used before.</li>
 </ul>
 <h2 id="mbw-airsea">mbw-airsea</h2>
+<p>Repository: <a href="https://github.com/bolding/mbw-airsea">bolding/mbw-airsea</a></p>
 <p>The air-sea exchange as a component: the surface fluxes of momentum, heat and fresh water
 from meteorological data, with the role <code>airsea</code>. Until December 2026 this was
 <code>mbw.airsea.FluxesFromMeteo</code> in the core; scripts now use <code>mbw_airsea.FluxesFromMeteo</code>.</p>
@@ -179,6 +180,7 @@ and MBW compute the same fluxes from the same code:</p>
 <p>It reproduced MBW's former air-sea exchange bit for bit, and it is tested against
 independent calculations. In MBW it is used through the component mbw-airsea.</p>
 <h2 id="mbw-tpxo">mbw-tpxo</h2>
+<p>Repository: <a href="https://github.com/bolding/mbw-tpxo">bolding/mbw-tpxo</a></p>
 <p>The tides at the open boundaries from the <a href="https://www.tpxo.net">TPXO atlas</a>, predicted in
 time with OTPS, the OSU Tidal Prediction Software, which this package builds. Until December
 2026 this was part of the core (<code>mbw.input.tpxo</code>, which keeps working while mbw-tpxo is
@@ -238,6 +240,7 @@ mbw-structures automatically. Weirs and wind farms are MBW's own.</p>
 </ul>
 <p><img alt="Change of the stratification by a wind farm of 100 and of 500 turbines" src="fig/windfarm_stratification.png" /></p>
 <h2 id="mbw-freshwater">mbw-freshwater</h2>
+<p>Repository: <a href="https://github.com/bolding/mbw-freshwater">bolding/mbw-freshwater</a></p>
 <p>Water that enters or leaves without a river mouth:</p>
 <ul>
 <li><strong>seepage</strong> through the bed or the banks of a lake or reservoir, into the bottom layer;</li>
@@ -273,6 +276,7 @@ brought into mbw-nesting automatically. The outputs of 13 test cases (2D and 3D,
 options, rivers, dams, sluices, drying and FABM) are bit-identical to the nesting as it ran
 before it became a component.</p>
 <h2 id="mbw-water-age">mbw-water-age</h2>
+<p>Repository: <a href="https://github.com/bolding/mbw-water-age">bolding/mbw-water-age</a></p>
 <p>The age of water, as a component that lives entirely outside MBW:</p>
 <ul>
 <li>the age of all water;</li>
@@ -284,6 +288,7 @@ before it became a component.</p>
 the mouth. It follows the river water and the sea water through the fjord.</p>
 <p><img alt="The fjord after 20 days: salinity, river water, and the age of the river and the sea water" src="fig/fjord_sections.png" /></p>
 <h2 id="mbw-waves">mbw-waves</h2>
+<p>Repository: <a href="https://github.com/bolding/mbw-waves">bolding/mbw-waves</a></p>
 <p>The Stokes drift of surface waves, from their height, period and direction, with linear wave
 theory. Its share in each layer sums exactly to the depth-integrated transport. For now it is
 computed and written as output; its effect on the tracers and the momentum is planned.</p>
