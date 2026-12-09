@@ -27,7 +27,7 @@ in Python, at run time and without editing the core:</p>
 <li>set-up: <code>configure</code>, <code>start</code>, <code>after_start</code>;</li>
 <li>every microstep: <code>before_state_update</code>, <code>transports_2d</code>, <code>elevation</code>,
 <code>after_state_update</code>;</li>
-<li>every 3D macrostep: <code>transports_before_diagnostics</code>, <code>momentum_3d</code>, <code>tracers_updated</code>,
+<li>every 3D macrostep: <code>transports_before_diagnostics</code>, <code>momentum_3d</code>, <code>tracers_advected</code>, <code>tracers_updated</code>,
 <code>before_transport</code>, <code>update_sources</code>;</li>
 <li>after the air-sea exchange: <code>surface_fluxes</code>, to change or replace the fluxes;</li>
 <li>reporting and the end of the run: <code>totals</code>, <code>finish</code>.</li>
