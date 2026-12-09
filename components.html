@@ -7,8 +7,13 @@
 <body>
 <header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="core.html">Pluggable core</a><a href="components.html" aria-current="page">Components</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Components</h1><p>The packages of the mbw-model organisation, next to the core</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-gotm">mbw-gotm</a></li><li><a href="#mbw-airsea">mbw-airsea</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#mbw-compose">mbw-compose</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>Linked names are repositories on GitHub (private for now; ask for access). The others are
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#mbw-gotm">mbw-gotm</a></li><li><a href="#mbw-airsea">mbw-airsea</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-compose">mbw-compose</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>Linked names are repositories on GitHub (private for now; ask for access). The others are
 not on GitHub yet.</p>
+<p>The packages are listed in order of need: first what nearly every setup uses, then
+components that many setups use, then those for particular setups or questions, and last the
+tools.</p>
+<p><strong>Needed by nearly every setup.</strong> A 3D run needs a turbulence component and an air-sea
+exchange; when a setup names none, MBW uses these two with their default settings.</p>
 <table>
 <thead>
 <tr>
@@ -29,13 +34,24 @@ not on GitHub yet.</p>
 <td><strong>mbw-airsea</strong></td>
 <td>air-sea exchange: the surface fluxes from meteorology, with the role <code>airsea</code> (airsea's formulae, optionally AeroBulk's)</td>
 </tr>
+</tbody>
+</table>
+<p><strong>Used by many setups.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>mbw-tpxo</strong></td>
+<td>tides at the open boundaries from the TPXO atlas (TPXO9, TPXO10), and tidal boundary files</td>
+</tr>
 <tr>
 <td><strong><a href="https://github.com/mbw-model/mbw-fabm">mbw-fabm</a></strong></td>
 <td>FABM (biogeochemistry) as a component</td>
-</tr>
-<tr>
-<td><strong><a href="https://github.com/mbw-model/mbw-nesting">mbw-nesting</a></strong></td>
-<td>two-way, multi-level nesting as a component</td>
 </tr>
 <tr>
 <td><strong><a href="https://github.com/mbw-model/mbw-structures">mbw-structures</a></strong></td>
@@ -45,25 +61,47 @@ not on GitHub yet.</p>
 <td><strong>mbw-freshwater</strong></td>
 <td>water without a river mouth: seepage through the bed, diffuse runoff along a coast</td>
 </tr>
+</tbody>
+</table>
+<p><strong>For particular setups and questions.</strong></p>
+<table>
+<thead>
 <tr>
-<td><strong>mbw-waves</strong></td>
-<td>surface waves: the Stokes drift</td>
+<th>Repository</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="https://github.com/mbw-model/mbw-nesting">mbw-nesting</a></strong></td>
+<td>two-way, multi-level nesting as a component</td>
 </tr>
 <tr>
 <td><strong>mbw-water-age</strong></td>
 <td>water age: of all water, or since it left a river or the open boundaries</td>
 </tr>
 <tr>
-<td><strong>mbw-tpxo</strong></td>
-<td>tides at the open boundaries from the TPXO atlas (TPXO9, TPXO10), and tidal boundary files</td>
+<td><strong>mbw-waves</strong></td>
+<td>surface waves: the Stokes drift</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tools.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="https://github.com/bolding/mbw-compose">mbw-compose</a></strong></td>
+<td>not a component: composes a setup from components and creates its environment (<code>mbw compose</code>)</td>
 </tr>
 <tr>
 <td><strong><a href="https://github.com/mbw-model/mbw-validation">mbw-validation</a></strong></td>
 <td>slow tests on real setups, and benchmarks against pyGETM</td>
-</tr>
-<tr>
-<td><strong><a href="https://github.com/bolding/mbw-compose">mbw-compose</a></strong></td>
-<td>not a component: composes a setup from components and creates its environment (<code>mbw compose</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -96,19 +134,6 @@ an idealized reservoir with four of the packages below. The page
 <p><code>mbw graph reservoir.py -o reservoir_step.svg --extended</code> adds where the core calls each
 hook (file, line and function), and writes one graph per hook: the core's call sites, each
 component's method for the hook, and the calls that method makes, read from the code.</p>
-<h2 id="mbw-fabm">mbw-fabm</h2>
-<p>Repository: <a href="https://github.com/mbw-model/mbw-fabm">mbw-model/mbw-fabm</a></p>
-<p><a href="https://fabm.net">FABM</a> couples biogeochemical models to MBW:</p>
-<ul>
-<li>FABM's state variables become MBW tracers, which are transported and mixed by the core;</li>
-<li>FABM's diagnostics are available for output;</li>
-<li>with <code>bioshade_feedback=True</code>, FABM's light attenuation feeds back on the heat budget.</li>
-</ul>
-<p>The package builds FABM's library with MBW's three-dimensional array layout. FABM's options
-can be given on the command line, or in a <code>setup.cfg</code> (<code>[build_ext] cmake_opts=...</code>) as in
-FABM's own installation. The component uses the hooks <code>configure</code>, <code>start</code>,
-<code>before_transport</code>, <code>light_attenuation</code>, <code>update_sources</code> and <code>totals</code>.</p>
-<p>MBW with mbw-fabm gives results bit-identical to pyGETM with FABM built in.</p>
 <h2 id="mbw-gotm">mbw-gotm</h2>
 <p>GOTM, the <a href="https://gotm.net">General Ocean Turbulence Model</a>, computes the turbulent
 viscosity and diffusivity in every water column. Until December 2026 it was part of the core
@@ -140,21 +165,50 @@ from meteorological data, with the role <code>airsea</code>. Until December 2026
   settings when it is installed; prescribed fluxes are <code>airsea=mbw.airsea.Fluxes(...)</code>.</li>
 <li><strong>Results:</strong> bit-identical to the core's former air-sea exchange over the water.</li>
 </ul>
-<h2 id="mbw-nesting">mbw-nesting</h2>
-<p>Repository: <a href="https://github.com/mbw-model/mbw-nesting">mbw-model/mbw-nesting</a></p>
-<p>The two-way, multi-level nesting:</p>
+<h2 id="air-sea-exchange-airsea">Air-sea exchange: airsea</h2>
+<p>The bulk formulae of the air-sea exchange are a package of their own, like STIM, so that GOTM
+and MBW compute the same fluxes from the same code:</p>
 <ul>
-<li>Each level of a nested setup is an ordinary MBW simulation on its own processes, and the
-  levels run together as one MPI job.</li>
-<li><code>Nested2D</code> exchanges elevation and transports between parent and child.</li>
-<li><code>Nested3D</code> exchanges tracers and 3D transports. It remaps vertically between levels with
-  different layers, and its flux matching conserves the tracer amounts.</li>
+<li>humidity, transfer coefficients (Kondo, constant), long-wave radiation (six methods),
+  the sun's position, albedo and shortwave radiation, as a Fortran library with a version
+  for one column and one for a grid;</li>
+<li>optionally the bulk algorithms of AeroBulk (COARE 3.0 and 3.6, ECMWF, NCAR, Andreas), as a
+  second library;</li>
+<li>a Python package that computes the surface fluxes for a host's arrays of any shape.</li>
 </ul>
-<p><img alt="Where the nesting acts in one time step" src="fig/nesting_loop.png" /></p>
-<p>The nesting was developed on a fork of pyGETM. It continues there, and its new work is
-brought into mbw-nesting automatically. The outputs of 13 test cases (2D and 3D, the remap
-options, rivers, dams, sluices, drying and FABM) are bit-identical to the nesting as it ran
-before it became a component.</p>
+<p>It reproduced MBW's former air-sea exchange bit for bit, and it is tested against
+independent calculations. In MBW it is used through the component mbw-airsea.</p>
+<h2 id="mbw-tpxo">mbw-tpxo</h2>
+<p>The tides at the open boundaries from the <a href="https://www.tpxo.net">TPXO atlas</a>, predicted in
+time with OTPS, the OSU Tidal Prediction Software, which this package builds. Until December
+2026 this was part of the core (<code>mbw.input.tpxo</code>, which keeps working while mbw-tpxo is
+installed); the core build no longer needs a tide library.</p>
+<ul>
+<li><strong>Atlases:</strong> TPXO9 and TPXO10, recognised from their files.</li>
+<li><strong>Constituents:</strong> all that the atlas has (default; TPXO10 adds mf and mm), or a list. On
+  TPXO9 the results are bit-identical to the core's former reader.</li>
+<li><strong>As a component</strong> (role <code>tides</code>): <code>components=[mbw_tpxo.TPXO("path/to/TPXO10")]</code>, or from a
+  YAML file: <code>components=[("tpxo", "tides.yaml")]</code>.</li>
+<li><strong>As boundary files:</strong> <code>mbw tpxo</code> writes the tide at a list of points over a
+  period (<code>zos</code>, <code>uo</code>, <code>vo</code> on time × boundary point), the layout MBW reads as open-boundary
+  forcing. Its values equal the component's.</li>
+<li><strong>Licences:</strong> OTPS and the TPXO atlas are copyright Oregon State University, free for
+  academic and other non-commercial use; commercial use needs a licence. The package's own
+  code is under MBW's licence.</li>
+</ul>
+<h2 id="mbw-fabm">mbw-fabm</h2>
+<p>Repository: <a href="https://github.com/mbw-model/mbw-fabm">mbw-model/mbw-fabm</a></p>
+<p><a href="https://fabm.net">FABM</a> couples biogeochemical models to MBW:</p>
+<ul>
+<li>FABM's state variables become MBW tracers, which are transported and mixed by the core;</li>
+<li>FABM's diagnostics are available for output;</li>
+<li>with <code>bioshade_feedback=True</code>, FABM's light attenuation feeds back on the heat budget.</li>
+</ul>
+<p>The package builds FABM's library with MBW's three-dimensional array layout. FABM's options
+can be given on the command line, or in a <code>setup.cfg</code> (<code>[build_ext] cmake_opts=...</code>) as in
+FABM's own installation. The component uses the hooks <code>configure</code>, <code>start</code>,
+<code>before_transport</code>, <code>light_attenuation</code>, <code>update_sources</code> and <code>totals</code>.</p>
+<p>MBW with mbw-fabm gives results bit-identical to pyGETM with FABM built in.</p>
 <h2 id="mbw-structures">mbw-structures</h2>
 <p>Repository: <a href="https://github.com/mbw-model/mbw-structures">mbw-model/mbw-structures</a></p>
 <p>Hydraulic structures:</p>
@@ -194,10 +248,30 @@ mbw-structures automatically. Weirs and wind farms are MBW's own.</p>
 The cells are chosen with a mask, a polygon or a condition on position and depth. The water
 goes through the core's <code>volume_sources</code> hook, the same way as the rivers: it enters the
 surface elevation every time step, and the layers and tracers every 3D step.</p>
-<h2 id="mbw-waves">mbw-waves</h2>
-<p>The Stokes drift of surface waves, from their height, period and direction, with linear wave
-theory. Its share in each layer sums exactly to the depth-integrated transport. For now it is
-computed and written as output; its effect on the tracers and the momentum is planned.</p>
+<h2 id="sea-ice-stim">Sea ice: STIM</h2>
+<p>STIM holds several thermodynamic ice models: Winton, Lebedev, MyLake and simpler ones. It is
+its own package, used by GOTM and by MBW. Its MBW component provides the role <code>ice</code>: under
+the ice it takes over the heat and momentum fluxes into the water.</p>
+<p>The example <code>examples/ice/lake_ice.py</code> takes a 20 m deep lake through a winter. The lake
+cools to the temperature of maximum density (4 °C) and mixes down. Then ice forms, and
+under it the water is stratified the other way round: 0 °C at the top, warmer below. In
+spring the ice melts. Each STIM model can be run and compared:</p>
+<p><img alt="A lake through a winter: air temperature, ice thickness, water temperature and heat flux for three STIM models" src="fig/lake_ice_timeseries.png" /></p>
+<h2 id="mbw-nesting">mbw-nesting</h2>
+<p>Repository: <a href="https://github.com/mbw-model/mbw-nesting">mbw-model/mbw-nesting</a></p>
+<p>The two-way, multi-level nesting:</p>
+<ul>
+<li>Each level of a nested setup is an ordinary MBW simulation on its own processes, and the
+  levels run together as one MPI job.</li>
+<li><code>Nested2D</code> exchanges elevation and transports between parent and child.</li>
+<li><code>Nested3D</code> exchanges tracers and 3D transports. It remaps vertically between levels with
+  different layers, and its flux matching conserves the tracer amounts.</li>
+</ul>
+<p><img alt="Where the nesting acts in one time step" src="fig/nesting_loop.png" /></p>
+<p>The nesting was developed on a fork of pyGETM. It continues there, and its new work is
+brought into mbw-nesting automatically. The outputs of 13 test cases (2D and 3D, the remap
+options, rivers, dams, sluices, drying and FABM) are bit-identical to the nesting as it ran
+before it became a component.</p>
 <h2 id="mbw-water-age">mbw-water-age</h2>
 <p>The age of water, as a component that lives entirely outside MBW:</p>
 <ul>
@@ -209,46 +283,10 @@ computed and written as output; its effect on the tracers and the momentum is pl
 <p>Its example is an idealized fjord: a river at the head, a sill, and the sea with a tide at
 the mouth. It follows the river water and the sea water through the fjord.</p>
 <p><img alt="The fjord after 20 days: salinity, river water, and the age of the river and the sea water" src="fig/fjord_sections.png" /></p>
-<h2 id="mbw-tpxo">mbw-tpxo</h2>
-<p>The tides at the open boundaries from the <a href="https://www.tpxo.net">TPXO atlas</a>, predicted in
-time with OTPS, the OSU Tidal Prediction Software, which this package builds. Until December
-2026 this was part of the core (<code>mbw.input.tpxo</code>, which keeps working while mbw-tpxo is
-installed); the core build no longer needs a tide library.</p>
-<ul>
-<li><strong>Atlases:</strong> TPXO9 and TPXO10, recognised from their files.</li>
-<li><strong>Constituents:</strong> all that the atlas has (default; TPXO10 adds mf and mm), or a list. On
-  TPXO9 the results are bit-identical to the core's former reader.</li>
-<li><strong>As a component</strong> (role <code>tides</code>): <code>components=[mbw_tpxo.TPXO("path/to/TPXO10")]</code>, or from a
-  YAML file: <code>components=[("tpxo", "tides.yaml")]</code>.</li>
-<li><strong>As boundary files:</strong> <code>mbw tpxo</code> writes the tide at a list of points over a
-  period (<code>zos</code>, <code>uo</code>, <code>vo</code> on time × boundary point), the layout MBW reads as open-boundary
-  forcing. Its values equal the component's.</li>
-<li><strong>Licences:</strong> OTPS and the TPXO atlas are copyright Oregon State University, free for
-  academic and other non-commercial use; commercial use needs a licence. The package's own
-  code is under MBW's licence.</li>
-</ul>
-<h2 id="sea-ice-stim">Sea ice: STIM</h2>
-<p>STIM holds several thermodynamic ice models: Winton, Lebedev, MyLake and simpler ones. It is
-its own package, used by GOTM and by MBW. Its MBW component provides the role <code>ice</code>: under
-the ice it takes over the heat and momentum fluxes into the water.</p>
-<p>The example <code>examples/ice/lake_ice.py</code> takes a 20 m deep lake through a winter. The lake
-cools to the temperature of maximum density (4 °C) and mixes down. Then ice forms, and
-under it the water is stratified the other way round: 0 °C at the top, warmer below. In
-spring the ice melts. Each STIM model can be run and compared:</p>
-<p><img alt="A lake through a winter: air temperature, ice thickness, water temperature and heat flux for three STIM models" src="fig/lake_ice_timeseries.png" /></p>
-<h2 id="air-sea-exchange-airsea">Air-sea exchange: airsea</h2>
-<p>The bulk formulae of the air-sea exchange are a package of their own, like STIM, so that GOTM
-and MBW compute the same fluxes from the same code:</p>
-<ul>
-<li>humidity, transfer coefficients (Kondo, constant), long-wave radiation (six methods),
-  the sun's position, albedo and shortwave radiation, as a Fortran library with a version
-  for one column and one for a grid;</li>
-<li>optionally the bulk algorithms of AeroBulk (COARE 3.0 and 3.6, ECMWF, NCAR, Andreas), as a
-  second library;</li>
-<li>a Python package that computes the surface fluxes for a host's arrays of any shape.</li>
-</ul>
-<p>It reproduced MBW's former air-sea exchange bit for bit, and it is tested against
-independent calculations. In MBW it is used through the component mbw-airsea.</p>
+<h2 id="mbw-waves">mbw-waves</h2>
+<p>The Stokes drift of surface waves, from their height, period and direction, with linear wave
+theory. Its share in each layer sums exactly to the depth-integrated transport. For now it is
+computed and written as output; its effect on the tracers and the momentum is planned.</p>
 <h2 id="mbw-compose">mbw-compose</h2>
 <p>Not a component, but the tool to put components together: <code>mbw compose</code> chooses the
 components of a setup, writes each one's YAML file with every setting, its help and its
