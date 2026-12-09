@@ -7,7 +7,7 @@
 <body>
 <header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html" aria-current="page">From pyGETM</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>From pyGETM to MBW</h1><p>Where MBW comes from, what changes, and how to move a pyGETM setup</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#what-changes">What changes</a></li><li><a href="#moving-a-pygetm-setup">Moving a pyGETM setup</a></li></ul></aside><article class="doc"><p><img alt="GETM, pyGETM and MBW" src="fig/lineage.png" /></p>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#authors">Authors</a></li><li><a href="#what-changes">What changes</a></li><li><a href="#moving-a-pygetm-setup">Moving a pyGETM setup</a></li></ul></aside><article class="doc"><p><img alt="GETM, pyGETM and MBW" src="fig/lineage.png" /></p>
 <ul>
 <li><strong>GETM</strong> is the original Fortran model for estuaries, and coastal and shelf seas.</li>
 <li><strong>pyGETM</strong> rewrote GETM as a Python package with Fortran kernels, coupled to FABM for
@@ -18,6 +18,19 @@
 <p>The Fortran numerics are unchanged. A side-by-side run of pyGETM and MBW (3D, baroclinic,
 GOTM turbulence, FABM NPZD with light feedback) gives <strong>bit-identical results and the same
 run time</strong>: the differences are within the noise of the measurement.</p>
+<h2 id="authors">Authors</h2>
+<p>MBW stands on three generations of code, each written by a small group.</p>
+<p><strong>GETM</strong> (General Estuarine Transport Model, Fortran): written by <strong>Hans Burchard</strong> and
+<strong>Karsten Bolding</strong>, who documented it in 2002 (<em>GETM – a General Estuarine Transport
+Model. Scientific documentation</em>, EUR 20253 EN, European Commission). With code from
+Lars Umlauf, Knut Klingbeil, Jorn Bruggeman, Bjarne Buchmann, Richard Hofmeister,
+Adolf Stips and Hannes Rennau contributed code. MBW's Fortran core (<code>getm_*</code> modules) carries their numerics.</p>
+<p><strong>pyGETM</strong> (from 2020): written by <strong>Jorn Bruggeman</strong> and <strong>Karsten Bolding</strong>, with
+contributions from Knut Klingbeil, Hans Burchard, Markus Reinert, Marvin Lorenz and
+Sean Kelly.</p>
+<p><strong>MBW</strong> (from 28 November 2026): <strong>Karsten Bolding</strong> and <strong>Jorn Bruggeman</strong>
+(Bolding &amp; Bruggeman). MBW keeps pyGETM's full git history, so every earlier commit keeps
+its author.</p>
 <h2 id="what-changes">What changes</h2>
 <table>
 <thead>
@@ -75,7 +88,7 @@ run time</strong>: the differences are within the noise of the measurement.</p>
 input data, FABM configurations, restart files and saved subdomain divisions can be used as
 they are.</p>
 <p>The quickest test: change only the import line.</p>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span> <span class="nn">mbw</span> <span class="k">as</span> <span class="nn">pygetm</span>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">mbw</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pygetm</span>
 </code></pre></div>
 
 <p>To convert properly, replace the whole word <code>pygetm</code> by <code>mbw</code> in your run scripts and
