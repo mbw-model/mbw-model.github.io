@@ -7,7 +7,7 @@
 <body>
 <header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="building.html">Building</a><a href="guide.html" aria-current="page">Guide</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Guide</h1><p>The commands, ready to copy and paste: install, a new setup with its own environment, adding components, development</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#install-mbw">Install MBW</a></li><li><a href="#update-an-existing-installation">Update an existing installation</a></li><li><a href="#what-is-installed">What is installed</a></li><li><a href="#a-new-setup-with-its-own-environment">A new setup with its own environment</a></li><li><a href="#add-remove-and-rebuild-components">Add, remove and rebuild components</a></li><li><a href="#configure-a-component-from-a-yaml-file">Configure a component from a YAML file</a></li><li><a href="#tides-from-tpxo">Tides from TPXO</a></li><li><a href="#the-call-graph-of-a-setup">The call graph of a setup</a></li><li><a href="#examples">Examples</a></li><li><a href="#development">Development</a></li><li><a href="#older-commands-and-commands-of-components">Older commands, and commands of components</a></li></ul></aside><article class="doc"><p>Each block can be copied as it is. The <code>mbw-model</code> repositories are private for now, so
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#install-mbw">Install MBW</a></li><li><a href="#update-an-existing-installation">Update an existing installation</a></li><li><a href="#what-is-installed">What is installed</a></li><li><a href="#a-new-setup-with-its-own-environment">A new setup with its own environment</a></li><li><a href="#add-remove-and-rebuild-components">Add, remove and rebuild components</a></li><li><a href="#configure-a-component-from-a-yaml-file">Configure a component from a YAML file</a></li><li><a href="#compose-a-setup-from-components">Compose a setup from components</a></li><li><a href="#tides-from-tpxo">Tides from TPXO</a></li><li><a href="#the-call-graph-of-a-setup">The call graph of a setup</a></li><li><a href="#examples">Examples</a></li><li><a href="#development">Development</a></li><li><a href="#older-commands-and-commands-of-components">Older commands, and commands of components</a></li></ul></aside><article class="doc"><p>Each block can be copied as it is. The <code>mbw-model</code> repositories are private for now, so
 cloning and installing from GitHub needs ssh access to them (<code>--ssh</code> below).</p>
 <p><strong>Status (2026-12-01):</strong> this page describes the development branches. The <code>mbw</code> command,
 the setups (<code>mbw new</code>, <code>mbw env</code>), YAML configuration of components and the TPXO component
@@ -131,6 +131,67 @@ It is linked to its component in the list:</p>
 <p>Unknown settings give an error that lists the known ones. A template with every setting and
 its default:</p>
 <div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import mbw_tpxo; print(mbw_tpxo.TPXO.yaml_template())&quot;</span>
+</code></pre></div>
+
+<h2 id="compose-a-setup-from-components">Compose a setup from components</h2>
+<p><code>mbw compose</code> (package mbw-compose, <code>pip install textual</code> for its editor) builds a setup
+from components: it writes each component's YAML file with every setting, its help and its
+choices, checks the setup, writes the run script and creates a named conda environment with
+exactly the packages the setup needs. It configures the components only; the domain,
+forcing and output stay in <code>run.py</code>. <strong>Status (2026-12-09):</strong> on the branches
+<code>feature/compose</code>, not yet merged.</p>
+<div class="codehilite"><pre><span></span><code>mbw<span class="w"> </span>compose<span class="w"> </span>new<span class="w"> </span>res1<span class="w"> </span>--profile<span class="w"> </span>reservoir<span class="w"> </span>--env<span class="w"> </span>res1-env<span class="w">   </span><span class="c1"># airsea, turbulence come with it</span>
+<span class="nb">cd</span><span class="w"> </span>res1
+mbw<span class="w"> </span>compose<span class="w"> </span>list<span class="w">                     </span><span class="c1"># the components that can go in, with their roles</span>
+mbw<span class="w"> </span>compose<span class="w"> </span>add<span class="w"> </span>water_age<span class="w"> </span>--file<span class="w"> </span>river_age.yaml<span class="w"> </span><span class="s1">&#39;rivers=[river]&#39;</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>river_age
+mbw<span class="w"> </span>compose<span class="w"> </span>add<span class="w"> </span>seepage<span class="w"> </span><span class="nv">rate</span><span class="o">=</span>1e-9<span class="w"> </span><span class="s1">&#39;values={salt: 0.0, temp: 8.0}&#39;</span>
+mbw<span class="w"> </span>compose<span class="w"> </span><span class="nb">set</span><span class="w"> </span>airsea<span class="w"> </span><span class="nv">transfer_method</span><span class="o">=</span>constant
+mbw<span class="w"> </span>compose<span class="w"> </span>check<span class="w">                    </span><span class="c1"># exit code 1 on errors</span>
+mbw<span class="w"> </span>compose<span class="w"> </span>write<span class="w">                    </span><span class="c1"># environment.yml, components.yaml, run.py</span>
+mbw<span class="w"> </span>compose<span class="w"> </span>edit<span class="w">                     </span><span class="c1"># the same in the terminal (a add, d remove, w write)</span>
+</code></pre></div>
+
+<p><code>compose.yaml</code> lists the profile, the environment, the packages and which YAML file belongs
+to which component; the settings are in the components' own files, which can be edited by
+hand. A component's settings come from its constructor and docstring
+(<code>mbw components water_age --schema</code> or <code>--template</code>).</p>
+<p>The same in a script, e.g. one setup per method:</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span> <span class="nn">mbw_compose</span> <span class="kn">import</span> <span class="n">Setup</span>
+
+<span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;kondo&quot;</span><span class="p">,</span> <span class="s2">&quot;constant&quot;</span><span class="p">):</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">Setup</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;res1-</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">profile</span><span class="o">=</span><span class="s2">&quot;reservoir&quot;</span><span class="p">,</span> <span class="n">environment</span><span class="o">=</span><span class="s2">&quot;res1-env&quot;</span><span class="p">)</span>
+    <span class="n">s</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;seepage&quot;</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;salt&quot;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">&quot;temp&quot;</span><span class="p">:</span> <span class="mf">8.0</span><span class="p">})</span>
+    <span class="n">s</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">&quot;airsea&quot;</span><span class="p">,</span> <span class="n">transfer_method</span><span class="o">=</span><span class="n">method</span><span class="p">)</span>
+    <span class="n">s</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">raise_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>    <span class="c1"># SetupError on errors</span>
+    <span class="n">s</span><span class="o">.</span><span class="n">write</span><span class="p">()</span>
+</code></pre></div>
+
+<h3 id="the-setups-environment">The setup's environment</h3>
+<div class="codehilite"><pre><span></span><code><span class="nv">CLONES</span><span class="o">=</span><span class="nv">$HOME</span>/source/repos/MBW<span class="w">                     </span><span class="c1"># the clones side by side (mbw, mbw-airsea, ...)</span>
+mbw<span class="w"> </span>compose<span class="w"> </span>env<span class="w"> </span>--dry-run<span class="w">                         </span><span class="c1"># the commands and the environment file only</span>
+mbw<span class="w"> </span>compose<span class="w"> </span>env<span class="w">                                   </span><span class="c1"># res1-env, the packages from GitHub</span>
+mbw<span class="w"> </span>compose<span class="w"> </span>env<span class="w"> </span>--clones<span class="w"> </span><span class="nv">$CLONES</span><span class="w">                  </span><span class="c1"># the packages editable from the local clones</span>
+mbw<span class="w"> </span>compose<span class="w"> </span>env<span class="w"> </span>--clones<span class="w"> </span><span class="nv">$CLONES</span><span class="w"> </span>--branch<span class="w"> </span>--base<span class="w"> </span>pre-main<span class="w">   </span><span class="c1"># worktrees on the branch res1-env</span>
+</code></pre></div>
+
+<p>With <code>--clones</code> the packages are installed editable from the clones (<code>--source NAME=PATH</code>
+for one elsewhere); compiled packages are built in <code>$HOME/.cache/mbw-compose/builds/&lt;env&gt;/</code>.</p>
+<p><code>--branch [NAME]</code> gives the environment a branch of its own, named as the environment unless
+NAME is given, in every repository it uses. Each package is installed from a <strong>worktree</strong>
+on that branch, next to its clone: <code>$CLONES/worktrees/res1-env/mbw-gotm</code>,
+<code>$CLONES/../AIRSEA/worktrees/res1-env/airsea</code>. The clones are not switched, so other
+environments using them are not touched. Edits made for the setup stay on its branch and
+come back by merging it, as any feature branch. <code>--base REF</code> starts the branches from REF
+(e.g. <code>pre-main</code>) where a repository has it, otherwise from the clone's current commit;
+existing branches and worktrees are reused. In Python:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">s</span><span class="o">.</span><span class="n">create_environment</span><span class="p">(</span><span class="n">clones</span><span class="o">=</span><span class="s2">&quot;/path/to/clones&quot;</span><span class="p">,</span> <span class="n">branch</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="s2">&quot;pre-main&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<p>When the setup's work is done:</p>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>-C<span class="w"> </span><span class="nv">$CLONES</span>/mbw-gotm<span class="w"> </span>merge<span class="w"> </span>res1-env<span class="w">      </span><span class="c1"># into the clone&#39;s branch (or a pull request)</span>
+git<span class="w"> </span>-C<span class="w"> </span><span class="nv">$CLONES</span>/mbw-gotm<span class="w"> </span>worktree<span class="w"> </span>remove<span class="w"> </span>../worktrees/res1-env/mbw-gotm
+git<span class="w"> </span>-C<span class="w"> </span><span class="nv">$CLONES</span>/mbw-gotm<span class="w"> </span>branch<span class="w"> </span>-d<span class="w"> </span>res1-env
+conda<span class="w"> </span>env<span class="w"> </span>remove<span class="w"> </span>-n<span class="w"> </span>res1-env
 </code></pre></div>
 
 <h2 id="tides-from-tpxo">Tides from TPXO</h2>
