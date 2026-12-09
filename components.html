@@ -7,7 +7,7 @@
 <body>
 <header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="core.html">Pluggable core</a><a href="components.html" aria-current="page">Components</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Components</h1><p>The packages of the mbw-model organisation, next to the core</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>Linked names are repositories on GitHub (private for now; ask for access). The others are
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-gotm">mbw-gotm</a></li><li><a href="#mbw-airsea">mbw-airsea</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#mbw-compose">mbw-compose</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>Linked names are repositories on GitHub (private for now; ask for access). The others are
 not on GitHub yet.</p>
 <table>
 <thead>
@@ -19,7 +19,15 @@ not on GitHub yet.</p>
 <tbody>
 <tr>
 <td><strong><a href="https://github.com/mbw-model/mbw-dev">mbw</a></strong></td>
-<td>the core: domain, grids, momentum, tracers, turbulence (GOTM), air-sea exchange, radiation, rivers, open boundaries, input and output</td>
+<td>the core: domain, grids, momentum, tracers, density (TEOS-10), radiation, rivers, open boundaries, input and output, and the hook points the components use</td>
+</tr>
+<tr>
+<td><strong>mbw-gotm</strong></td>
+<td>turbulence: GOTM 8 as the component with the role <code>turbulence</code></td>
+</tr>
+<tr>
+<td><strong>mbw-airsea</strong></td>
+<td>air-sea exchange: the surface fluxes from meteorology, with the role <code>airsea</code> (airsea's formulae, optionally AeroBulk's)</td>
 </tr>
 <tr>
 <td><strong><a href="https://github.com/mbw-model/mbw-fabm">mbw-fabm</a></strong></td>
@@ -53,6 +61,10 @@ not on GitHub yet.</p>
 <td><strong><a href="https://github.com/mbw-model/mbw-validation">mbw-validation</a></strong></td>
 <td>slow tests on real setups, and benchmarks against pyGETM</td>
 </tr>
+<tr>
+<td><strong><a href="https://github.com/bolding/mbw-compose">mbw-compose</a></strong></td>
+<td>not a component: composes a setup from components and creates its environment (<code>mbw compose</code>)</td>
+</tr>
 </tbody>
 </table>
 <p>Two packages live outside MBW, shared with the water-column model GOTM:</p>
@@ -70,7 +82,7 @@ not on GitHub yet.</p>
 </tr>
 <tr>
 <td><strong>airsea</strong></td>
-<td>air-sea exchange: the bulk formulae for a column and a grid, optionally AeroBulk's algorithms (in preparation)</td>
+<td>air-sea exchange: the bulk formulae for a column and a grid, optionally AeroBulk's algorithms; MBW's component is mbw-airsea</td>
 </tr>
 </tbody>
 </table>
@@ -81,6 +93,9 @@ an idealized reservoir with four of the packages below. The page
 <a href="core.html#the-call-graph-of-a-configured-model">Pluggable core</a> explains the hooks.</p>
 <p><img alt="One time step of the reservoir example: the core's stages and the components at their hook points" src="fig/reservoir_step.svg" /></p>
 <p>The run script: <a href="fig/reservoir.py.txt">reservoir.py</a> (<a href="fig/reservoir.py">download</a>). With the packages installed, <code>python reservoir.py --days 2</code> runs it, and <code>mbw graph reservoir.py -o reservoir_step.svg</code> draws this graph.</p>
+<p><code>mbw graph reservoir.py -o reservoir_step.svg --extended</code> adds where the core calls each
+hook (file, line and function), and writes one graph per hook: the core's call sites, each
+component's method for the hook, and the calls that method makes, read from the code.</p>
 <h2 id="mbw-fabm">mbw-fabm</h2>
 <p>Repository: <a href="https://github.com/mbw-model/mbw-fabm">mbw-model/mbw-fabm</a></p>
 <p><a href="https://fabm.net">FABM</a> couples biogeochemical models to MBW:</p>
@@ -94,6 +109,37 @@ can be given on the command line, or in a <code>setup.cfg</code> (<code>[build_e
 FABM's own installation. The component uses the hooks <code>configure</code>, <code>start</code>,
 <code>before_transport</code>, <code>light_attenuation</code>, <code>update_sources</code> and <code>totals</code>.</p>
 <p>MBW with mbw-fabm gives results bit-identical to pyGETM with FABM built in.</p>
+<h2 id="mbw-gotm">mbw-gotm</h2>
+<p>GOTM, the <a href="https://gotm.net">General Ocean Turbulence Model</a>, computes the turbulent
+viscosity and diffusivity in every water column. Until December 2026 it was part of the core
+(through pygotm); now it is the component with the role <code>turbulence</code>, built on the <code>gotm</code>
+package of GOTM 8.</p>
+<ul>
+<li><strong>Configuration:</strong> GOTM's own <code>gotm.yaml</code> is the component's file, as <code>fabm.yaml</code> is
+  FABM's: <code>components=[("gotm", "gotm.yaml")]</code>. GOTM 8 reads YAML only; the turbulence
+  settings of the GETM test setups are included as <code>gotm.yaml</code> files.</li>
+<li><strong>Default:</strong> a 3D simulation without a turbulence component uses mbw-gotm with GOTM's
+  default settings when it is installed.</li>
+<li><strong>State:</strong> the whole turbulence state is MBW arrays, so it is part of restarts, halos and
+  output.</li>
+<li><strong>Extra production:</strong> what components return from the hook <code>turbulence_production</code> (wind
+  farms) reaches GOTM directly.</li>
+<li><strong>Results:</strong> bit-identical to the pygotm MBW used before.</li>
+</ul>
+<h2 id="mbw-airsea">mbw-airsea</h2>
+<p>The air-sea exchange as a component: the surface fluxes of momentum, heat and fresh water
+from meteorological data, with the role <code>airsea</code>. Until December 2026 this was
+<code>mbw.airsea.FluxesFromMeteo</code> in the core; scripts now use <code>mbw_airsea.FluxesFromMeteo</code>.</p>
+<ul>
+<li><strong>Formulae:</strong> humidity, Kondo (1975), long- and shortwave radiation, the sun's position and
+  albedo come from airsea, the air-sea package of the GOTM project (below).</li>
+<li><strong>Transfer coefficients:</strong> <code>kondo</code> (default), <code>constant</code>, and AeroBulk's <code>coare3p0</code>,
+  <code>coare3p6</code>, <code>ecmwf</code> and <code>ncar</code> when AeroBulk is installed. They are computed at the water
+  points only.</li>
+<li><strong>Default:</strong> a simulation without an air-sea component uses mbw-airsea with its default
+  settings when it is installed; prescribed fluxes are <code>airsea=mbw.airsea.Fluxes(...)</code>.</li>
+<li><strong>Results:</strong> bit-identical to the core's former air-sea exchange over the water.</li>
+</ul>
 <h2 id="mbw-nesting">mbw-nesting</h2>
 <p>Repository: <a href="https://github.com/mbw-model/mbw-nesting">mbw-model/mbw-nesting</a></p>
 <p>The two-way, multi-level nesting:</p>
@@ -191,18 +237,27 @@ under it the water is stratified the other way round: 0 °C at the top, warmer b
 spring the ice melts. Each STIM model can be run and compared:</p>
 <p><img alt="A lake through a winter: air temperature, ice thickness, water temperature and heat flux for three STIM models" src="fig/lake_ice_timeseries.png" /></p>
 <h2 id="air-sea-exchange-airsea">Air-sea exchange: airsea</h2>
-<p>The bulk formulae of the air-sea exchange are moving into a package of their own, like
-STIM, so that GOTM and MBW compute the same fluxes from the same code:</p>
+<p>The bulk formulae of the air-sea exchange are a package of their own, like STIM, so that GOTM
+and MBW compute the same fluxes from the same code:</p>
 <ul>
 <li>humidity, transfer coefficients (Kondo, constant), long-wave radiation (six methods),
-  the sun's position, albedo and shortwave radiation, for one column and for a grid;</li>
-<li>optionally the bulk algorithms of AeroBulk (COARE 3.0 and 3.6, ECMWF, NCAR, Andreas);</li>
-<li>a Python class that computes the surface fluxes for a host's arrays of any shape.</li>
+  the sun's position, albedo and shortwave radiation, as a Fortran library with a version
+  for one column and one for a grid;</li>
+<li>optionally the bulk algorithms of AeroBulk (COARE 3.0 and 3.6, ECMWF, NCAR, Andreas), as a
+  second library;</li>
+<li>a Python package that computes the surface fluxes for a host's arrays of any shape.</li>
 </ul>
-<p>It reproduces MBW's present air-sea exchange bit for bit and is tested extensively
-against independent calculations and the earlier implementation. In MBW it will become
-a component that provides the role <code>airsea</code>. In GOTM, its air-sea driver calls the same
-library.</p>
+<p>It reproduced MBW's former air-sea exchange bit for bit, and it is tested against
+independent calculations. In MBW it is used through the component mbw-airsea.</p>
+<h2 id="mbw-compose">mbw-compose</h2>
+<p>Not a component, but the tool to put components together: <code>mbw compose</code> chooses the
+components of a setup, writes each one's YAML file with every setting, its help and its
+choices, checks the setup (one component per exclusive role, unknown or wrong values),
+writes the run script and creates the setup's named conda environment, from GitHub or from
+local clones. With <code>--branch</code>, the environment runs the model code from a branch of its own,
+so fixes made while running a real setup can be merged back. <code>mbw compose edit</code> does the
+same in the terminal. Any component's file can say <code>active: false</code>: the component is then
+left out of the run, and its file is kept. The <a href="guide.html">Guide</a> has the commands.</p>
 <h2 id="mbw-validation">mbw-validation</h2>
 <p>Repository: <a href="https://github.com/mbw-model/mbw-validation">mbw-model/mbw-validation</a></p>
 <p>Tests that need the GETM test setups, and benchmarks against pyGETM:</p>
