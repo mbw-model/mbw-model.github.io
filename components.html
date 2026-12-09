@@ -7,7 +7,7 @@
 <body>
 <header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="core.html">Pluggable core</a><a href="components.html" aria-current="page">Components</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Components</h1><p>The packages of the mbw-model organisation, next to the core</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#mbw-gotm">mbw-gotm</a></li><li><a href="#mbw-airsea">mbw-airsea</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-compose">mbw-compose</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>The names link to the repositories on GitHub (private for now; ask for access).
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#writing-a-component-the-hooks">Writing a component: the hooks</a></li><li><a href="#mbw-gotm">mbw-gotm</a></li><li><a href="#mbw-airsea">mbw-airsea</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-compose">mbw-compose</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>The names link to the repositories on GitHub (private for now; ask for access).
 MBW and its components are under the <a href="https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12">EUPL-1.2</a>;
 the EUPL lists the GNU GPL among its compatible licences, so they can be combined with the GPL
 packages they use. The TPXO tides are the exception: their use is non-commercial only.</p>
@@ -155,6 +155,291 @@ an idealized reservoir with four of the packages below. The page
 <p><code>mbw graph reservoir.py -o reservoir_step.svg --extended</code> adds where the core calls each
 hook (file, line and function), and writes one graph per hook: the core's call sites, each
 component's method for the hook, and the calls that method makes, read from the code.</p>
+<h2 id="writing-a-component-the-hooks">Writing a component: the hooks</h2>
+<p>A component is a class that derives from <code>mbw.Component</code> and implements the hooks it needs;
+every hook is optional, and a hook a component does not implement costs nothing. The page
+<a href="core.html">Pluggable core</a> shows a complete small component (water age) and its packaging.
+The tables list every hook of hook API 1, in the order the core calls them. In the time-loop
+hooks, <code>macro</code> is true when the step completes a 3D (macro) time step.</p>
+<p><strong>Notifications.</strong> The core calls every component that implements the hook; nothing is
+returned.</p>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>When it is called</th>
+<th>Typical use</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>configure(sim)</code></td>
+<td>in <code>mbw.Simulation(...)</code>, after the grids, tracers, momentum and turbulence exist, before temperature and salinity are added</td>
+<td>add tracers, fields and outputs</td>
+<td>mbw-fabm, mbw-tpxo, mbw-structures, mbw-water-age, mbw-waves</td>
+</tr>
+<tr>
+<td><code>start(sim)</code></td>
+<td>in <code>sim.start()</code>, after the initial state (or restart) is set, before the first diagnostics</td>
+<td>look up fields of other components by standard name</td>
+<td>mbw-fabm</td>
+</tr>
+<tr>
+<td><code>after_start(sim)</code></td>
+<td>at the end of <code>sim.start()</code>, after the first diagnostics, before inputs are first updated</td>
+<td>plans and checks that need the full initial state</td>
+<td>mbw-nesting, mbw-structures, mbw-waves</td>
+</tr>
+<tr>
+<td><code>before_state_update(sim, macro)</code></td>
+<td>every step: time advanced, state not yet updated</td>
+<td>forcing for the coming step</td>
+<td>mbw-freshwater</td>
+</tr>
+<tr>
+<td><code>transports_2d(sim, macro)</code></td>
+<td>every step: depth-integrated transports U, V updated</td>
+<td>change or exchange the 2D transports</td>
+<td>mbw-nesting</td>
+</tr>
+<tr>
+<td><code>elevation(sim, macro)</code></td>
+<td>every step: surface elevation updated</td>
+<td>change or exchange the elevation</td>
+<td>mbw-nesting</td>
+</tr>
+<tr>
+<td><code>before_transport(sim, timestep)</code></td>
+<td>3D steps, before the tracers change by fresh water, transport or mixing</td>
+<td>integrate source terms</td>
+<td>mbw-fabm, mbw-water-age</td>
+</tr>
+<tr>
+<td><code>transports_before_diagnostics(sim, macro)</code></td>
+<td>3D steps: layer transports updated, before their diagnostics; only called when a component declares <code>replaces_transports</code></td>
+<td>replace the layer transports</td>
+<td>mbw-nesting</td>
+</tr>
+<tr>
+<td><code>momentum_3d(sim, macro)</code></td>
+<td>3D steps: layer transports, velocities and turbulence updated</td>
+<td>use or exchange the 3D flow</td>
+<td>mbw-nesting</td>
+</tr>
+<tr>
+<td><code>tracers_updated(sim, macro)</code></td>
+<td>3D steps: tracers transported and mixed</td>
+<td>change or exchange tracers</td>
+<td>mbw-nesting</td>
+</tr>
+<tr>
+<td><code>after_state_update(sim, macro)</code></td>
+<td>every step: state updated, before inputs and diagnostics</td>
+<td>act on the new state (operate a structure, reset a tracer)</td>
+<td>mbw-nesting, mbw-structures, mbw-water-age, mbw-waves</td>
+</tr>
+<tr>
+<td><code>surface_fluxes(sim)</code></td>
+<td>every step, right after the air-sea exchange and before the ice</td>
+<td>change or replace the surface fluxes (<code>sim.airsea.taux</code>, <code>tauy</code>, <code>shf</code>, <code>pe</code>, ...)</td>
+<td>(none yet; a coupled atmosphere, wind deficit behind wind farms)</td>
+</tr>
+<tr>
+<td><code>update_sources(sim)</code></td>
+<td>3D steps, last part of the diagnostics, after radiation and turbulence</td>
+<td>compute source terms for the next step</td>
+<td>mbw-fabm</td>
+</tr>
+<tr>
+<td><code>totals(sim)</code></td>
+<td>before the domain totals are reported</td>
+<td>add the component's totals</td>
+<td>mbw-fabm</td>
+</tr>
+<tr>
+<td><code>finish(sim)</code></td>
+<td>in <code>sim.finish()</code>, before the output is closed</td>
+<td>close files and partners</td>
+<td>mbw-gotm, mbw-nesting</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contributions.</strong> The core asks every component and combines the answers; a component
+returns <code>None</code> when it has nothing to add.</p>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>When it is called</th>
+<th>Returns</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>momentum_forcing(sim)</code></td>
+<td>3D steps, before the 3D momentum</td>
+<td><code>(fu, fv)</code>: an explicit forcing of the layer transports on the U and V grids (m² s⁻²); the core adds the sum to the 3D momentum and its depth integral to the 2D momentum</td>
+<td>(none yet)</td>
+</tr>
+<tr>
+<td><code>momentum_drag(sim)</code></td>
+<td>3D steps, before the 3D momentum</td>
+<td><code>(ru, rv)</code>: an implicit drag rate per layer on the U and V grids (1/s), d(transport)/dt = −r · transport</td>
+<td>mbw-structures (wind farm piles)</td>
+</tr>
+<tr>
+<td><code>turbulence_production(sim)</code></td>
+<td>3D steps, before the turbulence update</td>
+<td>an array of extra production of turbulent kinetic energy at the T-grid interfaces (m² s⁻³), given to GOTM as extra shear</td>
+<td>mbw-structures (pile wakes)</td>
+</tr>
+<tr>
+<td><code>light_attenuation(sim)</code></td>
+<td>3D steps, with the radiation</td>
+<td>an array of extra attenuation of photosynthetic radiation per layer (1/m); the core passes the sum to the radiation model</td>
+<td>mbw-fabm (bioshading)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Providers and registrations.</strong> The core asks once, at the end of <code>sim.start()</code>. At most one
+component may answer a provider; all answers to a registration are used.</p>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Kind</th>
+<th>Returns</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tracer_boundary_flux(sim)</code></td>
+<td>provider</td>
+<td>a function <code>f(tracer)</code> that returns the arrays (U and V faces) to which the advection adds the tracer amounts through the faces, or <code>None</code></td>
+<td>mbw-nesting (flux matching)</td>
+</tr>
+<tr>
+<td><code>advection_between_sweeps(sim)</code></td>
+<td>provider</td>
+<td>a function <code>f(sweep)</code> called before the first and after each further sweep of the tracer advection</td>
+<td>mbw-nesting (ring and rim)</td>
+</tr>
+<tr>
+<td><code>volume_sources(sim)</code></td>
+<td>registration</td>
+<td>one <code>mbw.sources.VolumeSource</code> or a list: water entering or leaving per cell and layer, applied like the rivers</td>
+<td>mbw-freshwater (seepage, diffuse runoff)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Class attributes.</strong> A component says the rest about itself in class attributes:</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>the class name in lower case</td>
+<td>the name in setups and for lookup: <code>sim["fabm"]</code></td>
+</tr>
+<tr>
+<td><code>provides</code></td>
+<td><code>()</code></td>
+<td>the roles the component fills (below)</td>
+</tr>
+<tr>
+<td><code>after</code></td>
+<td><code>()</code></td>
+<td>names of components whose hooks must run before this one's (for now by name; requirements by role are planned)</td>
+</tr>
+<tr>
+<td><code>hook_api</code></td>
+<td><code>(1,)</code></td>
+<td>the hook API versions the component works with; MBW refuses a component without its own</td>
+</tr>
+<tr>
+<td><code>replaces_transports</code></td>
+<td><code>False</code></td>
+<td>the component may replace transports after the momentum update; the core then recomputes the diagnostics and calls <code>transports_before_diagnostics</code></td>
+</tr>
+<tr>
+<td><code>needs_exact_restart</code></td>
+<td><code>False</code></td>
+<td>restarts continue exactly as the unbroken run by default</td>
+</tr>
+<tr>
+<td><code>yaml_paths</code></td>
+<td><code>()</code></td>
+<td>constructor arguments that are paths; in the component's YAML file they are taken relative to the file</td>
+</tr>
+<tr>
+<td><code>active</code></td>
+<td><code>True</code></td>
+<td><code>active: false</code> in the YAML file leaves the component out of the run</td>
+</tr>
+<tr>
+<td><code>origin</code></td>
+<td><code>""</code></td>
+<td>where the code comes from, in words, for <code>mbw components -v</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Roles.</strong> Some parts of the model are replaced as a whole rather than extended through
+hooks. A component that fills one of these roles derives from the core's base class for it,
+and the core uses it instead of its own. At most one component may fill an exclusive role.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Exclusive</th>
+<th>The component derives from</th>
+<th>Used when no component fills it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>turbulence</code></td>
+<td>yes</td>
+<td><code>mbw.vertical_mixing.VerticalMixing</code></td>
+<td>mbw-gotm with its defaults (3D runs)</td>
+</tr>
+<tr>
+<td><code>airsea</code></td>
+<td>yes</td>
+<td><code>mbw.airsea.Fluxes</code></td>
+<td>mbw-airsea with its defaults</td>
+</tr>
+<tr>
+<td><code>ice</code></td>
+<td>yes</td>
+<td><code>mbw.ice.Base</code></td>
+<td>the core's simple ice model</td>
+</tr>
+<tr>
+<td><code>radiation</code></td>
+<td>yes</td>
+<td><code>mbw.radiation.Radiation</code></td>
+<td>the core's two-band model (for now given with <code>radiation=</code>, not as a component)</td>
+</tr>
+<tr>
+<td><code>biogeochemistry</code></td>
+<td>no</td>
+<td><code>mbw.Component</code></td>
+<td>nothing</td>
+</tr>
+</tbody>
+</table>
+<p>A package may add a role with <code>mbw.component.register_role(name, exclusive, description)</code>.
+<code>mbw components -v</code> lists the hooks and roles of every installed component, and
+<code>mbw graph run.py -o step.svg</code> shows where they act in a configured model.</p>
 <h2 id="mbw-gotm">mbw-gotm</h2>
 <p>Repository: <a href="https://github.com/bolding/mbw-gotm">bolding/mbw-gotm</a></p>
 <p>GOTM, the <a href="https://gotm.net">General Ocean Turbulence Model</a>, computes the turbulent
