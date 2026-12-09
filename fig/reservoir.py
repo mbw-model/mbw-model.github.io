@@ -118,3 +118,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# SPDX-FileCopyrightText: 2026 Bolding & Bruggeman ApS
+# SPDX-License-Identifier: EUPL-1.2
