@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css">
 <script src="theme/mode.js"></script></head>
 <body>
-<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="components.html">Pluggable core</a><a href="packages.html">Components</a><a href="building.html">Building</a><a href="tests.html" aria-current="page">Tests</a></nav></div></header>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">From pyGETM</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html" aria-current="page">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Tests</h1><p>The last run of the unit tests of MBW and its components</p></div></section>
 <main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#code-tested">Code tested</a></li><li><a href="#tests">Tests</a></li><li><a href="#logs">Logs</a></li></ul></aside><article class="doc"><p class="teststale" style="font-size:1.1em"><strong>Code not updated for 10 days</strong> (newest commit 2026-11-28; last checked 2026-12-09 02:30 UTC). The tests were not run again; the results below are from 2026-12-06 02:35 UTC.</p>
 <p class="teststatus" style="font-size:1.2em"><strong>All tests passed</strong>: 27 passed, 0 failed, 0 skipped (2026-12-06 02:35 UTC, Python 3.15.2, Linux x86_64).</p>
@@ -25,27 +25,27 @@
 <tr>
 <td><code>mbw-dev</code></td>
 <td>pre-main</td>
-<td><a href="https://github.com/mbw-model/mbw-dev/commit/d01801d22a81e63f17f3b633fb0fcf3e972eb793"><code>d01801d2</code></a> Tests page: full commit hashes, linked to GitHub; note how they decide whether the tests run (2026-11-28)</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mbw-model/mbw-dev/commit/d01801d22a81e63f17f3b633fb0fcf3e972eb793"><code>d01801d2</code></a> Tests page: full commit hashes, linked to GitHub; note how they decide whether the tests run (2026-11-28)</td>
 </tr>
 <tr>
 <td><code>mbw-fabm</code></td>
 <td>pre-main</td>
-<td><a href="https://github.com/mbw-model/mbw-fabm/commit/157607c9aea73a9fcb5f72c26bd82de18d6f6a9f"><code>157607c</code></a> FABM options from setup.cfg ([build_ext] cmake_opts), as in FABM&#x27;s own pip build; README: GitHub URL, side-by-side clones (2026-11-28)</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mbw-model/mbw-fabm/commit/157607c9aea73a9fcb5f72c26bd82de18d6f6a9f"><code>157607c</code></a> FABM options from setup.cfg ([build_ext] cmake_opts), as in FABM&#x27;s own pip build; README: GitHub URL, side-by-side clones (2026-11-28)</td>
 </tr>
 <tr>
 <td><code>mbw-nesting</code></td>
 <td>pre-main</td>
-<td><a href="https://github.com/mbw-model/mbw-nesting/commit/96073a3f83d7309ac81e25dd3bb13785e1f0acb0"><code>96073a3</code></a> Merge nesting-mpmd 48f580c into pre-main (2026-11-28)</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mbw-model/mbw-nesting/commit/96073a3f83d7309ac81e25dd3bb13785e1f0acb0"><code>96073a3</code></a> Merge nesting-mpmd 48f580c into pre-main (2026-11-28)</td>
 </tr>
 <tr>
 <td><code>mbw-structures</code></td>
 <td>pre-main</td>
-<td><a href="https://github.com/mbw-model/mbw-structures/commit/e1179f4451719e02bb70980d699fe5107901721b"><code>e1179f4</code></a> README (2026-11-28)</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mbw-model/mbw-structures/commit/e1179f4451719e02bb70980d699fe5107901721b"><code>e1179f4</code></a> README (2026-11-28)</td>
 </tr>
 <tr>
 <td><code>mbw-validation</code></td>
 <td>pre-main</td>
-<td><a href="https://github.com/mbw-model/mbw-validation/commit/307ba8d786d2fedfcbaa73e7786f0186d0fcf5e5"><code>307ba8d</code></a> README: GitHub URL, clone next to MBW, relative MBW_TEST_DIRS (2026-11-28)</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mbw-model/mbw-validation/commit/307ba8d786d2fedfcbaa73e7786f0186d0fcf5e5"><code>307ba8d</code></a> README: GitHub URL, clone next to MBW, relative MBW_TEST_DIRS (2026-11-28)</td>
 </tr>
 </tbody>
 </table>
@@ -61,163 +61,163 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="#log-0"><code>test_2d_flow_symmetry</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-0"><code>test_2d_flow_symmetry</code></a></td>
 <td>2</td>
 <td>passed</td>
 <td>3.0</td>
 </tr>
 <tr>
-<td><a href="#log-1"><code>test_2d_transport</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-1"><code>test_2d_transport</code></a></td>
 <td>1</td>
 <td>passed</td>
 <td>2.9</td>
 </tr>
 <tr>
-<td><a href="#log-2"><code>test_3d_barotropic</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-2"><code>test_3d_barotropic</code></a></td>
 <td>1</td>
 <td>passed</td>
 <td>28.4</td>
 </tr>
 <tr>
-<td><a href="#log-3"><code>test_advection</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-3"><code>test_advection</code></a></td>
 <td>1</td>
 <td>passed</td>
 <td>1.4</td>
 </tr>
 <tr>
-<td><a href="#log-4"><code>test_component_example</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-4"><code>test_component_example</code></a></td>
 <td>1</td>
 <td>passed</td>
 <td>1.4</td>
 </tr>
 <tr>
-<td><a href="#log-5"><code>test_coriolis</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-5"><code>test_coriolis</code></a></td>
 <td>1</td>
 <td>passed</td>
 <td>7.4</td>
 </tr>
 <tr>
-<td><a href="#log-6"><code>test_curvature</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-6"><code>test_curvature</code></a></td>
 <td>8</td>
 <td>passed</td>
 <td>1.6</td>
 </tr>
 <tr>
-<td><a href="#log-7"><code>test_freshwater_fluxes</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-7"><code>test_freshwater_fluxes</code></a></td>
 <td>13</td>
 <td>passed</td>
 <td>110.0</td>
 </tr>
 <tr>
-<td><a href="#log-8"><code>test_grid</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-8"><code>test_grid</code></a></td>
 <td>1</td>
 <td>passed</td>
 <td>1.4</td>
 </tr>
 <tr>
-<td><a href="#log-9"><code>test_ice</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-9"><code>test_ice</code></a></td>
 <td>1</td>
 <td>passed</td>
 <td>1.1</td>
 </tr>
 <tr>
-<td><a href="#log-10"><code>test_input</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-10"><code>test_input</code></a></td>
 <td>3</td>
 <td>passed</td>
 <td>1.6</td>
 </tr>
 <tr>
-<td><a href="#log-11"><code>test_internal_pressure</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-11"><code>test_internal_pressure</code></a></td>
 <td>2</td>
 <td>passed</td>
 <td>3.5</td>
 </tr>
 <tr>
-<td><a href="#log-12"><code>test_interpolate</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-12"><code>test_interpolate</code></a></td>
 <td>8</td>
 <td>passed</td>
 <td>1.6</td>
 </tr>
 <tr>
-<td><a href="#log-13"><code>test_output</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-13"><code>test_output</code></a></td>
 <td>4</td>
 <td>passed</td>
 <td>10.8</td>
 </tr>
 <tr>
-<td><a href="#log-14"><code>test_parallel_advection</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-14"><code>test_parallel_advection</code></a></td>
 <td>1</td>
 <td>passed</td>
 <td>20.1</td>
 </tr>
 <tr>
-<td><a href="#log-15"><code>test_radiation</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-15"><code>test_radiation</code></a></td>
 <td>2</td>
 <td>passed</td>
 <td>1.2</td>
 </tr>
 <tr>
-<td><a href="#log-16"><code>test_smagorinsky</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-16"><code>test_smagorinsky</code></a></td>
 <td>5</td>
 <td>passed</td>
 <td>1.3</td>
 </tr>
 <tr>
-<td><a href="#log-17"><code>test_vertical_coordinates</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-17"><code>test_vertical_coordinates</code></a></td>
 <td>4</td>
 <td>passed</td>
 <td>1.4</td>
 </tr>
 <tr>
-<td><a href="#log-18"><code>test_vertical_diffusion</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-18"><code>test_vertical_diffusion</code></a></td>
 <td>10</td>
 <td>passed</td>
 <td>22.4</td>
 </tr>
 <tr>
-<td><a href="#log-19"><code>fabm.test_fabm</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-19"><code>fabm.test_fabm</code></a></td>
 <td>11</td>
 <td>passed</td>
 <td>43.0</td>
 </tr>
 <tr>
-<td><a href="#log-20"><code>nesting.test_nesting</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-20"><code>nesting.test_nesting</code></a></td>
 <td>59</td>
 <td>passed</td>
 <td>62.0</td>
 </tr>
 <tr>
-<td><a href="#log-21"><code>nesting.test_nesting_curvilinear</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-21"><code>nesting.test_nesting_curvilinear</code></a></td>
 <td>5</td>
 <td>passed</td>
 <td>1.2</td>
 </tr>
 <tr>
-<td><a href="#log-22"><code>nesting.test_nesting_launch</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-22"><code>nesting.test_nesting_launch</code></a></td>
 <td>5</td>
 <td>passed</td>
 <td>1.5</td>
 </tr>
 <tr>
-<td><a href="#log-23"><code>nesting.test_nesting_rivers</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-23"><code>nesting.test_nesting_rivers</code></a></td>
 <td>4</td>
 <td>passed</td>
 <td>1.1</td>
 </tr>
 <tr>
-<td><a href="#log-24"><code>nesting.test_nesting_vremap</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-24"><code>nesting.test_nesting_vremap</code></a></td>
 <td>13</td>
 <td>passed</td>
 <td>1.5</td>
 </tr>
 <tr>
-<td><a href="#log-25"><code>structures.test_dams</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-25"><code>structures.test_dams</code></a></td>
 <td>7</td>
 <td>passed</td>
 <td>2.7</td>
 </tr>
 <tr>
-<td><a href="#log-26"><code>structures.test_sluice</code></a></td>
+<td><a target="_blank" rel="noopener" href="#log-26"><code>structures.test_sluice</code></a></td>
 <td>8</td>
 <td>passed</td>
 <td>10.8</td>
