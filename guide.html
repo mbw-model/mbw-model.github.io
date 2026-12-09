@@ -9,10 +9,8 @@
 <section class="band"><div class="bandin"><h1>Guide</h1><p>The commands, ready to copy and paste: install, a new setup with its own environment, adding components, development</p></div></section>
 <main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#install-mbw">Install MBW</a></li><li><a href="#update-an-existing-installation">Update an existing installation</a></li><li><a href="#what-is-installed">What is installed</a></li><li><a href="#a-new-setup-with-its-own-environment">A new setup with its own environment</a></li><li><a href="#add-remove-and-rebuild-components">Add, remove and rebuild components</a></li><li><a href="#configure-a-component-from-a-yaml-file">Configure a component from a YAML file</a></li><li><a href="#compose-a-setup-from-components">Compose a setup from components</a></li><li><a href="#tides-from-tpxo">Tides from TPXO</a></li><li><a href="#the-call-graph-of-a-setup">The call graph of a setup</a></li><li><a href="#examples">Examples</a></li><li><a href="#development">Development</a></li><li><a href="#older-commands-and-commands-of-components">Older commands, and commands of components</a></li></ul></aside><article class="doc"><p>Each block can be copied as it is. The <code>mbw-model</code> repositories are private for now, so
 cloning and installing from GitHub needs ssh access to them (<code>--ssh</code> below).</p>
-<p><strong>Status (2026-12-01):</strong> this page describes the development branches. The <code>mbw</code> command,
-the setups (<code>mbw new</code>, <code>mbw env</code>), YAML configuration of components and the TPXO component
-are not yet merged into the branch <code>pre-main</code> that a fresh clone gets. Until then a fresh
-install has MBW itself, but not the <code>mbw</code> command.</p>
+<p><strong>Status (2026-12-09):</strong> everything on this page is on the branch <code>pre-main</code> that a fresh
+clone gets, except that mbw-compose is not yet in the GitHub organisation.</p>
 <h2 id="install-mbw">Install MBW</h2>
 <p>MBW is built from source in a conda environment, which also provides the compilers.</p>
 <div class="codehilite"><pre><span></span><code>mkdir<span class="w"> </span>mbw-model<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>mbw-model
