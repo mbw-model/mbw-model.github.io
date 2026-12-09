@@ -72,6 +72,16 @@ its author.</p>
 <td>the component package mbw-fabm</td>
 </tr>
 <tr>
+<td>Turbulence (GOTM)</td>
+<td>built in, through pygotm</td>
+<td>the component package mbw-gotm</td>
+</tr>
+<tr>
+<td>Air-sea exchange</td>
+<td>built in</td>
+<td>the component package mbw-airsea (formulae from airsea, shared with GOTM)</td>
+</tr>
+<tr>
 <td>TEOS-10 (seawater)</td>
 <td>the separate package pygsw</td>
 <td><code>mbw.teos10</code>, built against the official GSW-Fortran</td>
@@ -84,7 +94,7 @@ its author.</p>
 </tbody>
 </table>
 <h2 id="moving-a-pygetm-setup">Moving a pyGETM setup</h2>
-<p>MBW is pyGETM with a new name: the classes, methods and arguments are the same. Setups,
+<p>MBW is pyGETM with a new name: most classes, methods and arguments are the same (the table below lists what changed). Setups,
 input data, FABM configurations, restart files and saved subdomain divisions can be used as
 they are.</p>
 <p>The quickest test: change only the import line.</p>
@@ -101,6 +111,14 @@ notebooks. A few things changed beyond the name:</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>airsea=pygetm.airsea.FluxesFromMeteo(...)</code></td>
+<td><code>mbw_airsea.FluxesFromMeteo(...)</code> (package mbw-airsea), or nothing: MBW then uses it with its defaults; prescribed fluxes stay <code>mbw.airsea.Fluxes(...)</code></td>
+</tr>
+<tr>
+<td><code>vertical_mixing=pygetm.vertical_mixing.GOTM(...)</code></td>
+<td><code>components=[mbw_gotm.GOTM("gotm.yaml")]</code> (package mbw-gotm, GOTM 8, YAML only), or nothing: MBW then uses it with GOTM's defaults</td>
+</tr>
 <tr>
 <td><code>pygetm.pygsw</code></td>
 <td><code>mbw.teos10</code> (<code>mbw.pygsw</code> still works, with a deprecation warning)</td>
