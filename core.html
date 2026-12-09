@@ -29,7 +29,7 @@ in Python, at run time and without editing the core:</p>
 <code>after_state_update</code>;</li>
 <li>every 3D macrostep: <code>transports_before_diagnostics</code>, <code>momentum_3d</code>, <code>tracers_updated</code>,
 <code>before_transport</code>, <code>update_sources</code>;</li>
-<li>after the core's air-sea exchange: <code>surface_fluxes</code>, to change or replace the fluxes;</li>
+<li>after the air-sea exchange: <code>surface_fluxes</code>, to change or replace the fluxes;</li>
 <li>reporting and the end of the run: <code>totals</code>, <code>finish</code>.</li>
 </ul>
 </li>
@@ -100,8 +100,9 @@ mbw<span class="w"> </span>graph<span class="w"> </span>--components<span class=
 <li><strong>providers</strong> supply one function the core uses;</li>
 <li><strong>registrations</strong> add something the core then applies itself (here the seepage).</li>
 </ul>
-<p>The core's own stages (2D and 3D momentum, turbulence, tracer transport, air-sea exchange)
-run whether or not any component is present.</p>
+<p>The core's own stages (2D and 3D momentum, tracer transport) run whether or not any
+component is present. Turbulence and air-sea exchange are components too (mbw-gotm,
+mbw-airsea); when a setup names none, MBW uses these with their default settings.</p>
 <p><img alt="One time step of the reservoir example" src="fig/reservoir_step.svg" /></p>
 <p>The run script: <a href="fig/reservoir.py.txt">reservoir.py</a> (<a href="fig/reservoir.py">download</a>). With the packages installed, <code>python reservoir.py --days 2</code> runs it, and <code>mbw graph reservoir.py -o reservoir_step.svg</code> draws this graph.</p>
 <h2 id="competing-components">Competing components</h2>
@@ -131,17 +132,16 @@ mbw<span class="w"> </span>components<span class="w"> </span>--role<span class="
 </code></pre></div>
 
 <h2 id="further-components">Further components</h2>
-<p>Biogeochemistry, nesting, hydraulic structures and wind farms, seepage and diffuse sources,
-water age, the Stokes drift, sea ice and the TPXO tides are components already. Other
-candidates:</p>
+<p>Turbulence, air-sea exchange, biogeochemistry, nesting, hydraulic structures and wind farms,
+seepage and diffuse sources, water age, the Stokes drift, sea ice and the TPXO tides are
+components already. Further candidates:</p>
 <ul>
-<li><strong>air-sea exchange</strong> (the bulk formulae), planned as the next to move out of the core;</li>
-<li><strong>input readers</strong> for forcing and data sets: ERA5, CMIP6, World Ocean Atlas, GLODAP, and
-  others;</li>
-<li><strong>output writers</strong> such as zarr, next to netCDF;</li>
-<li><strong>ice</strong>, and <strong>radiation models</strong>.</li>
+<li><strong>radiation models</strong> (role <code>radiation</code>), next to the present two-band model;</li>
+<li><strong>output writers</strong> such as zarr, next to netCDF.</li>
 </ul>
-<p>The core then keeps the interfaces and the simplest choices, and the rest becomes optional.</p>
+<p>The core keeps the interfaces, the generic input and output (with restarts) and the
+simplest choices; the rest is optional. Readers for particular data sets (ERA5, CMIP6, World
+Ocean Atlas, ...) prepare a model's input and are not part of MBW.</p>
 <h2 id="writing-your-own-component">Writing your own component</h2>
 <p>A component is a Python package, and it can live in <strong>any repository, owned by anyone</strong>.
 MBW finds it through a standard Python entry point once it is installed. Nothing has to be

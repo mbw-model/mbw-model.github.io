@@ -27,12 +27,12 @@ reservoirs</strong>. Rivers enter these as inflows, bringing water, heat, salt a
 (MBW's rivers). Rivers themselves, wetlands, ponds and puddles are not what MBW is made for.</p>
 <p>MBW is a three-dimensional hydrodynamic model for bodies of water. It is written mostly
 in Python, with the performance-critical parts in Fortran. It uses the numerics of the
-<a href="https://getm.eu">General Estuarine Transport Model (GETM)</a> and
-<a href="https://gotm.net">GOTM</a> for turbulence.</p>
+<a href="https://getm.eu">General Estuarine Transport Model (GETM)</a>, and
+<a href="https://gotm.net">GOTM</a> for turbulence (as the component mbw-gotm).</p>
 <p>MBW continues <strong>pyGETM</strong> (the Python rewrite of GETM) under a new name, with two goals:</p>
 <ul>
-<li><strong>A pluggable core.</strong> Components such as biogeochemistry (<a href="https://fabm.net">FABM</a>) and
-  two-way nesting live in their own packages and plug into fixed hook points of the time
+<li><strong>A pluggable core.</strong> Components such as turbulence (GOTM), air-sea exchange,
+  biogeochemistry (<a href="https://fabm.net">FABM</a>) and two-way nesting live in their own packages and plug into fixed hook points of the time
   loop. Anyone can write a component in their own repository, and MBW finds it once it is
   installed.</li>
 <li><strong>A standard, fast build.</strong> One CMake project driven by
@@ -63,7 +63,15 @@ These are the very first steps: the repositories in the GitHub organisation
 </tr>
 <tr>
 <td>Pluggable core</td>
-<td>in place (<code>mbw.component</code>)</td>
+<td>in place (<code>mbw.component</code>); <code>mbw graph</code> draws where each component acts</td>
+</tr>
+<tr>
+<td>Turbulence</td>
+<td>the component <strong>mbw-gotm</strong> (GOTM 8), bit-identical to the pygotm used before</td>
+</tr>
+<tr>
+<td>Air-sea exchange</td>
+<td>the component <strong>mbw-airsea</strong> (formulae from airsea, shared with GOTM), bit-identical over the water</td>
 </tr>
 <tr>
 <td>FABM</td>
@@ -74,8 +82,12 @@ These are the very first steps: the repositories in the GitHub organisation
 <td>the component <strong>mbw-nesting</strong>, bit-identical to the nesting fork</td>
 </tr>
 <tr>
-<td>Sluices and dams</td>
-<td>the component <strong>mbw-structures</strong></td>
+<td>Hydraulic structures</td>
+<td>the component <strong>mbw-structures</strong>: sluices, weirs, dams, wind farms</td>
+</tr>
+<tr>
+<td>Sea ice</td>
+<td>STIM, with an MBW component (role <code>ice</code>)</td>
 </tr>
 <tr>
 <td>Tides at open boundaries</td>
@@ -87,7 +99,7 @@ These are the very first steps: the repositories in the GitHub organisation
 </tr>
 <tr>
 <td>License</td>
-<td>GNU GPL v3 or later (under review before the first public release)</td>
+<td>GNU GPL v3 or later for now; a change to the EUPL 1.2 is planned before the first public release</td>
 </tr>
 </tbody>
 </table>
@@ -96,8 +108,9 @@ These are the very first steps: the repositories in the GitHub organisation
 <li><a href="history.html">From pyGETM to MBW</a>: where MBW comes from, and how to move a pyGETM setup.</li>
 <li><a href="core.html">Pluggable core</a>: how components plug in, how competing components are handled,
   and how to write your own.</li>
-<li><a href="components.html">Components</a>: the packages (biogeochemistry, nesting, structures, freshwater,
-  waves, water age), sea ice (STIM), the shared air-sea package, and the validation suite.</li>
+<li><a href="components.html">Components</a>: the packages (turbulence, air-sea exchange, biogeochemistry,
+  nesting, structures, freshwater, waves, water age, tides), sea ice (STIM), the shared air-sea
+  package, the composing tool mbw-compose, and the validation suite.</li>
 <li><a href="building.html">Building and installing</a>: the build system and the installation.</li>
 <li><a href="guide.html">Guide</a>: the commands, ready to copy and paste.</li>
 </ul></article></div></main>
