@@ -7,7 +7,7 @@
 <body>
 <header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html" aria-current="page">Components</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Components</h1><p>The packages of the mbw-model organisation, next to the core</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#writing-a-component-the-hooks">Writing a component: the hooks</a></li><li><a href="#mbw-gotm">mbw-gotm</a></li><li><a href="#mbw-airsea">mbw-airsea</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-coincidence">mbw-coincidence</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-compose">mbw-compose</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>The names link to the repositories on GitHub (private for now; ask for access).
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#writing-a-component-the-hooks">Writing a component: the hooks</a></li><li><a href="#mbw-gotm">mbw-gotm</a></li><li><a href="#mbw-airsea">mbw-airsea</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#convective-mass-flux-massflux">Convective mass flux: massflux</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-coincidence">mbw-coincidence</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-compose">mbw-compose</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>The names link to the repositories on GitHub (private for now; ask for access).
 MBW and its components are under the <a href="https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12">EUPL-1.2</a>;
 the EUPL lists the GNU GPL among its compatible licences, so they can be combined with the GPL
 packages they use. The TPXO tides are the exception: their use is non-commercial only.</p>
@@ -538,6 +538,7 @@ from meteorological data, with the role <code>airsea</code>. Until December 2026
 <li><strong>Results:</strong> bit-identical to the core's former air-sea exchange over the water.</li>
 </ul>
 <h2 id="air-sea-exchange-airsea">Air-sea exchange: airsea</h2>
+<p>Repository: <a href="https://github.com/gotm-model/airsea">gotm-model/airsea</a></p>
 <p>The bulk formulae of the air-sea exchange are a package of their own, like STIM, so that GOTM
 and MBW compute the same fluxes from the same code:</p>
 <ul>
@@ -549,7 +550,16 @@ and MBW compute the same fluxes from the same code:</p>
 <li>a Python package that computes the surface fluxes for a host's arrays of any shape.</li>
 </ul>
 <p>It reproduced MBW's former air-sea exchange bit for bit, and it is tested against
-independent calculations. In MBW it is used through the component mbw-airsea.</p>
+independent calculations. In MBW it is used through the component mbw-airsea. For GOTM it
+is an external component: it describes itself in a <code>component.yaml</code>, brings its tests,
+and has GOTM's standard case nns_annual as its real example.</p>
+<h2 id="convective-mass-flux-massflux">Convective mass flux: massflux</h2>
+<p>Repository: <a href="https://github.com/gotm-model/massflux">gotm-model/massflux</a></p>
+<p>The eddy-diffusivity mass-flux (EDMF) scheme: plumes that carry heat and salt down in
+convection, next to the turbulent diffusion. It is an external component of GOTM,
+maintained by Bruno Deremble, with GOTM's standard case free_convection as its real
+example; the kind of its reals is set by the host through CMake. GOTM 8 includes it with
+<code>GOTM_USE_MASSFLUX</code>; MBW gets it through mbw-gotm once GOTM's driver calls it.</p>
 <h2 id="mbw-tpxo">mbw-tpxo</h2>
 <p>Repository: <a href="https://github.com/bolding/mbw-tpxo">bolding/mbw-tpxo</a></p>
 <p>The tides at the open boundaries from the <a href="https://www.tpxo.net">TPXO atlas</a>, predicted in

@@ -7,7 +7,7 @@
 <body>
 <header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="building.html" aria-current="page">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Building and installing</h1><p>One CMake project, an editable install, and rebuilds of only what changed</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#installing">Installing</a></li><li><a href="#development-targets">Development targets</a></li></ul></aside><article class="doc"><p>pyGETM was built by an install script that ran several separate builds. Two of its
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#installing">Installing</a></li><li><a href="#externals-shared-with-gotm">Externals, shared with GOTM</a></li><li><a href="#development-targets">Development targets</a></li></ul></aside><article class="doc"><p>pyGETM was built by an install script that ran several separate builds. Two of its
 libraries were rebuilt from scratch on every install, and every change, even to a Python
 file, needed a full reinstall. MBW builds all its compiled parts in one CMake project,
 driven by scikit-build-core:</p>
@@ -36,10 +36,10 @@ conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> <
 Python package <code>gotm</code>, and mbw-airsea with the air-sea package <code>airsea</code>. GOTM and airsea
 belong to the GOTM project and are built from source until they are packaged:</p>
 <div class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>..
-git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>-b<span class="w"> </span>feature/python<span class="w"> </span>&lt;GOTM<span class="w"> </span><span class="nb">source</span><span class="w"> </span>repository&gt;<span class="w"> </span>gotm-source
+git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>pre-v8<span class="w"> </span>git@github.com:gotm-model/gotm-v8.git<span class="w"> </span>gotm-source
 pip<span class="w"> </span>install<span class="w"> </span>--no-build-isolation<span class="w"> </span>-e<span class="w"> </span>gotm-source<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-Ccmake.define.NetCDF_CONFIG_EXECUTABLE<span class="o">=</span><span class="nv">$CONDA_PREFIX</span>/bin/nf-config
-git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>git@github.com:gotm-model/airsea.git
+git<span class="w"> </span>clone<span class="w"> </span>git@github.com:gotm-model/airsea.git
 pip<span class="w"> </span>install<span class="w"> </span>--no-build-isolation<span class="w"> </span>-e<span class="w"> </span>airsea
 git<span class="w"> </span>clone<span class="w"> </span>git@github.com:bolding/mbw-gotm.git
 git<span class="w"> </span>clone<span class="w"> </span>git@github.com:bolding/mbw-airsea.git
@@ -168,6 +168,27 @@ components the setup uses, from GitHub or from local clones (see the <a href="gu
 </tbody>
 </table>
 <p><code>--json</code> gives machine-readable output.</p>
+<h2 id="externals-shared-with-gotm">Externals, shared with GOTM</h2>
+<p>The Fortran libraries of other projects that MBW compiles (GSW-Fortran for TEOS-10, FABM
+in mbw-fabm, OTPS in mbw-tpxo) are declared in one line each in <code>CMakeLists.txt</code>, at a
+fixed commit. The mechanism is the externals repository
+(<a href="https://github.com/gotm-model/externals">gotm-model/externals</a>), which GOTM uses too:
+the first lines of <code>CMakeLists.txt</code> fetch it at its pinned commit.</p>
+<ul>
+<li><strong>Where the sources come from:</strong> <code>-DMBW_EXTERNALS_SOURCE=submodule</code> (the checked-out
+  submodules, the default) or <code>fetch</code> (the pinned commits, no submodules needed);
+  <code>-DFETCHCONTENT_SOURCE_DIR_&lt;NAME&gt;=&lt;dir&gt;</code> uses your own checkout of one of them, e.g.
+  <code>-DFETCHCONTENT_SOURCE_DIR_EXTERNALS=../externals</code>.</li>
+<li><strong>External components</strong> of GOTM, such as the air-sea formulae (airsea) and the
+  convective mass flux (massflux), come with GOTM 8: each is a repository of its own with
+  its own maintainer, tests and a real example, which GOTM pins. MBW uses them through
+  GOTM and airsea's Python packages (mbw-gotm, mbw-airsea).</li>
+<li><strong>ssh or https:</strong> the repositories are declared with https. With ssh access, let git use
+  ssh for them (it applies to the clones cmake and pip make too):
+  <code>git config --global url."git@github.com:".insteadOf https://github.com/</code>. git rewrites
+  only URLs that begin with that prefix; <code>url."git@github.com:gotm-model/".insteadOf
+  https://github.com/gotm-model/</code> limits it to one organisation.</li>
+</ul>
 <h2 id="development-targets">Development targets</h2>
 <p>The build directory is an ordinary CMake build tree with extra targets:</p>
 <table>
