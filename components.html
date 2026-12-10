@@ -7,7 +7,7 @@
 <body>
 <header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html" aria-current="page">Components</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Components</h1><p>The packages of the mbw-model organisation, next to the core</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#writing-a-component-the-hooks">Writing a component: the hooks</a></li><li><a href="#mbw-gotm">mbw-gotm</a></li><li><a href="#mbw-airsea">mbw-airsea</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#convective-mass-flux-massflux">Convective mass flux: massflux</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-coincidence">mbw-coincidence</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-compose">mbw-compose</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>The names link to the repositories on GitHub (private for now; ask for access).
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#writing-a-component-the-hooks">Writing a component: the hooks</a></li><li><a href="#mbw-gotm">mbw-gotm</a></li><li><a href="#mbw-airsea">mbw-airsea</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#convective-mass-flux-massflux">Convective mass flux: massflux</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-compose">mbw-compose</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>The names link to the repositories on GitHub (private for now; ask for access).
 MBW and its components are under the <a href="https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12">EUPL-1.2</a>;
 the EUPL lists the GNU GPL among its compatible licences, so they can be combined with the GPL
 packages they use. The TPXO tides are the exception: their use is non-commercial only.</p>
@@ -97,11 +97,6 @@ exchange; when a setup names none, MBW uses these two with their default setting
 <tr>
 <td><strong><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-waves">mbw-waves</a></strong></td>
 <td>surface waves: the Stokes drift</td>
-<td>EUPL-1.2</td>
-</tr>
-<tr>
-<td><strong><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-coincidence">mbw-coincidence</a></strong></td>
-<td>where two water masses meet and mix: the coincidence index of Li, Klingbeil &amp; Burchard (2026, <a target="_blank" rel="noopener" href="https://doi.org/10.1029/2026MS005737">doi:10.1029/2026MS005737</a>) and its production</td>
 <td>EUPL-1.2</td>
 </tr>
 </tbody>
@@ -262,7 +257,7 @@ returned.</p>
 <td>1</td>
 <td>3D steps: tracers advected (with the horizontal diffusion), before their vertical diffusion</td>
 <td>look at the two transport steps apart</td>
-<td>mbw-coincidence</td>
+<td>–</td>
 </tr>
 <tr>
 <td><code>tracers_updated(sim, macro)</code></td>
@@ -668,29 +663,6 @@ before it became a component.</p>
 <p>Its example is an idealized fjord: a river at the head, a sill, and the sea with a tide at
 the mouth. It follows the river water and the sea water through the fjord.</p>
 <p><img alt="The fjord after 20 days: salinity, river water, and the age of the river and the sea water" src="fig/fjord_sections.png" /></p>
-<h2 id="mbw-coincidence">mbw-coincidence</h2>
-<p>Repository: <a href="https://github.com/bolding/mbw-coincidence">bolding/mbw-coincidence</a></p>
-<p>Where two water masses meet and mix, after the method of <strong>Xiangyu Li, Knut Klingbeil and
-Hans Burchard</strong>: Li, X., Klingbeil, K., &amp; Burchard, H. (2026). Introducing the coincidence
-index: A novel diagnostic and production-based framework for water body interaction analysis
-and its application to study the interaction of river plumes. <em>Journal of Advances in Modeling
-Earth Systems</em>, 18, e2026MS005737, <a href="https://doi.org/10.1029/2026MS005737">doi:10.1029/2026MS005737</a>.
-Please cite their paper when you use the component.</p>
-<p>Two marker tracers <em>a</em> and <em>b</em> (for example the water of two rivers) are transported and
-mixed like any other tracer. Their product <em>ab</em>, the coincidence index, shows where the two
-waters are found together, and its production <em>−2∇a·K·∇b</em> shows where they mix. As in the
-paper, the production is diagnosed from MBW's own discrete transport steps: by the vertical
-diffusion (the paper's discrete form, exactly), in the advection step (numerical, with the
-horizontal diffusion), and by rivers, sources and precipitation. The hook <code>tracers_advected</code>,
-between the advection and the vertical diffusion, makes the split possible. With <em>a = b</em> the
-same terms are the variance decay of one tracer, such as salinity. With more than two water
-masses (the paper's Eqs. 7 and 8) it gives the index of every pair (the default), of all of
-them together, or both.</p>
-<p>Its example is a lock exchange, with the component applied to salinity twice: the numerical
-mixing of three advection schemes against the physical mixing by GOTM. At this resolution
-(250 m, 1 m layers) the advection schemes do most of the mixing; the higher-order ones also
-"demix" (negative numerical mixing) at the interface.</p>
-<p><img alt="Lock exchange after 8 hours: salinity, numerical and physical mixing of salinity for three advection schemes, and their totals" src="fig/lock_exchange_mixing.png" /></p>
 <h2 id="mbw-waves">mbw-waves</h2>
 <p>Repository: <a href="https://github.com/bolding/mbw-waves">bolding/mbw-waves</a></p>
 <p>The Stokes drift of surface waves, from their height, period and direction, with linear wave
