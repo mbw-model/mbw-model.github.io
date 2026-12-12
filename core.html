@@ -66,23 +66,23 @@ affect it.</p>
 <p>The page <a href="components.html#writing-a-component-the-hooks">Components</a> lists every hook, when
 the core calls it and which components use it, with the class attributes and the roles.</p>
 <h2 id="composing-a-model">Composing a model</h2>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span> <span class="nn">mbw</span><span class="o">,</span> <span class="nn">mbw_fabm</span>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">mbw</span><span class="o">,</span><span class="w"> </span><span class="nn">mbw_fabm</span>
 
-<span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">mbw_fabm</span><span class="o">.</span><span class="n">FABM</span><span class="p">(</span><span class="s2">&quot;fabm.yaml&quot;</span><span class="p">,</span> <span class="n">bioshade_feedback</span><span class="o">=</span><span class="kc">True</span><span class="p">)])</span>
+<span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">mbw_fabm</span><span class="o">.</span><span class="n">FABM</span><span class="p">(</span><span class="s2">"fabm.yaml"</span><span class="p">,</span> <span class="n">bioshade_feedback</span><span class="o">=</span><span class="kc">True</span><span class="p">)])</span>
 </code></pre></div>
 
 <p>Each component can also be configured from a YAML file of its own (any name), linked to it
 in the list:</p>
-<div class="codehilite"><pre><span></span><code><span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">[(</span><span class="s2">&quot;tpxo&quot;</span><span class="p">,</span> <span class="s2">&quot;tides.yaml&quot;</span><span class="p">),</span> <span class="n">mbw_fabm</span><span class="o">.</span><span class="n">FABM</span><span class="p">(</span><span class="s2">&quot;fabm.yaml&quot;</span><span class="p">)])</span>
+<div class="codehilite"><pre><span></span><code><span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">[(</span><span class="s2">"tpxo"</span><span class="p">,</span> <span class="s2">"tides.yaml"</span><span class="p">),</span> <span class="n">mbw_fabm</span><span class="o">.</span><span class="n">FABM</span><span class="p">(</span><span class="s2">"fabm.yaml"</span><span class="p">)])</span>
 </code></pre></div>
 
 <p><code>Component.from_yaml(file)</code> reads the file as the component's settings (its constructor
 arguments); paths in it are relative to the file. Every component supports this.</p>
 <p>Installed components can also be found by name:</p>
-<div class="codehilite"><pre><span></span><code><span class="kn">from</span> <span class="nn">mbw.component</span> <span class="kn">import</span> <span class="n">available_components</span><span class="p">,</span> <span class="n">load_component</span>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">mbw.component</span><span class="w"> </span><span class="kn">import</span> <span class="n">available_components</span><span class="p">,</span> <span class="n">load_component</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="n">available_components</span><span class="p">())</span>          <span class="c1"># {&#39;fabm&#39;: &#39;mbw_fabm:FABM&#39;, ...}</span>
-<span class="n">fabm</span> <span class="o">=</span> <span class="n">load_component</span><span class="p">(</span><span class="s2">&quot;fabm&quot;</span><span class="p">,</span> <span class="s2">&quot;fabm.yaml&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">available_components</span><span class="p">())</span>          <span class="c1"># {'fabm': 'mbw_fabm:FABM', ...}</span>
+<span class="n">fabm</span> <span class="o">=</span> <span class="n">load_component</span><span class="p">(</span><span class="s2">"fabm"</span><span class="p">,</span> <span class="s2">"fabm.yaml"</span><span class="p">)</span>
 </code></pre></div>
 
 <h2 id="the-call-graph-of-a-configured-model">The call graph of a configured model</h2>
@@ -135,8 +135,8 @@ three ways.</p>
 mbw<span class="w"> </span>components<span class="w"> </span>--role<span class="w"> </span>airsea<span class="w">                  </span><span class="c1"># who provides air-sea exchange</span>
 </code></pre></div>
 
-<div class="codehilite"><pre><span></span><code><span class="kn">from</span> <span class="nn">mbw.component</span> <span class="kn">import</span> <span class="n">load_component</span>
-<span class="n">airsea</span> <span class="o">=</span> <span class="n">load_component</span><span class="p">(</span><span class="s2">&quot;othergroup/coare-airsea:airsea&quot;</span><span class="p">)</span>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">mbw.component</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_component</span>
+<span class="n">airsea</span> <span class="o">=</span> <span class="n">load_component</span><span class="p">(</span><span class="s2">"othergroup/coare-airsea:airsea"</span><span class="p">)</span>
 </code></pre></div>
 
 <h2 id="further-components">Further components</h2>
@@ -164,18 +164,18 @@ a river or the open boundaries, and an idealized fjord as an example.</p>
 </code></pre></div>
 
 <p><code>src/mbw_water_age/__init__.py</code>, the component:</p>
-<div class="codehilite"><pre><span></span><code><span class="sd">&quot;&quot;&quot;Water age as an MBW component: a tracer that ages by one second per second and is</span>
-<span class="sd">transported and mixed by MBW like any other tracer (a minimal third-party example).&quot;&quot;&quot;</span>
-<span class="kn">import</span> <span class="nn">mbw</span>
+<div class="codehilite"><pre><span></span><code><span class="sd">"""Water age as an MBW component: a tracer that ages by one second per second and is</span>
+<span class="sd">transported and mixed by MBW like any other tracer (a minimal third-party example)."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">mbw</span>
 
 
-<span class="k">class</span> <span class="nc">WaterAge</span><span class="p">(</span><span class="n">mbw</span><span class="o">.</span><span class="n">Component</span><span class="p">):</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;water_age&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">WaterAge</span><span class="p">(</span><span class="n">mbw</span><span class="o">.</span><span class="n">Component</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"water_age"</span>
 
     <span class="nd">@mbw</span><span class="o">.</span><span class="n">hook</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">configure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sim</span><span class="p">):</span>
         <span class="c1"># a tracer of the core: transported and mixed by MBW, written to output by name</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">age</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">tracers</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;water_age&quot;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">&quot;s&quot;</span><span class="p">,</span> <span class="n">long_name</span><span class="o">=</span><span class="s2">&quot;water age&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">age</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">tracers</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"water_age"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"s"</span><span class="p">,</span> <span class="n">long_name</span><span class="o">=</span><span class="s2">"water age"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">age</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
 
     <span class="nd">@mbw</span><span class="o">.</span><span class="n">hook</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
@@ -185,32 +185,32 @@ a river or the open boundaries, and an idealized fjord as an example.</p>
 
 <p><code>pyproject.toml</code>, the package and its entry point:</p>
 <div class="codehilite"><pre><span></span><code><span class="k">[build-system]</span>
-<span class="n">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;setuptools &gt;= 64&quot;</span><span class="p">]</span>
-<span class="n">build-backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;setuptools.build_meta&quot;</span>
+<span class="n">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"setuptools &gt;= 64"</span><span class="p">]</span>
+<span class="n">build-backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"setuptools.build_meta"</span>
 
 <span class="k">[project]</span>
-<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;mbw-water-age&quot;</span>
-<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;0.1.0&quot;</span>
-<span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Water age as an MBW component (a third-party example, not part of mbw-model)&quot;</span>
-<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;mbw&quot;</span><span class="p">]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"mbw-water-age"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.1.0"</span>
+<span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Water age as an MBW component (a third-party example, not part of mbw-model)"</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"mbw"</span><span class="p">]</span>
 
-<span class="k">[project.entry-points.</span><span class="s2">&quot;mbw.components&quot;</span><span class="k">]</span>
-<span class="n">water_age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;mbw_water_age:WaterAge&quot;</span>
+<span class="k">[project.entry-points.</span><span class="s2">"mbw.components"</span><span class="k">]</span>
+<span class="n">water_age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"mbw_water_age:WaterAge"</span>
 
 <span class="k">[tool.setuptools.packages.find]</span>
-<span class="n">where</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;src&quot;</span><span class="p">]</span>
+<span class="n">where</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"src"</span><span class="p">]</span>
 </code></pre></div>
 
 <p>Install it from its folder, or straight from its repository, and use it by name:</p>
 <div class="codehilite"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>.<span class="w">                                            </span><span class="c1"># in the mbw-water-age folder</span>
 pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/&lt;owner&gt;/mbw-water-age<span class="w">  </span><span class="c1"># or from its repository</span>
-python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import mbw; print(mbw.component.available_components())&quot;</span>
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import mbw; print(mbw.component.available_components())"</span>
 </code></pre></div>
 
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span> <span class="nn">mbw</span>
-<span class="kn">from</span> <span class="nn">mbw.component</span> <span class="kn">import</span> <span class="n">load_component</span>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">mbw</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mbw.component</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_component</span>
 
-<span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">load_component</span><span class="p">(</span><span class="s2">&quot;water_age&quot;</span><span class="p">)])</span>
+<span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">load_component</span><span class="p">(</span><span class="s2">"water_age"</span><span class="p">)])</span>
 </code></pre></div>
 
 <p>The hook table then lists <code>water_age</code> under <code>configure</code> and <code>before_transport</code>, and every

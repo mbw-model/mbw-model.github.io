@@ -7,7 +7,7 @@
 <body>
 <header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="building.html" aria-current="page">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Building and installing</h1><p>One CMake project, an editable install, and rebuilds of only what changed</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#installing">Installing</a></li><li><a href="#externals-shared-with-gotm">Externals, shared with GOTM</a></li><li><a href="#development-targets">Development targets</a></li></ul></aside><article class="doc"><p>pyGETM was built by an install script that ran several separate builds. Two of its
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#installing">Installing</a></li><li><a href="#externals-shared-with-gotm">Externals, shared with GOTM</a></li><li><a href="#build-configurations-and-cmake-presets">Build configurations and CMake presets</a></li><li><a href="#development-targets">Development targets</a></li></ul></aside><article class="doc"><p>pyGETM was built by an install script that ran several separate builds. Two of its
 libraries were rebuilt from scratch on every install, and every change, even to a Python
 file, needed a full reinstall. MBW builds all its compiled parts in one CMake project,
 driven by scikit-build-core:</p>
@@ -189,6 +189,117 @@ the first lines of <code>CMakeLists.txt</code> fetch it at its pinned commit.</p
   only URLs that begin with that prefix; <code>url."git@github.com:gotm-model/".insteadOf
   https://github.com/gotm-model/</code> limits it to one organisation.</li>
 </ul>
+<h2 id="build-configurations-and-cmake-presets">Build configurations and CMake presets</h2>
+<p><code>build_config.yaml</code> names combinations of CMake settings, as GOTM's does: <code>standard</code> (Release,
+as pip builds MBW), <code>validation</code> and <code>components</code> (with the tests of mbw-validation or of the
+component clones next to MBW), <code>fetch</code>, <code>intel</code> (Intel's ifx), and the modifiers <code>debug</code>,
+<code>checks</code> (Debug with run-time checks: bounds, uninitialised reals as NaN), <code>fast</code>,
+<code>reproducible</code> and <code>profiling</code> (optimised, with symbols, for perf and callgrind), which are
+added to another configuration.
+<code>tools/configure.py</code> turns them into the cmake command; the switches are read from the
+<code>CMakeLists.txt</code> files, so the list is always that of your source tree:</p>
+<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>tools/configure.py<span class="w"> </span>--list<span class="w">                   </span><span class="c1"># switches, configurations, presets</span>
+python<span class="w"> </span>tools/configure.py<span class="w"> </span>standard<span class="w"> </span>checks<span class="w">          </span><span class="c1"># prints the cmake command</span>
+python<span class="w"> </span>tools/configure.py<span class="w"> </span>validation<span class="w"> </span>debug<span class="w"> </span>--run<span class="w">   </span><span class="c1"># configures build-validation-debug</span>
+</code></pre></div>
+
+<p>They are also CMake presets, together with the combinations under <code>presets</code>
+(<code>standard-debug</code>, <code>standard-checks</code>, <code>standard-fast</code>, <code>standard-reproducible</code>,
+<code>standard-profiling</code>, <code>validation-debug</code>, <code>components-checks</code>, <code>intel-checks</code>,
+<code>intel-reproducible</code>): <code>CMakePresets.json</code> is in git, and CMake (3.21 or newer) and IDEs
+(VS Code, CLion, Visual Studio) offer them by name. After changing <code>build_config.yaml</code>, run
+<code>python tools/configure.py --presets</code> (a test checks the two are in step):</p>
+<div class="codehilite"><pre><span></span><code>cmake<span class="w"> </span>--list-presets
+cmake<span class="w"> </span>--preset<span class="w"> </span>standard-checks<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cmake<span class="w"> </span>--build<span class="w"> </span>--preset<span class="w"> </span>standard-checks
+</code></pre></div>
+
+<p><code>build/</code> belongs to the editable install (<code>source ./install</code>); every configuration builds
+in its own <code>build-&lt;name&gt;</code>. The tests import the <code>mbw</code> the environment has installed, so to
+run them on such a build, install MBW editable from it, and go back afterwards:</p>
+<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>tools/configure.py<span class="w"> </span>standard<span class="w"> </span>checks<span class="w"> </span>--pip<span class="w"> </span>--run<span class="w">   </span><span class="c1"># pip install -e . from build-standard-checks</span>
+python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>tests<span class="w">                     </span><span class="c1"># now with the run-time checks</span>
+python<span class="w"> </span>tools/configure.py<span class="w"> </span>--pip<span class="w"> </span>--run<span class="w">                    </span><span class="c1"># back to build/ (as ./install)</span>
+</code></pre></div>
+
+<h3 id="speed-reproducibility-and-checks-mbw_flags">Speed, reproducibility and checks: <code>MBW_FLAGS</code></h3>
+<p>The compiler flags for a purpose differ between compilers, so the configurations do not
+give them: they set the CMake switch <code>MBW_FLAGS</code>, and <code>CMakeLists.txt</code> translates it for the
+compiler in use (also for the externals MBW compiles, GSW-Fortran):</p>
+<table>
+<thead>
+<tr>
+<th><code>MBW_FLAGS</code></th>
+<th>gfortran</th>
+<th>ifx (Linux)</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(empty)</td>
+<td>the build type's (<code>-O3</code>)</td>
+<td>the build type's</td>
+<td>the standard build</td>
+</tr>
+<tr>
+<td><code>fast</code></td>
+<td><code>-O3 -march=native</code></td>
+<td><code>-O3 -xHost</code></td>
+<td>production runs on one machine</td>
+</tr>
+<tr>
+<td><code>reproducible</code></td>
+<td><code>-O2 -ffp-contract=off</code></td>
+<td><code>-O2 -fp-model=precise -no-fma</code></td>
+<td>reference runs, comparisons</td>
+</tr>
+<tr>
+<td><code>checks</code></td>
+<td><code>-fcheck=all -finit-real=snan -fbacktrace -Wall</code></td>
+<td><code>-check all -init=snan,arrays -traceback -warn all</code></td>
+<td>finding bugs (with Debug)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>fast</strong> builds for the CPU it is compiled on: the binary may not run on another, and with
+  fused multiply-add (FMA) the results differ from the standard build in the last bits
+  (relative 1e-14 in salinity after an hour of a lock-exchange test,
+  more in derived quantities).</li>
+<li><strong>reproducible</strong> gives the same results on any x86-64 machine. ifx needs it most: its
+  default is <code>-fp-model=fast</code> (with it, ifx differed from gfortran by 1e-14 in salinity).
+  In the lock exchange (one hour) the results were bit-identical between gfortran 13, 14
+  and 16 and ifx 2025.3 and 2026.2, and between <code>reproducible</code>, <code>standard</code> and <code>checks</code> with gfortran.
+  ifx's <code>-fp-model=consistent</code> is not used: its consistent math routines gave results
+  different from gfortran's. Other compilers may differ (their math libraries). The number
+  of threads and the MPI subdivision can change the order of sums: compare runs with the
+  same <code>OMP_NUM_THREADS</code> and subdivision.</li>
+<li><strong>checks</strong> has no floating-point traps: compilers set them only in a Fortran main
+  program, not in a library that Python loads.</li>
+</ul>
+<h3 id="compilers-and-compiler-versions">Compilers and compiler versions</h3>
+<p>CMake takes the first Fortran compiler it finds (on Ubuntu <code>/usr/bin/f95</code>, the system's
+gfortran, before a conda environment's <code>gfortran</code>). The <code>intel</code> presets use <code>ifx</code> (run
+oneAPI's <code>setvars.sh</code> first; at run time its libraries must be on <code>LD_LIBRARY_PATH</code> too)
+with the environment's C compiler (<code>cc</code>) for the Cython wrappers: CMake would otherwise
+take Intel's <code>icx</code>, which (2026.2) does not find GCC when a conda environment is first on
+the <code>PATH</code>.
+Other compilers and versions belong to your machine, so they go into your own presets: a
+build directory has one compiler, and each set builds in its own.</p>
+<h3 id="your-own-presets">Your own presets</h3>
+<p>Your own settings go into <code>CMakeUserPresets.json</code> (not in git), never into the shared file:
+<code>python tools/configure.py --user-presets [--name NAME] -D NAME=VALUE ...</code> writes a
+<code>&lt;preset&gt;-&lt;name&gt;</code> preset (<code>-local</code> by default) for each of the project's, which inherits it,
+adds the settings and builds in <code>build-&lt;preset&gt;-&lt;name&gt;</code>. Sets with other names in the file
+are kept, so there can be one per compiler:</p>
+<div class="codehilite"><pre><span></span><code><span class="nv">E</span><span class="o">=</span>../externals<span class="w">    </span><span class="c1"># your checkout of the externals repository (while it is private; or ssh, above)</span>
+python<span class="w"> </span>tools/configure.py<span class="w"> </span>--user-presets<span class="w"> </span>-D<span class="w"> </span><span class="nv">FETCHCONTENT_SOURCE_DIR_EXTERNALS</span><span class="o">=</span><span class="nv">$E</span>
+python<span class="w"> </span>tools/configure.py<span class="w"> </span>--user-presets<span class="w"> </span>--name<span class="w"> </span>gcc14<span class="w"> </span>-D<span class="w"> </span><span class="nv">CMAKE_Fortran_COMPILER</span><span class="o">=</span>gfortran-14<span class="w"> </span>-D<span class="w"> </span><span class="nv">FETCHCONTENT_SOURCE_DIR_EXTERNALS</span><span class="o">=</span><span class="nv">$E</span>
+python<span class="w"> </span>tools/configure.py<span class="w"> </span>--user-presets<span class="w"> </span>--name<span class="w"> </span>ifx2025<span class="w"> </span>-D<span class="w"> </span><span class="nv">CMAKE_Fortran_COMPILER</span><span class="o">=</span>/opt/intel/oneapi/compiler/2025.3/bin/ifx<span class="w"> </span>-D<span class="w"> </span><span class="nv">FETCHCONTENT_SOURCE_DIR_EXTERNALS</span><span class="o">=</span><span class="nv">$E</span>
+cmake<span class="w"> </span>--preset<span class="w"> </span>standard-reproducible-gcc14<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cmake<span class="w"> </span>--build<span class="w"> </span>--preset<span class="w"> </span>standard-reproducible-gcc14
+</code></pre></div>
+
+<p>A set that names a Fortran compiler leaves out the project's <code>intel-*</code> presets.</p>
 <h2 id="development-targets">Development targets</h2>
 <p>The build directory is an ordinary CMake build tree with extra targets:</p>
 <table>
