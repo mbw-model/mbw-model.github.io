@@ -29,9 +29,10 @@ repositories are private for now; ask for access.</p>
 git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>git@github.com:mbw-model/mbw-dev.git<span class="w"> </span>mbw
 <span class="nb">cd</span><span class="w"> </span>mbw
 conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>environment.yml<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>conda<span class="w"> </span>activate<span class="w"> </span>mbw
-<span class="nb">source</span><span class="w"> </span>./install<span class="w">                         </span><span class="c1"># Windows: install.bat</span>
+cmake<span class="w"> </span>-P<span class="w"> </span>install.cmake<span class="w">                   </span><span class="c1"># the same on Linux, macOS and Windows</span>
 </code></pre></div>
 
+<p><strong>Note (December 2026):</strong> the install is now <code>install.cmake</code>, one script for every platform, run by CMake itself (<code>cmake -P install.cmake</code>). The scripts <code>install</code> (Linux, macOS) and <code>install.bat</code> (Windows) remain for a while and call it, so <code>source ./install</code> still works.</p>
 <p>A 3D run also needs a turbulence component and an air-sea exchange: mbw-gotm with GOTM 8's
 Python package <code>gotm</code>, and mbw-airsea with the air-sea package <code>airsea</code>. GOTM and airsea
 belong to the GOTM project and are built from source until they are packaged:</p>
@@ -48,7 +49,8 @@ git<span class="w"> </span>clone<span class="w"> </span>git@github.com:bolding/m
 </code></pre></div>
 
 <p>All components, the two above included; the others are optional. Each one is cloned next to <code>mbw</code> and installed with
-<code>source ./install</code> in its clone:</p>
+<code>source ./install</code> in its clone; the compiled ones (mbw-fabm, mbw-tpxo) with
+<code>cmake -P install.cmake</code>, as MBW, and with presets and <code>MBW_FLAGS</code> as MBW's:</p>
 <table>
 <thead>
 <tr>
@@ -200,7 +202,7 @@ added to another configuration.
 <code>CMakeLists.txt</code> files, so the list is always that of your source tree:</p>
 <div class="codehilite"><pre><span></span><code>python<span class="w"> </span>tools/configure.py<span class="w"> </span>--list<span class="w">                   </span><span class="c1"># switches, configurations, presets</span>
 python<span class="w"> </span>tools/configure.py<span class="w"> </span>standard<span class="w"> </span>checks<span class="w">          </span><span class="c1"># prints the cmake command</span>
-python<span class="w"> </span>tools/configure.py<span class="w"> </span>validation<span class="w"> </span>debug<span class="w"> </span>--run<span class="w">   </span><span class="c1"># configures build-validation-debug</span>
+python<span class="w"> </span>tools/configure.py<span class="w"> </span>validation<span class="w"> </span>debug<span class="w"> </span>--run<span class="w">   </span><span class="c1"># configures build/validation-debug</span>
 </code></pre></div>
 
 <p>They are also CMake presets, together with the combinations under <code>presets</code>
@@ -213,18 +215,52 @@ python<span class="w"> </span>tools/configure.py<span class="w"> </span>validati
 cmake<span class="w"> </span>--preset<span class="w"> </span>standard-checks<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cmake<span class="w"> </span>--build<span class="w"> </span>--preset<span class="w"> </span>standard-checks
 </code></pre></div>
 
-<p><code>build/</code> belongs to the editable install (<code>source ./install</code>); every configuration builds
-in its own <code>build-&lt;name&gt;</code>. The tests import the <code>mbw</code> the environment has installed, so to
-run them on such a build, install MBW editable from it, and go back afterwards:</p>
-<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>tools/configure.py<span class="w"> </span>standard<span class="w"> </span>checks<span class="w"> </span>--pip<span class="w"> </span>--run<span class="w">   </span><span class="c1"># pip install -e . from build-standard-checks</span>
+<h3 id="where-the-builds-go">Where the builds go</h3>
+<p>All builds of a source tree are in one folder, the build root, <code>build/</code> by default:</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build/py</code></td>
+<td>the editable install (<code>cmake -P install.cmake</code>, pip and scikit-build-core)</td>
+</tr>
+<tr>
+<td><code>build/&lt;name&gt;</code></td>
+<td>each configuration and preset (<code>build/standard</code>, <code>build/standard-checks</code>, ...)</td>
+</tr>
+<tr>
+<td><code>build/fetched</code></td>
+<td>sources of fetched externals (<code>MBW_EXTERNALS_SOURCE=fetch</code>), as <code>&lt;name&gt;-&lt;commit&gt;</code>: cloned once and shared by all builds, each of which keeps its own binaries</td>
+</tr>
+</tbody>
+</table>
+<p>To keep the builds elsewhere, for example on a scratch disk, name another build root: the
+environment variable <code>MBW_BUILD_ROOT</code> (read by <code>install.cmake</code>, <code>tools/configure.py</code> and CMake,
+whose cache variable of that name records it), or <code>--build-root DIR</code> for
+<code>tools/configure.py</code>. The project's presets build in <code>build/</code>; for your own root write
+your own presets (below).</p>
+<p>The tests import the <code>mbw</code> the environment has installed, so to run them on a preset's
+build, install MBW editable from it, and go back afterwards:</p>
+<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>tools/configure.py<span class="w"> </span>standard<span class="w"> </span>checks<span class="w"> </span>--pip<span class="w"> </span>--run<span class="w">   </span><span class="c1"># pip install -e . from build/standard-checks</span>
 python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>tests<span class="w">                     </span><span class="c1"># now with the run-time checks</span>
-python<span class="w"> </span>tools/configure.py<span class="w"> </span>--pip<span class="w"> </span>--run<span class="w">                    </span><span class="c1"># back to build/ (as ./install)</span>
+python<span class="w"> </span>tools/configure.py<span class="w"> </span>--pip<span class="w"> </span>--run<span class="w">                    </span><span class="c1"># back to build/py (as install.cmake)</span>
 </code></pre></div>
 
+<p>A preset's build also has the targets <code>pip_install</code> and <code>pip_wheel</code>: pip with that build's
+compilers, build type and MBW switches, building in <code>build/py</code>
+(<code>cmake --build build/standard-checks --target pip_install</code>), or a wheel in the preset's
+<code>dist/</code>.</p>
 <h3 id="speed-reproducibility-and-checks-mbw_flags">Speed, reproducibility and checks: <code>MBW_FLAGS</code></h3>
 <p>The compiler flags for a purpose differ between compilers, so the configurations do not
-give them: they set the CMake switch <code>MBW_FLAGS</code>, and <code>CMakeLists.txt</code> translates it for the
-compiler in use (also for the externals MBW compiles, GSW-Fortran):</p>
+give them: they set the CMake switch <code>MBW_FLAGS</code>, which is translated for the compiler in
+use (also for the externals MBW compiles, GSW-Fortran). The translation is the externals
+repository's (<code>cmake/flags.cmake</code>), shared with GOTM and MBW's compiled components
+(mbw-fabm, mbw-tpxo use the same <code>MBW_FLAGS</code>):</p>
 <table>
 <thead>
 <tr>
@@ -278,8 +314,10 @@ compiler in use (also for the externals MBW compiles, GSW-Fortran):</p>
   program, not in a library that Python loads.</li>
 </ul>
 <h3 id="compilers-and-compiler-versions">Compilers and compiler versions</h3>
-<p>CMake takes the first Fortran compiler it finds (on Ubuntu <code>/usr/bin/f95</code>, the system's
-gfortran, before a conda environment's <code>gfortran</code>). The <code>intel</code> presets use <code>ifx</code> (run
+<p>MBW, mbw-fabm and mbw-tpxo take the conda environment's <code>gfortran</code> when neither <code>FC</code> nor
+<code>CMAKE_Fortran_COMPILER</code> names another (CMake by itself would take the system's <code>f95</code> first,
+on Ubuntu another GCC version). An existing build directory keeps the compiler it was
+configured with: delete it (<code>build/py</code> for the editable install) to change. The <code>intel</code> presets use <code>ifx</code> (run
 oneAPI's <code>setvars.sh</code> first; at run time its libraries must be on <code>LD_LIBRARY_PATH</code> too)
 with the environment's C compiler (<code>cc</code>) for the Cython wrappers: CMake would otherwise
 take Intel's <code>icx</code>, which (2026.2) does not find GCC when a conda environment is first on
@@ -288,12 +326,14 @@ Other compilers and versions belong to your machine, so they go into your own pr
 build directory has one compiler, and each set builds in its own.</p>
 <h3 id="your-own-presets">Your own presets</h3>
 <p>Your own settings go into <code>CMakeUserPresets.json</code> (not in git), never into the shared file:
-<code>python tools/configure.py --user-presets [--name NAME] -D NAME=VALUE ...</code> writes a
-<code>&lt;preset&gt;-&lt;name&gt;</code> preset (<code>-local</code> by default) for each of the project's, which inherits it,
-adds the settings and builds in <code>build-&lt;preset&gt;-&lt;name&gt;</code>. Sets with other names in the file
-are kept, so there can be one per compiler:</p>
+<code>python tools/configure.py --user-presets [--name NAME] [--build-root DIR] -D NAME=VALUE ...</code>
+writes a <code>&lt;preset&gt;-&lt;name&gt;</code> preset (<code>-local</code> by default) for each of the project's, which
+inherits it, adds the settings and builds in <code>&lt;root&gt;/&lt;preset&gt;-&lt;name&gt;</code>; with only another
+build root, in <code>&lt;root&gt;/&lt;preset&gt;</code>. Sets with other names in the file are kept, so there can
+be one per compiler:</p>
 <div class="codehilite"><pre><span></span><code><span class="nv">E</span><span class="o">=</span>../externals<span class="w">    </span><span class="c1"># your checkout of the externals repository (while it is private; or ssh, above)</span>
 python<span class="w"> </span>tools/configure.py<span class="w"> </span>--user-presets<span class="w"> </span>-D<span class="w"> </span><span class="nv">FETCHCONTENT_SOURCE_DIR_EXTERNALS</span><span class="o">=</span><span class="nv">$E</span>
+python<span class="w"> </span>tools/configure.py<span class="w"> </span>--user-presets<span class="w"> </span>--name<span class="w"> </span>scratch<span class="w"> </span>--build-root<span class="w"> </span>/scratch/<span class="nv">$USER</span>/mbw<span class="w">   </span><span class="c1"># builds on a scratch disk</span>
 python<span class="w"> </span>tools/configure.py<span class="w"> </span>--user-presets<span class="w"> </span>--name<span class="w"> </span>gcc14<span class="w"> </span>-D<span class="w"> </span><span class="nv">CMAKE_Fortran_COMPILER</span><span class="o">=</span>gfortran-14<span class="w"> </span>-D<span class="w"> </span><span class="nv">FETCHCONTENT_SOURCE_DIR_EXTERNALS</span><span class="o">=</span><span class="nv">$E</span>
 python<span class="w"> </span>tools/configure.py<span class="w"> </span>--user-presets<span class="w"> </span>--name<span class="w"> </span>ifx2025<span class="w"> </span>-D<span class="w"> </span><span class="nv">CMAKE_Fortran_COMPILER</span><span class="o">=</span>/opt/intel/oneapi/compiler/2025.3/bin/ifx<span class="w"> </span>-D<span class="w"> </span><span class="nv">FETCHCONTENT_SOURCE_DIR_EXTERNALS</span><span class="o">=</span><span class="nv">$E</span>
 cmake<span class="w"> </span>--preset<span class="w"> </span>standard-reproducible-gcc14<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cmake<span class="w"> </span>--build<span class="w"> </span>--preset<span class="w"> </span>standard-reproducible-gcc14
@@ -301,7 +341,8 @@ cmake<span class="w"> </span>--preset<span class="w"> </span>standard-reproducib
 
 <p>A set that names a Fortran compiler leaves out the project's <code>intel-*</code> presets.</p>
 <h2 id="development-targets">Development targets</h2>
-<p>The build directory is an ordinary CMake build tree with extra targets:</p>
+<p>The editable install's build directory, <code>build/py</code>, is an ordinary CMake build tree with
+extra targets (a preset's build has them too):</p>
 <table>
 <thead>
 <tr>
@@ -311,29 +352,29 @@ cmake<span class="w"> </span>--preset<span class="w"> </span>standard-reproducib
 </thead>
 <tbody>
 <tr>
-<td><code>cmake --build build --target mbw_update</code></td>
+<td><code>cmake --build build/py --target mbw_update</code></td>
 <td>recompile what changed (before an MPI run)</td>
 </tr>
 <tr>
-<td><code>cmake --build build --target mbw_check</code></td>
+<td><code>cmake --build build/py --target mbw_check</code></td>
 <td>check imports and where the libraries are found</td>
 </tr>
 <tr>
-<td><code>cmake --build build --target mbw_test</code></td>
+<td><code>cmake --build build/py --target mbw_test</code></td>
 <td>the unit tests, including those of plugged-in components</td>
 </tr>
 <tr>
-<td><code>cmake --build build --target mbw_validate</code></td>
+<td><code>cmake --build build/py --target mbw_validate</code></td>
 <td>the validation tests (with mbw-validation plugged in)</td>
 </tr>
 <tr>
-<td><code>cmake --build build --target mbw_pull</code></td>
+<td><code>cmake --build build/py --target mbw_pull</code></td>
 <td>pull the latest code of MBW and the plugged-in repositories</td>
 </tr>
 </tbody>
 </table>
 <p>Test repositories are plugged in with
-<code>cmake build "-DMBW_TEST_DIRS=../mbw-gotm;../mbw-airsea;../mbw-fabm;../mbw-structures;../mbw-validation"</code>
+<code>cmake build/py "-DMBW_TEST_DIRS=../mbw-gotm;../mbw-airsea;../mbw-fabm;../mbw-structures;../mbw-validation"</code>
 (any clone with an <code>mbw-tests.cmake</code>).</p></article></div></main>
 <footer class="foot"><div class="footin"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"><div><p>Bolding &amp; Bruggeman · <a href="https://www.bolding-bruggeman.com">www.bolding-bruggeman.com</a></p><!-- <p class="bb-related" data-self="mbw-docs"></p> --><p class="note">MBW: Model for Bodies of Water. Built from the MBW repository (docs/site). The code repositories are private for now. Text and figures of this site: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; code on it: EUPL-1.2, as MBW; logos excepted (<a href="LICENSE.md">details</a>).</p></div></div></footer><!-- <script src="theme/related.js" defer></script> -->
 </body></html>

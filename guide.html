@@ -17,29 +17,30 @@ clone gets.</p>
 git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>git@github.com:mbw-model/mbw-dev.git<span class="w"> </span>mbw
 <span class="nb">cd</span><span class="w"> </span>mbw
 conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>environment.yml<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>conda<span class="w"> </span>activate<span class="w"> </span>mbw
-<span class="nb">source</span><span class="w"> </span>./install<span class="w">                     </span><span class="c1"># Windows: install.bat</span>
+cmake<span class="w"> </span>-P<span class="w"> </span>install.cmake<span class="w">               </span><span class="c1"># the same on Linux, macOS and Windows</span>
 </code></pre></div>
 
+<p><strong>Note (December 2026):</strong> the install is now <code>install.cmake</code>, one script for every platform, run by CMake itself (<code>cmake -P install.cmake</code>). The scripts <code>install</code> (Linux, macOS) and <code>install.bat</code> (Windows) remain for a while and call it, so <code>source ./install</code> still works.</p>
 <p>A 3D run also needs mbw-gotm (turbulence) and mbw-airsea (air-sea exchange), with GOTM's
 and airsea's packages: <a href="building.html#installing">Building and installing</a> has the commands.</p>
 <p>This is an editable install. After a Python edit nothing needs to be done. After a Fortran
 or Cython edit, the changed files are recompiled on the next <code>import mbw</code>. Re-run
-<code>source ./install</code> only after changing <code>pyproject.toml</code> or <code>CMakeLists.txt</code>.</p>
+<code>cmake -P install.cmake</code> only after changing <code>pyproject.toml</code> or <code>CMakeLists.txt</code>.</p>
 <h2 id="update-an-existing-installation">Update an existing installation</h2>
 <p>Pull, then re-run the install script if <code>pyproject.toml</code> or <code>CMakeLists.txt</code> changed. pip
 records commands and components only when it installs a package, so a new command (or a
-new component of a package) appears after <code>source ./install</code>:</p>
+new component of a package) appears after <code>cmake -P install.cmake</code>:</p>
 <div class="codehilite"><pre><span></span><code>conda<span class="w"> </span>activate<span class="w"> </span>mbw
 <span class="nb">cd</span><span class="w"> </span>mbw
 git<span class="w"> </span>pull
-<span class="nb">source</span><span class="w"> </span>./install<span class="w">          </span><span class="c1"># after changes to pyproject.toml or CMakeLists.txt</span>
+cmake<span class="w"> </span>-P<span class="w"> </span>install.cmake<span class="w">   </span><span class="c1"># after changes to pyproject.toml or CMakeLists.txt</span>
 <span class="nb">hash</span><span class="w"> </span>-r<span class="w">                   </span><span class="c1"># the shell finds new commands</span>
 mbw<span class="w"> </span>check
 </code></pre></div>
 
 <p>A Python edit needs nothing, and a Fortran or Cython edit is recompiled on the next
 <code>import mbw</code>. If the externals changed (in December 2026 the TPXO tide library left the
-core), delete the <code>build</code> directory once before <code>source ./install</code>. Do the same in every
+core), delete the <code>build</code> directory once before <code>cmake -P install.cmake</code>. Do the same in every
 component's clone after its <code>pyproject.toml</code> changed, or use <code>mbw env clean</code> (below).</p>
 <h2 id="what-is-installed">What is installed</h2>
 <div class="codehilite"><pre><span></span><code>mbw<span class="w"> </span>info<span class="w">                 </span><span class="c1"># version, build, clone and commit, compilers, Python, MPI</span>
@@ -239,7 +240,7 @@ picked up) and mbw-validation (cloned only, for the slow tests):</p>
 <div class="codehilite"><pre><span></span><code>mkdir<span class="w"> </span>mbw-model<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>mbw-model
 git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>-b<span class="w"> </span>pre-main<span class="w"> </span>git@github.com:mbw-model/mbw-dev.git<span class="w"> </span>mbw
 conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>mbw-devel<span class="w"> </span>-f<span class="w"> </span>mbw/environment.yml<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>conda<span class="w"> </span>activate<span class="w"> </span>mbw-devel
-<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>mbw<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>./install<span class="o">)</span><span class="w">        </span><span class="c1"># MBW, so that the mbw command exists</span>
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>mbw<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cmake<span class="w"> </span>-P<span class="w"> </span>install.cmake<span class="o">)</span><span class="w">  </span><span class="c1"># MBW, so that the mbw command exists</span>
 mbw<span class="w"> </span>new<span class="w"> </span>devel<span class="w"> </span>.<span class="w">                     </span><span class="c1"># components.yaml, environment.yml, README.md</span>
 mbw<span class="w"> </span>env<span class="w"> </span>init<span class="w"> </span>components.yaml<span class="w">        </span><span class="c1"># record the repositories in the environment</span>
 mbw<span class="w"> </span>env<span class="w"> </span>sync<span class="w"> </span>--ssh<span class="w">                  </span><span class="c1"># clone the others next to mbw, install them editable</span>
@@ -249,16 +250,16 @@ mbw<span class="w"> </span>env<span class="w"> </span>show
 <p>In a <code>components.yaml</code>, an entry with <code>clone: DIR</code> is cloned into that directory (relative to
 the file) where it is missing and installed from it; <code>install: false</code> clones only.</p>
 <p>The build directory is an ordinary CMake build tree with extra targets:</p>
-<div class="codehilite"><pre><span></span><code>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>mbw_update<span class="w">      </span><span class="c1"># recompile what changed (before an MPI run)</span>
-cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>mbw_check<span class="w">       </span><span class="c1"># imports, and where the libraries are found</span>
-cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>mbw_test<span class="w">        </span><span class="c1"># the unit tests, with those of plugged-in components</span>
-cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>mbw_validate<span class="w">    </span><span class="c1"># the validation tests (mbw-validation plugged in)</span>
-cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>mbw_pull<span class="w">        </span><span class="c1"># git pull --ff-only of MBW and the plugged-in repositories</span>
+<div class="codehilite"><pre><span></span><code>cmake<span class="w"> </span>--build<span class="w"> </span>build/py<span class="w"> </span>--target<span class="w"> </span>mbw_update<span class="w">      </span><span class="c1"># recompile what changed (before an MPI run)</span>
+cmake<span class="w"> </span>--build<span class="w"> </span>build/py<span class="w"> </span>--target<span class="w"> </span>mbw_check<span class="w">       </span><span class="c1"># imports, and where the libraries are found</span>
+cmake<span class="w"> </span>--build<span class="w"> </span>build/py<span class="w"> </span>--target<span class="w"> </span>mbw_test<span class="w">        </span><span class="c1"># the unit tests, with those of plugged-in components</span>
+cmake<span class="w"> </span>--build<span class="w"> </span>build/py<span class="w"> </span>--target<span class="w"> </span>mbw_validate<span class="w">    </span><span class="c1"># the validation tests (mbw-validation plugged in)</span>
+cmake<span class="w"> </span>--build<span class="w"> </span>build/py<span class="w"> </span>--target<span class="w"> </span>mbw_pull<span class="w">        </span><span class="c1"># git pull --ff-only of MBW and the plugged-in repositories</span>
 </code></pre></div>
 
 <p>Plug in the tests of other repositories, and run selected tests:</p>
-<div class="codehilite"><pre><span></span><code>cmake<span class="w"> </span>build<span class="w"> </span><span class="s2">"-DMBW_TEST_DIRS=../mbw-fabm;../mbw-nesting;../mbw-structures;../mbw-validation"</span>
-ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>-L<span class="w"> </span>unit<span class="w">               </span><span class="c1"># or: -L fabm, -L validation</span>
+<div class="codehilite"><pre><span></span><code>cmake<span class="w"> </span>build/py<span class="w"> </span><span class="s2">"-DMBW_TEST_DIRS=../mbw-fabm;../mbw-nesting;../mbw-structures;../mbw-validation"</span>
+ctest<span class="w"> </span>--test-dir<span class="w"> </span>build/py<span class="w"> </span>-L<span class="w"> </span>unit<span class="w">               </span><span class="c1"># or: -L fabm, -L validation</span>
 python<span class="w"> </span>tools/check_build.py<span class="w"> </span>--wheel<span class="w"> </span>--tests<span class="w">  </span><span class="c1"># imports, libraries, rebuild timings, wheel contents</span>
 </code></pre></div>
 
