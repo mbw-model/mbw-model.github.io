@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css">
 <script src="theme/mode.js"></script></head>
 <body>
-<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html" aria-current="page">Components</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html" aria-current="page">Components</a><a href="networks.html">River networks</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Components</h1><p>The packages of the mbw-model organisation, next to the core</p></div></section>
 <main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#writing-a-component-the-hooks">Writing a component: the hooks</a></li><li><a href="#mbw-gotm">mbw-gotm</a></li><li><a href="#mbw-airsea">mbw-airsea</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#convective-mass-flux-massflux">Convective mass flux: massflux</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#mbw-network">mbw-network</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-compose">mbw-compose</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>The names link to the repositories on GitHub (private for now; ask for access).
 MBW and its components are under the <a href="https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12">EUPL-1.2</a>;
@@ -671,7 +671,8 @@ are real cross-sections.</p>
   temperature profiles of its cell; what passes it enters or leaves that cell, layer by
   layer. The exchange is exactly conservative.</li>
 </ul>
-<p>Water and tracers are conserved to round-off.</p>
+<p>Water and tracers are conserved to round-off. The page <a href="networks.html">River networks</a> is
+the user guide: the YAML format, runs, results and the coupling with a 3D model.</p>
 <p><strong>A river system.</strong> Four rivers, a stratified lake, a weir, a warm outfall placed by
 density, seepage, and a delta with two mouths to a tidal sea: most of what a network can
 hold, in one example. A flood goes through the system in four days: the weir delays and

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>River networks</title><meta name="description" content="mbw-network: rivers and estuaries as networks of laterally averaged (2DV) channels, on their own or inside a 3D model">
+<link rel="icon" href="theme/logo_stacked.png">
+<link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css">
+<script src="theme/mode.js"></script></head>
+<body>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="networks.html" aria-current="page">River networks</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
+<section class="band"><div class="bandin"><h1>River networks</h1><p>mbw-network: rivers and estuaries as networks of laterally averaged (2DV) channels, on their own or inside a 3D model</p></div></section>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#quick-start">Quick start</a></li><li><a href="#the-network-yaml">The network (YAML)</a></li><li><a href="#a-run-setup-file">A run (setup file)</a></li><li><a href="#inside-a-3d-model">Inside a 3D model</a></li><li><a href="#method-in-short">Method, in short</a></li><li><a href="#examples">Examples</a></li></ul></aside><article class="doc"><p>mbw-network models rivers and estuaries as networks of laterally averaged (2DV) channels, in
+the manner of CE-QUAL-W2:</p>
+<ul>
+<li>the <strong>branches</strong> are channels whose width varies along them and with depth;</li>
+<li>the <strong>nodes</strong> join the branches or end them.</li>
+</ul>
+<p>Each branch is resolved along its axis and in the vertical, in MBW's layers. Across the
+channel the flow is averaged. A network can run on its own, or inside a 3D MBW simulation as
+that model's rivers.</p>
+<h2 id="quick-start">Quick start</h2>
+<div class="codehilite"><pre><span></span><code>mbw<span class="w"> </span>network<span class="w"> </span>template<span class="w"> </span>&gt;<span class="w"> </span>setup.yaml<span class="w">      </span><span class="c1"># a river with a tributary and a weir, into an estuary</span>
+mbw<span class="w"> </span>network<span class="w"> </span>info<span class="w"> </span>setup.yaml<span class="w">            </span><span class="c1"># what it holds</span>
+mbw<span class="w"> </span>network<span class="w"> </span>plot<span class="w"> </span>setup.yaml<span class="w"> </span>-o<span class="w"> </span>map.png<span class="w"> </span><span class="c1"># the network in plan view</span>
+mbw<span class="w"> </span>network<span class="w"> </span>run<span class="w"> </span>setup.yaml<span class="w"> </span>--hours<span class="w"> </span><span class="m">48</span><span class="w">  </span><span class="c1"># writes network.nc</span>
+</code></pre></div>
+
+<p>or <code>mbw new river my_river</code>, which writes the same setup with a <code>run.py</code>, an
+<code>environment.yml</code> and a README.</p>
+<h2 id="the-network-yaml">The network (YAML)</h2>
+<div class="codehilite"><pre><span></span><code><span class="nt">network</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">defaults</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">segment_length</span><span class="p">:</span><span class="w"> </span><span class="nv">500.0</span><span class="p p-Indicator">}</span><span class="w">      </span><span class="c1"># m; the cell length where a branch gives no segments</span>
+<span class="w">  </span><span class="nt">nodes</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">upstream</span><span class="p p-Indicator">,</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">flow</span><span class="p p-Indicator">,</span><span class="nt"> discharge</span><span class="p">:</span><span class="w"> </span><span class="nv">40.0</span><span class="p p-Indicator">,</span><span class="nt"> x</span><span class="p">:</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="nt"> y</span><span class="p">:</span><span class="w"> </span><span class="nv">20000.0</span><span class="p p-Indicator">,</span><span class="nt"> tracers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">salt</span><span class="p">:</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="nt"> temp</span><span class="p">:</span><span class="w"> </span><span class="nv">12.0</span><span class="p p-Indicator">}}</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">confluence</span><span class="p p-Indicator">,</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">junction</span><span class="p p-Indicator">,</span><span class="nt"> x</span><span class="p">:</span><span class="w"> </span><span class="nv">12000.0</span><span class="p p-Indicator">,</span><span class="nt"> y</span><span class="p">:</span><span class="w"> </span><span class="nv">8000.0</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">sea</span><span class="p p-Indicator">,</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">head</span><span class="p p-Indicator">,</span><span class="nt"> level</span><span class="p">:</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="nt"> return_time</span><span class="p">:</span><span class="w"> </span><span class="nv">3600.0</span><span class="p p-Indicator">,</span><span class="nt"> tracers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">salt</span><span class="p">:</span><span class="w"> </span><span class="nv">30.0</span><span class="p p-Indicator">}}</span>
+<span class="w">  </span><span class="nt">branches</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">estuary</span><span class="p p-Indicator">,</span><span class="nt"> from</span><span class="p">:</span><span class="w"> </span><span class="nv">confluence</span><span class="p p-Indicator">,</span><span class="nt"> to</span><span class="p">:</span><span class="w"> </span><span class="nv">sea</span><span class="p p-Indicator">,</span><span class="nt"> length</span><span class="p">:</span><span class="w"> </span><span class="nv">18000.0</span><span class="p p-Indicator">,</span><span class="nt"> segments</span><span class="p">:</span><span class="w"> </span><span class="nv">36</span><span class="p p-Indicator">,</span>
+<span class="nt">       cross_sections</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">bed_width</span><span class="p">:</span><span class="w"> </span><span class="nv">60.0</span><span class="p p-Indicator">,</span><span class="nt"> side_slope</span><span class="p">:</span><span class="w"> </span><span class="nv">3.0</span><span class="p p-Indicator">,</span><span class="nt"> top</span><span class="p">:</span><span class="w"> </span><span class="nv">4.0</span><span class="p p-Indicator">,</span><span class="nt"> bed</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">-3.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-6.0</span><span class="p p-Indicator">]}}</span>
+<span class="w">  </span><span class="nt">links</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">weir</span><span class="p p-Indicator">,</span><span class="nt"> from</span><span class="p">:</span><span class="w"> </span><span class="nv">above_weir</span><span class="p p-Indicator">,</span><span class="nt"> to</span><span class="p">:</span><span class="w"> </span><span class="nv">below_weir</span><span class="p p-Indicator">,</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">weir</span><span class="p p-Indicator">,</span><span class="nt"> crest</span><span class="p">:</span><span class="w"> </span><span class="nv">1.5</span><span class="p p-Indicator">,</span><span class="nt"> width</span><span class="p">:</span><span class="w"> </span><span class="nv">30.0</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">tributaries</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">outfall</span><span class="p p-Indicator">,</span><span class="nt"> branch</span><span class="p">:</span><span class="w"> </span><span class="nv">estuary</span><span class="p p-Indicator">,</span><span class="nt"> at</span><span class="p">:</span><span class="w"> </span><span class="nv">5000.0</span><span class="p p-Indicator">,</span><span class="nt"> discharge</span><span class="p">:</span><span class="w"> </span><span class="nv">2.0</span><span class="p p-Indicator">,</span><span class="nt"> tracers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">temp</span><span class="p">:</span><span class="w"> </span><span class="nv">20.0</span><span class="p p-Indicator">},</span>
+<span class="nt">       placement</span><span class="p">:</span><span class="w"> </span><span class="nv">density</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+
+<h3 id="nodes">Nodes</h3>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>what it is</th>
+<th>keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>junction</code></td>
+<td>joins branches; its level is solved for; mixes tracers and momentum</td>
+<td></td>
+</tr>
+<tr>
+<td><code>flow</code></td>
+<td>a given discharge into the network; ends one branch</td>
+<td><code>discharge</code> (m³/s)</td>
+</tr>
+<tr>
+<td><code>head</code></td>
+<td>a given level</td>
+<td><code>level</code> (m)</td>
+</tr>
+<tr>
+<td><code>closed</code></td>
+<td>no flow; ends one branch</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rating</code></td>
+<td>water leaves through a rating curve Q(η); its level is solved for</td>
+<td><code>rating</code>: a function, or <code>[levels, discharges]</code></td>
+</tr>
+<tr>
+<td><code>flather</code></td>
+<td>an outside level and discharge, Q = Q_e + c(η_e − η)</td>
+<td><code>level</code>, <code>discharge</code> (default 0)</td>
+</tr>
+<tr>
+<td><code>coupled</code></td>
+<td>the mouth into a 3D MBW model (see below); ends one branch</td>
+<td><code>cell: [i, j]</code>, or the node's <code>x</code>, <code>y</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Tracer values.</strong> A boundary node's <code>tracers</code> are the values of the water that enters
+  the network there. Water leaving, and any tracer the node does not name, takes the value
+  of the adjacent cell.</li>
+<li><strong>Return time.</strong> <code>return_time</code> (s), on head and flather nodes, makes the values of water
+  entering after the flow turns go from those of the water that left to the node's values,
+  over that time (Thatcher–Harleman).</li>
+<li><strong>Coordinates.</strong> <code>x</code> and <code>y</code> give the angles between branches at a junction, and the
+  branch lengths where none is given.</li>
+</ul>
+<h3 id="branches">Branches</h3>
+<ul>
+<li><strong>Ends:</strong> <code>from</code> and <code>to</code> are the start and end nodes.</li>
+<li><strong>Cells:</strong> give <code>length</code> and <code>segments</code>, or <code>faces</code> (the cell faces' positions, m).
+  <code>length</code> defaults to the axis's length, else the distance between the nodes. <code>segments</code>
+  defaults to length / <code>segment_length</code>.</li>
+<li><strong>Axis:</strong> <code>axis</code> is the centre line, <code>[[x, y], ...]</code> from start to end. It is used for the
+  angles at the nodes and for maps.</li>
+<li><strong>Cross-sections</strong> (<code>cross_sections</code>):<ul>
+<li>a rectangle: <code>width</code> and <code>bed</code>;</li>
+<li>a trapezoid: <code>bed_width</code>, <code>side_slope</code> (horizontal per vertical), <code>top</code> and <code>bed</code>.</li>
+</ul>
+</li>
+</ul>
+<p>Each value is a number, <code>[at start, at end]</code> (linear in between), or one value per cell.
+  <code>bed</code> is a level (m, positive up). In Python, <code>Hypsometry</code> takes any B(z) table.</p>
+<h3 id="links">Links</h3>
+<p><code>links</code> are structures between two nodes, without cells: weirs (<code>crest</code>, <code>width</code>,
+<code>coefficient</code>, <code>gate</code>, <code>gate_mu</code>) and orifices (<code>area</code>, <code>mu</code>, <code>opening</code>, <code>invert</code>).</p>
+<ul>
+<li>They use the laws of mbw-structures (<code>pip install mbw-network[structures]</code>).</li>
+<li>In Python, <code>type: law</code> takes any function <code>law(time, z_from, z_to)</code>.</li>
+<li>A link carries the mixture of its upstream node, taken from its <code>bottom</code> up: the crest,
+  the invert, or the bed.</li>
+</ul>
+<h3 id="tributaries">Tributaries</h3>
+<p><code>tributaries</code> are inflows into a branch:</p>
+<ul>
+<li><strong>Where:</strong> at a point (<code>at</code>, m along the branch), or distributed along it
+  (<code>distributed: true</code>).</li>
+<li><strong>How much:</strong> <code>discharge</code>, which may be negative for a withdrawal.</li>
+<li><strong>What:</strong> <code>tracers</code>, the values of the inflowing water.</li>
+<li><strong>At which depth</strong> (<code>placement</code>):<ul>
+<li><code>density</code>: at the depth of equal density (TEOS-10), over one layer or over <code>thickness</code>
+metres;</li>
+<li><code>surface</code>, <code>bottom</code> or <code>uniform</code>;</li>
+<li><code>{between: [z1, z2]}</code>.</li>
+</ul>
+</li>
+</ul>
+<h2 id="a-run-setup-file">A run (setup file)</h2>
+<p>A setup file holds the network, or the name of a file with it, and the run's settings. Every
+section but <code>network</code> has defaults.</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">network</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rivers.yaml</span>
+<span class="nt">simulation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">layers</span><span class="p">:</span><span class="w"> </span><span class="nv">10</span><span class="p p-Indicator">,</span><span class="nt"> timestep</span><span class="p">:</span><span class="w"> </span><span class="nv">60.0</span><span class="p p-Indicator">,</span><span class="nt"> walls</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">manning</span><span class="p">:</span><span class="w"> </span><span class="nv">0.03</span><span class="p p-Indicator">},</span><span class="nt"> z0</span><span class="p">:</span><span class="w"> </span><span class="nv">0.002</span><span class="p p-Indicator">,</span><span class="nt"> theta</span><span class="p">:</span><span class="w"> </span><span class="nv">0.55</span><span class="p p-Indicator">,</span>
+<span class="nt">             tracers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">dye</span><span class="p p-Indicator">]}</span>
+<span class="nt">initial</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span><span class="w">                         </span><span class="c1"># default: the highest head node's level (≥ bed + 0.1 m)</span>
+<span class="w">  </span><span class="nt">salt</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="nt"> estuary</span><span class="p">:</span><span class="w"> </span><span class="nv">15.0</span><span class="p p-Indicator">}</span><span class="w">   </span><span class="c1"># a number, or per branch</span>
+<span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">start</span><span class="p">:</span><span class="w"> </span><span class="nv">2000-01-01 00</span><span class="p p-Indicator">:</span><span class="nv">00</span><span class="p p-Indicator">:</span><span class="nv">00</span><span class="p p-Indicator">,</span><span class="nt"> hours</span><span class="p">:</span><span class="w"> </span><span class="nv">48</span><span class="p p-Indicator">}</span><span class="w">   </span><span class="c1"># or stop: ...</span>
+<span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="nv">network.nc</span><span class="p p-Indicator">,</span><span class="nt"> interval</span><span class="p">:</span><span class="w"> </span><span class="nv">3600</span><span class="p p-Indicator">,</span><span class="nt"> fields</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">zt</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Q</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">salt</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">temp</span><span class="p p-Indicator">]}</span>
+</code></pre></div>
+
+<p><strong>Constant values only.</strong> In YAML, discharges, levels and tracer values are constants. For
+hydrographs, tides or rating functions, build the network in Python: every value may be a
+function of the time.</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">mbw_network.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">Network</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mbw_network.setup</span><span class="w"> </span><span class="kn">import</span> <span class="n">set_initial</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mbw_network.twodv</span><span class="w"> </span><span class="kn">import</span> <span class="n">NetworkSimulation</span>
+
+<span class="n">net</span> <span class="o">=</span> <span class="n">Network</span><span class="o">.</span><span class="n">from_yaml</span><span class="p">(</span><span class="s2">"rivers.yaml"</span><span class="p">)</span>
+<span class="n">net</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="s2">"sea"</span><span class="p">]</span><span class="o">.</span><span class="n">level</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="mf">1.2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="p">(</span><span class="n">t</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span> <span class="o">/</span> <span class="mf">44712.0</span><span class="p">)</span>
+<span class="n">sim</span> <span class="o">=</span> <span class="n">NetworkSimulation</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">walls</span><span class="o">=</span><span class="p">{</span><span class="s2">"manning"</span><span class="p">:</span> <span class="mf">0.03</span><span class="p">},</span> <span class="n">airsea</span><span class="o">=</span><span class="n">mbw</span><span class="o">.</span><span class="n">airsea</span><span class="o">.</span><span class="n">Fluxes</span><span class="p">(),</span>
+                        <span class="n">radiation</span><span class="o">=</span><span class="n">mbw</span><span class="o">.</span><span class="n">radiation</span><span class="o">.</span><span class="n">Radiation</span><span class="p">(),</span>
+                        <span class="n">vertical_coordinates</span><span class="o">=</span><span class="n">mbw</span><span class="o">.</span><span class="n">vertical_coordinates</span><span class="o">.</span><span class="n">Sigma</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+<span class="n">set_initial</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span> <span class="p">{</span><span class="s2">"level"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">"salt"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">})</span>
+<span class="n">sim</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="mf">60.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="results">Results</h3>
+<p><code>NetworkSimulation</code> is an <code>mbw.Simulation</code>, and its fields are MBW's fields on the packed
+grid:</p>
+<ul>
+<li><strong>The packed grid.</strong> All branches lie one after the other on one grid, one cell wide.</li>
+<li><strong>Fields:</strong> <code>zt</code> (level), <code>Q</code> (discharge at the faces), <code>salt</code>, <code>temp</code>, <code>uk</code>, <code>num</code>, …</li>
+<li><strong>Indices:</strong> <code>sim.branches[name].cells</code> indexes a branch's cells and <code>.faces</code> its faces.
+  <code>.x</code> gives the distance along the branch.</li>
+<li><strong>Diagnostics:</strong><ul>
+<li><code>sim.node_level</code>: the nodes' levels;</li>
+<li><code>sim.link_discharge</code>: the links' discharges;</li>
+<li><code>sim.volume()</code> and <code>sim.content(tracer)</code>: the water and the tracer amounts;</li>
+<li><code>sim.boundary_water</code> and <code>sim.boundary_tracer</code>: what entered the network. These close
+the budgets to round-off.</li>
+</ul>
+</li>
+</ul>
+<p>The examples (<code>examples/y_network</code>, <code>examples/river_system</code>) show how to plot sections and
+maps.</p>
+<h2 id="inside-a-3d-model">Inside a 3D model</h2>
+<p><code>NetworkCoupling</code> is a component of a 3D <code>mbw.Simulation</code>. It runs the network in the same
+process, one 3D macro step at a time.</p>
+<ul>
+<li><strong>3D → network.</strong> At the start of each macro step, a <code>coupled</code> node takes the 3D level and
+  the 3D tracer profiles of its cell. Water entering the network there has the 3D values,
+  layer by layer, so salt comes in along the bed.</li>
+<li><strong>Network → 3D.</strong> The network then runs to the end of the macro step. What passed out
+  through the node enters the 3D cell over the same macro step, as a volume source:<ul>
+<li>the water and the tracer amounts go per 3D layer, mapped by elevation;</li>
+<li>on flood, the water leaves the 3D cell with the amounts the network received.</li>
+</ul>
+</li>
+<li><strong>Conservation.</strong> The exchange is exactly conservative for water and for the tracers both
+  models have. 3D tracers the network does not have keep their concentration.</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">mbw_network.coupling</span><span class="w"> </span><span class="kn">import</span> <span class="n">NetworkCoupling</span>
+
+<span class="n">coupling</span> <span class="o">=</span> <span class="n">NetworkCoupling</span><span class="p">(</span><span class="s2">"rivers.yaml"</span><span class="p">,</span> <span class="n">timestep</span><span class="o">=</span><span class="mf">60.0</span><span class="p">,</span> <span class="n">layers</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">walls</span><span class="o">=</span><span class="p">{</span><span class="s2">"manning"</span><span class="p">:</span> <span class="mf">0.03</span><span class="p">},</span>
+                           <span class="n">initial</span><span class="o">=</span><span class="p">{</span><span class="s2">"salt"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">"temp"</span><span class="p">:</span> <span class="mf">12.0</span><span class="p">})</span>
+<span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">coupling</span><span class="p">],</span> <span class="o">...</span><span class="p">)</span>
+<span class="n">sim</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>        <span class="c1"># the 3D macro step (60 s) a multiple of the network's</span>
+<span class="n">coupling</span><span class="o">.</span><span class="n">network</span>                 <span class="c1"># the NetworkSimulation: its fields, output, budgets</span>
+<span class="n">coupling</span><span class="o">.</span><span class="n">to_3d</span>                   <span class="c1"># water and tracer amounts that went into the 3D model</span>
+</code></pre></div>
+
+<p>From YAML (as every MBW component), give the constructor's arguments:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># network.yaml: Simulation(components=[("network", "network.yaml")])</span>
+<span class="nt">network</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rivers.yaml</span>
+<span class="nt">timestep</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60.0</span>
+<span class="nt">layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="nt">walls</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">manning</span><span class="p">:</span><span class="w"> </span><span class="nv">0.03</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+
+<p><strong>Limits for now:</strong></p>
+<ul>
+<li><strong>Serial only.</strong> The 3D run must be serial (one subdomain).</li>
+<li><strong>Lagged level.</strong> The network sees the 3D level of the start of the macro step.</li>
+<li><strong>No momentum.</strong> The river water enters the 3D model without momentum, as a river does.</li>
+<li><strong>One micro step late.</strong> MBW's 3D elevation takes a volume source's water one micro step
+  late. A budget taken at a macro step therefore misses that step's inflow × dt.</li>
+<li><strong>GOTM.</strong> The network and the 3D model each have their own GOTM turbulence model, which
+  needs a GOTM 8 that allows several turbulence models per process. With an older GOTM, the
+  coupling makes GOTM's turbulence model anew whenever it switches between the two (twice
+  per macro step); GOTM keeps no state in it, so the results are the same.</li>
+</ul>
+<h2 id="method-in-short">Method, in short</h2>
+<ul>
+<li><strong>Free surface.</strong> Casulli's semi-implicit scheme:<ul>
+<li>per face, a tridiagonal system in the vertical (friction of the bed, the banks and the
+vertical);</li>
+<li>then Newton's method on the exact volumes of the cells and the solved nodes;</li>
+<li>the branches are eliminated to the nodes, and the nodes' sparse system is solved.</li>
+</ul>
+</li>
+<li><strong>Tracers.</strong> MBW's own advection and vertical diffusion, unchanged, on width-weighted
+  thicknesses. The kernels are in flux form, so they then solve the 2DV equations.</li>
+<li><strong>Turbulence.</strong> MBW's turbulence (GOTM), with the banks' production of turbulence.</li>
+<li><strong>Junctions.</strong> They mix the tracers of the inflowing water by elevation, exactly
+  conservatively, and project the momentum onto the outgoing branches.</li>
+</ul>
+<h2 id="examples">Examples</h2>
+<p>Three examples, with their videos on the <a href="components.html#mbw-network">Components</a> page:</p>
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th>What it shows</th>
+<th>Files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A river system</td>
+<td>four rivers, a lake, a weir, an outfall, seepage and a delta to a tidal sea</td>
+<td><a target="_blank" rel="noopener" href="fig/river_system.yaml.txt">river_system.yaml</a> (<a target="_blank" rel="noopener" href="fig/river_system.yaml" download>download</a>), <a target="_blank" rel="noopener" href="fig/river_system.py.txt">river_system.py</a> (<a target="_blank" rel="noopener" href="fig/river_system.py" download>download</a>)</td>
+</tr>
+<tr>
+<td>Inside a junction and an estuary</td>
+<td>two rivers, one junction, a salt wedge; dyes for each river's water</td>
+<td><a target="_blank" rel="noopener" href="fig/y_network.yaml.txt">y_network.yaml</a> (<a target="_blank" rel="noopener" href="fig/y_network.yaml" download>download</a>), <a target="_blank" rel="noopener" href="fig/y_network.py.txt">y_network.py</a> (<a target="_blank" rel="noopener" href="fig/y_network.py" download>download</a>)</td>
+</tr>
+<tr>
+<td>Rivers into a 3D bay</td>
+<td>the network inside a 3D model, two coupled mouths</td>
+<td><a target="_blank" rel="noopener" href="fig/coupled_bay.yaml.txt">coupled_bay.yaml</a> (<a target="_blank" rel="noopener" href="fig/coupled_bay.yaml" download>download</a>), <a target="_blank" rel="noopener" href="fig/coupled_bay.py.txt">coupled_bay.py</a> (<a target="_blank" rel="noopener" href="fig/coupled_bay.py" download>download</a>)</td>
+</tr>
+</tbody>
+</table></article></div></main>
+<footer class="foot"><div class="footin"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"><div><p>Bolding &amp; Bruggeman · <a href="https://www.bolding-bruggeman.com">www.bolding-bruggeman.com</a></p><!-- <p class="bb-related" data-self="mbw-docs"></p> --><p class="note">MBW: Model for Bodies of Water. Built from the MBW repository (docs/site). The code repositories are private for now. Text and figures of this site: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; code on it: EUPL-1.2, as MBW; logos excepted (<a href="LICENSE.md">details</a>).</p></div></div></footer><!-- <script src="theme/related.js" defer></script> -->
+</body></html>
