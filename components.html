@@ -668,13 +668,16 @@ are real cross-sections.</p>
 </ul>
 <p>Water and tracers are conserved to round-off. Two examples:</p>
 <p><strong>Two rivers and a tidal estuary.</strong> A long, deep river and a short, shallow one meet and
-flow to a tidal sea. Dyes mark the water of each river. The long river carries the tide
+flow to a tidal sea. Dyes mark the water of each river. The sections show the eddy viscosity
+in the rivers and the salinity in the estuary. The long river carries the tide
 almost undamped. In the shallow one, friction cuts off the low tide, and its flow never
 turns. A salt wedge forms in the estuary.</p>
 <video controls loop muted playsinline preload="metadata" poster="fig/y_network.png" style="width:100%">
   <source src="fig/y_network.mp4" type="video/mp4">
 </video>
 
+<p>The network: <a href="fig/y_network.yaml.txt">y_network.yaml</a>; the run and the animation:
+<a href="fig/y_network.py.txt">y_network.py</a>.</p>
 <p><strong>A river system.</strong> Four rivers, a stratified lake, a weir, a warm outfall placed by
 density, seepage, and a delta with two mouths to a tidal sea. A flood goes through the system
 in four days: the weir delays and flattens the peak, the flood pushes the salt out of the
@@ -683,6 +686,8 @@ delta, and the cold river cools the lake.</p>
   <source src="fig/river_system.mp4" type="video/mp4">
 </video>
 
+<p>The network: <a href="fig/river_system.yaml.txt">river_system.yaml</a>; the hydrographs, the tide, the
+run and the animation: <a href="fig/river_system.py.txt">river_system.py</a>.</p>
 <h2 id="mbw-nesting">mbw-nesting</h2>
 <p>Repository: <a href="https://github.com/mbw-model/mbw-nesting">mbw-model/mbw-nesting</a></p>
 <p>The two-way, multi-level nesting:</p>
