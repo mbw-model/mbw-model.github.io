@@ -1,0 +1,21 @@
+# The river network of the coupled bay example (coupled_bay.py): the Y network of
+# examples/y_network (rivers A and B meet at J, the estuary M) and river C, each estuary
+# with its own mouth into a 3D bay. A coupled node joins its branch to one 3D water cell
+# (cell: [i, j], global indices of the bay's grid; 1 km cells, the coast at x = 0).
+network:
+  defaults: {segment_length: 500.0}
+  nodes:
+    - {name: a, type: flow, discharge: 150.0, x: -45000.0, y: 32000.0, tracers: {salt: 0.0, temp: 15.0}}
+    - {name: b, type: flow, discharge: 50.0, x: -24000.0, y: 8000.0, tracers: {salt: 0.0, temp: 5.0}}
+    - {name: J, type: junction, x: -14000.0, y: 20500.0}
+    - {name: mouth_M, type: coupled, cell: [0, 20], x: 0.0, y: 20500.0}
+    - {name: c, type: flow, discharge: 80.0, x: -22000.0, y: -2000.0, tracers: {salt: 0.0, temp: 12.0}}
+    - {name: mouth_C, type: coupled, cell: [0, 6], x: 0.0, y: 6500.0}
+  branches:
+    - {name: A, from: a, to: J, cross_sections: {width: 70.0, bed: [-6.5, -7.5]}}
+    - {name: B, from: b, to: J, cross_sections: {width: 30.0, bed: [-2.0, -3.5]}}
+    - {name: M, from: J, to: mouth_M, cross_sections: {width: 150.0, bed: [-8.0, -10.0]}}
+    - {name: C, from: c, to: mouth_C, cross_sections: {width: 50.0, bed: [-2.5, -5.0]}}
+
+# SPDX-FileCopyrightText: 2026 Bolding & Bruggeman ApS
+# SPDX-License-Identifier: EUPL-1.2

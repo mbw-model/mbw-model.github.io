@@ -1,0 +1,22 @@
+# A Y network for mbw-network: two rivers meet at J and flow to a tidal sea.
+# Coordinates in m. The sea's tide (a function of time) is set in y_network.py.
+network:
+  defaults: {segment_length: 500.0}
+  nodes:
+    - {name: a,   type: flow, x: -20000.0, y: 15000.0, discharge: 150.0,
+       tracers: {salt: 0.0, temp: 15.0, dye_a: 1.0, dye_b: 0.0}}
+    - {name: b,   type: flow, x: 4000.0,   y: -6000.0, discharge: 50.0,
+       tracers: {salt: 0.0, temp: 5.0, dye_a: 0.0, dye_b: 1.0}}
+    - {name: J,   x: 10000.0, y: 0.0}
+    - {name: sea, type: head, x: 40000.0, y: 0.0, level: 0.0,
+       tracers: {salt: 30.0, temp: 10.0, dye_a: 0.0, dye_b: 0.0}}
+  branches:
+    # long and deep
+    - {name: A, from: a, to: J,   cross_sections: {width: 70.0,  bed: [-6.5, -7.5]}}
+    # short and shallow
+    - {name: B, from: b, to: J,   cross_sections: {width: 30.0,  bed: [-2.0, -3.5]}}
+    # the estuary
+    - {name: M, from: J, to: sea, cross_sections: {width: 150.0, bed: [-8.0, -10.0]}}
+
+# SPDX-FileCopyrightText: 2026 Bolding & Bruggeman ApS
+# SPDX-License-Identifier: EUPL-1.2

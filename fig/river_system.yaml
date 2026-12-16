@@ -1,0 +1,75 @@
+# A river system for mbw-network: four rivers, a lake, a weir and a delta with two mouths
+# to a tidal sea. Coordinates in m (a local projected system). Hydrographs, the tide and the
+# return time are set in river_system.py (YAML holds numbers only).
+network:
+  defaults: {segment_length: 1000.0}
+  nodes:
+    - {name: main_src,  type: flow, x: 0.0,     y: 20000.0, discharge: 80.0, tracers: {salt: 0.0, temp: 12.0}}
+    - {name: north_src, type: flow, x: 8000.0,  y: 46000.0, discharge: 30.0, tracers: {salt: 0.0, temp: 8.0}}
+    - {name: south_src, type: flow, x: 38000.0, y: -6000.0, discharge: 25.0, tracers: {salt: 0.0, temp: 14.0}}
+    - {name: lake_in,   x: 24000.0, y: 39000.0}
+    - {name: lake_out,  x: 35000.0, y: 34000.0}
+    - {name: J1,        x: 46000.0, y: 22000.0}
+    - {name: weir_up,   x: 60000.0, y: 20000.0}
+    - {name: weir_dn,   x: 60500.0, y: 20000.0}
+    - {name: J2,        x: 80000.0, y: 14000.0}
+    - {name: D,         x: 94000.0, y: 12000.0}
+    - {name: sea_w,     type: head,    x: 110000.0, y: 22000.0, level: 0.0, tracers: {salt: 32.0, temp: 10.0}}
+    - {name: sea_e,     type: flather, x: 112000.0, y: 1000.0,  level: 0.0, tracers: {salt: 32.0, temp: 10.0}}
+  branches:
+    - name: upper
+      from: main_src
+      to: J1
+      axis: [[0, 20000], [8000, 24000], [16000, 18000], [24000, 23000], [32000, 19000], [40000, 24000], [46000, 22000]]
+      cross_sections: {bed_width: 60.0, side_slope: 2.0, top: 30.0, bed: [12.0, 6.0]}
+    - name: north
+      from: north_src
+      to: lake_in
+      axis: [[8000, 46000], [14000, 42000], [19000, 44000], [24000, 39000]]
+      cross_sections: {bed_width: 30.0, side_slope: 2.0, top: 40.0, bed: [20.0, 12.5]}
+    - name: lake
+      from: lake_in
+      to: lake_out
+      cross_sections: {bed_width: 1200.0, side_slope: 40.0, top: 40.0, bed: 0.0}
+    - name: outlet
+      from: lake_out
+      to: J1
+      axis: [[35000, 34000], [40000, 30000], [43000, 27000], [46000, 22000]]
+      cross_sections: {bed_width: 40.0, side_slope: 2.0, top: 30.0, bed: [13.0, 6.0]}
+    - name: middle
+      from: J1
+      to: weir_up
+      axis: [[46000, 22000], [52000, 19000], [56000, 21500], [60000, 20000]]
+      cross_sections: {bed_width: 100.0, side_slope: 2.0, top: 20.0, bed: [5.5, 2.0]}
+    - name: lower
+      from: weir_dn
+      to: J2
+      axis: [[60500, 20000], [66000, 16000], [72000, 18000], [80000, 14000]]
+      cross_sections: {bed_width: 120.0, side_slope: 3.0, top: 15.0, bed: [-1.0, -4.0]}
+    - name: south
+      from: south_src
+      to: J2
+      axis: [[38000, -6000], [48000, 0], [58000, -2000], [68000, 6000], [80000, 14000]]
+      cross_sections: {bed_width: 35.0, side_slope: 2.0, top: 25.0, bed: [8.0, -3.0]}
+    - name: estuary
+      from: J2
+      to: D
+      cross_sections: {width: 300.0, bed: [-5.0, -7.0]}
+    - name: west_arm
+      from: D
+      to: sea_w
+      axis: [[94000, 12000], [100000, 18000], [110000, 22000]]
+      cross_sections: {width: 250.0, bed: [-7.0, -9.0]}
+    - name: east_arm
+      from: D
+      to: sea_e
+      axis: [[94000, 12000], [102000, 6000], [112000, 1000]]
+      cross_sections: {width: 150.0, bed: [-6.0, -8.0]}
+  links:
+    - {name: weir, from: weir_up, to: weir_dn, type: weir, crest: 5.0, width: 100.0}
+  tributaries:
+    - {name: wwtp, branch: lower, discharge: 3.0, at: 8000.0, placement: density, tracers: {salt: 0.5, temp: 24.0}}
+    - {name: seepage, branch: south, discharge: 5.0, distributed: true, placement: bottom, tracers: {salt: 0.0, temp: 9.0}}
+
+# SPDX-FileCopyrightText: 2026 Bolding & Bruggeman ApS
+# SPDX-License-Identifier: EUPL-1.2
