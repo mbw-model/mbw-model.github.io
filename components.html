@@ -7,7 +7,7 @@
 <body>
 <header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html" aria-current="page">Components</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Components</h1><p>The packages of the mbw-model organisation, next to the core</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#writing-a-component-the-hooks">Writing a component: the hooks</a></li><li><a href="#mbw-gotm">mbw-gotm</a></li><li><a href="#mbw-airsea">mbw-airsea</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#convective-mass-flux-massflux">Convective mass flux: massflux</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-compose">mbw-compose</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>The names link to the repositories on GitHub (private for now; ask for access).
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#writing-a-component-the-hooks">Writing a component: the hooks</a></li><li><a href="#mbw-gotm">mbw-gotm</a></li><li><a href="#mbw-airsea">mbw-airsea</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#convective-mass-flux-massflux">Convective mass flux: massflux</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#mbw-network">mbw-network</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-compose">mbw-compose</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>The names link to the repositories on GitHub (private for now; ask for access).
 MBW and its components are under the <a href="https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12">EUPL-1.2</a>;
 the EUPL lists the GNU GPL among its compatible licences, so they can be combined with the GPL
 packages they use. The TPXO tides are the exception: their use is non-commercial only.</p>
@@ -84,6 +84,11 @@ exchange; when a setup names none, MBW uses these two with their default setting
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><strong><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-network">mbw-network</a></strong></td>
+<td>river and estuary networks, laterally averaged (2DV): branches with real cross-sections, junctions, weirs, inflows, tidal mouths</td>
+<td>EUPL-1.2</td>
+</tr>
 <tr>
 <td><strong><a target="_blank" rel="noopener" href="https://github.com/mbw-model/mbw-nesting">mbw-nesting</a></strong></td>
 <td>two-way, multi-level nesting as a component</td>
@@ -546,7 +551,8 @@ and MBW compute the same fluxes from the same code:</p>
 </ul>
 <p>It reproduced MBW's former air-sea exchange bit for bit, and it is tested against
 independent calculations. In MBW it is used through the component mbw-airsea. For GOTM it
-is an add-on: it describes itself in an <code>addon.yaml</code>, brings its tests,
+is an add-on (the externals repository's <a href="https://github.com/gotm-model/externals/blob/main/docs/writing_an_addon.md">guide</a>
+and <a href="https://github.com/gotm-model/externals/blob/main/docs/addon.md">reference</a>): it describes itself in an <code>addon.yaml</code>, brings its tests,
 and has GOTM's standard case nns_annual as its real example.</p>
 <h2 id="convective-mass-flux-massflux">Convective mass flux: massflux</h2>
 <p>Repository: <a href="https://github.com/gotm-model/massflux">gotm-model/massflux</a></p>
@@ -636,6 +642,47 @@ cools to the temperature of maximum density (4 °C) and mixes down. Then ice for
 under it the water is stratified the other way round: 0 °C at the top, warmer below. In
 spring the ice melts. Each STIM model can be run and compared:</p>
 <p><img alt="A lake through a winter: air temperature, ice thickness, water temperature and heat flux for three STIM models" src="fig/lake_ice_timeseries.png" /></p>
+<h2 id="mbw-network">mbw-network</h2>
+<p>Repository: <a href="https://github.com/bolding/mbw-network">bolding/mbw-network</a></p>
+<p>Rivers, estuaries and their networks, laterally averaged (2DV): every branch is a vertical
+section along the river, and its width varies with depth, so the banks, floodplains and lakes
+are real cross-sections.</p>
+<ul>
+<li><strong>The same model:</strong> the network runs on MBW's own kernels, the same advection, turbulence
+  (GOTM) and equation of state as a 3D run. The widths enter as weights on the layer
+  thicknesses, so no kernel changes.</li>
+<li><strong>Free surface:</strong> Casulli's semi-implicit scheme, with exact volumes for any cross-section.
+  The cells of all branches are eliminated to the junctions, which leaves one small system
+  for the junctions' levels.</li>
+<li><strong>Junctions</strong> mix the tracers by elevation and conserve them exactly; momentum is carried
+  across with the angle between the branches.</li>
+<li><strong>Structures and inflows:</strong> weirs and orifices between nodes, with the laws of
+  mbw-structures; tributaries and outfalls as point or distributed inflows, placed by
+  density, at the surface, at the bottom or between given levels.</li>
+<li><strong>Boundaries:</strong> discharges, levels (a tide), rating curves, Flather, and a return time for
+  the salt after the turn of the tide (Thatcher &amp; Harleman).</li>
+<li><strong>Drying:</strong> a reach whose depth falls to the minimum closes, and opens again when the water
+  comes back.</li>
+<li><strong>Description:</strong> a network is written in YAML (nodes, branches with their axes and
+  cross-sections, links, tributaries) or built in Python.</li>
+</ul>
+<p>Water and tracers are conserved to round-off. Two examples:</p>
+<p><strong>Two rivers and a tidal estuary.</strong> A long, deep river and a short, shallow one meet and
+flow to a tidal sea. Dyes mark the water of each river. The long river carries the tide
+almost undamped. In the shallow one, friction cuts off the low tide, and its flow never
+turns. A salt wedge forms in the estuary.</p>
+<video controls loop muted playsinline preload="metadata" poster="fig/y_network.png" style="width:100%">
+  <source src="fig/y_network.mp4" type="video/mp4">
+</video>
+
+<p><strong>A river system.</strong> Four rivers, a stratified lake, a weir, a warm outfall placed by
+density, seepage, and a delta with two mouths to a tidal sea. A flood goes through the system
+in four days: the weir delays and flattens the peak, the flood pushes the salt out of the
+delta, and the cold river cools the lake.</p>
+<video controls loop muted playsinline preload="metadata" poster="fig/river_system.png" style="width:100%">
+  <source src="fig/river_system.mp4" type="video/mp4">
+</video>
+
 <h2 id="mbw-nesting">mbw-nesting</h2>
 <p>Repository: <a href="https://github.com/mbw-model/mbw-nesting">mbw-model/mbw-nesting</a></p>
 <p>The two-way, multi-level nesting:</p>
