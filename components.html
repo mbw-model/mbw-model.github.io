@@ -671,8 +671,23 @@ are real cross-sections.</p>
   temperature profiles of its cell; what passes it enters or leaves that cell, layer by
   layer. The exchange is exactly conservative.</li>
 </ul>
-<p>Water and tracers are conserved to round-off. Three examples:</p>
-<p><strong>Two rivers and a tidal estuary.</strong> A long, deep river and a short, shallow one meet and
+<p>Water and tracers are conserved to round-off.</p>
+<p><strong>A river system.</strong> Four rivers, a stratified lake, a weir, a warm outfall placed by
+density, seepage, and a delta with two mouths to a tidal sea: most of what a network can
+hold, in one example. A flood goes through the system in four days: the weir delays and
+flattens the peak, the flood pushes the salt out of the delta, and the cold river cools the
+lake.</p>
+<video controls loop muted playsinline preload="metadata" poster="fig/river_system.png" style="width:100%">
+  <source src="fig/river_system.mp4" type="video/mp4">
+</video>
+
+<p>The network: <a href="fig/river_system.yaml.txt">river_system.yaml</a>
+(<a href="fig/river_system.yaml" download>download</a>); the hydrographs, the tide, the run and
+the animation: <a href="fig/river_system.py.txt">river_system.py</a>
+(<a href="fig/river_system.py" download>download</a>).</p>
+<p>Two examples take parts of it further: one looks inside a single junction and estuary, the
+other puts the network into a 3D sea.</p>
+<p><strong>Inside a junction and an estuary.</strong> A long, deep river and a short, shallow one meet and
 flow to a tidal sea. Dyes mark the water of each river. The sections show the eddy viscosity
 in the rivers and the salinity in the estuary. The long river carries the tide
 almost undamped. In the shallow one, friction cuts off the low tide, and its flow never
@@ -684,24 +699,12 @@ turns. A salt wedge forms in the estuary.</p>
 <p>The network: <a href="fig/y_network.yaml.txt">y_network.yaml</a> (<a href="fig/y_network.yaml" download>download</a>);
 the run and the animation: <a href="fig/y_network.py.txt">y_network.py</a>
 (<a href="fig/y_network.py" download>download</a>).</p>
-<p><strong>A river system.</strong> Four rivers, a stratified lake, a weir, a warm outfall placed by
-density, seepage, and a delta with two mouths to a tidal sea. A flood goes through the system
-in four days: the weir delays and flattens the peak, the flood pushes the salt out of the
-delta, and the cold river cools the lake.</p>
-<video controls loop muted playsinline preload="metadata" poster="fig/river_system.png" style="width:100%">
-  <source src="fig/river_system.mp4" type="video/mp4">
-</video>
-
-<p>The network: <a href="fig/river_system.yaml.txt">river_system.yaml</a>
-(<a href="fig/river_system.yaml" download>download</a>); the hydrographs, the tide, the run and
-the animation: <a href="fig/river_system.py.txt">river_system.py</a>
-(<a href="fig/river_system.py" download>download</a>).</p>
-<p><strong>Rivers into a 3D bay.</strong> The two rivers and the estuary of the first example, and a third
-river, flow into a tidal bay modelled in 3D. Each estuary's mouth is one 3D cell at the coast.
-The river water spreads at the surface along the coast and turns south with the Earth's
-rotation. The bay's salt water runs up the deep estuary along the bed, as far as the
-junction, while the shallow estuary stays fresh. The network and the bay
-each have their own GOTM turbulence.</p>
+<p><strong>Rivers into a 3D bay.</strong> The same two rivers and their estuary, and a third river, now flow
+into a tidal bay modelled in 3D instead of a sea of given level. Each estuary's mouth is one
+3D cell at the coast. The river water spreads at the surface along the coast and turns south
+with the Earth's rotation. The bay's salt water runs up the deep estuary along the bed, as far
+as the junction, while the shallow estuary stays fresh. The network and the bay each have
+their own GOTM turbulence.</p>
 <video controls loop muted playsinline preload="metadata" poster="fig/coupled_bay.png" style="width:100%">
   <source src="fig/coupled_bay.mp4" type="video/mp4">
 </video>
