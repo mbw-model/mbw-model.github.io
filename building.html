@@ -198,7 +198,7 @@ component clones next to MBW), <code>fetch</code>, <code>intel</code> (Intel's i
 <code>checks</code> (Debug with run-time checks: bounds, uninitialised reals as NaN), <code>fast</code>,
 <code>reproducible</code> and <code>profiling</code> (optimised, with symbols, for perf and callgrind), which are
 added to another configuration.
-<code>tools/configure.py</code> turns them into the cmake command; the switches are read from the
+<code>tools/configure.py</code> (the externals repository's tool, shared with GOTM; MBW's copy only runs it at MBW's pin, fetching it once if needed) turns them into the cmake command; the switches are read from the
 <code>CMakeLists.txt</code> files, so the list is always that of your source tree:</p>
 <div class="codehilite"><pre><span></span><code>python<span class="w"> </span>tools/configure.py<span class="w"> </span>--list<span class="w">                   </span><span class="c1"># switches, configurations, presets</span>
 python<span class="w"> </span>tools/configure.py<span class="w"> </span>standard<span class="w"> </span>checks<span class="w">          </span><span class="c1"># prints the cmake command</span>
@@ -246,7 +246,7 @@ whose cache variable of that name records it), or <code>--build-root DIR</code> 
 your own presets (below).</p>
 <p>The tests import the <code>mbw</code> the environment has installed, so to run them on a preset's
 build, install MBW editable from it, and go back afterwards:</p>
-<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>tools/configure.py<span class="w"> </span>standard<span class="w"> </span>checks<span class="w"> </span>--pip<span class="w"> </span>--run<span class="w">   </span><span class="c1"># pip install -e . from build/standard-checks</span>
+<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>tools/configure.py<span class="w"> </span>standard<span class="w"> </span>checks<span class="w"> </span>--pip<span class="w"> </span>--run<span class="w">   </span><span class="c1"># pip install -e . with those settings, in build/py/standard-checks</span>
 python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>tests<span class="w">                     </span><span class="c1"># now with the run-time checks</span>
 python<span class="w"> </span>tools/configure.py<span class="w"> </span>--pip<span class="w"> </span>--run<span class="w">                    </span><span class="c1"># back to build/py (as install.cmake)</span>
 </code></pre></div>

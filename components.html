@@ -7,7 +7,7 @@
 <body>
 <header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html" aria-current="page">Components</a><a href="networks.html">River networks</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Components</h1><p>The packages of the mbw-model organisation, next to the core</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#writing-a-component-the-hooks">Writing a component: the hooks</a></li><li><a href="#mbw-gotm">mbw-gotm</a></li><li><a href="#mbw-airsea">mbw-airsea</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#convective-mass-flux-massflux">Convective mass flux: massflux</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#mbw-network">mbw-network</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-compose">mbw-compose</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>The names link to the repositories on GitHub (private for now; ask for access).
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#how-they-plug-in-a-call-graph">How they plug in: a call graph</a></li><li><a href="#writing-a-component-the-hooks">Writing a component: the hooks</a></li><li><a href="#mbw-gotm">mbw-gotm</a></li><li><a href="#mbw-airsea">mbw-airsea</a></li><li><a href="#air-sea-exchange-airsea">Air-sea exchange: airsea</a></li><li><a href="#convective-mass-flux-massflux">Convective mass flux: massflux</a></li><li><a href="#mbw-tpxo">mbw-tpxo</a></li><li><a href="#mbw-fabm">mbw-fabm</a></li><li><a href="#mbw-structures">mbw-structures</a></li><li><a href="#mbw-freshwater">mbw-freshwater</a></li><li><a href="#mbw-sediment-heat-beta">mbw-sediment-heat (beta)</a></li><li><a href="#sea-ice-stim">Sea ice: STIM</a></li><li><a href="#mbw-network">mbw-network</a></li><li><a href="#mbw-nesting">mbw-nesting</a></li><li><a href="#mbw-water-age">mbw-water-age</a></li><li><a href="#mbw-waves">mbw-waves</a></li><li><a href="#mbw-compose">mbw-compose</a></li><li><a href="#mbw-validation">mbw-validation</a></li></ul></aside><article class="doc"><p>The names link to the repositories on GitHub (private for now; ask for access).
 MBW and its components are under the <a href="https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12">EUPL-1.2</a>;
 the EUPL lists the GNU GPL among its compatible licences, so they can be combined with the GPL
 packages they use. The TPXO tides are the exception: their use is non-commercial only.</p>
@@ -60,7 +60,7 @@ exchange; when a setup names none, MBW uses these two with their default setting
 <tr>
 <td><strong><a target="_blank" rel="noopener" href="https://github.com/mbw-model/mbw-fabm">mbw-fabm</a></strong></td>
 <td>FABM (biogeochemistry) as a component</td>
-<td>EUPL-1.2; uses FABM (GPL v2)</td>
+<td>EUPL-1.2; uses FABM (EUPL-1.2 from 2027, before: GPL v2)</td>
 </tr>
 <tr>
 <td><strong><a target="_blank" rel="noopener" href="https://github.com/mbw-model/mbw-structures">mbw-structures</a></strong></td>
@@ -70,6 +70,11 @@ exchange; when a setup names none, MBW uses these two with their default setting
 <tr>
 <td><strong><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-freshwater">mbw-freshwater</a></strong></td>
 <td>water without a river mouth: seepage through the bed, diffuse runoff along a coast</td>
+<td>EUPL-1.2</td>
+</tr>
+<tr>
+<td><strong><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-sediment-heat">mbw-sediment-heat</a></strong> (beta)</td>
+<td>heat stored in the sediment and exchanged with the bottom water (lakes: a heat source in winter); GOTM's kernels</td>
 <td>EUPL-1.2</td>
 </tr>
 </tbody>
@@ -199,14 +204,14 @@ returned.</p>
 <td>1</td>
 <td>in <code>mbw.Simulation(...)</code>, after the grids, tracers, momentum and turbulence exist, before temperature and salinity are added</td>
 <td>add tracers, fields and outputs</td>
-<td>mbw-fabm, mbw-tpxo, mbw-structures, mbw-water-age, mbw-waves</td>
+<td>mbw-fabm, mbw-tpxo, mbw-structures, mbw-water-age, mbw-waves, mbw-sediment-heat</td>
 </tr>
 <tr>
 <td><code>start(sim)</code></td>
 <td>1</td>
 <td>in <code>sim.start()</code>, after the initial state (or restart) is set, before the first diagnostics</td>
-<td>look up fields of other components by standard name</td>
-<td>mbw-fabm</td>
+<td>look up fields of other components by standard name; set the initial state of the component's own</td>
+<td>mbw-fabm, mbw-sediment-heat</td>
 </tr>
 <tr>
 <td><code>after_start(sim)</code></td>
@@ -261,8 +266,8 @@ returned.</p>
 <td><code>tracers_advected(sim, timestep)</code></td>
 <td>1</td>
 <td>3D steps: tracers advected (with the horizontal diffusion), before their vertical diffusion</td>
-<td>look at the two transport steps apart</td>
-<td>–</td>
+<td>look at the two transport steps apart; change tracers before their vertical diffusion</td>
+<td>mbw-sediment-heat</td>
 </tr>
 <tr>
 <td><code>tracers_updated(sim, macro)</code></td>
@@ -493,6 +498,12 @@ and the core uses it instead of its own. At most one component may fill an exclu
 <td><code>mbw.Component</code></td>
 <td>nothing</td>
 </tr>
+<tr>
+<td><code>sediment_heat</code> (registered by mbw-sediment-heat)</td>
+<td>yes</td>
+<td><code>mbw.Component</code></td>
+<td>nothing</td>
+</tr>
 </tbody>
 </table>
 <p>A package may add a role with <code>mbw.component.register_role(name, exclusive, description)</code>.
@@ -633,6 +644,28 @@ mbw-structures automatically. Weirs and wind farms are MBW's own.</p>
 The cells are chosen with a mask, a polygon or a condition on position and depth. The water
 goes through the core's <code>volume_sources</code> hook, the same way as the rivers: it enters the
 surface elevation every time step, and the layers and tracers every 3D step.</p>
+<h2 id="mbw-sediment-heat-beta">mbw-sediment-heat (beta)</h2>
+<p>Repository: <a href="https://github.com/bolding/mbw-sediment-heat">bolding/mbw-sediment-heat</a></p>
+<p>Heat stored in the sediment under the water and exchanged with the bottom water. It is not
+a model of the sediment's thermodynamics, only a heat store:</p>
+<ul>
+<li><strong>the sediment</strong> is one slab, or a few layers with the heat diffusion equation. The
+  diffusion is slow, so it can be solved every few steps;</li>
+<li><strong>the exchange with the water</strong> is conduction from the top sediment layer, either exact
+  for the pair (stable for any step and any bottom-layer thickness) or as an explicit
+  bottom heat flux. A thin bottom layer need not take all of it: the lowest metres of water
+  can share the exchange;</li>
+<li><strong>at the sediment's base</strong> there is no flux (the default), a clamped temperature, or a
+  geothermal heat flux. Each is a number, a map or a field from NetCDF that may vary in time.</li>
+</ul>
+<p>The calculation in each column is GOTM's: the add-on <code>sediment_heat</code> (Fortran), which GOTM
+uses under <code>bottom: sediment_heat</code> in gotm.yaml. The component chooses the columns and keeps
+the sediment's state, its input fields, the restart and the heat budgets. Heat is conserved
+to round-off.</p>
+<p>The example <code>examples/shallow_lake.py</code> takes an 8 m lake through two years of seasonal
+heating and cooling. The sediment takes heat in summer and gives it back in winter, at
+2-3 W m⁻²:</p>
+<p><img alt="An 8 m lake through two years: bottom water with and without the sediment, the sediment's temperature, and the heat flux into the water, for a slab and a layered sediment" src="fig/sediment_heat_lake.png" /></p>
 <h2 id="sea-ice-stim">Sea ice: STIM</h2>
 <p>STIM holds several thermodynamic ice models: Winton, Lebedev, MyLake and simpler ones. It is
 its own package, used by GOTM and by MBW. Its MBW component provides the role <code>ice</code>: under
