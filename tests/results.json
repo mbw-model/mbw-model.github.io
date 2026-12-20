@@ -1505,7 +1505,7 @@
    "log": "test_coefficient (test_windfarm.TestWindFarm.test_coefficient) ... ok\ntest_no_piles_no_effect (test_windfarm.TestWindFarm.test_no_piles_no_effect) ... ERROR\ntest_steady_flow (test_windfarm.TestWindFarm.test_steady_flow) ... ok\n\n======================================================================\nERROR: test_no_piles_no_effect (test_windfarm.TestWindFarm.test_no_piles_no_effect)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<mbw-structures>/tests/test_windfarm.py\", line 71, in test_no_piles_no_effect\n    run(a, 3000)\n    ~~~^^^^^^^^^\n  File \"<mbw-structures>/tests/test_windfarm.py\", line 50, in run\n    sim.advance()\n    ~~~~~~~~~~~^^\n  File \"<mbw-dev>/src/mbw/simulation.py\", line 63, in wrapper\n    return method(self, *args, **kwargs)\n  File \"<mbw-dev>/src/mbw/simulation.py\", line 393, in advance\n    self._advance_state(macro_active)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"<mbw-dev>/src/mbw/simulation.py\", line 1424, in _advance_state\n    self.vertical_mixing.advance(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        self.macrotimestep,\n        ^^^^^^^^^^^^^^^^^^^\n    ...<6 lines>...\n        xP=self._extra_production(),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"<mbw-dev>-gotm/src/mbw_gotm/__init__.py\", line 161, in advance\n    raise RuntimeError(\"GOTM was released: finished, or a later simulation in this process started its own\")\nRuntimeError: GOTM was released: finished, or a later simulation in this process started its own\n\n----------------------------------------------------------------------\nRan 3 tests in 2.715s\n\nFAILED (errors=1)\nFailed"
   }
  ],
- "checked": "2026-12-19 02:30 UTC",
- "unchanged_days": 4,
+ "checked": "2026-12-20 02:30 UTC",
+ "unchanged_days": 5,
  "newest_commit": "2026-12-14"
 }
