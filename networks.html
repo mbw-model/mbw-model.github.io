@@ -132,13 +132,27 @@ mbw<span class="w"> </span>network<span class="w"> </span>run<span class="w"> </
 <li><strong>How much:</strong> <code>discharge</code>, which may be negative for a withdrawal.</li>
 <li><strong>What:</strong> <code>tracers</code>, the values of the inflowing water.</li>
 <li><strong>At which depth</strong> (<code>placement</code>):<ul>
-<li><code>density</code>: at the depth of equal density (TEOS-10), over one layer or over <code>thickness</code>
-metres;</li>
+<li><code>neutral</code> (the default): as GOTM's add-on streams, in the lowest layer lighter than the
+inflow and up through any denser water above it, by layer volume;</li>
+<li><code>density</code>: at the depth of equal density (TEOS-10), as CE-QUAL-W2, over one layer or over
+<code>thickness</code> metres;</li>
 <li><code>surface</code>, <code>bottom</code> or <code>uniform</code>;</li>
+<li><code>bed</code>: as GOTM's add-on seepage, by the bed each layer covers, for groundwater through
+the bed and banks of a sloping section;</li>
 <li><code>{between: [z1, z2]}</code>.</li>
 </ul>
 </li>
+<li><strong>With momentum</strong> (point inflows, off without it):
+  <code>momentum: {active: true, angle: 45, area: 4.0}</code>, or <code>velocity</code> (m/s) instead of <code>area</code>
+  (m², velocity = discharge / area). <code>angle</code> is in degrees from the branch's direction (from
+  its start node to its end node): 0 a jet downstream, 90 across, 180 upstream. The layers the
+  inflow enters get its momentum along the branch, and its water is accelerated to the
+  river's velocity. <code>active: false</code> keeps the settings and switches them off. Without it the
+  inflow takes the river's local velocity, as CE-QUAL-W2's tributaries. See the example
+  <a href="#a-jet-into-a-river">A jet into a river</a>.</li>
 </ul>
+<p>Precipitation and evaporation (the airsea module's <code>pe</code>) fall on the surface width of every
+cell. As in GOTM, <code>pe</code> stays 0 unless the airsea module calculates evaporation.</p>
 <h2 id="a-run-setup-file">A run (setup file)</h2>
 <p>A setup file holds the network, or the name of a file with it, and the run's settings. Every
 section but <code>network</code> has defaults.</p>
@@ -249,7 +263,7 @@ vertical);</li>
   conservatively, and project the momentum onto the outgoing branches.</li>
 </ul>
 <h2 id="examples">Examples</h2>
-<p>Three examples, with their videos on the <a href="components.html#mbw-network">Components</a> page:</p>
+<p>Four examples; the videos of the first three are on the <a href="components.html#mbw-network">Components</a> page:</p>
 <table>
 <thead>
 <tr>
@@ -274,7 +288,55 @@ vertical);</li>
 <td>the network inside a 3D model, two coupled mouths</td>
 <td><a target="_blank" rel="noopener" href="fig/coupled_bay.yaml.txt">coupled_bay.yaml</a> (<a target="_blank" rel="noopener" href="fig/coupled_bay.yaml" download>download</a>), <a target="_blank" rel="noopener" href="fig/coupled_bay.py.txt">coupled_bay.py</a> (<a target="_blank" rel="noopener" href="fig/coupled_bay.py" download>download</a>)</td>
 </tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="#a-jet-into-a-river">A jet into a river</a></td>
+<td>a cooling-water outlet with momentum, four ways</td>
+<td><a target="_blank" rel="noopener" href="fig/inflow_jet.yaml.txt">inflow_jet.yaml</a> (<a target="_blank" rel="noopener" href="fig/inflow_jet.yaml" download>download</a>), <a target="_blank" rel="noopener" href="fig/inflow_jet.py.txt">inflow_jet.py</a> (<a target="_blank" rel="noopener" href="fig/inflow_jet.py" download>download</a>)</td>
+</tr>
 </tbody>
-</table></article></div></main>
+</table>
+<h3 id="a-jet-into-a-river">A jet into a river</h3>
+<p>A river (30 m³/s, 15 km, a trapezoidal section) receives 15 m³/s of warm water (25 °C)
+through an outlet of 3 m² (5 m/s) at 7.5 km. The same river runs four times, and only the
+outlet's <code>momentum</code> block changes:</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">tributaries</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">outlet</span><span class="p p-Indicator">,</span><span class="nt"> branch</span><span class="p">:</span><span class="w"> </span><span class="nv">river</span><span class="p p-Indicator">,</span><span class="nt"> at</span><span class="p">:</span><span class="w"> </span><span class="nv">7500.0</span><span class="p p-Indicator">,</span><span class="nt"> discharge</span><span class="p">:</span><span class="w"> </span><span class="nv">15.0</span><span class="p p-Indicator">,</span><span class="nt"> placement</span><span class="p">:</span><span class="w"> </span><span class="nv">surface</span><span class="p p-Indicator">,</span>
+<span class="nt">     tracers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">salt</span><span class="p">:</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="nt"> temp</span><span class="p">:</span><span class="w"> </span><span class="nv">25.0</span><span class="p p-Indicator">},</span>
+<span class="nt">     momentum</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">active</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span><span class="nt"> angle</span><span class="p">:</span><span class="w"> </span><span class="nv">30.0</span><span class="p p-Indicator">,</span><span class="nt"> area</span><span class="p">:</span><span class="w"> </span><span class="nv">3.0</span><span class="p p-Indicator">}}</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>case</th>
+<th><code>momentum</code></th>
+<th>after 3 h, level above the outlet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no momentum</td>
+<td><code>active: false</code></td>
+<td>reference</td>
+</tr>
+<tr>
+<td>across</td>
+<td><code>angle: 90</code></td>
+<td>+4 mm: its water must be brought up to the river's velocity, which brakes the flow</td>
+</tr>
+<tr>
+<td>downstream jet</td>
+<td><code>angle: 30</code></td>
+<td>−47 mm: the jet pushes the river</td>
+</tr>
+<tr>
+<td>upstream jet</td>
+<td><code>angle: 150</code></td>
+<td>+61 mm: the jet holds the river back</td>
+</tr>
+</tbody>
+</table>
+<p>Below the outlet the levels are the same, because the downstream boundary holds them.</p>
+<p><img alt="A cooling-water outlet into a river: the level relative to the case without momentum, the surface velocity near the outlet, and the velocity and temperature in a long section for the downstream jet" src="fig/inflow_jet.png" /></p></article></div></main>
 <footer class="foot"><div class="footin"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"><div><p>Bolding &amp; Bruggeman · <a href="https://www.bolding-bruggeman.com">www.bolding-bruggeman.com</a></p><!-- <p class="bb-related" data-self="mbw-docs"></p> --><p class="note">MBW: Model for Bodies of Water. Built from the MBW repository (docs/site). The code repositories are private for now. Text and figures of this site: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; code on it: EUPL-1.2, as MBW; logos excepted (<a href="LICENSE.md">details</a>).</p></div></div></footer><!-- <script src="theme/related.js" defer></script> -->
 </body></html>

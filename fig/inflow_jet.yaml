@@ -1,0 +1,20 @@
+# A river with a cooling-water outlet that brings momentum (mbw-network).
+# The outlet's momentum block is changed per case in inflow_jet.py.
+network:
+  defaults: {segment_length: 100.0}
+  nodes:
+    - {name: upstream, type: flow, x: 0.0, y: 0.0, discharge: 30.0,
+       tracers: {salt: 0.0, temp: 12.0}}
+    - {name: downstream, type: head, x: 15000.0, y: 0.0, level: 0.0,
+       tracers: {salt: 0.0, temp: 12.0}}
+  branches:
+    - {name: river, from: upstream, to: downstream,
+       cross_sections: {bed_width: 30.0, side_slope: 2.0, top: 3.0, bed: [-3.0, -4.0]}}
+  tributaries:
+    # 15 m3/s through a 3 m2 outlet (5 m/s), 13 °C warmer than the river, at the surface
+    - {name: outlet, branch: river, at: 7500.0, discharge: 15.0, placement: surface,
+       tracers: {salt: 0.0, temp: 25.0},
+       momentum: {active: true, angle: 30.0, area: 3.0}}
+
+# SPDX-FileCopyrightText: 2026 Bolding & Bruggeman ApS
+# SPDX-License-Identifier: EUPL-1.2
