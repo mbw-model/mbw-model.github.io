@@ -27,7 +27,7 @@ exchange; when a setup names none, MBW uses these two with their default setting
 <tbody>
 <tr>
 <td><strong><a target="_blank" rel="noopener" href="https://github.com/mbw-model/mbw-dev">mbw</a></strong></td>
-<td>the core: domain, grids, momentum, tracers, density (TEOS-10), radiation, rivers, open boundaries, input and output, and the hook points the components use</td>
+<td>the core: domain, grids, momentum, tracers, density (TEOS-10), radiation, the rivers' data, open boundaries, input and output, and the hook points the components use</td>
 <td>EUPL-1.2</td>
 </tr>
 <tr>
@@ -69,7 +69,7 @@ exchange; when a setup names none, MBW uses these two with their default setting
 </tr>
 <tr>
 <td><strong><a target="_blank" rel="noopener" href="https://github.com/bolding/mbw-freshwater">mbw-freshwater</a></strong></td>
-<td>water without a river mouth: seepage through the bed, diffuse runoff along a coast</td>
+<td>fresh water: the rivers (how their water enters: placement by depth, surface, bottom or neutral buoyancy), seepage through the bed, diffuse runoff along a coast</td>
 <td>EUPL-1.2</td>
 </tr>
 <tr>
@@ -481,6 +481,12 @@ and the core uses it instead of its own. At most one component may fill an exclu
 <td>the core's simple ice model</td>
 </tr>
 <tr>
+<td><code>rivers</code></td>
+<td>yes</td>
+<td><code>mbw.rivers.Physics</code></td>
+<td>mbw-freshwater's <code>Rivers</code> with its defaults, if the domain has rivers</td>
+</tr>
+<tr>
 <td><code>radiation</code></td>
 <td>yes</td>
 <td><code>mbw.radiation.Radiation</code></td>
@@ -634,6 +640,39 @@ mbw-structures automatically. Weirs and wind farms are MBW's own.</p>
 <p><img alt="Change of the stratification by a wind farm of 100 and of 500 turbines" src="fig/windfarm_stratification.png" /></p>
 <h2 id="mbw-freshwater">mbw-freshwater</h2>
 <p>Repository: <a href="https://github.com/bolding/mbw-freshwater">bolding/mbw-freshwater</a></p>
+<p>The fresh water that enters a body of water.</p>
+<p><strong>The rivers.</strong> The core keeps the rivers' data: where they are, their flows and the tracer
+values in their water (<code>domain.rivers.add_by_location(...)</code>). mbw-freshwater's <code>Rivers</code> puts
+the water into the model and is loaded on its own when a setup has rivers. Each river has a
+<strong>placement</strong>, which says where its water enters the column:</p>
+<table>
+<thead>
+<tr>
+<th>placement</th>
+<th>the layers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>range</code> (default)</td>
+<td>between two depths, from the surface or the bottom, by layer thickness; the whole column without them</td>
+</tr>
+<tr>
+<td><code>surface</code>, <code>bottom</code></td>
+<td>the top or the bottom layer</td>
+</tr>
+<tr>
+<td><code>neutral</code></td>
+<td>the level of neutral buoyancy: where the river water's density matches the water around it</td>
+</tr>
+</tbody>
+</table>
+<p><code>surface</code>, <code>bottom</code> and <code>neutral</code> come from GOTM's add-on streams, as in mbw-network.</p>
+<p>A river can also bring <strong>momentum</strong> (3D runs):
+<code>momentum={"active": True, "angle": 90, "area": 40}</code>. The water flows toward <code>angle</code>, a
+compass bearing, at the flow divided by <code>area</code> (or at a given <code>velocity</code>). Its momentum goes
+into the layers the water enters, shared by the cell's open faces. Without the block,
+results are bit for bit as before.</p>
 <p>Water that enters or leaves without a river mouth:</p>
 <ul>
 <li><strong>seepage</strong> through the bed or the banks of a lake or reservoir, into the bottom layer;</li>
@@ -642,7 +681,7 @@ mbw-structures automatically. Weirs and wind farms are MBW's own.</p>
 </ul>
 <p>The amount is a total flow or a rate per area, constant or changing in time, and in or out.
 The cells are chosen with a mask, a polygon or a condition on position and depth. The water
-goes through the core's <code>volume_sources</code> hook, the same way as the rivers: it enters the
+goes through the core's <code>volume_sources</code> hook: it enters the
 surface elevation every time step, and the layers and tracers every 3D step.</p>
 <h2 id="mbw-sediment-heat-beta">mbw-sediment-heat (beta)</h2>
 <p>Repository: <a href="https://github.com/bolding/mbw-sediment-heat">bolding/mbw-sediment-heat</a></p>
