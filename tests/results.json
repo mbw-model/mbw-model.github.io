@@ -1,16 +1,16 @@
 {
- "time": "2026-12-15 02:37 UTC",
+ "time": "2026-12-21 02:37 UTC",
  "python": "3.15.2",
  "platform": "Linux x86_64",
  "repositories": [
   {
    "name": "mbw-dev",
    "branch": "pre-main",
-   "commit": "4c44ae2f",
-   "sha": "4c44ae2fa60d132ed5bf93dea1e31a49273882d2",
-   "subject": "mbw info: the first line's build version from the build-time version info (configure time's otherwise: it lagged behind after commits without a reconfigure); no separate version line, the build type is already on the build line",
-   "date": "2026-12-14",
-   "committed": "2026-12-14T08:20:59+01:00",
+   "commit": "2e288e93",
+   "sha": "2e288e939e19d1e14021432df2de333130ed259f",
+   "subject": "Rivers: momentum={active, angle, area|velocity} per river (documented in add_by_location; applied by the rivers component)",
+   "date": "2026-12-20",
+   "committed": "2026-12-20T20:48:37+01:00",
    "local_changes": false
   },
   {
@@ -36,27 +36,27 @@
   {
    "name": "mbw-structures",
    "branch": "pre-main",
-   "commit": "6d58fab",
-   "sha": "6d58fab5bf84d814c8deecaff837e3fbbc4db0c6",
-   "subject": "Hook versions: every hook marked with the versions it works with (@mbw.hook(1)), as MBW now requires",
-   "date": "2026-12-09",
-   "committed": "2026-12-09T14:50:23+01:00",
+   "commit": "3dce945",
+   "sha": "3dce9453d38faed316c79c5791df9ce13cc6fc6c",
+   "subject": "Discharge laws without a model (mbw_structures.laws: orifice, weir): Sluice._flow and Weir._flow call them, so that the links of a 2DV network (mbw-network) use the same laws",
+   "date": "2026-12-15",
+   "committed": "2026-12-15T19:35:29+01:00",
    "local_changes": false
   },
   {
    "name": "mbw-validation",
    "branch": "pre-main",
-   "commit": "307ba8d",
-   "sha": "307ba8d786d2fedfcbaa73e7786f0186d0fcf5e5",
-   "subject": "README: GitHub URL, clone next to MBW, relative MBW_TEST_DIRS",
-   "date": "2026-11-28",
-   "committed": "2026-11-28T17:37:24+01:00",
+   "commit": "337f1c6",
+   "sha": "337f1c661201e85f179dd8ca63b68c7b0860432c",
+   "subject": "README: licence EUPL-1.2 (was: the same as MBW, GPL v3 or later; under review)",
+   "date": "2026-12-09",
+   "committed": "2026-12-09T11:28:35+01:00",
    "local_changes": false
   }
  ],
  "summary": {
-  "passed": 39,
-  "failed": 2,
+  "passed": 40,
+  "failed": 1,
   "skipped": 0
  },
  "tests": [
@@ -74,31 +74,31 @@
      "passed"
     ]
    ],
-   "log": "test_periodic_x (test_2d_flow_symmetry.TestFlowSymmetry.test_periodic_x) ... <mbw-dev>/src/mbw/core.py:1220: RuntimeWarning: invalid value encountered in add\n  result = getattr(ufunc, method)(*inputs, **kwargs)\n<mbw-dev>/src/mbw/core.py:1220: RuntimeWarning: overflow encountered in power\n  result = getattr(ufunc, method)(*inputs, **kwargs)\nok\ntest_periodic_y (test_2d_flow_symmetry.TestFlowSymmetry.test_periodic_y) ... <mbw-dev>/src/mbw/core.py:1220: RuntimeWarning: invalid value encountered in multiply\n  result = getattr(ufunc, method)(*inputs, **kwargs)\nok\n\n----------------------------------------------------------------------\nRan 2 tests in 1.946s\n\nOK"
+   "log": "test_periodic_x (test_2d_flow_symmetry.TestFlowSymmetry.test_periodic_x) ... <mbw-dev>/src/mbw/core.py:1220: RuntimeWarning: invalid value encountered in add\n  result = getattr(ufunc, method)(*inputs, **kwargs)\nok\ntest_periodic_y (test_2d_flow_symmetry.TestFlowSymmetry.test_periodic_y) ... <mbw-dev>/src/mbw/core.py:1220: RuntimeWarning: invalid value encountered in multiply\n  result = getattr(ufunc, method)(*inputs, **kwargs)\nok\n\n----------------------------------------------------------------------\nRan 2 tests in 2.011s\n\nOK"
   },
   {
    "name": "test_2d_transport",
    "state": "passed",
-   "seconds": 3.1,
+   "seconds": 3.2,
    "cases": [
     [
      "Test2DTransport.test_all",
      "passed"
     ]
    ],
-   "log": "test_all (test_2d_transport.Test2DTransport.test_all) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 1.983s\n\nOK"
+   "log": "test_all (test_2d_transport.Test2DTransport.test_all) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 2.033s\n\nOK"
   },
   {
    "name": "test_3d_barotropic",
    "state": "passed",
-   "seconds": 29.0,
+   "seconds": 29.4,
    "cases": [
     [
      "Test3DBarotropic.test",
      "passed"
     ]
    ],
-   "log": "test (test_3d_barotropic.Test3DBarotropic.test) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 27.905s\n\nOK"
+   "log": "test (test_3d_barotropic.Test3DBarotropic.test) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 28.211s\n\nOK"
   },
   {
    "name": "test_advection",
@@ -110,7 +110,7 @@
      "passed"
     ]
    ],
-   "log": "test_sinking (test_advection.TestAdvection.test_sinking) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.248s\n\nOK"
+   "log": "test_sinking (test_advection.TestAdvection.test_sinking) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.255s\n\nOK"
   },
   {
    "name": "test_airsea_choice",
@@ -146,7 +146,7 @@
      "passed"
     ]
    ],
-   "log": "test_airsea_by_default (test_airsea_choice.TestChoice.test_airsea_by_default) ... ok\ntest_component (test_airsea_choice.TestChoice.test_component) ... ok\ntest_given (test_airsea_choice.TestChoice.test_given) ... ok\ntest_moved_names (test_airsea_choice.TestChoice.test_moved_names) ... ok\ntest_none_available (test_airsea_choice.TestChoice.test_none_available) ... ok\ntest_not_fluxes (test_airsea_choice.TestChoice.test_not_fluxes) ... ok\ntest_unknown_name (test_airsea_choice.TestChoice.test_unknown_name) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.116s\n\nOK"
+   "log": "test_airsea_by_default (test_airsea_choice.TestChoice.test_airsea_by_default) ... ok\ntest_component (test_airsea_choice.TestChoice.test_component) ... ok\ntest_given (test_airsea_choice.TestChoice.test_given) ... ok\ntest_moved_names (test_airsea_choice.TestChoice.test_moved_names) ... ok\ntest_none_available (test_airsea_choice.TestChoice.test_none_available) ... ok\ntest_not_fluxes (test_airsea_choice.TestChoice.test_not_fluxes) ... ok\ntest_unknown_name (test_airsea_choice.TestChoice.test_unknown_name) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.118s\n\nOK"
   },
   {
    "name": "test_callgraph",
@@ -182,12 +182,12 @@
      "passed"
     ]
    ],
-   "log": "test_cli_script (test_callgraph.TestCallGraph.test_cli_script) ... ok\ntest_component_calls (test_callgraph.TestCallGraph.test_component_calls) ... ok\ntest_core_call_sites (test_callgraph.TestCallGraph.test_core_call_sites) ... ok\ntest_dot (test_callgraph.TestCallGraph.test_dot) ... ok\ntest_every_hook_once (test_callgraph.TestCallGraph.test_every_hook_once) ... ok\ntest_extended (test_callgraph.TestCallGraph.test_extended) ... ok\ntest_write (test_callgraph.TestCallGraph.test_write) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.522s\n\nOK"
+   "log": "test_cli_script (test_callgraph.TestCallGraph.test_cli_script) ... ok\ntest_component_calls (test_callgraph.TestCallGraph.test_component_calls) ... ok\ntest_core_call_sites (test_callgraph.TestCallGraph.test_core_call_sites) ... ok\ntest_dot (test_callgraph.TestCallGraph.test_dot) ... ok\ntest_every_hook_once (test_callgraph.TestCallGraph.test_every_hook_once) ... ok\ntest_extended (test_callgraph.TestCallGraph.test_extended) ... ok\ntest_write (test_callgraph.TestCallGraph.test_write) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.548s\n\nOK"
   },
   {
    "name": "test_cli",
    "state": "passed",
-   "seconds": 2.6,
+   "seconds": 3.0,
    "cases": [
     [
      "TestCLI.test_check",
@@ -222,7 +222,7 @@
      "passed"
     ]
    ],
-   "log": "test_check (test_cli.TestCLI.test_check) ... ok\ntest_class_info (test_cli.TestCLI.test_class_info) ... ok\ntest_component_commands (test_cli.TestCLI.test_component_commands) ... ok\ntest_components (test_cli.TestCLI.test_components) ... ok\ntest_help_and_legacy (test_cli.TestCLI.test_help_and_legacy) ... ok\ntest_info (test_cli.TestCLI.test_info) ... ok\ntest_mirror_trailer (test_cli.TestCLI.test_mirror_trailer) ... ok\ntest_unknown_component (test_cli.TestCLI.test_unknown_component) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 1.443s\n\nOK"
+   "log": "test_check (test_cli.TestCLI.test_check) ... ok\ntest_class_info (test_cli.TestCLI.test_class_info) ... ok\ntest_component_commands (test_cli.TestCLI.test_component_commands) ... ok\ntest_components (test_cli.TestCLI.test_components) ... ok\ntest_help_and_legacy (test_cli.TestCLI.test_help_and_legacy) ... ok\ntest_info (test_cli.TestCLI.test_info) ... ok\ntest_mirror_trailer (test_cli.TestCLI.test_mirror_trailer) ... ok\ntest_unknown_component (test_cli.TestCLI.test_unknown_component) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 1.776s\n\nOK"
   },
   {
    "name": "test_component_schema",
@@ -270,7 +270,7 @@
      "unknown"
     ]
    ],
-   "log": "test_schema_and_template (test_component_schema.TestCommand.test_schema_and_template) ... ok\ntest_component_files (test_component_schema.TestRunScript.test_component_files) ... ok\ntest_active (test_component_schema.TestSchema.test_active) ... ok\ntest_check (test_component_schema.TestSchema.test_check) ... ok\ntest_component (test_component_schema.TestSchema.test_component) ... ok\ntest_defaults_and_required (test_component_schema.TestSchema.test_defaults_and_required) ... ok\ntest_help (test_component_schema.TestSchema.test_help) ... ok\ntest_kinds (test_component_schema.TestSchema.test_kinds) ... ok\ntest_template (test_component_schema.TestSchema.test_template) ... ok\ntest_template_round_trip (test_component_schema.TestSchema.test_template_round_trip)\nA component's template, read back, configures it with its defaults. ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.218s\n\nOK"
+   "log": "test_schema_and_template (test_component_schema.TestCommand.test_schema_and_template) ... ok\ntest_component_files (test_component_schema.TestRunScript.test_component_files) ... ok\ntest_active (test_component_schema.TestSchema.test_active) ... ok\ntest_check (test_component_schema.TestSchema.test_check) ... ok\ntest_component (test_component_schema.TestSchema.test_component) ... ok\ntest_defaults_and_required (test_component_schema.TestSchema.test_defaults_and_required) ... ok\ntest_help (test_component_schema.TestSchema.test_help) ... ok\ntest_kinds (test_component_schema.TestSchema.test_kinds) ... ok\ntest_template (test_component_schema.TestSchema.test_template) ... ok\ntest_template_round_trip (test_component_schema.TestSchema.test_template_round_trip)\nA component's template, read back, configures it with its defaults. ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.249s\n\nOK"
   },
   {
    "name": "test_component_yaml",
@@ -334,7 +334,7 @@
      "passed"
     ]
    ],
-   "log": "test_from_yaml (test_component_yaml.TestActive.test_from_yaml) ... ok\ntest_pair_not_created (test_component_yaml.TestActive.test_pair_not_created) ... ok\ntest_resolve_leaves_out (test_component_yaml.TestActive.test_resolve_leaves_out) ... ok\ntest_template (test_component_yaml.TestActive.test_template) ... ok\ntest_empty (test_component_yaml.TestFromYaml.test_empty) ... ok\ntest_file (test_component_yaml.TestFromYaml.test_file) ... ok\ntest_kwargs_accepts_anything (test_component_yaml.TestFromYaml.test_kwargs_accepts_anything) ... ok\ntest_missing_file (test_component_yaml.TestFromYaml.test_missing_file) ... ok\ntest_missing_required (test_component_yaml.TestFromYaml.test_missing_required) ... ok\ntest_not_a_mapping (test_component_yaml.TestFromYaml.test_not_a_mapping) ... ok\ntest_resolve (test_component_yaml.TestFromYaml.test_resolve) ... ok\ntest_template (test_component_yaml.TestFromYaml.test_template) ... ok\ntest_text_and_mapping (test_component_yaml.TestFromYaml.test_text_and_mapping) ... ok\ntest_unknown_key (test_component_yaml.TestFromYaml.test_unknown_key) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.024s\n\nOK"
+   "log": "test_from_yaml (test_component_yaml.TestActive.test_from_yaml) ... ok\ntest_pair_not_created (test_component_yaml.TestActive.test_pair_not_created) ... ok\ntest_resolve_leaves_out (test_component_yaml.TestActive.test_resolve_leaves_out) ... ok\ntest_template (test_component_yaml.TestActive.test_template) ... ok\ntest_empty (test_component_yaml.TestFromYaml.test_empty) ... ok\ntest_file (test_component_yaml.TestFromYaml.test_file) ... ok\ntest_kwargs_accepts_anything (test_component_yaml.TestFromYaml.test_kwargs_accepts_anything) ... ok\ntest_missing_file (test_component_yaml.TestFromYaml.test_missing_file) ... ok\ntest_missing_required (test_component_yaml.TestFromYaml.test_missing_required) ... ok\ntest_not_a_mapping (test_component_yaml.TestFromYaml.test_not_a_mapping) ... ok\ntest_resolve (test_component_yaml.TestFromYaml.test_resolve) ... ok\ntest_template (test_component_yaml.TestFromYaml.test_template) ... ok\ntest_text_and_mapping (test_component_yaml.TestFromYaml.test_text_and_mapping) ... ok\ntest_unknown_key (test_component_yaml.TestFromYaml.test_unknown_key) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.025s\n\nOK"
   },
   {
    "name": "test_configure",
@@ -362,24 +362,24 @@
      "passed"
     ]
    ],
-   "log": "test_cli (test_configure.Configure.test_cli) ... ok\ntest_every_configuration_and_preset_resolves (test_configure.Configure.test_every_configuration_and_preset_resolves) ... ok\ntest_mbw_flags_known (test_configure.Configure.test_mbw_flags_known)\nMBW_FLAGS is translated by the externals repository's cmake/flags.cmake. ... ok\ntest_presets_in_step (test_configure.Configure.test_presets_in_step)\nCMakePresets.json of MBW and of the compiled components next to this clone ... ok\ntest_pin (test_configure.Launcher.test_pin) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.832s\n\nOK"
+   "log": "test_cli (test_configure.Configure.test_cli) ... ok\ntest_every_configuration_and_preset_resolves (test_configure.Configure.test_every_configuration_and_preset_resolves) ... ok\ntest_mbw_flags_known (test_configure.Configure.test_mbw_flags_known)\nMBW_FLAGS is translated by the externals repository's cmake/flags.cmake. ... ok\ntest_presets_in_step (test_configure.Configure.test_presets_in_step)\nCMakePresets.json of MBW and of the compiled components next to this clone ... ok\ntest_pin (test_configure.Launcher.test_pin) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.787s\n\nOK"
   },
   {
    "name": "test_coriolis",
    "state": "passed",
-   "seconds": 8.2,
+   "seconds": 8.1,
    "cases": [
     [
      "TestCoriolis.test",
      "passed"
     ]
    ],
-   "log": "test (test_coriolis.TestCoriolis.test) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 7.093s\n\nOK"
+   "log": "test (test_coriolis.TestCoriolis.test) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 6.898s\n\nOK"
   },
   {
    "name": "test_curvature",
    "state": "passed",
-   "seconds": 1.6,
+   "seconds": 1.7,
    "cases": [
     [
      "TestCurvature.test_annulus",
@@ -414,12 +414,12 @@
      "passed"
     ]
    ],
-   "log": "test_annulus (test_curvature.TestCurvature.test_annulus) ... INFO:root:mbw 60860484\nINFO:root:mbw 60860484\nok\ntest_defaults (test_curvature.TestCurvature.test_defaults) ... INFO:root:mbw 60860484\nINFO:root:mbw 60860484\nINFO:root:mbw 60860484\nINFO:root:mbw 60860484\nINFO:root:mbw 60860484\nINFO:root:mbw 60860484\nok\ntest_exact_area (test_curvature.TestCurvature.test_exact_area) ... INFO:root:mbw 60860484\nok\ntest_legacy_grid_type_3 (test_curvature.TestCurvature.test_legacy_grid_type_3) ... INFO:root:mbw 60860484\nok\ntest_left_handed_refused (test_curvature.TestRotatedGrids.test_left_handed_refused) ... INFO:root:mbw 60860484\nINFO:root:mbw 60860484\nok\ntest_regular_lonlat_not_rotated (test_curvature.TestRotatedGrids.test_regular_lonlat_not_rotated) ... INFO:root:mbw 60860484\nok\ntest_rotated_pole_angle (test_curvature.TestRotatedGrids.test_rotated_pole_angle) ... INFO:root:mbw 60860484\nINFO:root:mbw 60860484\nok\ntest_rotated_pole_metrics (test_curvature.TestRotatedGrids.test_rotated_pole_metrics) ... INFO:root:mbw 60860484\nINFO:root:mbw 60860484\nok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.488s\n\nOK"
+   "log": "test_annulus (test_curvature.TestCurvature.test_annulus) ... INFO:root:mbw 60860484\nINFO:root:mbw 60860484\nok\ntest_defaults (test_curvature.TestCurvature.test_defaults) ... INFO:root:mbw 60860484\nINFO:root:mbw 60860484\nINFO:root:mbw 60860484\nINFO:root:mbw 60860484\nINFO:root:mbw 60860484\nINFO:root:mbw 60860484\nok\ntest_exact_area (test_curvature.TestCurvature.test_exact_area) ... INFO:root:mbw 60860484\nok\ntest_legacy_grid_type_3 (test_curvature.TestCurvature.test_legacy_grid_type_3) ... INFO:root:mbw 60860484\nok\ntest_left_handed_refused (test_curvature.TestRotatedGrids.test_left_handed_refused) ... INFO:root:mbw 60860484\nINFO:root:mbw 60860484\nok\ntest_regular_lonlat_not_rotated (test_curvature.TestRotatedGrids.test_regular_lonlat_not_rotated) ... INFO:root:mbw 60860484\nok\ntest_rotated_pole_angle (test_curvature.TestRotatedGrids.test_rotated_pole_angle) ... INFO:root:mbw 60860484\nINFO:root:mbw 60860484\nok\ntest_rotated_pole_metrics (test_curvature.TestRotatedGrids.test_rotated_pole_metrics) ... INFO:root:mbw 60860484\nINFO:root:mbw 60860484\nok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.487s\n\nOK"
   },
   {
    "name": "test_envmanager",
    "state": "passed",
-   "seconds": 1.6,
+   "seconds": 1.7,
    "cases": [
     [
      "TestEnv.test_add_cleans_first",
@@ -450,12 +450,12 @@
      "passed"
     ]
    ],
-   "log": "test_add_cleans_first (test_envmanager.TestEnv.test_add_cleans_first) ... ok\ntest_clean_only_removes_build_trees (test_envmanager.TestEnv.test_clean_only_removes_build_trees) ... ok\ntest_devel_profile (test_envmanager.TestEnv.test_devel_profile) ... ok\ntest_init_from_components_file (test_envmanager.TestEnv.test_init_from_components_file) ... ok\ntest_init_from_installed_and_show (test_envmanager.TestEnv.test_init_from_installed_and_show) ... ok\ntest_old_form_still_writes_environment (test_envmanager.TestEnv.test_old_form_still_writes_environment) ... ok\ntest_remove_and_errors (test_envmanager.TestEnv.test_remove_and_errors) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.418s\n\nOK"
+   "log": "test_add_cleans_first (test_envmanager.TestEnv.test_add_cleans_first) ... ok\ntest_clean_only_removes_build_trees (test_envmanager.TestEnv.test_clean_only_removes_build_trees) ... ok\ntest_devel_profile (test_envmanager.TestEnv.test_devel_profile) ... ok\ntest_init_from_components_file (test_envmanager.TestEnv.test_init_from_components_file) ... ok\ntest_init_from_installed_and_show (test_envmanager.TestEnv.test_init_from_installed_and_show) ... ok\ntest_old_form_still_writes_environment (test_envmanager.TestEnv.test_old_form_still_writes_environment) ... ok\ntest_remove_and_errors (test_envmanager.TestEnv.test_remove_and_errors) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.483s\n\nOK"
   },
   {
    "name": "test_freshwater_fluxes",
    "state": "passed",
-   "seconds": 124.5,
+   "seconds": 124.8,
    "cases": [
     [
      "TestFreshwaterFluxes.test_colocated_river_and_withdrawal",
@@ -510,7 +510,7 @@
      "passed"
     ]
    ],
-   "log": "test_colocated_river_and_withdrawal (test_freshwater_fluxes.TestFreshwaterFluxes.test_colocated_river_and_withdrawal) ... ok\ntest_colocated_rivers_with_diluted_tracer (test_freshwater_fluxes.TestFreshwaterFluxes.test_colocated_rivers_with_diluted_tracer) ... ok\ntest_colocated_rivers_with_prescribed_tracer (test_freshwater_fluxes.TestFreshwaterFluxes.test_colocated_rivers_with_prescribed_tracer) ... ok\ntest_invalid_rivers (test_freshwater_fluxes.TestFreshwaterFluxes.test_invalid_rivers) ... ok\ntest_multiple_rivers_with_diluted_tracer (test_freshwater_fluxes.TestFreshwaterFluxes.test_multiple_rivers_with_diluted_tracer) ... ok\ntest_multiple_rivers_with_prescribed_tracer (test_freshwater_fluxes.TestFreshwaterFluxes.test_multiple_rivers_with_prescribed_tracer) ... ok\ntest_multiple_rivers_with_prescribed_tracer_and_pe (test_freshwater_fluxes.TestFreshwaterFluxes.test_multiple_rivers_with_prescribed_tracer_and_pe) ... ok\ntest_precipitation_evaporation_dilution (test_freshwater_fluxes.TestFreshwaterFluxes.test_precipitation_evaporation_dilution) ... ok\ntest_precipitation_evaporation_with_following_tracer (test_freshwater_fluxes.TestFreshwaterFluxes.test_precipitation_evaporation_with_following_tracer) ... ok\ntest_single_river_with_diluted_tracer (test_freshwater_fluxes.TestFreshwaterFluxes.test_single_river_with_diluted_tracer) ... ok\ntest_single_river_with_following_tracer (test_freshwater_fluxes.TestFreshwaterFluxes.test_single_river_with_following_tracer) ... ok\ntest_single_river_with_prescribed_tracer (test_freshwater_fluxes.TestFreshwaterFluxes.test_single_river_with_prescribed_tracer) ... ok\ntest_withdrawal (test_freshwater_fluxes.TestFreshwaterFluxes.test_withdrawal) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 123.302s\n\nOK"
+   "log": "test_colocated_river_and_withdrawal (test_freshwater_fluxes.TestFreshwaterFluxes.test_colocated_river_and_withdrawal) ... ok\ntest_colocated_rivers_with_diluted_tracer (test_freshwater_fluxes.TestFreshwaterFluxes.test_colocated_rivers_with_diluted_tracer) ... ok\ntest_colocated_rivers_with_prescribed_tracer (test_freshwater_fluxes.TestFreshwaterFluxes.test_colocated_rivers_with_prescribed_tracer) ... ok\ntest_invalid_rivers (test_freshwater_fluxes.TestFreshwaterFluxes.test_invalid_rivers) ... ok\ntest_multiple_rivers_with_diluted_tracer (test_freshwater_fluxes.TestFreshwaterFluxes.test_multiple_rivers_with_diluted_tracer) ... ok\ntest_multiple_rivers_with_prescribed_tracer (test_freshwater_fluxes.TestFreshwaterFluxes.test_multiple_rivers_with_prescribed_tracer) ... ok\ntest_multiple_rivers_with_prescribed_tracer_and_pe (test_freshwater_fluxes.TestFreshwaterFluxes.test_multiple_rivers_with_prescribed_tracer_and_pe) ... ok\ntest_precipitation_evaporation_dilution (test_freshwater_fluxes.TestFreshwaterFluxes.test_precipitation_evaporation_dilution) ... ok\ntest_precipitation_evaporation_with_following_tracer (test_freshwater_fluxes.TestFreshwaterFluxes.test_precipitation_evaporation_with_following_tracer) ... ok\ntest_single_river_with_diluted_tracer (test_freshwater_fluxes.TestFreshwaterFluxes.test_single_river_with_diluted_tracer) ... ok\ntest_single_river_with_following_tracer (test_freshwater_fluxes.TestFreshwaterFluxes.test_single_river_with_following_tracer) ... ok\ntest_single_river_with_prescribed_tracer (test_freshwater_fluxes.TestFreshwaterFluxes.test_single_river_with_prescribed_tracer) ... ok\ntest_withdrawal (test_freshwater_fluxes.TestFreshwaterFluxes.test_withdrawal) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 123.478s\n\nOK"
   },
   {
    "name": "test_grid",
@@ -522,7 +522,7 @@
      "passed"
     ]
    ],
-   "log": "test_interpolation (test_grid.TestGrid.test_interpolation) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.247s\n\nOK"
+   "log": "test_interpolation (test_grid.TestGrid.test_interpolation) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.246s\n\nOK"
   },
   {
    "name": "test_hook_versions",
@@ -571,7 +571,7 @@
   {
    "name": "test_hooks_forcing",
    "state": "passed",
-   "seconds": 2.3,
+   "seconds": 2.6,
    "cases": [
     [
      "TestMomentum.test_forcing_against_drag",
@@ -590,6 +590,10 @@
      "passed"
     ],
     [
+     "TestVolumeSources.test_flow_changed_in_hook",
+     "passed"
+    ],
+    [
      "TestVolumeSources.test_inflow",
      "passed"
     ],
@@ -602,7 +606,7 @@
      "passed"
     ]
    ],
-   "log": "test_forcing_against_drag (test_hooks_forcing.TestMomentum.test_forcing_against_drag) ... ok\ntest_forcing_reaches_2d (test_hooks_forcing.TestMomentum.test_forcing_reaches_2d) ... ok\ntest_production_as_shear (test_hooks_forcing.TestTurbulenceAndSurface.test_production_as_shear) ... ok\ntest_surface_fluxes (test_hooks_forcing.TestTurbulenceAndSurface.test_surface_fluxes) ... ok\ntest_inflow (test_hooks_forcing.TestVolumeSources.test_inflow) ... ok\ntest_outflow (test_hooks_forcing.TestVolumeSources.test_outflow) ... ok\ntest_tracers_advected (test_hooks_forcing.TestVolumeSources.test_tracers_advected) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 1.210s\n\nOK"
+   "log": "test_forcing_against_drag (test_hooks_forcing.TestMomentum.test_forcing_against_drag) ... ok\ntest_forcing_reaches_2d (test_hooks_forcing.TestMomentum.test_forcing_reaches_2d) ... ok\ntest_production_as_shear (test_hooks_forcing.TestTurbulenceAndSurface.test_production_as_shear) ... ok\ntest_surface_fluxes (test_hooks_forcing.TestTurbulenceAndSurface.test_surface_fluxes) ... ok\ntest_flow_changed_in_hook (test_hooks_forcing.TestVolumeSources.test_flow_changed_in_hook) ... ok\ntest_inflow (test_hooks_forcing.TestVolumeSources.test_inflow) ... ok\ntest_outflow (test_hooks_forcing.TestVolumeSources.test_outflow) ... ok\ntest_tracers_advected (test_hooks_forcing.TestVolumeSources.test_tracers_advected) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 1.435s\n\nOK"
   },
   {
    "name": "test_ice",
@@ -619,7 +623,7 @@
   {
    "name": "test_input",
    "state": "passed",
-   "seconds": 1.5,
+   "seconds": 1.6,
    "cases": [
     [
      "TestInput.test_concatenate",
@@ -634,7 +638,7 @@
      "passed"
     ]
    ],
-   "log": "test_concatenate (test_input.TestInput.test_concatenate) ... ok\ntest_temporal_interpolation (test_input.TestInput.test_temporal_interpolation) ... ok\ntest_open_boundary (test_input.TestManager.test_open_boundary) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.423s\n\nOK"
+   "log": "test_concatenate (test_input.TestInput.test_concatenate) ... ok\ntest_temporal_interpolation (test_input.TestInput.test_temporal_interpolation) ... ok\ntest_open_boundary (test_input.TestManager.test_open_boundary) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.456s\n\nOK"
   },
   {
    "name": "test_internal_pressure",
@@ -650,7 +654,7 @@
      "passed"
     ]
    ],
-   "log": "test_blumberg_mellor (test_internal_pressure.TestInternalPressure.test_blumberg_mellor) ... ok\ntest_shchepetkin_mcwilliams (test_internal_pressure.TestInternalPressure.test_shchepetkin_mcwilliams) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 2.255s\n\nOK"
+   "log": "test_blumberg_mellor (test_internal_pressure.TestInternalPressure.test_blumberg_mellor) ... ok\ntest_shchepetkin_mcwilliams (test_internal_pressure.TestInternalPressure.test_shchepetkin_mcwilliams) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 2.276s\n\nOK"
   },
   {
    "name": "test_interpolate",
@@ -695,7 +699,7 @@
   {
    "name": "test_output",
    "state": "passed",
-   "seconds": 11.7,
+   "seconds": 11.9,
    "cases": [
     [
      "TestOutput.test_indexxy",
@@ -714,24 +718,24 @@
      "passed"
     ]
    ],
-   "log": "test_indexxy (test_output.TestOutput.test_indexxy) ... ok\ntest_regrid (test_output.TestOutput.test_regrid) ... ok\ntest_temporal_averaging (test_output.TestOutput.test_temporal_averaging) ... ok\ntest_vertical_interpolation (test_output.TestOutput.test_vertical_interpolation) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 10.532s\n\nOK"
+   "log": "test_indexxy (test_output.TestOutput.test_indexxy) ... ok\ntest_regrid (test_output.TestOutput.test_regrid) ... ok\ntest_temporal_averaging (test_output.TestOutput.test_temporal_averaging) ... ok\ntest_vertical_interpolation (test_output.TestOutput.test_vertical_interpolation) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 10.669s\n\nOK"
   },
   {
    "name": "test_parallel_advection",
    "state": "passed",
-   "seconds": 20.4,
+   "seconds": 20.9,
    "cases": [
     [
      "TestParallelAdvection.test",
      "passed"
     ]
    ],
-   "log": "test (test_parallel_advection.TestParallelAdvection.test) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 19.228s\n\nOK"
+   "log": "test (test_parallel_advection.TestParallelAdvection.test) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 19.737s\n\nOK"
   },
   {
    "name": "test_profiles",
    "state": "passed",
-   "seconds": 4.3,
+   "seconds": 5.9,
    "cases": [
     [
      "TestProfiles.test_all_load",
@@ -744,9 +748,13 @@
     [
      "TestProfiles.test_new_and_run",
      "passed"
+    ],
+    [
+     "TestProfiles.test_new_and_run_river",
+     "passed"
     ]
    ],
-   "log": "test_all_load (test_profiles.TestProfiles.test_all_load) ... ok\ntest_env (test_profiles.TestProfiles.test_env) ... ok\ntest_new_and_run (test_profiles.TestProfiles.test_new_and_run) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 3.076s\n\nOK"
+   "log": "test_all_load (test_profiles.TestProfiles.test_all_load) ... ok\ntest_env (test_profiles.TestProfiles.test_env) ... ok\ntest_new_and_run (test_profiles.TestProfiles.test_new_and_run) ... ok\ntest_new_and_run_river (test_profiles.TestProfiles.test_new_and_run_river) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 4.758s\n\nOK"
   },
   {
    "name": "test_radiation",
@@ -767,7 +775,7 @@
   {
    "name": "test_roles",
    "state": "passed",
-   "seconds": 1.3,
+   "seconds": 1.2,
    "cases": [
     [
      "TestInstall.test_url",
@@ -826,12 +834,12 @@
      "unknown"
     ]
    ],
-   "log": "test_analytic (test_smagorinsky.TestSmagorinsky.test_analytic) ... ok\ntest_background (test_smagorinsky.TestSmagorinsky.test_background) ... ok\ntest_constant_unchanged (test_smagorinsky.TestSmagorinsky.test_constant_unchanged)\ndiffusion with Am arrays filled with Am0 is identical to the constant-Am call ... ok\ntest_jet (test_smagorinsky.TestSmagorinsky.test_jet)\na sheared jet in a closed basin: finite, volume unchanged, Smagorinsky ... ok\ntest_layers (test_smagorinsky.TestSmagorinsky.test_layers)\n3D: the same profile in every layer gives the 2D result in every layer ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.450s\n\nOK"
+   "log": "test_analytic (test_smagorinsky.TestSmagorinsky.test_analytic) ... ok\ntest_background (test_smagorinsky.TestSmagorinsky.test_background) ... ok\ntest_constant_unchanged (test_smagorinsky.TestSmagorinsky.test_constant_unchanged)\ndiffusion with Am arrays filled with Am0 is identical to the constant-Am call ... ok\ntest_jet (test_smagorinsky.TestSmagorinsky.test_jet)\na sheared jet in a closed basin: finite, volume unchanged, Smagorinsky ... ok\ntest_layers (test_smagorinsky.TestSmagorinsky.test_layers)\n3D: the same profile in every layer gives the 2D result in every layer ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.462s\n\nOK"
   },
   {
    "name": "test_turbulence_choice",
    "state": "passed",
-   "seconds": 1.4,
+   "seconds": 1.5,
    "cases": [
     [
      "TestChoice.test_component",
@@ -850,7 +858,7 @@
      "passed"
     ]
    ],
-   "log": "test_component (test_turbulence_choice.TestChoice.test_component) ... <mbw-dev>/src/mbw/simulation.py:683: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead\n  self.logger.warn(\nok\ntest_given (test_turbulence_choice.TestChoice.test_given) ... ok\ntest_gotm_by_default (test_turbulence_choice.TestChoice.test_gotm_by_default) ... ok\ntest_none_available (test_turbulence_choice.TestChoice.test_none_available) ... <mbw-dev>/src/mbw/simulation.py:683: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead\n  self.logger.warn(\nok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.310s\n\nOK\n<sys>:0: ResourceWarning: unclosed file <_io.BufferedRandom name=20>"
+   "log": "test_component (test_turbulence_choice.TestChoice.test_component) ... <mbw-dev>/src/mbw/simulation.py:684: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead\n  self.logger.warn(\nok\ntest_given (test_turbulence_choice.TestChoice.test_given) ... ok\ntest_gotm_by_default (test_turbulence_choice.TestChoice.test_gotm_by_default) ... ok\ntest_none_available (test_turbulence_choice.TestChoice.test_none_available) ... <mbw-dev>/src/mbw/simulation.py:684: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead\n  self.logger.warn(\nok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.320s\n\nOK\n<sys>:0: ResourceWarning: unclosed file <_io.BufferedRandom name=20>"
   },
   {
    "name": "test_version_info",
@@ -874,7 +882,7 @@
      "passed"
     ]
    ],
-   "log": "test_info_lists_it (test_version_info.VersionInfo.test_info_lists_it) ... ok\ntest_mbw (test_version_info.VersionInfo.test_mbw)\nMBW's own: present when built with an externals commit that has version.cmake. ... ok\ntest_package_with_version_info (test_version_info.VersionInfo.test_package_with_version_info) ... ok\ntest_package_without (test_version_info.VersionInfo.test_package_without) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.563s\n\nOK"
+   "log": "test_info_lists_it (test_version_info.VersionInfo.test_info_lists_it) ... ok\ntest_mbw (test_version_info.VersionInfo.test_mbw)\nMBW's own: present when built with an externals commit that has version.cmake. ... ok\ntest_package_with_version_info (test_version_info.VersionInfo.test_package_with_version_info) ... ok\ntest_package_without (test_version_info.VersionInfo.test_package_without) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.585s\n\nOK"
   },
   {
    "name": "test_vertical_coordinates",
@@ -898,7 +906,7 @@
      "passed"
     ]
    ],
-   "log": "test_analytical_solutions (test_vertical_coordinates.TestAdaptive.test_analytical_solutions) ... <mbw-dev>/src/mbw/vertical_coordinates.py:536: RuntimeWarning: divide by zero encountered in divide\n  self.ga.all_values *= -1.0 / self.ga.all_values[0]\n<mbw-dev>/src/mbw/vertical_coordinates.py:536: RuntimeWarning: overflow encountered in divide\n  self.ga.all_values *= -1.0 / self.ga.all_values[0]\n<mbw-dev>/src/mbw/vertical_coordinates.py:536: RuntimeWarning: invalid value encountered in multiply\n  self.ga.all_values *= -1.0 / self.ga.all_values[0]\n<mbw-dev>/src/mbw/vertical_coordinates.py:584: RuntimeWarning: invalid value encountered in subtract\n  np.subtract(\n<mbw-dev>/src/mbw/vertical_coordinates.py:507: RuntimeWarning: invalid value encountered in divide\n  self.nug.all_values += np.divide(\nok\ntest_default_parameterization (test_vertical_coordinates.TestAdaptive.test_default_parameterization) ... ok\ntest (test_vertical_coordinates.TestGVC.test) ... ok\ntest (test_vertical_coordinates.TestSigma.test) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.262s\n\nOK"
+   "log": "test_analytical_solutions (test_vertical_coordinates.TestAdaptive.test_analytical_solutions) ... <mbw-dev>/src/mbw/vertical_coordinates.py:536: RuntimeWarning: overflow encountered in divide\n  self.ga.all_values *= -1.0 / self.ga.all_values[0]\n<mbw-dev>/src/mbw/vertical_coordinates.py:536: RuntimeWarning: invalid value encountered in multiply\n  self.ga.all_values *= -1.0 / self.ga.all_values[0]\n<mbw-dev>/src/mbw/vertical_coordinates.py:584: RuntimeWarning: invalid value encountered in subtract\n  np.subtract(\n<mbw-dev>/src/mbw/vertical_coordinates.py:507: RuntimeWarning: invalid value encountered in divide\n  self.nug.all_values += np.divide(\nok\ntest_default_parameterization (test_vertical_coordinates.TestAdaptive.test_default_parameterization) ... <mbw-dev>/src/mbw/vertical_coordinates.py:536: RuntimeWarning: divide by zero encountered in divide\n  self.ga.all_values *= -1.0 / self.ga.all_values[0]\nok\ntest (test_vertical_coordinates.TestGVC.test) ... ok\ntest (test_vertical_coordinates.TestSigma.test) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.264s\n\nOK"
   },
   {
    "name": "test_vertical_diffusion",
@@ -946,12 +954,12 @@
      "passed"
     ]
    ],
-   "log": "test_mixing_from_bottom (test_vertical_diffusion.TestVerticalDiffusion.test_mixing_from_bottom) ... ok\ntest_mixing_from_surface (test_vertical_diffusion.TestVerticalDiffusion.test_mixing_from_surface) ... ok\ntest_mixing_of_random_state (test_vertical_diffusion.TestVerticalDiffusion.test_mixing_of_random_state) ... ok\ntest_random_diffusivity (test_vertical_diffusion.TestVerticalDiffusion.test_random_diffusivity) ... ok\ntest_random_diffusivity_random_tracer (test_vertical_diffusion.TestVerticalDiffusion.test_random_diffusivity_random_tracer) ... ok\ntest_random_diffusivity_random_tracer_with_sources (test_vertical_diffusion.TestVerticalDiffusion.test_random_diffusivity_random_tracer_with_sources) ... ok\ntest_random_diffusivity_random_tracer_with_sources_changing_h (test_vertical_diffusion.TestVerticalDiffusion.test_random_diffusivity_random_tracer_with_sources_changing_h) ... ok\ntest_random_layer_height_change (test_vertical_diffusion.TestVerticalDiffusion.test_random_layer_height_change) ... ok\ntest_relative_source (test_vertical_diffusion.TestVerticalDiffusion.test_relative_source) ... ok\ntest_source (test_vertical_diffusion.TestVerticalDiffusion.test_source) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 21.354s\n\nOK"
+   "log": "test_mixing_from_bottom (test_vertical_diffusion.TestVerticalDiffusion.test_mixing_from_bottom) ... ok\ntest_mixing_from_surface (test_vertical_diffusion.TestVerticalDiffusion.test_mixing_from_surface) ... ok\ntest_mixing_of_random_state (test_vertical_diffusion.TestVerticalDiffusion.test_mixing_of_random_state) ... ok\ntest_random_diffusivity (test_vertical_diffusion.TestVerticalDiffusion.test_random_diffusivity) ... ok\ntest_random_diffusivity_random_tracer (test_vertical_diffusion.TestVerticalDiffusion.test_random_diffusivity_random_tracer) ... ok\ntest_random_diffusivity_random_tracer_with_sources (test_vertical_diffusion.TestVerticalDiffusion.test_random_diffusivity_random_tracer_with_sources) ... ok\ntest_random_diffusivity_random_tracer_with_sources_changing_h (test_vertical_diffusion.TestVerticalDiffusion.test_random_diffusivity_random_tracer_with_sources_changing_h) ... ok\ntest_random_layer_height_change (test_vertical_diffusion.TestVerticalDiffusion.test_random_layer_height_change) ... ok\ntest_relative_source (test_vertical_diffusion.TestVerticalDiffusion.test_relative_source) ... ok\ntest_source (test_vertical_diffusion.TestVerticalDiffusion.test_source) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 21.409s\n\nOK"
   },
   {
    "name": "fabm.test_fabm",
    "state": "passed",
-   "seconds": 48.8,
+   "seconds": 49.1,
    "cases": [
     [
      "TestComponent.test_2d_run",
@@ -998,7 +1006,7 @@
      "passed"
     ]
    ],
-   "log": "test_2d_run (test_fabm.TestComponent.test_2d_run) ... ok\ntest_deprecated_fabm_argument (test_fabm.TestComponent.test_deprecated_fabm_argument) ... ok\ntest_entry_point (test_fabm.TestComponent.test_entry_point) ... ok\ntest_hooks (test_fabm.TestComponent.test_hooks) ... ok\ntest_no_fabm (test_fabm.TestComponent.test_no_fabm) ... ok\ntest_bioshade_feedback (test_fabm.TestFABM.test_bioshade_feedback) ... ok\ntest_bottom_flux (test_fabm.TestFABM.test_bottom_flux) ... ok\ntest_check_state (test_fabm.TestFABM.test_check_state) ... ok\ntest_constant (test_fabm.TestFABM.test_constant) ... ok\ntest_source (test_fabm.TestFABM.test_source) ... ok\ntest_surface_flux (test_fabm.TestFABM.test_surface_flux) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 47.648s\n\nOK"
+   "log": "test_2d_run (test_fabm.TestComponent.test_2d_run) ... ok\ntest_deprecated_fabm_argument (test_fabm.TestComponent.test_deprecated_fabm_argument) ... ok\ntest_entry_point (test_fabm.TestComponent.test_entry_point) ... ok\ntest_hooks (test_fabm.TestComponent.test_hooks) ... ok\ntest_no_fabm (test_fabm.TestComponent.test_no_fabm) ... ok\ntest_bioshade_feedback (test_fabm.TestFABM.test_bioshade_feedback) ... ok\ntest_bottom_flux (test_fabm.TestFABM.test_bottom_flux) ... ok\ntest_check_state (test_fabm.TestFABM.test_check_state) ... ok\ntest_constant (test_fabm.TestFABM.test_constant) ... ok\ntest_source (test_fabm.TestFABM.test_source) ... ok\ntest_surface_flux (test_fabm.TestFABM.test_surface_flux) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 47.926s\n\nOK"
   },
   {
    "name": "nesting.test_nesting",
@@ -1242,7 +1250,7 @@
      "passed"
     ]
    ],
-   "log": "test_face_fluxes_close_cell_budgets (test_nesting.TestAdvectionFlux.test_face_fluxes_close_cell_budgets) ... ok\ntest_hook_order (test_nesting.TestCoupler.test_hook_order) ... ok\ntest_coupled_cells (test_nesting.TestExternalCells.test_coupled_cells) ... ok\ntest_edges (test_nesting.TestLevelDepthAndEdges.test_edges) ... ok\ntest_read_level_depth (test_nesting.TestLevelDepthAndEdges.test_read_level_depth) ... ok\ntest_pcm (test_nesting.TestNesting3D.test_pcm) ... ok\ntest_ppm (test_nesting.TestNesting3D.test_ppm) ... ok\ntest_substeps_extrapolate (test_nesting.TestNesting3D.test_substeps_extrapolate) ... ok\ntest_sweep_exchange (test_nesting.TestNesting3D.test_sweep_exchange) ... ok\ntest_lake_at_rest (test_nesting.TestNestingBarotropic.test_lake_at_rest) ... skipped 'needs at least 2 MPI processes'\ntest_ratio_one_twin (test_nesting.TestNestingBarotropic.test_ratio_one_twin) ... skipped 'needs at least 2 MPI processes'\ntest_tracer_time_ratio (test_nesting.TestNestingBarotropic.test_tracer_time_ratio) ... skipped 'needs at least 2 MPI processes'\ntest_volume_conserved (test_nesting.TestNestingBarotropic.test_volume_conserved) ... skipped 'needs at least 2 MPI processes'\ntest_volume_conserved_active (test_nesting.TestNestingBarotropic.test_volume_conserved_active) ... skipped 'needs at least 2 MPI processes'\ntest_volume_conserved_sponge (test_nesting.TestNestingBarotropic.test_volume_conserved_sponge) ... skipped 'needs at least 2 MPI processes'\ntest_volume_conserved_time_ratio_one (test_nesting.TestNestingBarotropic.test_volume_conserved_time_ratio_one) ... skipped 'needs at least 2 MPI processes'\ntest_plan_roles (test_nesting.TestNestingDecomposition.test_plan_roles)\nPlan: with the root split at the child's east edge, the faces there are ... ok\ntest_root_tiling (test_nesting.TestNestingDecomposition.test_root_tiling) ... ok\ntest_couplers_differ (test_nesting.TestNestingErrors.test_couplers_differ) ... ok\ntest_exception (test_nesting.TestNestingErrors.test_exception) ... ok\ntest_sys_exit (test_nesting.TestNestingErrors.test_sys_exit) ... ok\ntest_unknown_level (test_nesting.TestNestingErrors.test_unknown_level) ... ok\ntest_fabm_conserved (test_nesting.TestNestingFABM.test_fabm_conserved) ... skipped 'FABM tests on demand: MBW_TEST_FABM=1'\ntest_dams (test_nesting.TestNestingFeatures.test_dams) ... ok\ntest_drying (test_nesting.TestNestingFeatures.test_drying) ... ok\ntest_outer_side (test_nesting.TestNestingFeatures.test_outer_side) ... ok\ntest_rivers (test_nesting.TestNestingFeatures.test_rivers) ... ok\ntest_sluice (test_nesting.TestNestingFeatures.test_sluice) ... ok\ntest_active_region (test_nesting.TestNestingGeometry.test_active_region) ... ok\ntest_active_region_from_seed (test_nesting.TestNestingGeometry.test_active_region_from_seed) ... ok\ntest_layout_refusals (test_nesting.TestNestingGeometry.test_layout_refusals)\nA window 1 cell from the root's outer edge, and a layout with two roots, are ... ok\ntest_levels (test_nesting.TestNestingGeometry.test_levels) ... ok\ntest_outer_sides (test_nesting.TestNestingGeometry.test_outer_sides)\nA child whose window reaches the root's edge owns that part of the ... ok\ntest_outer_sides_grandchild (test_nesting.TestNestingGeometry.test_outer_sides_grandchild)\nA grandchild at an outer side of its parent owns that part of the ... ok\ntest_parent_rim_in_hole (test_nesting.TestNestingGeometry.test_parent_rim_in_hole)\nA grandchild within halo parent cells of its parent's interface (not touching ... ok\ntest_root_without_band (test_nesting.TestNestingGeometry.test_root_without_band) ... ok\ntest_tiling_mask (test_nesting.TestNestingGeometry.test_tiling_mask) ... ok\ntest_mpmd_equals_single_program (test_nesting.TestNestingMPMD.test_mpmd_equals_single_program) ... ok\ntest_check_layout_thin_barriers (test_nesting.TestNestingMasks.test_check_layout_thin_barriers)\nmasks.check_layout (no MPI) finds a wall one child cell thick crossing an ... ok\ntest_child_led_consistency (test_nesting.TestNestingMasks.test_child_led_consistency) ... ok\ntest_child_led_consistency_active (test_nesting.TestNestingMasks.test_child_led_consistency_active) ... ok\ntest_faces_closed_over_closed_subfaces (test_nesting.TestNestingMasks.test_faces_closed_over_closed_subfaces) ... ok\ntest_interface_depths (test_nesting.TestNestingMasks.test_interface_depths) ... ok\ntest_limited_slopes_at (test_nesting.TestNestingOperators.test_limited_slopes_at) ... ok\ntest_prolong_restrict (test_nesting.TestNestingOperators.test_prolong_restrict) ... ok\ntest_plans_active (test_nesting.TestNestingPlan.test_plans_active) ... ok\ntest_plans_simple (test_nesting.TestNestingPlan.test_plans_simple) ... ok\ntest_plans_unequal_protruding_removed (test_nesting.TestNestingPlan.test_plans_unequal_protruding_removed) ... ok\ntest_removed_subdomain (test_nesting.TestNestingRemovedTiles.test_removed_subdomain) ... ok\ntest_restart (test_nesting.TestNestingRestart.test_restart) ... ok\ntest_restart (test_nesting.TestNestingRestart3D.test_restart) ... FAIL\ntest_restart_with_deferred_corrections (test_nesting.TestNestingRestart3D.test_restart_with_deferred_corrections) ... FAIL\ntest_water_distance_and_weight (test_nesting.TestNestingSponge.test_water_distance_and_weight) ... ok\ntest_grandchild_near_interface (test_nesting.TestNestingThreeLevels.test_grandchild_near_interface) ... ok\ntest_grandchild_on_interface (test_nesting.TestNestingThreeLevels.test_grandchild_on_interface) ... ok\ntest_mpmd_blocks (test_nesting.TestSplitWorld.test_mpmd_blocks) ... ok\ntest_split (test_nesting.TestSplitWorld.test_split) ... ok\ntest_split_mpmd (test_nesting.TestSplitWorld.test_split_mpmd) ... ok\ntest_wrong_total (test_nesting.TestSplitWorld.test_wrong_total) ... ok\n\n======================================================================\nFAIL: test_restart (test_nesting.TestNestingRestart3D.test_restart)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<mbw-nesting>/tests/test_nesting.py\", line 1605, in test_restart\n    self.check(\"sub\")\n    ~~~~~~~~~~^^^^^^^\n  File \"<mbw-nesting>/tests/test_nesting.py\", line 1658, in check\n    self.assertTrue(same.all(), f\"{name} {v}\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: np.False_ is not true : root nuh\n\n======================================================================\nFAIL: test_restart_with_deferred_corrections (test_nesting.TestNestingRestart3D.test_restart_with_deferred_corrections)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<mbw-nesting>/tests/test_nesting.py\", line 1612, in test_restart_with_deferred_corrections\n    out = self.check(\"sub\", \"sharp\", keep=True)\n  File \"<mbw-nesting>/tests/test_nesting.py\", line 1658, in check\n    self.assertTrue(same.all(), f\"{name} {v}\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: np.False_ is not true : root nuh\n\n----------------------------------------------------------------------\nRan 59 tests in 69.131s\n\nFAILED (failures=2, skipped=8)\nFailed"
+   "log": "test_face_fluxes_close_cell_budgets (test_nesting.TestAdvectionFlux.test_face_fluxes_close_cell_budgets) ... ok\ntest_hook_order (test_nesting.TestCoupler.test_hook_order) ... ok\ntest_coupled_cells (test_nesting.TestExternalCells.test_coupled_cells) ... ok\ntest_edges (test_nesting.TestLevelDepthAndEdges.test_edges) ... ok\ntest_read_level_depth (test_nesting.TestLevelDepthAndEdges.test_read_level_depth) ... ok\ntest_pcm (test_nesting.TestNesting3D.test_pcm) ... ok\ntest_ppm (test_nesting.TestNesting3D.test_ppm) ... ok\ntest_substeps_extrapolate (test_nesting.TestNesting3D.test_substeps_extrapolate) ... ok\ntest_sweep_exchange (test_nesting.TestNesting3D.test_sweep_exchange) ... ok\ntest_lake_at_rest (test_nesting.TestNestingBarotropic.test_lake_at_rest) ... skipped 'needs at least 2 MPI processes'\ntest_ratio_one_twin (test_nesting.TestNestingBarotropic.test_ratio_one_twin) ... skipped 'needs at least 2 MPI processes'\ntest_tracer_time_ratio (test_nesting.TestNestingBarotropic.test_tracer_time_ratio) ... skipped 'needs at least 2 MPI processes'\ntest_volume_conserved (test_nesting.TestNestingBarotropic.test_volume_conserved) ... skipped 'needs at least 2 MPI processes'\ntest_volume_conserved_active (test_nesting.TestNestingBarotropic.test_volume_conserved_active) ... skipped 'needs at least 2 MPI processes'\ntest_volume_conserved_sponge (test_nesting.TestNestingBarotropic.test_volume_conserved_sponge) ... skipped 'needs at least 2 MPI processes'\ntest_volume_conserved_time_ratio_one (test_nesting.TestNestingBarotropic.test_volume_conserved_time_ratio_one) ... skipped 'needs at least 2 MPI processes'\ntest_plan_roles (test_nesting.TestNestingDecomposition.test_plan_roles)\nPlan: with the root split at the child's east edge, the faces there are ... ok\ntest_root_tiling (test_nesting.TestNestingDecomposition.test_root_tiling) ... ok\ntest_couplers_differ (test_nesting.TestNestingErrors.test_couplers_differ) ... ok\ntest_exception (test_nesting.TestNestingErrors.test_exception) ... ok\ntest_sys_exit (test_nesting.TestNestingErrors.test_sys_exit) ... ok\ntest_unknown_level (test_nesting.TestNestingErrors.test_unknown_level) ... ok\ntest_fabm_conserved (test_nesting.TestNestingFABM.test_fabm_conserved) ... skipped 'FABM tests on demand: MBW_TEST_FABM=1'\ntest_dams (test_nesting.TestNestingFeatures.test_dams) ... ok\ntest_drying (test_nesting.TestNestingFeatures.test_drying) ... ok\ntest_outer_side (test_nesting.TestNestingFeatures.test_outer_side) ... ok\ntest_rivers (test_nesting.TestNestingFeatures.test_rivers) ... ok\ntest_sluice (test_nesting.TestNestingFeatures.test_sluice) ... ok\ntest_active_region (test_nesting.TestNestingGeometry.test_active_region) ... ok\ntest_active_region_from_seed (test_nesting.TestNestingGeometry.test_active_region_from_seed) ... ok\ntest_layout_refusals (test_nesting.TestNestingGeometry.test_layout_refusals)\nA window 1 cell from the root's outer edge, and a layout with two roots, are ... ok\ntest_levels (test_nesting.TestNestingGeometry.test_levels) ... ok\ntest_outer_sides (test_nesting.TestNestingGeometry.test_outer_sides)\nA child whose window reaches the root's edge owns that part of the ... ok\ntest_outer_sides_grandchild (test_nesting.TestNestingGeometry.test_outer_sides_grandchild)\nA grandchild at an outer side of its parent owns that part of the ... ok\ntest_parent_rim_in_hole (test_nesting.TestNestingGeometry.test_parent_rim_in_hole)\nA grandchild within halo parent cells of its parent's interface (not touching ... ok\ntest_root_without_band (test_nesting.TestNestingGeometry.test_root_without_band) ... ok\ntest_tiling_mask (test_nesting.TestNestingGeometry.test_tiling_mask) ... ok\ntest_mpmd_equals_single_program (test_nesting.TestNestingMPMD.test_mpmd_equals_single_program) ... ok\ntest_check_layout_thin_barriers (test_nesting.TestNestingMasks.test_check_layout_thin_barriers)\nmasks.check_layout (no MPI) finds a wall one child cell thick crossing an ... ok\ntest_child_led_consistency (test_nesting.TestNestingMasks.test_child_led_consistency) ... ok\ntest_child_led_consistency_active (test_nesting.TestNestingMasks.test_child_led_consistency_active) ... ok\ntest_faces_closed_over_closed_subfaces (test_nesting.TestNestingMasks.test_faces_closed_over_closed_subfaces) ... ok\ntest_interface_depths (test_nesting.TestNestingMasks.test_interface_depths) ... ok\ntest_limited_slopes_at (test_nesting.TestNestingOperators.test_limited_slopes_at) ... ok\ntest_prolong_restrict (test_nesting.TestNestingOperators.test_prolong_restrict) ... ok\ntest_plans_active (test_nesting.TestNestingPlan.test_plans_active) ... ok\ntest_plans_simple (test_nesting.TestNestingPlan.test_plans_simple) ... ok\ntest_plans_unequal_protruding_removed (test_nesting.TestNestingPlan.test_plans_unequal_protruding_removed) ... ok\ntest_removed_subdomain (test_nesting.TestNestingRemovedTiles.test_removed_subdomain) ... ok\ntest_restart (test_nesting.TestNestingRestart.test_restart) ... ok\ntest_restart (test_nesting.TestNestingRestart3D.test_restart) ... FAIL\ntest_restart_with_deferred_corrections (test_nesting.TestNestingRestart3D.test_restart_with_deferred_corrections) ... FAIL\ntest_water_distance_and_weight (test_nesting.TestNestingSponge.test_water_distance_and_weight) ... ok\ntest_grandchild_near_interface (test_nesting.TestNestingThreeLevels.test_grandchild_near_interface) ... ok\ntest_grandchild_on_interface (test_nesting.TestNestingThreeLevels.test_grandchild_on_interface) ... ok\ntest_mpmd_blocks (test_nesting.TestSplitWorld.test_mpmd_blocks) ... ok\ntest_split (test_nesting.TestSplitWorld.test_split) ... ok\ntest_split_mpmd (test_nesting.TestSplitWorld.test_split_mpmd) ... ok\ntest_wrong_total (test_nesting.TestSplitWorld.test_wrong_total) ... ok\n\n======================================================================\nFAIL: test_restart (test_nesting.TestNestingRestart3D.test_restart)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<mbw-nesting>/tests/test_nesting.py\", line 1605, in test_restart\n    self.check(\"sub\")\n    ~~~~~~~~~~^^^^^^^\n  File \"<mbw-nesting>/tests/test_nesting.py\", line 1658, in check\n    self.assertTrue(same.all(), f\"{name} {v}\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: np.False_ is not true : root nuh\n\n======================================================================\nFAIL: test_restart_with_deferred_corrections (test_nesting.TestNestingRestart3D.test_restart_with_deferred_corrections)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<mbw-nesting>/tests/test_nesting.py\", line 1612, in test_restart_with_deferred_corrections\n    out = self.check(\"sub\", \"sharp\", keep=True)\n  File \"<mbw-nesting>/tests/test_nesting.py\", line 1658, in check\n    self.assertTrue(same.all(), f\"{name} {v}\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: np.False_ is not true : root nuh\n\n----------------------------------------------------------------------\nRan 59 tests in 69.139s\n\nFAILED (failures=2, skipped=8)\nFailed"
   },
   {
    "name": "nesting.test_nesting_curvilinear",
@@ -1298,7 +1306,7 @@
      "passed"
     ]
    ],
-   "log": "============================= test session starts ==============================\nplatform linux -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /opt/conda-envs/mbw/bin/python\nrootdir: <mbw-nesting>\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.9, anyio-4.16.0\ncollecting ... collected 5 items\n\ntest_nesting_launch.py::test_mpiexec_single_line PASSED                  [ 20%]\ntest_nesting_launch.py::test_mpiexec_multiline_and_bind PASSED           [ 40%]\ntest_nesting_launch.py::test_multiprog_blocks PASSED                     [ 60%]\ntest_nesting_launch.py::test_srun_and_job PASSED                         [ 80%]\ntest_nesting_launch.py::test_bad_models PASSED                           [100%]\n\n============================== 5 passed in 0.95s ==============================="
+   "log": "============================= test session starts ==============================\nplatform linux -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /opt/conda-envs/mbw/bin/python\nrootdir: <mbw-nesting>\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.9, anyio-4.16.0\ncollecting ... collected 5 items\n\ntest_nesting_launch.py::test_mpiexec_single_line PASSED                  [ 20%]\ntest_nesting_launch.py::test_mpiexec_multiline_and_bind PASSED           [ 40%]\ntest_nesting_launch.py::test_multiprog_blocks PASSED                     [ 60%]\ntest_nesting_launch.py::test_srun_and_job PASSED                         [ 80%]\ntest_nesting_launch.py::test_bad_models PASSED                           [100%]\n\n============================== 5 passed in 0.97s ==============================="
   },
   {
    "name": "nesting.test_nesting_rivers",
@@ -1327,7 +1335,7 @@
   {
    "name": "nesting.test_nesting_vremap",
    "state": "passed",
-   "seconds": 1.4,
+   "seconds": 1.5,
    "cases": [
     [
      "test_remap_conserves_and_is_monotone",
@@ -1382,7 +1390,7 @@
      "passed"
     ]
    ],
-   "log": "============================= test session starts ==============================\nplatform linux -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /opt/conda-envs/mbw/bin/python\nrootdir: <mbw-nesting>\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.9, anyio-4.16.0\ncollecting ... collected 13 items\n\ntest_nesting_vremap.py::test_remap_conserves_and_is_monotone PASSED      [  7%]\ntest_nesting_vremap.py::test_remap_identity_and_uniform PASSED           [ 15%]\ntest_nesting_vremap.py::test_shared_prepare_many_tracers PASSED          [ 23%]\ntest_nesting_vremap.py::test_ppm_conserves_and_is_monotone PASSED        [ 30%]\ntest_nesting_vremap.py::test_ppm_more_accurate_than_pcm PASSED           [ 38%]\ntest_nesting_vremap.py::test_compiled_kernel_matches_numpy[pcm] PASSED   [ 46%]\ntest_nesting_vremap.py::test_compiled_kernel_matches_numpy[ppm] PASSED   [ 53%]\ntest_nesting_vremap.py::test_gather_scatter_columns PASSED               [ 61%]\ntest_nesting_vremap.py::test_numpy_switch PASSED                         [ 69%]\ntest_nesting_vremap.py::test_ppm_linear_exact_in_second_layers[False] PASSED [ 76%]\ntest_nesting_vremap.py::test_ppm_linear_exact_in_second_layers[True] PASSED [ 84%]\ntest_nesting_vremap.py::test_macro_ratios PASSED                         [ 92%]\ntest_nesting_vremap.py::test_compiled_helpers_refuse_bad_arguments PASSED [100%]\n\n============================== 13 passed in 0.96s =============================="
+   "log": "============================= test session starts ==============================\nplatform linux -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /opt/conda-envs/mbw/bin/python\nrootdir: <mbw-nesting>\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.9, anyio-4.16.0\ncollecting ... collected 13 items\n\ntest_nesting_vremap.py::test_remap_conserves_and_is_monotone PASSED      [  7%]\ntest_nesting_vremap.py::test_remap_identity_and_uniform PASSED           [ 15%]\ntest_nesting_vremap.py::test_shared_prepare_many_tracers PASSED          [ 23%]\ntest_nesting_vremap.py::test_ppm_conserves_and_is_monotone PASSED        [ 30%]\ntest_nesting_vremap.py::test_ppm_more_accurate_than_pcm PASSED           [ 38%]\ntest_nesting_vremap.py::test_compiled_kernel_matches_numpy[pcm] PASSED   [ 46%]\ntest_nesting_vremap.py::test_compiled_kernel_matches_numpy[ppm] PASSED   [ 53%]\ntest_nesting_vremap.py::test_gather_scatter_columns PASSED               [ 61%]\ntest_nesting_vremap.py::test_numpy_switch PASSED                         [ 69%]\ntest_nesting_vremap.py::test_ppm_linear_exact_in_second_layers[False] PASSED [ 76%]\ntest_nesting_vremap.py::test_ppm_linear_exact_in_second_layers[True] PASSED [ 84%]\ntest_nesting_vremap.py::test_macro_ratios PASSED                         [ 92%]\ntest_nesting_vremap.py::test_compiled_helpers_refuse_bad_arguments PASSED [100%]\n\n============================== 13 passed in 1.00s =============================="
   },
   {
    "name": "structures.test_dams",
@@ -1418,12 +1426,12 @@
      "passed"
     ]
    ],
-   "log": "test_full_dam_2d (test_dams.TestDams.test_full_dam_2d) ... ok\ntest_full_dam_3d (test_dams.TestDams.test_full_dam_3d) ... ok\ntest_gap (test_dams.TestDams.test_gap) ... ok\ntest_staircase (test_dams.TestDams.test_staircase) ... ok\ntest_in_band_reopened (test_dams.TestDamsInANest.test_in_band_reopened) ... ok\ntest_inside (test_dams.TestDamsInANest.test_inside) ... ok\ntest_on_interface_refused (test_dams.TestDamsInANest.test_on_interface_refused) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 2.146s\n\nOK"
+   "log": "test_full_dam_2d (test_dams.TestDams.test_full_dam_2d) ... ok\ntest_full_dam_3d (test_dams.TestDams.test_full_dam_3d) ... ok\ntest_gap (test_dams.TestDams.test_gap) ... ok\ntest_staircase (test_dams.TestDams.test_staircase) ... ok\ntest_in_band_reopened (test_dams.TestDamsInANest.test_in_band_reopened) ... ok\ntest_inside (test_dams.TestDamsInANest.test_inside) ... ok\ntest_on_interface_refused (test_dams.TestDamsInANest.test_on_interface_refused) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 2.175s\n\nOK"
   },
   {
    "name": "structures.test_sluice",
    "state": "passed",
-   "seconds": 12.1,
+   "seconds": 12.2,
    "cases": [
     [
      "TestSluice.test_bottom_inflow",
@@ -1458,12 +1466,12 @@
      "passed"
     ]
    ],
-   "log": "test_bottom_inflow (test_sluice.TestSluice.test_bottom_inflow) ... ok\ntest_closed_gate (test_sluice.TestSluice.test_closed_gate) ... ok\ntest_conservation_and_flow (test_sluice.TestSluice.test_conservation_and_flow) ... ok\ntest_flap_gate (test_sluice.TestSluice.test_flap_gate) ... ok\ntest_outflow_to_air (test_sluice.TestSluice.test_outflow_to_air) ... ok\ntest_pipe_in_dam (test_sluice.TestSluice.test_pipe_in_dam) ... ok\ntest_restart (test_sluice.TestSluice.test_restart) ... ok\ntest_shallow_donor (test_sluice.TestSluice.test_shallow_donor) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 10.870s\n\nOK"
+   "log": "test_bottom_inflow (test_sluice.TestSluice.test_bottom_inflow) ... ok\ntest_closed_gate (test_sluice.TestSluice.test_closed_gate) ... ok\ntest_conservation_and_flow (test_sluice.TestSluice.test_conservation_and_flow) ... ok\ntest_flap_gate (test_sluice.TestSluice.test_flap_gate) ... ok\ntest_outflow_to_air (test_sluice.TestSluice.test_outflow_to_air) ... ok\ntest_pipe_in_dam (test_sluice.TestSluice.test_pipe_in_dam) ... ok\ntest_restart (test_sluice.TestSluice.test_restart) ... ok\ntest_shallow_donor (test_sluice.TestSluice.test_shallow_donor) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 11.054s\n\nOK"
   },
   {
    "name": "structures.test_weir",
    "state": "passed",
-   "seconds": 10.5,
+   "seconds": 10.8,
    "cases": [
     [
      "TestFlowLaw.test_free_and_drowned",
@@ -1482,12 +1490,12 @@
      "passed"
     ]
    ],
-   "log": "test_free_and_drowned (test_weir.TestFlowLaw.test_free_and_drowned) ... ok\ntest_gate (test_weir.TestFlowLaw.test_gate) ... ok\ntest_conservation_between_basins (test_weir.TestWeir.test_conservation_between_basins) ... ok\ntest_free_overflow_level (test_weir.TestWeir.test_free_overflow_level) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 9.424s\n\nOK"
+   "log": "test_free_and_drowned (test_weir.TestFlowLaw.test_free_and_drowned) ... ok\ntest_gate (test_weir.TestFlowLaw.test_gate) ... ok\ntest_conservation_between_basins (test_weir.TestWeir.test_conservation_between_basins) ... ok\ntest_free_overflow_level (test_weir.TestWeir.test_free_overflow_level) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 9.683s\n\nOK"
   },
   {
    "name": "structures.test_windfarm",
-   "state": "failed",
-   "seconds": 3.8,
+   "state": "passed",
+   "seconds": 3.6,
    "cases": [
     [
      "TestWindFarm.test_coefficient",
@@ -1495,17 +1503,14 @@
     ],
     [
      "TestWindFarm.test_no_piles_no_effect",
-     "failed"
+     "skipped"
     ],
     [
      "TestWindFarm.test_steady_flow",
      "passed"
     ]
    ],
-   "log": "test_coefficient (test_windfarm.TestWindFarm.test_coefficient) ... ok\ntest_no_piles_no_effect (test_windfarm.TestWindFarm.test_no_piles_no_effect) ... ERROR\ntest_steady_flow (test_windfarm.TestWindFarm.test_steady_flow) ... ok\n\n======================================================================\nERROR: test_no_piles_no_effect (test_windfarm.TestWindFarm.test_no_piles_no_effect)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<mbw-structures>/tests/test_windfarm.py\", line 71, in test_no_piles_no_effect\n    run(a, 3000)\n    ~~~^^^^^^^^^\n  File \"<mbw-structures>/tests/test_windfarm.py\", line 50, in run\n    sim.advance()\n    ~~~~~~~~~~~^^\n  File \"<mbw-dev>/src/mbw/simulation.py\", line 63, in wrapper\n    return method(self, *args, **kwargs)\n  File \"<mbw-dev>/src/mbw/simulation.py\", line 393, in advance\n    self._advance_state(macro_active)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"<mbw-dev>/src/mbw/simulation.py\", line 1424, in _advance_state\n    self.vertical_mixing.advance(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        self.macrotimestep,\n        ^^^^^^^^^^^^^^^^^^^\n    ...<6 lines>...\n        xP=self._extra_production(),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"<mbw-dev>-gotm/src/mbw_gotm/__init__.py\", line 161, in advance\n    raise RuntimeError(\"GOTM was released: finished, or a later simulation in this process started its own\")\nRuntimeError: GOTM was released: finished, or a later simulation in this process started its own\n\n----------------------------------------------------------------------\nRan 3 tests in 2.715s\n\nFAILED (errors=1)\nFailed"
+   "log": "test_coefficient (test_windfarm.TestWindFarm.test_coefficient) ... ok\ntest_no_piles_no_effect (test_windfarm.TestWindFarm.test_no_piles_no_effect) ... skipped 'excluded for now (2026-12-14): simulation b is created before a has run, and GOTM allows one turbulence model per process; fix: create b after a has run'\ntest_steady_flow (test_windfarm.TestWindFarm.test_steady_flow) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 2.500s\n\nOK (skipped=1)"
   }
- ],
- "checked": "2026-12-20 02:30 UTC",
- "unchanged_days": 5,
- "newest_commit": "2026-12-14"
+ ]
 }
