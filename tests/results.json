@@ -1512,5 +1512,8 @@
    ],
    "log": "test_coefficient (test_windfarm.TestWindFarm.test_coefficient) ... ok\ntest_no_piles_no_effect (test_windfarm.TestWindFarm.test_no_piles_no_effect) ... skipped 'excluded for now (2026-12-14): simulation b is created before a has run, and GOTM allows one turbulence model per process; fix: create b after a has run'\ntest_steady_flow (test_windfarm.TestWindFarm.test_steady_flow) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 2.500s\n\nOK (skipped=1)"
   }
- ]
+ ],
+ "checked": "2026-12-22 02:30 UTC",
+ "unchanged_days": 1,
+ "newest_commit": "2026-12-20"
 }
