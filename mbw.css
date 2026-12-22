@@ -1,0 +1,65 @@
+/* MBW's colours on top of the shared Bolding & Bruggeman docs theme (theme/style.css).
+   Linked after it; redefines only the tokens (in the theme's three selectors) and gives the
+   title band the logo's sky-to-water look, so MBW's site is visibly not the B&B or GOTM look.
+   Logo colours: navy #0b1f4d, reflection #08203f, sky #cfeef6 -> #eef9fc,
+   water #4f9fb3 -> #2a7a90 -> #0f4b5e, sun #ffd95a (accent only, never text on white). */
+:root {
+  --head: #0b1f4d;       /* navy letters: titles */
+  --teal: #0b1f4d;       /* accent1: wordmark, current page, rules */
+  --blue: #1d6e86;       /* links: 5.7:1 on white */
+  --navy: #3b3f8f;       /* visited links */
+  --cyan: #4f9fb3;       /* water */
+  --mist: #a9dcea;
+  --paper-2: #eef9fc;    /* sky */
+  --quote: #eef9fc;
+  --code: #f3f8fa;
+  --rule: #d3e3ea;
+  --sun: #ffd95a;
+  --band-1: #0b1f4d;
+  --band-2: #0f4b5e;
+  --band-ink: #ffffff;
+  --band-lead: #cfeef6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --head: #e8f1f8;
+    --teal: #8fd3e3;
+    --blue: #7cc4d6;
+    --navy: #b4b8f0;
+    --cyan: #4f9fb3;
+    --mist: #2a5a68;
+    --paper: #0c1726;
+    --paper-2: #122236;
+    --quote: #10263a;
+    --code: #0a1420;
+    --rule: #243a50;
+    --band-1: #08203f;
+    --band-2: #0f4b5e;
+  }
+}
+:root[data-theme="dark"] {
+  --head: #e8f1f8;
+  --teal: #8fd3e3;
+  --blue: #7cc4d6;
+  --navy: #b4b8f0;
+  --cyan: #4f9fb3;
+  --mist: #2a5a68;
+  --paper: #0c1726;
+  --paper-2: #122236;
+  --quote: #10263a;
+  --code: #0a1420;
+  --rule: #243a50;
+  --band-1: #08203f;
+  --band-2: #0f4b5e;
+}
+
+/* the title band: night-sky navy into deep water, with the sun's line under it */
+.band { background: linear-gradient(100deg, var(--band-1) 0%, var(--band-1) 35%, var(--band-2) 100%);
+  border-bottom: 3px solid var(--sun); }
+.band h1, .band a { color: var(--band-ink); }
+.band p { color: var(--band-lead); }
+.topbar { border-bottom-color: var(--cyan); }
+
+/* SPDX-FileCopyrightText: 2026 Bolding & Bruggeman ApS */
+/* SPDX-License-Identifier: EUPL-1.2 */
