@@ -26,7 +26,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 import mbw
-from mbw_network.network import Network
+from mbw_network.network import Network, momentum_settings
 from mbw_network.twodv import NetworkSimulation
 
 START = cftime.datetime(2000, 1, 1)
@@ -41,7 +41,7 @@ CASES = {                                   # label: the outlet's momentum block
 
 def run(momentum):
     net = Network.from_yaml(pathlib.Path(__file__).with_name("inflow_jet.yaml"))
-    net.inflows["outlet"].momentum = momentum
+    net.inflows["outlet"].momentum = momentum_settings("outlet", momentum)   # checked as in YAML
     sim = NetworkSimulation(net, walls=dict(manning=0.03), z0=0.003,
                             logger=mbw.parallel.get_logger(level="ERROR"), airsea=mbw.airsea.Fluxes(),
                             radiation=mbw.radiation.Radiation(),

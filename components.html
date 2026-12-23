@@ -328,10 +328,38 @@ returns <code>None</code> when it has nothing to add.</p>
 <tbody>
 <tr>
 <td><code>momentum_forcing(sim)</code></td>
+<td>2 (1)</td>
+<td>version 2: at the end of each 3D step (and of <code>sim.start()</code>); version 1: before the 3D momentum</td>
+<td><code>(fu, fv)</code>: an explicit forcing of the layer transports on the U and V grids (m² s⁻²); the core adds the sum to the 3D momentum and its depth integral to the 2D momentum (version 2: in the same step, as the internal pressure; version 1: one step later)</td>
+<td>mbw-waves (version 2: radiation stress or vortex force), mbw-freshwater (version 1: river momentum)</td>
+</tr>
+<tr>
+<td><code>momentum_transport(sim)</code></td>
 <td>1</td>
 <td>3D steps, before the 3D momentum</td>
-<td><code>(fu, fv)</code>: an explicit forcing of the layer transports on the U and V grids (m² s⁻²); the core adds the sum to the 3D momentum and its depth integral to the 2D momentum</td>
-<td>(none yet)</td>
+<td><code>(pu, qv, lagrangian)</code>: extra layer transports (m² s⁻¹) that, added to the core's, advect the 3D momentum; <code>lagrangian</code> says whether the velocity of the total is advected</td>
+<td>mbw-waves (Stokes drift, as GETM)</td>
+</tr>
+<tr>
+<td><code>bottom_stress(sim)</code></td>
+<td>1</td>
+<td>3D steps, right after the core's bottom friction</td>
+<td><code>(fu, fv)</code>: factors of the bottom drag on the U and V grids; the 3D and 2D momentum and the turbulence (bottom friction velocity) all see them</td>
+<td>mbw-waves (wave-enhanced bottom friction)</td>
+</tr>
+<tr>
+<td><code>transport_velocity(sim)</code></td>
+<td>1</td>
+<td>3D steps, before the tracer advection</td>
+<td><code>(pu, qv)</code>: extra layer transports (m² s⁻¹) that advect the tracers only</td>
+<td>mbw-waves (Stokes drift: Lagrangian transport of tracers)</td>
+</tr>
+<tr>
+<td><code>stokes_transport(sim)</code></td>
+<td>1</td>
+<td>every step, before the elevation is advanced</td>
+<td><code>(U, V)</code>: a depth-integrated transport the continuity adds to the core's, which then are the Eulerian transports (bottom friction, open boundaries: the boundary transport minus it)</td>
+<td>mbw-waves (Stokes transport)</td>
 </tr>
 <tr>
 <td><code>momentum_drag(sim)</code></td>
@@ -817,8 +845,16 @@ the mouth. It follows the river water and the sea water through the fjord.</p>
 <h2 id="mbw-waves">mbw-waves</h2>
 <p>Repository: <a href="https://github.com/bolding/mbw-waves">bolding/mbw-waves</a></p>
 <p>The Stokes drift of surface waves, from their height, period and direction, with linear wave
-theory. Its share in each layer sums exactly to the depth-integrated transport. For now it is
-computed and written as output; its effect on the tracers and the momentum is planned.</p>
+theory. Its share in each layer sums exactly to the depth-integrated transport. The drift
+moves the tracers (Lagrangian transport) and the water: the core's transports become the
+Eulerian ones, and at open boundaries the Stokes transport is taken off the prescribed
+transport. With <code>momentum: radiation_stress</code> or <code>vortex_force</code> (both as GETM, with the
+Stokes-Coriolis force) the waves also force the flow, and the momentum is advected with the
+Stokes drift as in GETM; in a closed basin the return flow then cancels the Stokes transport,
+and the set-down follows Longuet-Higgins &amp; Stewart within 1 %. <code>bottom_friction: data2</code>
+adds the waves' enhancement of the bottom stress (Soulsby), seen by the momentum and the
+turbulence. The forcing runs in Fortran kernels, bit-identical to the NumPy reference.
+Without these options the results are those of a run without waves.</p>
 <h2 id="mbw-compose">mbw-compose</h2>
 <p>Not a component, but the tool to put components together: <code>mbw compose</code> chooses the
 components of a setup, writes each one's YAML file with every setting, its help and its

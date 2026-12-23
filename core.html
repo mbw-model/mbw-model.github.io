@@ -38,6 +38,10 @@ in Python, at run time and without editing the core:</p>
 <li><code>momentum_forcing</code>: a forcing of the layer transports, added to the 3D momentum and its
 depth integral to the 2D momentum, so that both see it;</li>
 <li><code>momentum_drag</code>: an implicit drag in every layer, such as wind farm piles;</li>
+<li><code>momentum_transport</code>, <code>transport_velocity</code>, <code>stokes_transport</code>: extra transports that
+advect the momentum, advect the tracers, or enter the continuity (the waves' Stokes
+drift);</li>
+<li><code>bottom_stress</code>: factors of the bottom drag, such as the waves' enhancement;</li>
 <li><code>turbulence_production</code>: extra production of turbulence, such as in pile wakes.</li>
 </ul>
 </li>
