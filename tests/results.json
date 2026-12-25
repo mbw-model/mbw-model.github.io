@@ -1804,5 +1804,8 @@
    ],
    "log": "test_bad_names (test_yaml.TestErrors.test_bad_names) ... ok\ntest_domain_not_in_yaml (test_yaml.TestErrors.test_domain_not_in_yaml) ... ok\ntest_template (test_yaml.TestErrors.test_template) ... ok\ntest_unknown_key (test_yaml.TestErrors.test_unknown_key) ... ok\ntest_without_domain (test_yaml.TestErrors.test_without_domain) ... ok\ntest_dams (test_yaml.TestExamples.test_dams) ... ok\ntest_sluice (test_yaml.TestExamples.test_sluice) ... ok\ntest_weir (test_yaml.TestExamples.test_weir) ... ok\ntest_windfarm (test_yaml.TestExamples.test_windfarm) ... ok\ntest_sluice_bit_identical (test_yaml.TestSameAsPython.test_sluice_bit_identical) ... ok\ntest_inline (test_yaml.TestTimeSeries.test_inline) ... ok\ntest_netcdf_relative_to_yaml (test_yaml.TestTimeSeries.test_netcdf_relative_to_yaml) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.671s\n\nOK"
   }
- ]
+ ],
+ "checked": "2026-12-25 02:30 UTC",
+ "unchanged_days": 1,
+ "newest_commit": "2026-12-23"
 }
