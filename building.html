@@ -5,9 +5,9 @@
 <link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css"><link rel="stylesheet" href="mbw.css">
 <script src="theme/mode.js"></script></head>
 <body>
-<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="networks.html">River networks</a><a href="building.html" aria-current="page">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="networks.html">River networks</a><a href="coupling.html">Coupling</a><a href="building.html" aria-current="page">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Building and installing</h1><p>One CMake project, an editable install, and rebuilds of only what changed</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#installing">Installing</a></li><li><a href="#externals-shared-with-gotm">Externals, shared with GOTM</a></li><li><a href="#build-configurations-and-cmake-presets">Build configurations and CMake presets</a></li><li><a href="#development-targets">Development targets</a></li></ul></aside><article class="doc"><p>pyGETM was built by an install script that ran several separate builds. Two of its
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#installing">Installing</a></li><li><a href="#externals-shared-with-gotm">Externals, shared with GOTM</a></li><li><a href="#build-configurations-and-cmake-presets">Build configurations and CMake presets</a></li><li><a href="#compiled-code-fortran-kernels-cython-and-a-numpy-reference">Compiled code: Fortran kernels, Cython, and a NumPy reference</a></li><li><a href="#development-targets">Development targets</a></li></ul></aside><article class="doc"><p>pyGETM was built by an install script that ran several separate builds. Two of its
 libraries were rebuilt from scratch on every install, and every change, even to a Python
 file, needed a full reinstall. MBW builds all its compiled parts in one CMake project,
 driven by scikit-build-core:</p>
@@ -340,6 +340,29 @@ cmake<span class="w"> </span>--preset<span class="w"> </span>standard-reproducib
 </code></pre></div>
 
 <p>A set that names a Fortran compiler leaves out the project's <code>intel-*</code> presets.</p>
+<h2 id="compiled-code-fortran-kernels-cython-and-a-numpy-reference">Compiled code: Fortran kernels, Cython, and a NumPy reference</h2>
+<p>The heavy numerics are Fortran: the kernels of the core (<code>src/fortran/cgetm</code>, GETM's
+numerics: advection, momentum, vertical diffusion, the equation of state from GSW-Fortran)
+and the kernels that components bring along. Every kernel has a <code>bind(c)</code> interface and is
+called from Python through a thin Cython module: <code>mbw._mbw</code> and <code>mbw._teos10</code> in the core,
+<code>&lt;package&gt;._kernels</code> in a component (mbw-waves' wave forcing, mbw-network's 2DV kernels; as
+GOTM's add-ons, whose kernels mbw-network, mbw-freshwater and mbw-sediment-heat use). No
+f2py, no numba, no ctypes: one way of doing it, built by the same CMake and scikit-build-core
+setup everywhere (<code>pip install .</code> or <code>cmake -P install.cmake</code> builds the kernels; a Fortran and
+a C compiler, Cython and NumPy are needed).</p>
+<p>Where a component first had NumPy code, that code stays as the reference: the component's
+<code>kernel</code> setting chooses between <code>"fortran"</code> (the default) and <code>"numpy"</code>, and the tests run
+both and compare every result bit for bit (a change of one unit in the last place fails them).
+That works because the Fortran repeats NumPy's order of operations: the same products and
+sums in the same order, the same summation order where NumPy adds many values (for
+<code>np.add.at</code> and <code>np.bincount</code> sequentially, for <code>.sum()</code> NumPy's pairwise sum over the
+same memory order), and no fused multiply-add (a build with <code>MBW_FLAGS=fast</code> may contract
+to FMA and then differ in the last bits). The Fortran is written row by row along x, the
+contiguous direction, so the compiler vectorises it.</p>
+<p>What it brings, for example: mbw-waves' radiation stress and vortex force; the diagnostics
+of the advection's sweeps, whose cost on top of the model fell from 58 % to 39 % on a lock
+exchange (a single horizontal sweep four times faster); and binning the transports through
+sections by salinity class, from 28 % to 7 %.</p>
 <h2 id="development-targets">Development targets</h2>
 <p>The editable install's build directory, <code>build/py</code>, is an ordinary CMake build tree with
 extra targets (a preset's build has them too):</p>
