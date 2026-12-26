@@ -180,7 +180,12 @@ input: WRF gives 25 W m⁻² more shortwave than ERA5.</p>
   type I (clear water) is used, as CROCO does; more turbid water would warm the surface
   more (+2.8 K with type IB, +3.3 K with type III over the month).</li>
 <li>At the Agulhas corner in the south-east the boundary elevation stays up to 0.8 m off
-  the prescribed one: CROCO nudges the 3D currents at its open boundaries, MBW does not.</li>
+  the prescribed one: the model's depth-mean inflow there is about 0.03 m/s stronger than
+  SODA's, which Flather turns into elevation in 5000 m of water. MBW's new nudging of the
+  3D boundary currents (<code>open_boundaries.velocity_nudging</code>, as CROCO's, 3 days at inflow and
+  360 days at outflow) changes only the shape of the profiles, not their depth mean, and
+  does not remove it (1.2 m with it). That needs nudging of the depth-mean flow, as CROCO's
+  2D momentum nudging.</li>
 <li>The official WRF sends no surface pressure; MBW uses a constant 1013.25 hPa in the
   coupled run.</li>
 <li>There is no CROCO output for this case to compare with yet.</li>
