@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css"><link rel="stylesheet" href="mbw.css">
 <script src="theme/mode.js"></script></head>
 <body>
-<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="networks.html">River networks</a><a href="coupling.html" aria-current="page">Coupling</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a><a href="api/index.html">API</a></nav></div></header>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="networks.html">River networks</a><a href="coupling.html" aria-current="page">Coupling</a><a href="examples.html">Examples</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a><a href="api/index.html">API</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Coupling a water model through YAC (couplerkit.yac)</h1><p>couplerkit.yac; the fields and rules shared by all couplers are on the Coupling page</p></div></section>
 <main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#1-overview">1 Overview</a></li><li><a href="#2-the-oceans-grid-as-yac-sees-it">2 The ocean&#x27;s grid as YAC sees it</a></li><li><a href="#3-fields">3 Fields</a></li><li><a href="#4-the-coupling-configuration">4 The coupling configuration</a></li><li><a href="#5-time-stepping-and-lag">5 Time stepping and lag</a></li><li><a href="#6-the-couplers-settings-yaml">6 The coupler&#x27;s settings (YAML)</a></li><li><a href="#7-building-yaxt-and-yac">7 Building YAXT and YAC</a></li><li><a href="#8-launching-a-coupled-run">8 Launching a coupled run</a></li><li><a href="#9-writing-your-own-models-adapter">9 Writing your own model&#x27;s adapter</a></li><li><a href="#10-worked-example-the-slab-ocean-and-mbw">10 Worked example: the slab ocean and MBW</a></li><li><a href="#11-icon-the-ocean-in-icon-os-place">11 ICON: the ocean in ICON-O&#x27;s place</a></li><li><a href="#12-limitations-and-open-points">12 Limitations and open points</a></li></ul></aside><article class="doc"><p>This guide is for three groups of readers:</p>
 <ul>
@@ -71,16 +71,16 @@ and decomposes its grid over it as usual.</p>
 </tbody>
 </table>
 <p><code>couplerkit.yac.Coupler</code> is the only code that calls YAC. Its life cycle, here with MBW:</p>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">couplerkit.yac</span>                     <span class="c1"># first: sets MPI's thread level (section 8)</span>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">couplerkit.yac</span>                     <span class="c1"># first: sets MPI&#39;s thread level (section 8)</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">mbw</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mbw.exchange</span><span class="w"> </span><span class="kn">import</span> <span class="n">Exchange</span><span class="p">,</span> <span class="n">ImportedFluxes</span>
 
-<span class="n">coupler</span> <span class="o">=</span> <span class="n">couplerkit</span><span class="o">.</span><span class="n">yac</span><span class="o">.</span><span class="n">Coupler</span><span class="o">.</span><span class="n">from_yaml</span><span class="p">(</span><span class="s2">"ocean.yaml"</span><span class="p">)</span>
-<span class="n">comm</span> <span class="o">=</span> <span class="n">coupler</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>          <span class="c1"># yac init (handshake), def_comp; the ocean's communicator</span>
-<span class="n">fluxes</span> <span class="o">=</span> <span class="n">ImportedFluxes</span><span class="p">()</span>      <span class="c1"># MBW's air-sea exchange, filled by the coupler</span>
+<span class="n">coupler</span> <span class="o">=</span> <span class="n">couplerkit</span><span class="o">.</span><span class="n">yac</span><span class="o">.</span><span class="n">Coupler</span><span class="o">.</span><span class="n">from_yaml</span><span class="p">(</span><span class="s2">&quot;ocean.yaml&quot;</span><span class="p">)</span>
+<span class="n">comm</span> <span class="o">=</span> <span class="n">coupler</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>          <span class="c1"># yac init (handshake), def_comp; the ocean&#39;s communicator</span>
+<span class="n">fluxes</span> <span class="o">=</span> <span class="n">ImportedFluxes</span><span class="p">()</span>      <span class="c1"># MBW&#39;s air-sea exchange, filled by the coupler</span>
 <span class="n">domain</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">create_spherical</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">H</span><span class="o">=</span><span class="n">H</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">,</span> <span class="n">comm</span><span class="o">=</span><span class="n">comm</span><span class="p">)</span>
 <span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">fluxes</span><span class="p">],</span> <span class="o">...</span><span class="p">)</span>
-<span class="n">model</span> <span class="o">=</span> <span class="n">Exchange</span><span class="p">(</span><span class="n">sim</span><span class="p">)</span>          <span class="c1"># MBW's couplerkit.Model</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">Exchange</span><span class="p">(</span><span class="n">sim</span><span class="p">)</span>          <span class="c1"># MBW&#39;s couplerkit.Model</span>
 <span class="n">coupler</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>           <span class="c1"># def_grid, def_points, masks, def_field, enddef</span>
 <span class="n">sim</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">timestep</span><span class="p">,</span> <span class="n">split_factor</span><span class="p">)</span>
 <span class="n">coupler</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>                  <span class="c1"># put/get at each coupling time, advance, until the end</span>
@@ -353,7 +353,7 @@ Imports listed under <code>required</code> must be coupled, otherwise <code>setu
 <p>The coupled system is described in a YAML file that YAC reads. Any program may read it,
 and one is enough. For the ocean it is the setting <code>config</code>. ICON reads its own file. The
 keys are in YAC's documentation (page "YAML configuration file"). The essentials:</p>
-<div class="codehilite"><pre><span></span><code><span class="nt">start_date</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2020-01-01T00:00:00</span><span class="w">        </span><span class="c1"># the coupled run (the ocean's start must be this)</span>
+<div class="codehilite"><pre><span></span><code><span class="nt">start_date</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2020-01-01T00:00:00</span><span class="w">        </span><span class="c1"># the coupled run (the ocean&#39;s start must be this)</span>
 <span class="nt">end_date</span><span class="p">:</span><span class="w">   </span><span class="l l-Scalar l-Scalar-Plain">2020-01-02T00:00:00</span>
 <span class="nt">timestep_unit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">second</span><span class="w">                  </span><span class="c1"># unit of coupling_period</span>
 <span class="nt">calendar</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">proleptic-gregorian</span>
@@ -391,7 +391,7 @@ keys are in YAC's documentation (page "YAML configuration file"). The essentials
 <span class="nt">                       normalisation</span><span class="p">:</span><span class="w"> </span><span class="nv">fracarea</span><span class="p p-Indicator">}</span><span class="w">   </span><span class="c1"># does not cover keep their own SST</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="nv">*ocean</span>
 <span class="w">    </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="nv">*atm</span>
-<span class="w">    </span><span class="nt">field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fraction</span><span class="w">                    </span><span class="c1"># the ocean's water fraction of each atmosphere cell</span>
+<span class="w">    </span><span class="nt">field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fraction</span><span class="w">                    </span><span class="c1"># the ocean&#39;s water fraction of each atmosphere cell</span>
 <span class="w">    </span><span class="nt">&lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*timing</span>
 <span class="w">    </span><span class="nt">interpolation</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">conservative</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">order</span><span class="p">:</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="nt"> enforced_conservation</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="p p-Indicator">,</span><span class="nt"> partial_coverage</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span>
@@ -426,9 +426,9 @@ keys are in YAC's documentation (page "YAML configuration file"). The essentials
 <code>coupler.setup(model)</code>, on at least one process:</p>
 <div class="codehilite"><pre><span></span><code><span class="n">coupler</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
 <span class="n">stack</span> <span class="o">=</span> <span class="n">yac</span><span class="o">.</span><span class="n">InterpolationStack</span><span class="p">();</span> <span class="n">stack</span><span class="o">.</span><span class="n">add_nnn</span><span class="p">(</span><span class="n">yac</span><span class="o">.</span><span class="n">NNNReductionType</span><span class="o">.</span><span class="n">AVG</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
-<span class="n">coupler</span><span class="o">.</span><span class="n">yac</span><span class="o">.</span><span class="n">def_couple</span><span class="p">(</span><span class="s2">"atmosphere"</span><span class="p">,</span> <span class="s2">"atmosphere_grid"</span><span class="p">,</span> <span class="s2">"taux_east"</span><span class="p">,</span>
-                       <span class="s2">"ocean"</span><span class="p">,</span> <span class="s2">"ocean_grid"</span><span class="p">,</span> <span class="s2">"taux_east"</span><span class="p">,</span>
-                       <span class="s2">"600"</span><span class="p">,</span> <span class="n">yac</span><span class="o">.</span><span class="n">TimeUnit</span><span class="o">.</span><span class="n">SECOND</span><span class="p">,</span> <span class="n">yac</span><span class="o">.</span><span class="n">Reduction</span><span class="o">.</span><span class="n">TIME_NONE</span><span class="p">,</span> <span class="n">stack</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">coupler</span><span class="o">.</span><span class="n">yac</span><span class="o">.</span><span class="n">def_couple</span><span class="p">(</span><span class="s2">&quot;atmosphere&quot;</span><span class="p">,</span> <span class="s2">&quot;atmosphere_grid&quot;</span><span class="p">,</span> <span class="s2">&quot;taux_east&quot;</span><span class="p">,</span>
+                       <span class="s2">&quot;ocean&quot;</span><span class="p">,</span> <span class="s2">&quot;ocean_grid&quot;</span><span class="p">,</span> <span class="s2">&quot;taux_east&quot;</span><span class="p">,</span>
+                       <span class="s2">&quot;600&quot;</span><span class="p">,</span> <span class="n">yac</span><span class="o">.</span><span class="n">TimeUnit</span><span class="o">.</span><span class="n">SECOND</span><span class="p">,</span> <span class="n">yac</span><span class="o">.</span><span class="n">Reduction</span><span class="o">.</span><span class="n">TIME_NONE</span><span class="p">,</span> <span class="n">stack</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 </code></pre></div>
 
 <p>YAC's guide reserves this for generic tools. A model run should use a configuration
@@ -750,11 +750,11 @@ mpiexec<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span
 </code></pre></div>
 
 <p>Output (2026-12-25):</p>
-<div class="codehilite"><pre><span></span><code>atmosphere (same grid 11 x 8): 37 exchanges; received ['ssh', 'sst']
+<div class="codehilite"><pre><span></span><code>atmosphere (same grid 11 x 8): 37 exchanges; received [&#39;ssh&#39;, &#39;sst&#39;]
 slab ocean: 36 coupling intervals on 2 process(es); sst 10.048539 .. 10.069692
 
 MBW: 36 coupling intervals on 2 process(es); z at water -0.0199972 .. 0.0274318
-atmosphere (same grid 11 x 8): 37 exchanges; received ['ssh']
+atmosphere (same grid 11 x 8): 37 exchanges; received [&#39;ssh&#39;]
 </code></pre></div>
 
 <p>The ocean's state and received stress are bit for bit those of the reference, and the
@@ -777,9 +777,9 @@ imports yac and couplerkit; MBW's tests are skipped when <code>mbw</code> is not
 defines the fields with ICON-O's names, bundles, units and signs (section 3.2). For ICON's
 atmosphere, the ocean then looks like ICON-O on another grid:</p>
 <div class="codehilite"><pre><span></span><code><span class="c1"># ocean.yaml (the coupler)</span>
-<span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">600</span><span class="w">            </span><span class="c1"># = ICON's coupling period or a divisor of it</span>
-<span class="nt">component</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ocean</span><span class="w">         </span><span class="c1"># the component name ICON's coupling configuration uses</span>
-<span class="nt">grid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">icon_ocean_grid</span><span class="w">    </span><span class="c1"># or another name, then changed in ICON's configuration</span>
+<span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">600</span><span class="w">            </span><span class="c1"># = ICON&#39;s coupling period or a divisor of it</span>
+<span class="nt">component</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ocean</span><span class="w">         </span><span class="c1"># the component name ICON&#39;s coupling configuration uses</span>
+<span class="nt">grid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">icon_ocean_grid</span><span class="w">    </span><span class="c1"># or another name, then changed in ICON&#39;s configuration</span>
 <span class="nt">convention</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">icon</span>
 <span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">taux_east</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">tauy_north</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">nsf</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">swr</span><span class="p p-Indicator">]</span>
 </code></pre></div>

@@ -20,6 +20,7 @@ branches with the along-branch velocity, the two dyes in
 branch M, and the three fractions along M's surface and bottom.
 
     python y_network.py y_network.mp4      # or .gif
+    python y_network.py still.png 55   # one frame of it, at 55 h
 """
 
 import datetime
@@ -107,7 +108,7 @@ def run():
     return net, sim, frames
 
 
-def animate(path):
+def animate(path, hours=55.0):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -244,13 +245,18 @@ def animate(path):
         title.set_text(f"2DV network (mbw-network): surface salinity   t = {f['t'] / 3600:5.1f} h")
         return []
 
+    if pathlib.Path(path).suffix == ".png":           # a still: the frame nearest to <hours>
+        update(int(np.argmin(np.abs(t - hours))))
+        fig.savefig(path, dpi=1440 / 18)
+        print(f"written {path}")
+        return
     anim = FuncAnimation(fig, update, frames=len(frames), interval=60, blit=False)
     anim.save(path, dpi=100, fps=15)
     print(f"written {path} ({len(frames)} frames)")
 
 
 if __name__ == "__main__":
-    animate(sys.argv[1] if len(sys.argv) > 1 else "y_network.mp4")
+    animate(sys.argv[1] if len(sys.argv) > 1 else "y_network.mp4", *map(float, sys.argv[2:3]))
 
 # SPDX-FileCopyrightText: 2026 Bolding & Bruggeman ApS
 # SPDX-License-Identifier: EUPL-1.2

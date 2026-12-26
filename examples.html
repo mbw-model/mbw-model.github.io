@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Examples</title><meta name="description" content="MBW at work: advanced theoretical cases that show one process at a time, and realistic setups of real bodies of water">
+<link rel="icon" href="theme/logo_stacked.png">
+<link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css"><link rel="stylesheet" href="mbw.css">
+<script src="theme/mode.js"></script></head>
+<body>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="networks.html">River networks</a><a href="coupling.html">Coupling</a><a href="examples.html" aria-current="page">Examples</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a><a href="api/index.html">API</a></nav></div></header>
+<section class="band"><div class="bandin"><h1>Examples</h1><p>MBW at work: advanced theoretical cases that show one process at a time, and realistic setups of real bodies of water</p></div></section>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#advanced-theoretical">Advanced theoretical</a></li><li><a href="#realistic">Realistic</a></li></ul></aside><article class="doc"><p>The examples come in two kinds:</p>
+<ul>
+<li><strong>Advanced theoretical</strong>: idealised basins, channels and lakes. Each shows one process or
+  one component clearly, runs in minutes, and needs no external data.</li>
+<li><strong>Realistic</strong>: real bodies of water, driven by real data (bathymetry, atmosphere, open
+  boundaries). Each names where it comes from, the data it needs and the components it
+  uses, and compares MBW with the original model where it can.</li>
+</ul>
+<h2 id="advanced-theoretical">Advanced theoretical</h2>
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th>What it shows</th>
+<th>Components</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a target="_blank" rel="noopener" href="networks.html#examples">River inflow jet</a></td>
+<td>a river from a network entering a basin as a jet, with its momentum</td>
+<td>mbw-network</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="components.html#mbw-network">Y-shaped network</a></td>
+<td>tidal and river flow through a junction of three channels (2DV)</td>
+<td>mbw-network</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="components.html#mbw-network">River system</a></td>
+<td>a river network from a digital elevation model, draining into the sea</td>
+<td>mbw-network</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="components.html#mbw-network">Coupled bay</a></td>
+<td>a 2DV river network coupled to a 3D bay</td>
+<td>mbw-network</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="components.html#mbw-structures">Wind farm</a></td>
+<td>how the monopiles and the wind deficit of a wind farm weaken the stratification</td>
+<td>mbw-structures</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="components.html#mbw-water-age">Fjord</a></td>
+<td>river and sea water and their age in a fjord with a sill and a tide</td>
+<td>mbw-water-age</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="components.html#mbw-sediment-heat-beta">Lake with sediment heat</a></td>
+<td>the heat the sediment stores and returns over a year</td>
+<td>mbw-sediment-heat</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="components.html#sea-ice-stim">Lake ice</a></td>
+<td>a lake through a winter, with two ice models</td>
+<td>STIM</td>
+</tr>
+</tbody>
+</table>
+<h2 id="realistic">Realistic</h2>
+<table>
+<tr><td style="width:42%;vertical-align:top"><a target="_blank" rel="noopener" href="benguela.html"><img src="fig/benguela_sst_maps.png" alt="Benguela: sea surface temperature on 1 February 2005" style="width:100%"></a></td>
+<td style="vertical-align:top"><strong><a target="_blank" rel="noopener" href="benguela.html">Benguela upwelling system</a></strong>, South Africa and Namibia, January 2005.<br>
+CROCO's coupled ocean-atmosphere test case with MBW in CROCO's place: standalone with
+ERA5, and coupled to the atmosphere model WRF through OASIS3-MCT.<br>
+<em>Source:</em> the CROCO-WRF test case (Zenodo 14235450). <em>Components:</em> mbw-gotm, mbw-airsea; couplerkit for the coupled run.</td></tr>
+</table>
+
+<p>More realistic setups (Danish fjords and river systems, the North Sea) will follow.</p></article></div></main>
+<footer class="foot"><div class="footin"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"><div><p>Bolding &amp; Bruggeman · <a href="https://www.bolding-bruggeman.com">www.bolding-bruggeman.com</a></p><!-- <p class="bb-related" data-self="mbw-docs"></p> --><p class="note">MBW: Model for Bodies of Water. Built from the MBW repository (docs/site). The code repositories are private for now. Text and figures of this site: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; code on it: EUPL-1.2, as MBW; logos excepted (<a href="LICENSE.md">details</a>).</p></div></div></footer><!-- <script src="theme/related.js" defer></script> -->
+</body></html>

@@ -20,6 +20,7 @@ The animation shows the bay's surface salinity and currents with the rivers draw
 from M's mouth, and the tide with the discharges through the two mouths.
 
     python coupled_bay.py coupled_bay.mp4      # or .gif
+    python coupled_bay.py still.png 72   # one frame of it, at 72 h
 """
 
 import datetime
@@ -111,7 +112,7 @@ def corner(zf):
     return Z
 
 
-def animate(path):
+def animate(path, hours=72.0):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -213,13 +214,18 @@ def animate(path):
         title.set_text(f"rivers (2DV, mbw-network) into a bay (3D MBW): surface salinity   t = {fr['t'] / 3600:5.1f} h")
         return []
 
+    if pathlib.Path(path).suffix == ".png":           # a still: the frame nearest to <hours>
+        update(int(np.argmin(np.abs(t - hours))))
+        fig.savefig(path, dpi=1440 / 17)
+        print(f"written {path}")
+        return
     anim = FuncAnimation(fig, update, frames=len(frames), interval=60, blit=False)
     anim.save(path, dpi=100, fps=15)
     print(f"written {path} ({len(frames)} frames)")
 
 
 if __name__ == "__main__":
-    animate(sys.argv[1] if len(sys.argv) > 1 else "coupled_bay.mp4")
+    animate(sys.argv[1] if len(sys.argv) > 1 else "coupled_bay.mp4", *map(float, sys.argv[2:3]))
 
 # SPDX-FileCopyrightText: 2026 Bolding & Bruggeman ApS
 # SPDX-License-Identifier: EUPL-1.2

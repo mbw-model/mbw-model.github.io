@@ -12,13 +12,22 @@ The network is described in ``river_system.yaml``; this script adds what YAML ca
   Thatcher–Harleman return time of 3 h), the east arm at a Flather boundary.
 
     python river_system.py river_system.mp4      # see README.md
+    python river_system.py still.png --day 2     # one frame of it
+    python river_system.py --reference check     # compare with reference.json (write: renew it)
 
 The animation shows the network in plan view, coloured by the discharge, the salinity in a
 long section from the main river's source to the western mouth, the temperature in the
 lake, and the hydrographs and levels.
+
+``--reference`` pins the results in ``reference.json`` (next to this script): totals of
+water, salt and heat at the end, extremes over the four days and the water and salt that
+crossed the boundaries. ``check`` compares them at a relative tolerance of 1e-12 and exits
+with 1 on a difference; MBW's regression tests run it (``addon.yaml``).
 """
 
+import argparse
 import datetime
+import json
 import pathlib
 import sys
 
@@ -99,18 +108,47 @@ def run(days=DAYS):
     print(f"water budget {(sim.volume() - V0 - sim.boundary_water) / V0:.2e}, "
           f"salt budget {(sim.content(sim.salt) - S0 - sim.boundary_tracer['salt']) / max(S0, 1.0):.2e}, "
           f"largest junction imbalance {sim.node_imbalance:.1e}")
+    lake = frames[-1]["lake"]["T"]
+    results = {
+        "volume_m3": sim.volume(),                       # at the end
+        "salt_content": sim.content(sim.salt),
+        "heat_content": sim.content(sim.temp),           # °C m3
+        "boundary_water_m3": sim.boundary_water,         # what entered over the four days
+        "boundary_salt": sim.boundary_tracer["salt"],
+        "weir_discharge_max_m3s": max(f["Qlink"] for f in frames),
+        "level_weir_up_max_m": max(f["levels"]["weir_up"] for f in frames),
+        "level_J1_max_m": max(f["levels"]["J1"] for f in frames),
+        "salt_max_estuary": float(frames[-1]["estuary"]["s"].max()),
+        "lake_temp_min": float(lake.min()),
+        "lake_temp_max": float(lake.max()),
+    }
     sim.finish()
-    return net, sim, frames
+    return net, sim, frames, {k: float(v) for k, v in results.items()}
 
 
-def animate(path):
+def reference(results, mode, path=pathlib.Path(__file__).with_name("reference.json")):
+    """Write the results to <path>, or check them against it (relative tolerance 1e-12)."""
+    if mode == "write":
+        path.write_text(json.dumps(results, indent=2) + "\n")
+        print(f"written {path}")
+        return 0
+    ref = json.loads(path.read_text())
+    bad = [k for k in sorted(set(ref) | set(results))
+           if k not in ref or k not in results or not np.isclose(results[k], ref[k], rtol=1e-12, atol=0.0)]
+    for k in bad:
+        print(f"differs: {k}: {results.get(k)} (reference {ref.get(k)})")
+    print(f"{len(ref) - len(bad)} of {len(ref)} results as in {path.name}")
+    return 1 if bad else 0
+
+
+def animate(path, day=2.0):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.animation import FuncAnimation
     from matplotlib.collections import LineCollection
 
-    net, sim, frames = run()
+    net, sim, frames, _ = run()
     fig = plt.figure(figsize=(14, 8.2))
     axp = fig.add_axes([0.04, 0.47, 0.50, 0.48])
     axl = fig.add_axes([0.60, 0.60, 0.34, 0.33])
@@ -222,13 +260,32 @@ def animate(path):
         title.set_text(f"river system (mbw-network)   day {f['t'] / DAY:4.2f}")
         return []
 
+    if pathlib.Path(path).suffix == ".png":           # a still: the frame nearest to <day>
+        update(int(np.argmin(np.abs(t - day))))
+        fig.savefig(path, dpi=1440 / 14)
+        print(f"written {path}")
+        return
     anim = FuncAnimation(fig, update, frames=len(frames), interval=60, blit=False)
     anim.save(path, dpi=100, fps=15)
     print(f"written {path} ({len(frames)} frames)")
 
 
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    p.add_argument("output", nargs="?", default="river_system.mp4",
+                   help="the animation (.mp4, .gif) or a still (.png)")
+    p.add_argument("--day", type=float, default=2.0, help="the day of the still (default 2)")
+    p.add_argument("--reference", choices=("write", "check"),
+                   help="write or check reference.json instead of drawing")
+    args = p.parse_args(argv)
+    if args.reference:
+        return reference(run()[3], args.reference)
+    animate(args.output, args.day)
+    return 0
+
+
 if __name__ == "__main__":
-    animate(sys.argv[1] if len(sys.argv) > 1 else "river_system.mp4")
+    sys.exit(main())
 
 # SPDX-FileCopyrightText: 2026 Bolding & Bruggeman ApS
 # SPDX-License-Identifier: EUPL-1.2
