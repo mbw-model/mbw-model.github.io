@@ -1,0 +1,239 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mbw.airsea module &mdash; mbw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="mbw.callgraph module" href="mbw.callgraph.html" />
+    <link rel="prev" title="mbw.util.nctools module" href="mbw.util.nctools.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            mbw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="mbw.html">mbw package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="mbw.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">mbw.airsea module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.airsea.Base"><code class="docutils literal notranslate"><span class="pre">Base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.airsea.CPA"><code class="docutils literal notranslate"><span class="pre">CPA</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.airsea.Fluxes"><code class="docutils literal notranslate"><span class="pre">Fluxes</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.callgraph.html">mbw.callgraph module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.cli.html">mbw.cli module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component.html">mbw.component module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component_schema.html">mbw.component_schema module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.constants.html">mbw.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.core.html">mbw.core module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.debug.html">mbw.debug module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.density.html">mbw.density module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.domain.html">mbw.domain module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.envmanager.html">mbw.envmanager module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.ice.html">mbw.ice module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.internal_pressure.html">mbw.internal_pressure module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.legacy.html">mbw.legacy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.momentum.html">mbw.momentum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.open_boundaries.html">mbw.open_boundaries module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.operators.html">mbw.operators module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.parallel.html">mbw.parallel module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.radiation.html">mbw.radiation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.rivers.html">mbw.rivers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.simulation.html">mbw.simulation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.sources.html">mbw.sources module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.subdiv.html">mbw.subdiv module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.teos10.html">mbw.teos10 module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.tracer.html">mbw.tracer module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_coordinates.html">mbw.vertical_coordinates module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_mixing.html">mbw.vertical_mixing module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.yaml_values.html">mbw.yaml_values module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#module-mbw">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">mbw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mbw.html">mbw package</a></li>
+      <li class="breadcrumb-item active">mbw.airsea module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-mbw.airsea">
+<span id="mbw-airsea-module"></span><h1>mbw.airsea module<a class="headerlink" href="#module-mbw.airsea" title="Link to this heading"></a></h1>
+<p>The air-water exchange interface of MBW’s core: the surface fluxes every simulation
+reads (wind stress, heat flux, shortwave radiation, fresh water, air pressure).</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#mbw.airsea.Base" title="mbw.airsea.Base"><code class="xref py py-class docutils literal notranslate"><span class="pre">Base</span></code></a>: the arrays and the update interface;</p></li>
+<li><p><a class="reference internal" href="#mbw.airsea.Fluxes" title="mbw.airsea.Fluxes"><code class="xref py py-class docutils literal notranslate"><span class="pre">Fluxes</span></code></a>: prescribed fluxes (constant, or set by the user).</p></li>
+</ul>
+<p>Fluxes from meteorological data with bulk formulae (<code class="docutils literal notranslate"><span class="pre">FluxesFromMeteo</span></code>) are the
+component mbw-airsea (package <code class="docutils literal notranslate"><span class="pre">mbw_airsea</span></code>, role <code class="docutils literal notranslate"><span class="pre">airsea</span></code>) since December 2026; MBW
+uses it by default when it is installed. Use <code class="docutils literal notranslate"><span class="pre">mbw_airsea.FluxesFromMeteo</span></code> and its method
+enumerations (<code class="docutils literal notranslate"><span class="pre">mbw_airsea.HumidityMeasure</span></code>, …); the old names here only say so.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.airsea.Base">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.airsea.</span></span><span class="sig-name descname"><span class="pre">Base</span></span><a class="headerlink" href="#mbw.airsea.Base" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Base class that provides air-water fluxes of heat, momentum, freshwater,
+as well as surface air pressure.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.airsea.Base.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://unidata.github.io/cftime/api.html#cftime.datetime" title="(in cftime)"><span class="pre">datetime</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sst</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ssu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ssv</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">calculate_heat_flux</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.airsea.Base.__call__" title="Link to this definition"></a></dt>
+<dd><p>Update surface fluxes. Stresses and air pressure are always updated,
+but heat, shortwave and freshwater fluxes only if <code class="docutils literal notranslate"><span class="pre">calculate_heat_flux</span></code>
+if set.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>time</strong> – date and time</p></li>
+<li><p><strong>sst</strong> – temperature of the water surface (°C)</p></li>
+<li><p><strong>ssu</strong> – surface water velocity in x-direction (m s-1)
+(model-centric, not rotated to be geocentric)</p></li>
+<li><p><strong>ssv</strong> – surface water velocity in y-direction (m s-1)
+(model-centric, not rotated to be geocentric)</p></li>
+<li><p><strong>calculate_heat_flux</strong> – update the surface heat flux (<code class="xref py py-attr docutils literal notranslate"><span class="pre">shf</span></code>),
+net downwelling shortwave flux (<code class="xref py py-attr docutils literal notranslate"><span class="pre">swr</span></code>) and net freshwater
+flux (<code class="xref py py-attr docutils literal notranslate"><span class="pre">pe</span></code>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.airsea.Base.heat_flux_at">
+<span class="sig-name descname"><span class="pre">heat_flux_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></span><a class="headerlink" href="#mbw.airsea.Base.heat_flux_at" title="Link to this definition"></a></dt>
+<dd><p>Net surface heat flux without shortwave radiation (W m-2, positive
+downward) for a surface at temperature <code class="docutils literal notranslate"><span class="pre">ts</span></code> (°C, shape of
+<code class="docutils literal notranslate"><span class="pre">shf.all_values</span></code>), e.g. the surface of ice. The fluxes of the water
+surface are not changed. Here, with prescribed fluxes: <code class="xref py py-attr docutils literal notranslate"><span class="pre">shf</span></code>, which does
+not depend on the surface temperature.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.airsea.Base.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.airsea.Base.initialize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mbw.airsea.CPA">
+<span class="sig-prename descclassname"><span class="pre">mbw.airsea.</span></span><span class="sig-name descname"><span class="pre">CPA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1008.0</span></span><a class="headerlink" href="#mbw.airsea.CPA" title="Link to this definition"></a></dt>
+<dd><p>specific heat capacity of air (J kg-1 K-1)</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.airsea.Fluxes">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.airsea.</span></span><span class="sig-name descname"><span class="pre">Fluxes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">taux</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tauy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">101325.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">swr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pe</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.airsea.Fluxes" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#mbw.airsea.Base" title="mbw.airsea.Base"><code class="xref py py-class docutils literal notranslate"><span class="pre">Base</span></code></a></p>
+<p>Prescribed surface fluxes: stresses <code class="xref py py-attr docutils literal notranslate"><span class="pre">taux</span></code> and <code class="xref py py-attr docutils literal notranslate"><span class="pre">tauy</span></code>,
+surface heat flux <code class="xref py py-attr docutils literal notranslate"><span class="pre">shf</span></code>, air pressure <code class="xref py py-attr docutils literal notranslate"><span class="pre">sp</span></code>, net downwelling
+shortwave radiation <code class="xref py py-attr docutils literal notranslate"><span class="pre">swr</span></code> and the net freshwater flux <code class="xref py py-attr docutils literal notranslate"><span class="pre">pe</span></code>)
+are prescribed, not calculated from meteorological conditions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>taux</strong> – wind stress in x-direction (Pa)</p></li>
+<li><p><strong>tauy</strong> – wind stress in y-direction (Pa)</p></li>
+<li><p><strong>sp</strong> – surface air pressure (Pa)</p></li>
+<li><p><strong>shf</strong> – surface heat flux (W m-2)</p></li>
+<li><p><strong>swr</strong> – surface net downwelling shortwave radiation (W m-2)</p></li>
+<li><p><strong>pe</strong> – net freshwater flux due to precipitation, condensation,
+and evaporation (m s-1)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.airsea.Fluxes.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.airsea.Fluxes.initialize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mbw.util.nctools.html" class="btn btn-neutral float-left" title="mbw.util.nctools module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mbw.callgraph.html" class="btn btn-neutral float-right" title="mbw.callgraph module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, Bolding &amp; Bruggeman ApS.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

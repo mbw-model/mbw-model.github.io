@@ -1,41 +1,48 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Coupling MBW through YAC</title><meta name="description" content="package mbw-yac; the fields and rules shared by all couplers are on the Coupling page">
+<title>Coupling a water model through YAC (couplerkit.yac)</title><meta name="description" content="couplerkit.yac; the fields and rules shared by all couplers are on the Coupling page">
 <link rel="icon" href="theme/logo_stacked.png">
 <link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css"><link rel="stylesheet" href="mbw.css">
 <script src="theme/mode.js"></script></head>
 <body>
-<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="networks.html">River networks</a><a href="coupling.html" aria-current="page">Coupling</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
-<section class="band"><div class="bandin"><h1>Coupling MBW through YAC</h1><p>package mbw-yac; the fields and rules shared by all couplers are on the Coupling page</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#1-overview">1 Overview</a></li><li><a href="#2-mbws-grid-as-yac-sees-it">2 MBW&#x27;s grid as YAC sees it</a></li><li><a href="#3-fields">3 Fields</a></li><li><a href="#4-the-coupling-configuration">4 The coupling configuration</a></li><li><a href="#5-time-stepping-and-lag">5 Time stepping and lag</a></li><li><a href="#6-mbws-settings-the-coupler-yaml">6 MBW&#x27;s settings (the coupler YAML)</a></li><li><a href="#7-building-yaxt-yac-and-mbw-yac">7 Building YAXT, YAC and mbw-yac</a></li><li><a href="#8-launching-a-coupled-run">8 Launching a coupled run</a></li><li><a href="#9-worked-example">9 Worked example</a></li><li><a href="#10-icon-mbw-in-icon-os-place">10 ICON: MBW in ICON-O&#x27;s place</a></li><li><a href="#11-limitations-and-open-points">11 Limitations and open points</a></li></ul></aside><article class="doc"><p>This guide is for two groups of readers:</p>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="networks.html">River networks</a><a href="coupling.html" aria-current="page">Coupling</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a><a href="api/index.html">API</a></nav></div></header>
+<section class="band"><div class="bandin"><h1>Coupling a water model through YAC (couplerkit.yac)</h1><p>couplerkit.yac; the fields and rules shared by all couplers are on the Coupling page</p></div></section>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#1-overview">1 Overview</a></li><li><a href="#2-the-oceans-grid-as-yac-sees-it">2 The ocean&#x27;s grid as YAC sees it</a></li><li><a href="#3-fields">3 Fields</a></li><li><a href="#4-the-coupling-configuration">4 The coupling configuration</a></li><li><a href="#5-time-stepping-and-lag">5 Time stepping and lag</a></li><li><a href="#6-the-couplers-settings-yaml">6 The coupler&#x27;s settings (YAML)</a></li><li><a href="#7-building-yaxt-and-yac">7 Building YAXT and YAC</a></li><li><a href="#8-launching-a-coupled-run">8 Launching a coupled run</a></li><li><a href="#9-writing-your-own-models-adapter">9 Writing your own model&#x27;s adapter</a></li><li><a href="#10-worked-example-the-slab-ocean-and-mbw">10 Worked example: the slab ocean and MBW</a></li><li><a href="#11-icon-the-ocean-in-icon-os-place">11 ICON: the ocean in ICON-O&#x27;s place</a></li><li><a href="#12-limitations-and-open-points">12 Limitations and open points</a></li></ul></aside><article class="doc"><p>This guide is for three groups of readers:</p>
 <ul>
-<li><strong>MBW developers and users</strong> who want to run MBW coupled to an atmosphere (or another
-  model) through YAC;</li>
+<li><strong>users of a water model that has a couplerkit adapter</strong> (MBW, gotm-ensemble's grids
+  of GOTM columns) who want to run it coupled to an atmosphere through YAC;</li>
 <li><strong>developers of the partner model</strong> (ICON, WRF with a YAC interface, a toy model) who
-  need to know exactly what MBW sends and expects, on which grid, in which units, and
-  when.</li>
+  need to know exactly what the water model sends and expects, on which grid, in which
+  units, and when;</li>
+<li><strong>developers of a water model without an adapter yet</strong> (<a href="#9-writing-your-own-models-adapter">section 9</a>).</li>
 </ul>
 <p>YAC (Yet Another Coupler) is developed by DKRZ and MPI-M (Hanke, Redler, Holfeld and
 Yastremsky 2016, <em>GMD</em> 9, 2755; <a href="https://dkrz-sw.gitlab-pages.dkrz.de/yac/">https://dkrz-sw.gitlab-pages.dkrz.de/yac/</a>). It is ICON's
 coupler. It interpolates between the grids of the models and redistributes between their
 decompositions, so neither model has to know anything about the other's grid or process
 layout. A field is identified by three names: component, grid and field.</p>
-<p>Contents: <a href="#1-overview">1 Overview</a> · <a href="#2-mbws-grid-as-yac-sees-it">2 MBW's grid</a> ·
+<p><code>couplerkit.yac</code> is the YAC coupler of couplerkit. It is pure Python on YAC's own Python
+bindings and talks to the model only through couplerkit's model interface
+(<code>couplerkit.Model</code>). The same code therefore couples MBW, a grid of GOTM columns, or
+couplerkit's slab ocean. In this guide, "the ocean" means whichever water model is
+coupled. MBW is the worked example.</p>
+<p>Contents: <a href="#1-overview">1 Overview</a> · <a href="#2-the-oceans-grid-as-yac-sees-it">2 The ocean's grid</a> ·
 <a href="#3-fields">3 Fields</a> · <a href="#4-the-coupling-configuration">4 Coupling configuration</a> ·
-<a href="#5-time-stepping-and-lag">5 Time stepping and lag</a> · <a href="#6-mbws-settings-the-coupler-yaml">6 MBW's settings</a> ·
-<a href="#7-building-yaxt-yac-and-mbw-yac">7 Building</a> · <a href="#8-launching-a-coupled-run">8 Launching</a> ·
-<a href="#9-worked-example">9 Worked example</a> · <a href="#10-icon-mbw-in-icon-os-place">10 ICON</a> ·
-<a href="#11-limitations-and-open-points">11 Limitations</a></p>
+<a href="#5-time-stepping-and-lag">5 Time stepping and lag</a> · <a href="#6-the-couplers-settings-yaml">6 Settings</a> ·
+<a href="#7-building-yaxt-and-yac">7 Building</a> · <a href="#8-launching-a-coupled-run">8 Launching</a> ·
+<a href="#9-writing-your-own-models-adapter">9 Your own model's adapter</a> ·
+<a href="#10-worked-example-the-slab-ocean-and-mbw">10 Worked example</a> ·
+<a href="#11-icon-the-ocean-in-icon-os-place">11 ICON</a> · <a href="#12-limitations-and-open-points">12 Limitations</a></p>
 <hr />
 <h2 id="1-overview">1 Overview</h2>
 <p>YAC runs MPMD: every model is its own executable, and all of them are started by one
 <code>mpiexec</code>:</p>
-<div class="codehilite"><pre><span></span><code>mpiexec<span class="w"> </span>-n<span class="w"> </span><span class="m">64</span><span class="w"> </span>icon<span class="w"> </span>:<span class="w"> </span>-n<span class="w"> </span><span class="m">8</span><span class="w"> </span>python<span class="w"> </span>run_mbw.py<span class="w"> </span>mbw_yac.yaml
+<div class="codehilite"><pre><span></span><code>mpiexec<span class="w"> </span>-n<span class="w"> </span><span class="m">64</span><span class="w"> </span>icon<span class="w"> </span>:<span class="w"> </span>-n<span class="w"> </span><span class="m">8</span><span class="w"> </span>python<span class="w"> </span>run.py
 </code></pre></div>
 
 <p>At start-up YAC splits <code>MPI_COMM_WORLD</code> into one communicator per component (its "MPI
-handshake"; every program of the run takes part). MBW runs on its own communicator and
-decomposes its domain over it as usual.</p>
+handshake"; every program of the run takes part). The ocean runs on its own communicator
+and decomposes its grid over it as usual.</p>
 <p>Responsibilities are split as YAC's own design guide recommends:</p>
 <table>
 <thead>
@@ -46,12 +53,12 @@ decomposes its domain over it as usual.</p>
 </thead>
 <tbody>
 <tr>
-<td>MBW's grid, decomposition, land mask</td>
-<td>MBW (<code>mbw_yac.Coupler.setup</code>, from <code>mbw.exchange.LocalGrid</code>)</td>
+<td>the ocean's grid, decomposition, land mask</td>
+<td>the model's adapter (<code>model.grid</code>, a <code>couplerkit.Grid</code>)</td>
 </tr>
 <tr>
-<td>the fields MBW <em>can</em> send and receive, how often MBW exchanges (the field time step)</td>
-<td>MBW (<code>mbw_yac.Coupler</code>, its YAML file)</td>
+<td>the fields the ocean <em>can</em> send and receive, how often it exchanges (the field time step)</td>
+<td><code>couplerkit.yac.Coupler</code> and its YAML file</td>
 </tr>
 <tr>
 <td>which fields are actually exchanged, between whom, coupling period, lag, interpolation, unit scaling</td>
@@ -63,58 +70,69 @@ decomposes its domain over it as usual.</p>
 </tr>
 </tbody>
 </table>
-<p>In MBW, <code>mbw_yac.Coupler</code> is the only code that calls YAC. Its life cycle:</p>
-<div class="codehilite"><pre><span></span><code><span class="n">coupler</span> <span class="o">=</span> <span class="n">mbw_yac</span><span class="o">.</span><span class="n">Coupler</span><span class="o">.</span><span class="n">from_yaml</span><span class="p">(</span><span class="s2">&quot;mbw_yac.yaml&quot;</span><span class="p">)</span>
-<span class="n">comm</span> <span class="o">=</span> <span class="n">coupler</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>          <span class="c1"># yac init (handshake), def_comp; MBW&#39;s communicator</span>
+<p><code>couplerkit.yac.Coupler</code> is the only code that calls YAC. Its life cycle, here with MBW:</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">couplerkit.yac</span>                     <span class="c1"># first: sets MPI's thread level (section 8)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">mbw</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mbw.exchange</span><span class="w"> </span><span class="kn">import</span> <span class="n">Exchange</span><span class="p">,</span> <span class="n">ImportedFluxes</span>
+
+<span class="n">coupler</span> <span class="o">=</span> <span class="n">couplerkit</span><span class="o">.</span><span class="n">yac</span><span class="o">.</span><span class="n">Coupler</span><span class="o">.</span><span class="n">from_yaml</span><span class="p">(</span><span class="s2">"ocean.yaml"</span><span class="p">)</span>
+<span class="n">comm</span> <span class="o">=</span> <span class="n">coupler</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>          <span class="c1"># yac init (handshake), def_comp; the ocean's communicator</span>
+<span class="n">fluxes</span> <span class="o">=</span> <span class="n">ImportedFluxes</span><span class="p">()</span>      <span class="c1"># MBW's air-sea exchange, filled by the coupler</span>
 <span class="n">domain</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">create_spherical</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">H</span><span class="o">=</span><span class="n">H</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">,</span> <span class="n">comm</span><span class="o">=</span><span class="n">comm</span><span class="p">)</span>
-<span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">coupler</span><span class="o">.</span><span class="n">fluxes</span><span class="p">],</span> <span class="o">...</span><span class="p">)</span>
-<span class="n">coupler</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span><span class="n">sim</span><span class="p">)</span>             <span class="c1"># def_grid, def_points, masks, def_field, enddef</span>
+<span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">fluxes</span><span class="p">],</span> <span class="o">...</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">Exchange</span><span class="p">(</span><span class="n">sim</span><span class="p">)</span>          <span class="c1"># MBW's couplerkit.Model</span>
+<span class="n">coupler</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>           <span class="c1"># def_grid, def_points, masks, def_field, enddef</span>
 <span class="n">sim</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">timestep</span><span class="p">,</span> <span class="n">split_factor</span><span class="p">)</span>
-<span class="n">coupler</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>                  <span class="c1"># put/get at each coupling time, advance MBW, until the end</span>
-<span class="n">sim</span><span class="o">.</span><span class="n">finish</span><span class="p">()</span>
-<span class="n">coupler</span><span class="o">.</span><span class="n">finalize</span><span class="p">()</span>             <span class="c1"># YAC cleanup</span>
+<span class="n">coupler</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>                  <span class="c1"># put/get at each coupling time, advance, until the end</span>
+<span class="n">coupler</span><span class="o">.</span><span class="n">finalize</span><span class="p">()</span>             <span class="c1"># model.finish() (MBW: sim.finish()), YAC cleanup</span>
 </code></pre></div>
 
-<p><code>coupler.fluxes</code> is an <code>mbw.exchange.ImportedFluxes</code>: MBW's air-sea exchange whose
-stress, heat, shortwave and freshwater fluxes and air pressure come from the coupler
-instead of being computed by MBW. MBW computes no bulk fluxes in a coupled run: the
-atmosphere does.</p>
-<h2 id="2-mbws-grid-as-yac-sees-it">2 MBW's grid as YAC sees it</h2>
+<p>With couplerkit's slab ocean the middle part is one line:
+<code>model = SlabOcean(grid, start)</code> (<code>examples/yac/run_slab.py</code>).</p>
+<p><code>ImportedFluxes</code> is MBW's air-sea exchange whose stress, heat, shortwave and freshwater
+fluxes and air pressure come from the coupler instead of being computed by MBW. MBW
+computes no bulk fluxes in a coupled run: the atmosphere does.</p>
+<h2 id="2-the-oceans-grid-as-yac-sees-it">2 The ocean's grid as YAC sees it</h2>
+<p>The adapter describes this process's block of the grid as a <code>couplerkit.Grid</code>. The
+coupler gives YAC:</p>
 <ul>
-<li><strong>Type:</strong> curvilinear (<code>yac_cdef_grid_curve2d</code>; Python <code>yac.Curve2dGrid</code>). MBW's grids
-  are logically rectangular. They may be rotated or curvilinear in space, so MBW gives
-  the full 2D arrays of corner coordinates. YAC treats the edges of such cells as great
-  circles. MBW grids are regional, so the grid is not cyclic.</li>
-<li><strong>Grid name:</strong> <code>mbw_grid</code> by default (setting <code>grid</code>).</li>
-<li><strong>Cells and corners:</strong> the cells are MBW's T cells (tracer points, cell centres). Their
-  corners are MBW's X points (<code>[ny + 1, nx + 1]</code>). Cell <code>[j, i]</code> has corners <code>[j, i]</code>,
-  <code>[j, i+1]</code>, <code>[j+1, i+1]</code>, <code>[j+1, i]</code>. Coordinates are longitude and latitude in
-  <strong>radians</strong> (YAC's convention; MBW converts from degrees).</li>
-<li><strong>Points:</strong> every field lives on the <strong>cell centres</strong> (<code>yac.Location.CELL</code>, MBW's T
-  points). There are no fields on corners or edges.</li>
-<li><strong>Decomposition:</strong> each MBW process describes only its own subdomain, without halos.
-  MBW's subdomains all have the same shape and can reach beyond the global grid; those
-  cells are left out (<code>LocalGrid.inside</code>). Global indices make the pieces one grid:<ul>
-<li>cell <code>(J, I)</code> (0-based, in the global grid): <code>J * nx_glob + I</code>;</li>
-<li>corner <code>(J, I)</code>: <code>J * (nx_glob + 1) + I</code>. Two neighbouring subdomains hold the
-corners on their common border, and the same global index makes them one corner.</li>
+<li><strong>Type:</strong> curvilinear (<code>yac_cdef_grid_curve2d</code>; Python <code>yac.Curve2dGrid</code>). The grid is
+  logically rectangular but may be rotated or curvilinear in space, so the full 2D
+  arrays of corner coordinates are given. YAC treats the edges of such cells as great
+  circles. The grid is regional, so it is not cyclic.</li>
+<li><strong>Grid name:</strong> <code>ocean_grid</code> by default (setting <code>grid</code>).</li>
+<li><strong>Cells and corners:</strong> the cells are the model's cells (MBW: its T cells). Their
+  corners are <code>Grid.lon_corners</code>, <code>Grid.lat_corners</code> (<code>[ny + 1, nx + 1]</code>; MBW: its X
+  points). Cell <code>[j, i]</code> has corners <code>[j, i]</code>, <code>[j, i+1]</code>, <code>[j+1, i+1]</code>, <code>[j+1, i]</code>.
+  Coordinates are longitude and latitude in <strong>radians</strong> (YAC's convention; the coupler
+  converts from degrees).</li>
+<li><strong>Points:</strong> every field lives on the <strong>cell centres</strong> (<code>yac.Location.CELL</code>). There are
+  no fields on corners or edges.</li>
+<li><strong>Decomposition:</strong> each process describes only its own block, without halos. A block
+  may reach beyond the global grid (MBW's subdomains all have the same shape); those
+  cells are left out (<code>Grid.inside</code>). Global indices make the pieces one grid:<ul>
+<li>cell <code>(J, I)</code> (0-based, in the global grid): <code>J * nx_glob + I</code> (<code>Grid.global_index</code>);</li>
+<li>corner <code>(J, I)</code>: <code>J * (nx_glob + 1) + I</code>. Two neighbouring blocks hold the corners on
+their common border, and the same global index makes them one corner.</li>
 </ul>
 </li>
-<li><strong>Land:</strong> land cells are excluded through YAC's <strong>core mask</strong>: they are never read by
-  a put and never written by a get. Open boundary cells count as water.</li>
-<li><strong>Ordering of values:</strong> within a subdomain the cells are numbered with <code>i</code> (x)
-  fastest, C order of MBW's <code>[y, x]</code> arrays (YAC's order for curvilinear grids).</li>
+<li><strong>Land:</strong> land cells (<code>Grid.mask</code> 0) are excluded through YAC's <strong>core mask</strong>: they are
+  never read by a put and never written by a get.</li>
+<li><strong>Ordering of values:</strong> within a block the cells are numbered with <code>i</code> (x) fastest, C
+  order of the <code>[y, x]</code> arrays (YAC's order for curvilinear grids).</li>
 </ul>
 <p>For checking, the coupler can write the grid as YAC sees it to a NetCDF file (setting
 <code>grid_output</code>).</p>
 <h2 id="3-fields">3 Fields</h2>
 <p>All fields are 2D, at the cell centres, collection size 1 unless stated. Two conventions
 are available (setting <code>convention</code>).</p>
-<h3 id="31-convention-mbw-default">3.1 Convention <code>mbw</code> (default)</h3>
-<p>MBW's own fields, defined once for all couplers in <code>mbw.exchange</code>. The YAC field name is
-MBW's name, unless renamed in MBW's YAML file (<code>exports: {sst: SST}</code>), so that the partner's
-names can be used.</p>
-<p><strong>MBW sends (exports):</strong></p>
+<h3 id="31-convention-default">3.1 Convention <code>default</code></h3>
+<p>couplerkit's own fields, defined once for all couplers and models in <code>couplerkit.fields</code>
+(mbw-yac called this convention <code>mbw</code>; that name still works). The YAC field name is
+couplerkit's name, unless renamed in the coupler's YAML file (<code>exports: {sst: SST}</code>), so
+that the partner's names can be used. By default the coupler defines the fields the
+model has (<code>model.exports</code>, <code>model.imports</code>).</p>
+<p><strong>The ocean sends (exports):</strong></p>
 <table>
 <thead>
 <tr>
@@ -127,7 +145,7 @@ names can be used.</p>
 <tr>
 <td><code>sst</code></td>
 <td>degC</td>
-<td>temperature of the top layer (in situ). A 2D run sends the fill value</td>
+<td>temperature of the top layer (in situ). A model without temperature (MBW 2D) sends the fill value</td>
 </tr>
 <tr>
 <td><code>sss</code></td>
@@ -137,12 +155,12 @@ names can be used.</p>
 <tr>
 <td><code>ssu_east</code></td>
 <td>m s-1</td>
-<td>eastward velocity of the top layer (2D run: the depth-averaged velocity)</td>
+<td>eastward velocity of the top layer (MBW 2D: the depth-averaged velocity)</td>
 </tr>
 <tr>
 <td><code>ssv_north</code></td>
 <td>m s-1</td>
-<td>northward velocity of the top layer (2D run: the depth-averaged velocity)</td>
+<td>northward velocity of the top layer</td>
 </tr>
 <tr>
 <td><code>ssh</code></td>
@@ -152,11 +170,11 @@ names can be used.</p>
 <tr>
 <td><code>fraction</code></td>
 <td>1</td>
-<td>1 at water points, 0 on land (constant without drying)</td>
+<td>1 at water points, 0 on land</td>
 </tr>
 </tbody>
 </table>
-<p><strong>MBW receives (imports):</strong></p>
+<p><strong>The ocean receives (imports):</strong></p>
 <table>
 <thead>
 <tr>
@@ -200,9 +218,9 @@ names can be used.</p>
 </table>
 <p>Conventions:</p>
 <ul>
-<li><strong>Vectors are eastward and northward.</strong> MBW rotates them to and from its grid
-  directions itself, so a rotated or curvilinear MBW grid needs nothing from the
-  partner.</li>
+<li><strong>Vectors are eastward and northward.</strong> The model's adapter rotates them to and from
+  its grid directions (MBW does), so a rotated or curvilinear grid needs nothing from
+  the partner.</li>
 <li><strong>Fluxes are positive downward</strong> (into the water).</li>
 <li>Units differ from the partner's? A couple's <code>scale_factor</code> and <code>scale_summand</code> (in the
   coupling configuration) convert, e.g. SST to kelvin with <code>scale_summand: 273.15</code>, or
@@ -213,17 +231,18 @@ names can be used.</p>
 <h3 id="32-convention-icon">3.2 Convention <code>icon</code></h3>
 <p>ICON-O's fields, as defined in ICON (<code>src/coupling/mo_ocean_atmo_coupling.f90</code> and
 <code>mo_atmo_ocean_coupling_common.f90</code>, release-2026.10-public): the same names, collection
-sizes (bundles), units and signs. MBW can then take ICON-O's place under an unchanged
-ICON atmosphere. ICON-O adds up some of the components of a bundle; mbw_yac does the same
-sums, because a YAC couple can select components but cannot add them.</p>
-<p><strong>MBW receives:</strong></p>
+sizes (bundles), units and signs (<code>couplerkit.yac.fields</code>). The ocean can then take
+ICON-O's place under an unchanged ICON atmosphere. ICON-O adds up some of the components
+of a bundle; the coupler does the same sums, because a YAC couple can select components
+but cannot add them.</p>
+<p><strong>The ocean receives:</strong></p>
 <table>
 <thead>
 <tr>
 <th>ICON field</th>
 <th>size</th>
 <th>components (ICON)</th>
-<th>MBW</th>
+<th>couplerkit</th>
 </tr>
 </thead>
 <tbody>
@@ -257,9 +276,33 @@ sums, because a YAC couple can select components but cannot add them.</p>
 <td>Pa (ICON's NWP physics sends the surface pressure)</td>
 <td><code>sp</code></td>
 </tr>
+<tr>
+<td><code>atmosphere_sea_ice_bundle</code></td>
+<td>2</td>
+<td>surface and bottom melt potential of sea ice; W m-2</td>
+<td>ignored: no sea ice in couplerkit's fields</td>
+</tr>
+<tr>
+<td><code>10m_wind_speed</code></td>
+<td>1</td>
+<td>m s-1</td>
+<td>ignored: the ocean receives the stress and computes no bulk fluxes</td>
+</tr>
+<tr>
+<td><code>co2_mixing_ratio</code></td>
+<td>1</td>
+<td>ppmv</td>
+<td>ignored: no carbon cycle in couplerkit's fields</td>
+</tr>
+<tr>
+<td><code>river_runoff</code></td>
+<td>1</td>
+<td>m3 s-1, from ICON's hydrological discharge model</td>
+<td>ignored: a regional water model brings its rivers in itself (MBW: domain rivers, mbw-freshwater); taking them from ICON as well would count them twice</td>
+</tr>
 </tbody>
 </table>
-<p><strong>MBW sends:</strong></p>
+<p><strong>The ocean sends:</strong></p>
 <table>
 <thead>
 <tr>
@@ -272,7 +315,7 @@ sums, because a YAC couple can select components but cannot add them.</p>
 <tr>
 <td><code>sea_surface_temperature</code></td>
 <td>1</td>
-<td>MBW's top layer temperature + 273.15 (K)</td>
+<td>top layer temperature + 273.15 (K)</td>
 </tr>
 <tr>
 <td><code>surface_velocity_bundle</code></td>
@@ -282,63 +325,73 @@ sums, because a YAC couple can select components but cannot add them.</p>
 <tr>
 <td><code>ocean_sea_ice_bundle</code></td>
 <td>3</td>
-<td>ice thickness, snow thickness, ice concentration = 0 (MBW has no sea ice here)</td>
+<td>ice thickness, snow thickness, ice concentration = 0 (no sea ice)</td>
+</tr>
+<tr>
+<td><code>co2_flux</code></td>
+<td>1</td>
+<td>0: no carbon cycle (ICON-O sends it only with an interactive carbon cycle)</td>
 </tr>
 </tbody>
 </table>
-<p>MBW does not define ICON-O's other fields: <code>10m_wind_speed</code>, <code>co2_mixing_ratio</code>,
-<code>co2_flux</code> and <code>atmosphere_sea_ice_bundle</code>. See <a href="#10-icon-mbw-in-icon-os-place">section 10</a>
-for what this means for ICON's coupling configuration. A baroclinic MBW run is needed for
-the SST (a 2D run sends the fill value + 273.15).</p>
+<p>All 13 fields of ICON-O's atmosphere coupling are defined (KB 2026-12-25). The ocean
+receives the ones it has no use for and ignores them, and it sends zeros where ICON-O
+would send sea ice or CO2. ICON's coupling configuration therefore works unchanged with
+the ocean in place of ICON-O: every couple finds its field. Not covered: ICON-O's
+couplings to waves, to an ERA5 provider and to output components (separate components in
+ICON). An import the model does not have (e.g. a model without <code>sp</code>) is received and
+dropped. The SST needs a model with temperature (MBW: a baroclinic run; a 2D run sends
+the fill value + 273.15).</p>
 <h3 id="33-fields-that-are-not-coupled">3.3 Fields that are not coupled</h3>
-<p>MBW defines all fields of its convention (or those listed in its YAML file). Which of
-them are exchanged is decided by the coupling configuration. A field in no couple is
-neither sent nor received (YAC role "none"). An import that is not coupled keeps the
-constant value of <code>fluxes</code> in MBW's YAML file (default 0, air pressure 101325 Pa). Imports
-listed under <code>required</code> must be coupled, otherwise <code>setup</code> stops with an error.</p>
+<p>The coupler defines all fields of its convention (or those listed in its YAML file).
+Which of them are exchanged is decided by the coupling configuration. A field in no
+couple is neither sent nor received (YAC role "none"). An import that is not coupled
+keeps what the model's import array holds (MBW: the constants given to
+<code>ImportedFluxes</code>, default 0, air pressure 101325 Pa; the slab ocean: 0, 101325 Pa).
+Imports listed under <code>required</code> must be coupled, otherwise <code>setup</code> stops with an error.</p>
 <h2 id="4-the-coupling-configuration">4 The coupling configuration</h2>
 <p>The coupled system is described in a YAML file that YAC reads. Any program may read it,
-and one is enough. In MBW it is the setting <code>config</code>. ICON reads its own file. The keys
-are in YAC's documentation (page "YAML configuration file"). The essentials:</p>
-<div class="codehilite"><pre><span></span><code><span class="nt">start_date</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2020-01-01T00:00:00</span><span class="w">        </span><span class="c1"># the coupled run (MBW&#39;s start must be this)</span>
+and one is enough. For the ocean it is the setting <code>config</code>. ICON reads its own file. The
+keys are in YAC's documentation (page "YAML configuration file"). The essentials:</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">start_date</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2020-01-01T00:00:00</span><span class="w">        </span><span class="c1"># the coupled run (the ocean's start must be this)</span>
 <span class="nt">end_date</span><span class="p">:</span><span class="w">   </span><span class="l l-Scalar l-Scalar-Plain">2020-01-02T00:00:00</span>
 <span class="nt">timestep_unit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">second</span><span class="w">                  </span><span class="c1"># unit of coupling_period</span>
 <span class="nt">calendar</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">proleptic-gregorian</span>
 
 <span class="nt">definitions</span><span class="p">:</span><span class="w">                           </span><span class="c1"># YAML anchors, only for brevity</span>
-<span class="w">  </span><span class="nt">mbw</span><span class="p">:</span><span class="w">  </span><span class="nl">&amp;mbw</span><span class="w">  </span><span class="p p-Indicator">{</span><span class="nt">component</span><span class="p">:</span><span class="w"> </span><span class="nv">mbw</span><span class="p p-Indicator">,</span><span class="nt"> grid</span><span class="p">:</span><span class="w"> </span><span class="nv">mbw_grid</span><span class="p p-Indicator">}</span>
-<span class="w">  </span><span class="nt">atm</span><span class="p">:</span><span class="w">  </span><span class="nl">&amp;atm</span><span class="w">  </span><span class="p p-Indicator">{</span><span class="nt">component</span><span class="p">:</span><span class="w"> </span><span class="nv">atmosphere</span><span class="p p-Indicator">,</span><span class="nt"> grid</span><span class="p">:</span><span class="w"> </span><span class="nv">atmosphere_grid</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">ocean</span><span class="p">:</span><span class="w"> </span><span class="nl">&amp;ocean</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">component</span><span class="p">:</span><span class="w"> </span><span class="nv">ocean</span><span class="p p-Indicator">,</span><span class="nt"> grid</span><span class="p">:</span><span class="w"> </span><span class="nv">ocean_grid</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">atm</span><span class="p">:</span><span class="w">   </span><span class="nl">&amp;atm</span><span class="w">   </span><span class="p p-Indicator">{</span><span class="nt">component</span><span class="p">:</span><span class="w"> </span><span class="nv">atmosphere</span><span class="p p-Indicator">,</span><span class="nt"> grid</span><span class="p">:</span><span class="w"> </span><span class="nv">atmosphere_grid</span><span class="p p-Indicator">}</span>
 <span class="w">  </span><span class="nt">timing</span><span class="p">:</span><span class="w"> </span><span class="nl">&amp;timing</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">coupling_period</span><span class="p">:</span><span class="w"> </span><span class="nv">600</span><span class="p p-Indicator">,</span><span class="nt"> time_reduction</span><span class="p">:</span><span class="w"> </span><span class="nv">none</span><span class="p p-Indicator">,</span><span class="nt"> src_lag</span><span class="p">:</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="nt"> tgt_lag</span><span class="p">:</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">}</span>
 <span class="w">  </span><span class="nt">conservative</span><span class="p">:</span><span class="w"> </span><span class="nl">&amp;conservative</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">conservative</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">order</span><span class="p">:</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="nt"> enforced_conservation</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="p p-Indicator">,</span><span class="nt"> partial_coverage</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span>
 <span class="nt">                     normalisation</span><span class="p">:</span><span class="w"> </span><span class="nv">fracarea</span><span class="p p-Indicator">}</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">fixed</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">user_value</span><span class="p">:</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">}</span><span class="w">         </span><span class="c1"># MBW cells no atmosphere cell covers</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">fixed</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">user_value</span><span class="p">:</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">}</span><span class="w">         </span><span class="c1"># ocean cells no atmosphere cell covers</span>
 
 <span class="nt">coupling</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="nv">*atm</span><span class="w">                       </span><span class="c1"># atmosphere -&gt; MBW</span>
-<span class="w">    </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="nv">*mbw</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="nv">*atm</span><span class="w">                       </span><span class="c1"># atmosphere -&gt; ocean</span>
+<span class="w">    </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="nv">*ocean</span>
 <span class="w">    </span><span class="nt">field</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">taux_east</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">tauy_north</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">nsf</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">swr</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">pe</span><span class="p p-Indicator">]</span>
 <span class="w">    </span><span class="nt">&lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*timing</span>
 <span class="w">    </span><span class="nt">interpolation</span><span class="p">:</span><span class="w"> </span><span class="nv">*conservative</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="nv">*atm</span>
-<span class="w">    </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="nv">*mbw</span>
+<span class="w">    </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="nv">*ocean</span>
 <span class="w">    </span><span class="nt">field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sp</span>
 <span class="w">    </span><span class="nt">&lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*timing</span>
 <span class="w">    </span><span class="nt">interpolation</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">conservative</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">order</span><span class="p">:</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="nt"> enforced_conservation</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="p p-Indicator">,</span><span class="nt"> partial_coverage</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span>
 <span class="nt">                       normalisation</span><span class="p">:</span><span class="w"> </span><span class="nv">fracarea</span><span class="p p-Indicator">}</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">fixed</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">user_value</span><span class="p">:</span><span class="w"> </span><span class="nv">101325.0</span><span class="p p-Indicator">}</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="nv">*mbw</span><span class="w">                       </span><span class="c1"># MBW -&gt; atmosphere</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="nv">*ocean</span><span class="w">                     </span><span class="c1"># ocean -&gt; atmosphere</span>
 <span class="w">    </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="nv">*atm</span>
 <span class="w">    </span><span class="nt">field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sst</span><span class="w">                         </span><span class="c1"># degC -&gt; K, for an atmosphere that wants K</span>
 <span class="w">    </span><span class="nt">scale_summand</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">273.15</span>
 <span class="w">    </span><span class="nt">&lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*timing</span>
-<span class="w">    </span><span class="nt">interpolation</span><span class="p">:</span><span class="w">                     </span><span class="c1"># no fixed fallback: atmosphere cells MBW does</span>
+<span class="w">    </span><span class="nt">interpolation</span><span class="p">:</span><span class="w">                     </span><span class="c1"># no fixed fallback: atmosphere cells the ocean</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">conservative</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">order</span><span class="p">:</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="nt"> enforced_conservation</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="p p-Indicator">,</span><span class="nt"> partial_coverage</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span>
-<span class="nt">                       normalisation</span><span class="p">:</span><span class="w"> </span><span class="nv">fracarea</span><span class="p p-Indicator">}</span><span class="w">   </span><span class="c1"># not cover keep their own SST</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="nv">*mbw</span>
+<span class="nt">                       normalisation</span><span class="p">:</span><span class="w"> </span><span class="nv">fracarea</span><span class="p p-Indicator">}</span><span class="w">   </span><span class="c1"># does not cover keep their own SST</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="nv">*ocean</span>
 <span class="w">    </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="nv">*atm</span>
-<span class="w">    </span><span class="nt">field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fraction</span><span class="w">                    </span><span class="c1"># MBW&#39;s water fraction of each atmosphere cell</span>
+<span class="w">    </span><span class="nt">field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fraction</span><span class="w">                    </span><span class="c1"># the ocean's water fraction of each atmosphere cell</span>
 <span class="w">    </span><span class="nt">&lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*timing</span>
 <span class="w">    </span><span class="nt">interpolation</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">conservative</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">order</span><span class="p">:</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="nt"> enforced_conservation</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="p p-Indicator">,</span><span class="nt"> partial_coverage</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span>
@@ -349,32 +402,33 @@ are in YAC's documentation (page "YAML configuration file"). The essentials:</p>
 <p>If source and target use different names, write <code>field: {src: SST_out, tgt: sst}</code>.</p>
 <p>Choosing the interpolation:</p>
 <ul>
-<li><strong>Fluxes to MBW</strong> (stress, heat, freshwater): first order conservative with <code>fracarea</code>
-  normalisation (the flux integral is kept, partly covered cells are not diluted). Add a
-  <code>fixed</code> fallback, or the MBW cells that no atmosphere cell covers are not set (YAC does
-  not touch points it cannot interpolate, and MBW then keeps the previous values there).</li>
-<li><strong>State to the atmosphere</strong> (SST, velocity): conservative <code>fracarea</code>. Atmosphere
-  cells only partly over MBW's water get the average over their water part. Leave out a
-  <code>fixed</code> fallback if the atmosphere should keep its own values where MBW's domain does
-  not reach (the usual regional case). YAC does not write to points it cannot
-  interpolate.</li>
+<li><strong>Fluxes to the ocean</strong> (stress, heat, freshwater): first order conservative with
+  <code>fracarea</code> normalisation (the flux integral is kept, partly covered cells are not
+  diluted). Add a <code>fixed</code> fallback, or the ocean cells that no atmosphere cell covers are
+  not set (YAC does not touch points it cannot interpolate, and the model then keeps the
+  previous values there).</li>
+<li><strong>State to the atmosphere</strong> (SST, velocity): conservative <code>fracarea</code>. Atmosphere cells
+  only partly over the ocean's water get the average over their water part. Leave out a
+  <code>fixed</code> fallback if the atmosphere should keep its own values where the ocean's domain
+  does not reach (the usual regional case).</li>
 <li><strong><code>fraction</code></strong> with <code>destarea</code> gives each atmosphere cell the fraction of its area
-  covered by MBW's water. With this, an atmosphere can blend MBW's SST with its own.</li>
+  covered by the ocean's water. With this, an atmosphere can blend the ocean's SST with
+  its own.</li>
 <li><strong>Identical grids:</strong> nearest neighbour (<code>- nnn: {n: 1}</code>) copies each value unchanged
   (the bit-for-bit tests use it).</li>
-<li>YAC treats the cell edges of a curvilinear grid (MBW's) as great circles and those of
-  a regular longitude-latitude grid as longitude and latitude lines. Overlaps between
-  such grids therefore differ slightly from the planar picture (in the example, about
-  1e-5 of a cell).</li>
+<li>YAC treats the cell edges of a curvilinear grid (the ocean's) as great circles and
+  those of a regular longitude-latitude grid as longitude and latitude lines. Overlaps
+  between such grids therefore differ slightly from the planar picture (in the example,
+  about 1e-5 of a cell).</li>
 </ul>
 <p>The couples can also be defined in code instead of in a file. A driver calls
 <code>coupler.yac.def_couple(...)</code> (YAC's Python API) after <code>coupler.init()</code> and before
-<code>coupler.setup(sim)</code>, on at least one process:</p>
+<code>coupler.setup(model)</code>, on at least one process:</p>
 <div class="codehilite"><pre><span></span><code><span class="n">coupler</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
 <span class="n">stack</span> <span class="o">=</span> <span class="n">yac</span><span class="o">.</span><span class="n">InterpolationStack</span><span class="p">();</span> <span class="n">stack</span><span class="o">.</span><span class="n">add_nnn</span><span class="p">(</span><span class="n">yac</span><span class="o">.</span><span class="n">NNNReductionType</span><span class="o">.</span><span class="n">AVG</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
-<span class="n">coupler</span><span class="o">.</span><span class="n">yac</span><span class="o">.</span><span class="n">def_couple</span><span class="p">(</span><span class="s2">&quot;atmosphere&quot;</span><span class="p">,</span> <span class="s2">&quot;atmosphere_grid&quot;</span><span class="p">,</span> <span class="s2">&quot;taux_east&quot;</span><span class="p">,</span>
-                       <span class="s2">&quot;mbw&quot;</span><span class="p">,</span> <span class="s2">&quot;mbw_grid&quot;</span><span class="p">,</span> <span class="s2">&quot;taux_east&quot;</span><span class="p">,</span>
-                       <span class="s2">&quot;600&quot;</span><span class="p">,</span> <span class="n">yac</span><span class="o">.</span><span class="n">TimeUnit</span><span class="o">.</span><span class="n">SECOND</span><span class="p">,</span> <span class="n">yac</span><span class="o">.</span><span class="n">Reduction</span><span class="o">.</span><span class="n">TIME_NONE</span><span class="p">,</span> <span class="n">stack</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">coupler</span><span class="o">.</span><span class="n">yac</span><span class="o">.</span><span class="n">def_couple</span><span class="p">(</span><span class="s2">"atmosphere"</span><span class="p">,</span> <span class="s2">"atmosphere_grid"</span><span class="p">,</span> <span class="s2">"taux_east"</span><span class="p">,</span>
+                       <span class="s2">"ocean"</span><span class="p">,</span> <span class="s2">"ocean_grid"</span><span class="p">,</span> <span class="s2">"taux_east"</span><span class="p">,</span>
+                       <span class="s2">"600"</span><span class="p">,</span> <span class="n">yac</span><span class="o">.</span><span class="n">TimeUnit</span><span class="o">.</span><span class="n">SECOND</span><span class="p">,</span> <span class="n">yac</span><span class="o">.</span><span class="n">Reduction</span><span class="o">.</span><span class="n">TIME_NONE</span><span class="p">,</span> <span class="n">stack</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 </code></pre></div>
 
 <p>YAC's guide reserves this for generic tools. A model run should use a configuration
@@ -382,45 +436,53 @@ file.</p>
 <h2 id="5-time-stepping-and-lag">5 Time stepping and lag</h2>
 <p>Two different intervals are involved:</p>
 <ul>
-<li><strong>MBW's field time step</strong> = <code>interval</code> in MBW's YAML file: MBW calls put/get for
-  each of its fields every <code>interval</code> seconds. It must be a whole number of MBW's macro
-  (3D) time steps, and <code>Coupler.run</code> checks this.</li>
+<li><strong>The ocean's field time step</strong> = <code>interval</code> in the coupler's YAML file: put/get for
+  each field every <code>interval</code> seconds. The model must be able to stop there
+  (<code>model.check_interval</code>; MBW: a whole number of macro (3D) time steps). <code>Coupler.run</code>
+  checks this.</li>
 <li><strong>The coupling period</strong> of each couple (in the configuration): how often data
   actually crosses. It must be <code>interval</code> or a multiple of it (and a multiple of the
   partner's field time step). If the partner's step is shorter than the period, use
   <code>time_reduction: average</code> on its fluxes. Otherwise only the last value is sent.</li>
 </ul>
-<p>What MBW does at each coupling time <code>t</code> (<code>Coupler.exchange</code>, called by <code>Coupler.run</code> at
-the start, after every <code>interval</code>, and at the end date):</p>
+<p>What the coupler does at each coupling time <code>t</code> (<code>Coupler.exchange</code>, called by
+<code>Coupler.run</code> at the start, after every <code>interval</code>, and at the end date):</p>
 <ol>
-<li><strong>send</strong> the exports whose YAC clock is at <code>t</code> (MBW's state at <code>t</code>);</li>
-<li><strong>receive</strong> the imports whose YAC clock is at <code>t</code> into <code>coupler.fluxes</code>. Land points
-   are left unchanged;</li>
-<li>advance MBW to <code>t + interval</code> (<code>mbw.exchange.Exchange.run_until</code>). The fluxes just
-   received drive this whole interval: they are held constant over it, and MBW
-   re-prepares its surface forcing with them before the first step (<code>apply_imports</code>).</li>
+<li><strong>send</strong> the exports whose YAC clock is at <code>t</code> (the model's state at <code>t</code>, read from
+   <code>model.exports</code>);</li>
+<li><strong>receive</strong> the imports whose YAC clock is at <code>t</code> into <code>model.imports</code>. Land points
+   are left unchanged, and so are water points YAC could not interpolate;</li>
+<li>advance the model to <code>t + interval</code> (<code>model.run_until</code>). The fields just received
+   drive this whole interval: they are held constant over it (MBW re-prepares its
+   surface forcing with them before the first step).</li>
 </ol>
-<p>YAC decides whether a field is due by its own clock. MBW compares that clock with its
-model time, so the same MBW code works with both usual lags:</p>
+<p>YAC decides whether a field is due by its own clock. The coupler compares that clock with
+<code>model.time</code>, so the same code works with both usual lags:</p>
 <ul>
-<li><strong>Lag 0 (sequential, "exchange then compute"):</strong> <code>src_lag: 0, tgt_lag: 0</code>. At <code>t</code>,
-  MBW sends its state and waits for the fluxes for <code>[t, t + interval]</code>, which the
-  atmosphere computed from MBW's state at <code>t</code>. The two models take turns. There are
-  <code>(end - start) / period + 1</code> exchanges: at the start date and at the end date too.</li>
+<li><strong>Lag 0 (sequential, "exchange then compute"):</strong> <code>src_lag: 0, tgt_lag: 0</code>. At <code>t</code>, the
+  ocean sends its state and waits for the fluxes for <code>[t, t + interval]</code>, which the
+  atmosphere computed from the ocean's state at <code>t</code>. The two models take turns. There
+  are <code>(end - start) / period + 1</code> exchanges: at the start date and at the end date too.</li>
 <li><strong>Lag 1 (concurrent, "compute then exchange"):</strong> <code>src_lag: 1, tgt_lag: 1</code>. Both models
-  compute an interval at the same time and exchange at its end. MBW applies the fluxes
-  of the interval just ended to the next one, so the first interval runs on the
-  constant values of <code>fluxes</code>. There are <code>(end - start) / period</code> exchanges and none at
-  the start date. ICON's components exchange at the end of their steps.</li>
+  compute an interval at the same time and exchange at its end. The ocean applies the
+  fluxes of the interval just ended to the next one, so the first interval runs on the
+  initial import values. There are <code>(end - start) / period</code> exchanges and none at the
+  start date. ICON's components exchange at the end of their steps.</li>
 </ul>
 <p>A put is asynchronous (it hands the data to YAC and returns) and a get waits for the
-matching put. MBW sends before it receives, so neither ordering deadlocks.</p>
-<p>The coupled run covers YAC's <code>start_date</code> to <code>end_date</code>. Start MBW at <code>start_date</code>.
-<code>Coupler.run()</code> stops at <code>end_date</code> (or at the <code>stop</code> given to it).</p>
-<h2 id="6-mbws-settings-the-coupler-yaml">6 MBW's settings (the coupler YAML)</h2>
-<p><code>mbw_yac.Coupler.from_yaml(file)</code> reads a file of its own. A key of a shared file also
-works (<code>from_yaml(("setup.yaml", "yac"))</code>), and so does a mapping.
-<code>mbw_yac.Coupler.yaml_template()</code> writes all keys with their defaults.</p>
+matching put. The coupler sends before it receives, so neither ordering deadlocks.</p>
+<p>The coupled run covers YAC's <code>start_date</code> to <code>end_date</code>. Start the model at
+<code>start_date</code>. <code>Coupler.run()</code> stops at <code>end_date</code> (or at the <code>stop</code> given to it), after
+the exchange there (YAC's put/get "for restart"). The model's state at the end therefore
+holds the fields received at the end date. A model that keeps its imports in its restart
+(MBW does since 2026-12-25; others: <code>couplerkit.save_imports</code>/<code>load_imports</code>) continues a
+chained lag-1 run as the unbroken one.</p>
+<h2 id="6-the-couplers-settings-yaml">6 The coupler's settings (YAML)</h2>
+<p><code>couplerkit.yac.Coupler.from_yaml(file)</code> reads a file of its own, or a mapping. With
+setupkit installed (gotm-model/setupkit, as GOTM's and MBW's components), a key of a
+shared file also works (<code>from_yaml(("setup.yaml", "yac"))</code>), and
+<code>Coupler.yaml_template()</code> writes all keys with their defaults. Paths (<code>config</code>,
+<code>grid_output</code>) are relative to the file.</p>
 <table>
 <thead>
 <tr>
@@ -433,42 +495,42 @@ works (<code>from_yaml(("setup.yaml", "yac"))</code>), and so does a mapping.
 <tr>
 <td><code>interval</code></td>
 <td>(required)</td>
-<td>MBW's field time step (s)</td>
+<td>the ocean's field time step (s)</td>
 </tr>
 <tr>
 <td><code>component</code></td>
-<td><code>mbw</code></td>
-<td>MBW's component name in YAC</td>
+<td><code>ocean</code></td>
+<td>the ocean's component name in YAC</td>
 </tr>
 <tr>
 <td><code>grid</code></td>
-<td><code>mbw_grid</code></td>
-<td>MBW's grid name in YAC</td>
+<td><code>ocean_grid</code></td>
+<td>the ocean's grid name in YAC</td>
 </tr>
 <tr>
 <td><code>config</code></td>
 <td>none</td>
-<td>a coupling configuration for YAC to read (relative to this file)</td>
+<td>a coupling configuration for YAC to read</td>
 </tr>
 <tr>
 <td><code>convention</code></td>
-<td><code>mbw</code></td>
-<td><code>mbw</code> or <code>icon</code> (<a target="_blank" rel="noopener" href="#3-fields">section 3</a>)</td>
+<td><code>default</code></td>
+<td><code>default</code> (or <code>mbw</code>, the same) or <code>icon</code> (<a target="_blank" rel="noopener" href="#3-fields">section 3</a>)</td>
 </tr>
 <tr>
 <td><code>exports</code></td>
-<td>all</td>
-<td><code>mbw</code>: list of MBW names, or mapping MBW name -&gt; YAC name; <code>icon</code>: list of ICON names</td>
+<td>all the model has (<code>icon</code>: all of ICON-O's)</td>
+<td><code>default</code>: list of couplerkit names, or mapping couplerkit name -&gt; YAC name; <code>icon</code>: list of ICON names</td>
 </tr>
 <tr>
 <td><code>imports</code></td>
-<td>all</td>
+<td>likewise</td>
 <td>likewise</td>
 </tr>
 <tr>
 <td><code>required</code></td>
 <td><code>[]</code></td>
-<td>MBW imports (<code>taux_east</code>, ..., in both conventions) that must be coupled</td>
+<td>imports (<code>taux_east</code>, ..., couplerkit's names in both conventions) that must be coupled</td>
 </tr>
 <tr>
 <td><code>start</code>, <code>stop</code></td>
@@ -481,11 +543,6 @@ works (<code>from_yaml(("setup.yaml", "yac"))</code>), and so does a mapping.
 <td><code>proleptic_gregorian</code>, <code>365_day</code> or <code>360_day</code>, if not in the configuration</td>
 </tr>
 <tr>
-<td><code>fluxes</code></td>
-<td>zeros, <code>sp: 101325</code></td>
-<td>constant values of the imports before the first exchange and for imports that are not coupled (<code>taux</code>, <code>tauy</code>, <code>sp</code>, <code>nsf</code>, <code>swr</code>, <code>pe</code>)</td>
-</tr>
-<tr>
 <td><code>metadata</code></td>
 <td><code>true</code></td>
 <td>give each field's units and description to YAC</td>
@@ -493,30 +550,33 @@ works (<code>from_yaml(("setup.yaml", "yac"))</code>), and so does a mapping.
 <tr>
 <td><code>grid_output</code></td>
 <td>none</td>
-<td>write MBW's grid as YAC sees it to this NetCDF file</td>
+<td>write the ocean's grid as YAC sees it to this NetCDF file</td>
 </tr>
 <tr>
 <td><code>active</code></td>
 <td><code>true</code></td>
-<td>as every MBW component</td>
+<td>as every setupkit component</td>
 </tr>
 </tbody>
 </table>
-<p>Example (<code>examples/mbw_yac_3d.yaml</code>):</p>
+<p>Differences from mbw-yac: the defaults of <code>component</code> and <code>grid</code> are <code>ocean</code> and
+<code>ocean_grid</code> (were <code>mbw</code>, <code>mbw_grid</code>); <code>fluxes</code> is gone (the initial import values are
+the model's: MBW's <code>ImportedFluxes(...)</code> arguments); <code>convention: mbw</code> is <code>default</code>.</p>
+<p>Example (<code>examples/yac/ocean_3d.yaml</code>):</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">600</span>
-<span class="nt">component</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mbw</span>
-<span class="nt">grid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mbw_grid</span>
-<span class="nt">exports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">sst</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">sss</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">ssh</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">ssu_east</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">ssv_north</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">fraction</span><span class="p p-Indicator">]</span>
+<span class="nt">component</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ocean</span>
+<span class="nt">grid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ocean_grid</span>
+<span class="nt">exports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">sst</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">ssh</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">ssu_east</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">ssv_north</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">fraction</span><span class="p p-Indicator">]</span>
 <span class="nt">imports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">taux_east</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">tauy_north</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">sp</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">nsf</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">swr</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">pe</span><span class="p p-Indicator">]</span>
 <span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">taux_east</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">tauy_north</span><span class="p p-Indicator">]</span>
-<span class="nt">fluxes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">sp</span><span class="p">:</span><span class="w"> </span><span class="nv">101325.0</span><span class="p p-Indicator">}</span>
 </code></pre></div>
 
-<h2 id="7-building-yaxt-yac-and-mbw-yac">7 Building YAXT, YAC and mbw-yac</h2>
-<p>mbw-yac uses <strong>YAC's own Python bindings</strong> (the module <code>yac</code>). YAC 3.x writes them in
-Cython and builds them with YAC (<code>-DYAC_ENABLE_PYTHON=ON</code>). mbw-yac therefore has no
-compiled code of its own, and no wrapping of YAC's C API was needed. The bindings are
-not on PyPI. They are installed next to YAC.</p>
+<h2 id="7-building-yaxt-and-yac">7 Building YAXT and YAC</h2>
+<p>couplerkit.yac uses <strong>YAC's own Python bindings</strong> (the module <code>yac</code>). YAC 3.x writes them
+in Cython and builds them with YAC (<code>-DYAC_ENABLE_PYTHON=ON</code>). couplerkit.yac therefore
+has no compiled code of its own (<code>pip install .</code> installs it with couplerkit's core),
+and no wrapping of YAC's C API was needed. The bindings are not on PyPI. They are
+installed next to YAC.</p>
 <p>Tested combination (2026-12-25): libfyaml v0.9.6, YAXT v0.12.2.2, YAC v3.23.0, MPICH
 5.0, gfortran 16, Python 3.15 with NumPy, Cython 3.3 and mpi4py 4.1, netCDF from the
 conda environment. <code>tools/build_yac.sh PREFIX [WORKDIR]</code> does all of it. The steps:</p>
@@ -538,33 +598,97 @@ conda environment. <code>tools/build_yac.sh PREFIX [WORKDIR]</code> does all of 
    library, the Fortran and the Python bindings are not affected. YAC's install target
    does not install the Python package: copy <code>&lt;build&gt;/python/yac</code> to a folder on
    <code>PYTHONPATH</code>.</li>
-<li><strong>mbw-yac:</strong> <code>pip install -e . --no-build-isolation</code> (scikit-build-core, as MBW's
-   other components), or put <code>src</code> on <code>PYTHONPATH</code>.</li>
 </ol>
 <p>With a conda environment's MPICH, set <code>MPICH_CC=cc</code> (its <code>mpicc</code> otherwise asks for
 conda's own C compiler). YAC finds BLAS/LAPACK and netCDF itself. OASIS3-MCT 6 carries
 YAC and YAXT as git submodules (<code>lib/yac</code>, <code>lib/yaxt</code>), so its checkout can also provide
 the sources.</p>
 <h2 id="8-launching-a-coupled-run">8 Launching a coupled run</h2>
-<div class="codehilite"><pre><span></span><code>mpiexec<span class="w"> </span>-n<span class="w"> </span><span class="m">4</span><span class="w"> </span>./atmosphere<span class="w"> </span>...<span class="w"> </span>:<span class="w"> </span>-n<span class="w"> </span><span class="m">8</span><span class="w"> </span>python<span class="w"> </span>run_mbw.py<span class="w"> </span>mbw_yac.yaml
+<div class="codehilite"><pre><span></span><code>mpiexec<span class="w"> </span>-n<span class="w"> </span><span class="m">4</span><span class="w"> </span>./atmosphere<span class="w"> </span>...<span class="w"> </span>:<span class="w"> </span>-n<span class="w"> </span><span class="m">8</span><span class="w"> </span>python<span class="w"> </span>run.py
 </code></pre></div>
 
 <ul>
-<li>Any number of processes on each side. MBW decomposes its domain over its own
-  communicator (<code>comm</code> from <code>coupler.init()</code>, passed to <code>mbw.domain.create*</code>).</li>
+<li>Any number of processes on each side. The model decomposes its grid over its own
+  communicator (<code>comm</code> from <code>coupler.init()</code>; MBW: passed to <code>mbw.domain.create*</code>).</li>
 <li><code>coupler.init()</code> lets YAC split <code>MPI_COMM_WORLD</code> (YAC's handshake). If other libraries
   of the run also need communicators (an IO server, a second coupler), the run performs
   the handshake once, before any library starts, and gives YAC its communicator:
   <code>coupler.init(comm=group_comm)</code> (YAC's documentation, "MPI handshake").</li>
 <li>If a run fails in one program, YAC aborts all of them (<code>MPI_Abort</code>) with the message
   of the failing one.</li>
+<li><strong>MPI thread level.</strong> Importing <code>couplerkit.yac</code> makes mpi4py ask for
+  <code>MPI_THREAD_FUNNELED</code> instead of its default <code>MPI_THREAD_MULTIPLE</code>. With MPICH 5, a
+  Python program at MULTIPLE next to a Fortran partner at <code>MPI_THREAD_SINGLE</code> (ICON, a
+  Fortran toy model) aborted inside the partner's initialisation (found with OASIS3-MCT).
+  The coupler calls MPI from one thread, so FUNNELED is enough. The level is fixed when
+  MPI starts, and mpi4py starts MPI when <code>mpi4py.MPI</code> is first imported (MBW imports it
+  on <code>import mbw</code>). So <strong>import <code>couplerkit.yac</code> before the model</strong>: otherwise it warns.
+  <code>MPI4PY_RC_THREAD_LEVEL</code> (e.g. <code>multiple</code>) chooses another level and turns this off.</li>
 </ul>
-<h2 id="9-worked-example">9 Worked example</h2>
-<p><code>examples/</code> holds a small basin: 11 x 8 cells, 0.05 degrees, 15 m deep, land in the
-south-west corner. A toy atmosphere (Python, YAC's bindings, no MBW) sends an analytic
-stress turning with a 6 h period, an air pressure varying in time and longitude, a heat
-loss, shortwave radiation and rain, and receives MBW's elevation (and SST, water
-fraction). Files:</p>
+<h2 id="9-writing-your-own-models-adapter">9 Writing your own model's adapter</h2>
+<p>The coupler needs an object with couplerkit's model interface (<code>couplerkit.model</code>;
+<code>couplerkit.check_model(obj)</code> says what is missing):</p>
+<table>
+<thead>
+<tr>
+<th>attribute</th>
+<th>what</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grid</code></td>
+<td>a <code>couplerkit.Grid</code> of this process's block: centres, corners (degrees), areas, mask, <code>i0</code>/<code>j0</code>, <code>nx_glob</code>/<code>ny_glob</code>, <code>comm</code> (the communicator from <code>coupler.init()</code>)</td>
+</tr>
+<tr>
+<td><code>time</code></td>
+<td>the model's current time (<code>datetime</code> or <code>cftime</code>); compared with YAC's field clocks to the millisecond</td>
+</tr>
+<tr>
+<td><code>exports</code></td>
+<td>mapping couplerkit name -&gt; array <code>[ny, nx]</code>, up to date when read (a property is fine; land: <code>couplerkit.FILL_VALUE</code>)</td>
+</tr>
+<tr>
+<td><code>imports</code></td>
+<td>mapping couplerkit name -&gt; <strong>writable</strong> array <code>[ny, nx]</code>; the coupler writes the received values into them in place (water points only)</td>
+</tr>
+<tr>
+<td><code>check_interval(seconds)</code></td>
+<td>the number of model steps in a coupling interval; raise if the model cannot stop there</td>
+</tr>
+<tr>
+<td><code>run_until(time)</code></td>
+<td>make the values now in <code>imports</code> drive the coming steps and advance to <code>time</code></td>
+</tr>
+<tr>
+<td><code>finish()</code> (optional)</td>
+<td>called by <code>coupler.finalize()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Rules that matter for YAC:</p>
+<ul>
+<li>vectors east/north, fluxes positive downward, units of <code>couplerkit.fields</code>;</li>
+<li>the blocks of all processes together cover the global grid exactly once
+  (<code>Grid.inside</code> cuts off what reaches past it); YAC needs no halos;</li>
+<li><code>imports</code> must keep the same array objects for the whole run: the coupler writes into
+  views of them;</li>
+<li><code>run_until</code> must not change <code>time</code> by anything other than whole steps, or the next
+  exchange finds no field due.</li>
+</ul>
+<p>The smallest complete adapter is <code>couplerkit.testing.SlabOcean</code> (about 60 lines).
+<code>setup.slab_grid</code> in <code>examples/yac</code> shows a block decomposition with <code>couplerkit.Grid</code>.
+MBW's adapter is <code>mbw.exchange.Exchange</code> (MBW branch feature/coupling): <code>local_grid(sim)</code>
+builds the Grid from MBW's T grid; <code>exports</code> reads SST, SSS, velocities rotated to
+east/north and elevation; <code>imports</code> are <code>ImportedFluxes</code>' arrays; <code>run_until</code> re-prepares
+the surface forcing and runs whole macro time steps.</p>
+<h2 id="10-worked-example-the-slab-ocean-and-mbw">10 Worked example: the slab ocean and MBW</h2>
+<p><code>examples/yac/</code> holds a small basin: 11 x 8 cells, 0.05 degrees, land in the south-west
+corner. A toy atmosphere (Python, YAC's bindings) sends an analytic stress turning with
+a 6 h period, an air pressure varying in time and longitude, a heat loss, shortwave
+radiation and rain, and receives the ocean's elevation (and SST, water fraction). The
+ocean is couplerkit's slab ocean (20 m, no ocean model needed) or MBW (15 m deep, 2D or
+5 sigma layers). Files:</p>
 <table>
 <thead>
 <tr>
@@ -575,19 +699,23 @@ fraction). Files:</p>
 <tbody>
 <tr>
 <td><code>setup.py</code></td>
-<td>MBW's domain, the analytic fields (MBW's names and ICON's bundles)</td>
+<td>the basin (Grid for the slab ocean, MBW's domain), the analytic fields (couplerkit's names and ICON's bundles), the reference run, gathering</td>
+</tr>
+<tr>
+<td><code>run_slab.py</code></td>
+<td>the slab ocean's program. With <code>--reference</code>: the same run without YAC, with the same fields put into the same arrays</td>
 </tr>
 <tr>
 <td><code>run_mbw.py</code></td>
-<td>the MBW program. With <code>--reference</code>: the same run without YAC, with the same fields put into the same arrays</td>
+<td>MBW's program (<code>--3d</code>: baroclinic), <code>--reference</code> likewise</td>
 </tr>
 <tr>
 <td><code>toy_atmosphere.py</code></td>
 <td>the toy atmosphere (grids <code>same</code>, <code>coarse</code>, <code>icon</code>)</td>
 </tr>
 <tr>
-<td><code>mbw_yac.yaml</code>, <code>mbw_yac_3d.yaml</code>, <code>mbw_yac_icon.yaml</code></td>
-<td>MBW's coupler settings: 2D, baroclinic, ICON convention</td>
+<td><code>ocean_2d.yaml</code>, <code>ocean_3d.yaml</code>, <code>ocean_icon.yaml</code></td>
+<td>the coupler's settings: three imports and elevation out; all six imports and SST out; ICON convention</td>
 </tr>
 <tr>
 <td><code>coupling_same_grid.yaml</code></td>
@@ -599,7 +727,7 @@ fraction). Files:</p>
 </tr>
 <tr>
 <td><code>coupling_3d.yaml</code></td>
-<td>all six fluxes to MBW, SST back (baroclinic)</td>
+<td>all six fluxes to the ocean, SST back</td>
 </tr>
 <tr>
 <td><code>coupling_conservative.yaml</code></td>
@@ -607,49 +735,51 @@ fraction). Files:</p>
 </tr>
 <tr>
 <td><code>coupling_icon.yaml</code></td>
-<td>the toy atmosphere as ICON (<code>atmo</code>, <code>icon_atmos_grid</code>), MBW as <code>ocean</code>, ICON's names</td>
+<td>the toy atmosphere as ICON (<code>atmo</code>, <code>icon_atmos_grid</code>), the ocean as <code>ocean</code>, <code>icon_ocean_grid</code>, ICON's names</td>
 </tr>
 </tbody>
 </table>
-<p>Run it (from any scratch folder, with <code>examples</code> on <code>PYTHONPATH</code>):</p>
-<div class="codehilite"><pre><span></span><code><span class="nv">E</span><span class="o">=</span>path/to/mbw-yac/examples
+<p>Run it (from any scratch folder, with <code>examples/yac</code> on <code>PYTHONPATH</code>):</p>
+<div class="codehilite"><pre><span></span><code><span class="nv">E</span><span class="o">=</span>path/to/couplerkit/examples/yac
+mpiexec<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span><span class="w"> </span>python<span class="w"> </span><span class="nv">$E</span>/toy_atmosphere.py<span class="w"> </span>same<span class="w"> </span><span class="nv">$E</span>/coupling_3d.yaml<span class="w"> </span>atm.npz<span class="w"> </span>:<span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>-n<span class="w"> </span><span class="m">2</span><span class="w"> </span>python<span class="w"> </span><span class="nv">$E</span>/run_slab.py<span class="w"> </span><span class="nv">$E</span>/ocean_3d.yaml<span class="w"> </span>slab.npz
+python<span class="w"> </span><span class="nv">$E</span>/run_slab.py<span class="w"> </span><span class="nv">$E</span>/ocean_3d.yaml<span class="w"> </span>ref.npz<span class="w"> </span>--reference
+
 mpiexec<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span><span class="w"> </span>python<span class="w"> </span><span class="nv">$E</span>/toy_atmosphere.py<span class="w"> </span>same<span class="w"> </span><span class="nv">$E</span>/coupling_same_grid.yaml<span class="w"> </span>atm.npz<span class="w"> </span>:<span class="w"> </span><span class="se">\</span>
-<span class="w">        </span>-n<span class="w"> </span><span class="m">2</span><span class="w"> </span>python<span class="w"> </span><span class="nv">$E</span>/run_mbw.py<span class="w"> </span><span class="nv">$E</span>/mbw_yac.yaml<span class="w"> </span>mbw.npz
-python<span class="w"> </span><span class="nv">$E</span>/run_mbw.py<span class="w"> </span><span class="nv">$E</span>/mbw_yac.yaml<span class="w"> </span>ref.npz<span class="w"> </span>--reference
+<span class="w">        </span>-n<span class="w"> </span><span class="m">2</span><span class="w"> </span>python<span class="w"> </span><span class="nv">$E</span>/run_mbw.py<span class="w"> </span><span class="nv">$E</span>/ocean_2d.yaml<span class="w"> </span>mbw.npz
 </code></pre></div>
 
-<p>Output (2026-12-25; MBW on 1, 2 and 3 processes gave the same):</p>
-<div class="codehilite"><pre><span></span><code>MBW: 36 coupling intervals on 2 process(es); z at water -0.0199972 .. 0.0274318
-atmosphere (same grid 11 x 8): 37 exchanges; received [&#39;ssh&#39;]
+<p>Output (2026-12-25):</p>
+<div class="codehilite"><pre><span></span><code>atmosphere (same grid 11 x 8): 37 exchanges; received ['ssh', 'sst']
+slab ocean: 36 coupling intervals on 2 process(es); sst 10.048539 .. 10.069692
+
+MBW: 36 coupling intervals on 2 process(es); z at water -0.0199972 .. 0.0274318
+atmosphere (same grid 11 x 8): 37 exchanges; received ['ssh']
 </code></pre></div>
 
-<p>MBW's elevation and received stress are bit for bit those of the reference, and the
-atmosphere receives MBW's elevation unchanged. <code>tests/test_mpmd.py</code> checks this for:</p>
+<p>The ocean's state and received stress are bit for bit those of the reference, and the
+atmosphere receives the ocean's fields unchanged. <code>tests/yac/test_mpmd.py</code> checks this,
+for the slab ocean and for MBW alike:</p>
 <ul>
-<li>2D, lag 0, MBW on 1 and 2 processes;</li>
-<li>2D, lag 1;</li>
-<li>baroclinic with all six fluxes (elevation, stress, SST, bottom temperature);</li>
-<li>the ICON convention with lag 1 (the atmosphere receives SST in K = MBW's SST + 273.15
-  exactly).</li>
+<li>lag 0 on 1 and 2 processes, lag 1 on 2;</li>
+<li>all six fluxes (MBW baroclinic: elevation, stress, SST, bottom temperature);</li>
+<li>the ICON convention with lag 1 (the atmosphere receives SST in K = the ocean's SST +
+  273.15 exactly, zeros for sea ice and CO2);</li>
+<li>on the coarser atmosphere grid (conservative): the received stress is within 0.005 Pa
+  of the analytic field (0.0043 Pa for MBW), and the atmosphere's water fractions are 0
+  at the land corner, 0.714 along the southern edge and 1 inside (to 1e-5, section 4).</li>
 </ul>
-<p>On the coarser atmosphere grid (conservative):</p>
-<ul>
-<li>the stress MBW receives is within 0.0043 Pa of the analytic field at MBW's cell
-  centres (first order from 0.1 degree cells);</li>
-<li>the atmosphere's water fractions are 0 at MBW's land corner, 0.714 along the southern
-  edge (MBW covers 71 % of those cells) and 1 inside (to 1e-5, see section 4).</li>
-</ul>
-<p>Tests: <code>python -m unittest discover -s tests</code>. They need <code>mpiexec</code> and a Python that
-imports mbw, yac and mbw_yac. <code>MBW_YAC_PYTHON</code> and <code>MBW_YAC_MPIEXEC</code> override the
-commands.</p>
-<h2 id="10-icon-mbw-in-icon-os-place">10 ICON: MBW in ICON-O's place</h2>
-<p>ICON couples its atmosphere and its ocean (ICON-O) through YAC. MBW's <code>icon</code> convention
+<p>Tests: <code>python -m unittest discover -s tests/yac</code>. They need <code>mpiexec</code> and a Python that
+imports yac and couplerkit; MBW's tests are skipped when <code>mbw</code> is not importable.
+<code>COUPLERKIT_PYTHON</code> and <code>COUPLERKIT_MPIEXEC</code> override the commands.</p>
+<h2 id="11-icon-the-ocean-in-icon-os-place">11 ICON: the ocean in ICON-O's place</h2>
+<p>ICON couples its atmosphere and its ocean (ICON-O) through YAC. The <code>icon</code> convention
 defines the fields with ICON-O's names, bundles, units and signs (section 3.2). For ICON's
-atmosphere, MBW then looks like ICON-O on another grid:</p>
-<div class="codehilite"><pre><span></span><code><span class="c1"># mbw_yac.yaml (MBW)</span>
-<span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">600</span><span class="w">            </span><span class="c1"># = ICON&#39;s coupling period or a divisor of it</span>
-<span class="nt">component</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ocean</span><span class="w">         </span><span class="c1"># the component name ICON&#39;s coupling configuration uses</span>
-<span class="nt">grid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mbw_grid</span>
+atmosphere, the ocean then looks like ICON-O on another grid:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># ocean.yaml (the coupler)</span>
+<span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">600</span><span class="w">            </span><span class="c1"># = ICON's coupling period or a divisor of it</span>
+<span class="nt">component</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ocean</span><span class="w">         </span><span class="c1"># the component name ICON's coupling configuration uses</span>
+<span class="nt">grid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">icon_ocean_grid</span><span class="w">    </span><span class="c1"># or another name, then changed in ICON's configuration</span>
 <span class="nt">convention</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">icon</span>
 <span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">taux_east</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">tauy_north</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">nsf</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">swr</span><span class="p p-Indicator">]</span>
 </code></pre></div>
@@ -657,35 +787,35 @@ atmosphere, MBW then looks like ICON-O on another grid:</p>
 <p>In ICON's coupling configuration (the YAML file ICON reads):</p>
 <ul>
 <li>the ocean side of the atmosphere-ocean couples is component <code>ocean</code> (or whatever
-  <code>component</code> is set to) with grid <code>mbw_grid</code> instead of ICON-O's <code>icon_ocean_grid</code>.
-  ICON's atmosphere grid is <code>icon_atmos_grid</code> (names from ICON's source; component names
-  come from ICON's run configuration, so check your coupling YAML);</li>
-<li>couple only the fields MBW defines (section 3.2). For ICON-O's other fields
-  (<code>10m_wind_speed</code>, <code>co2_mixing_ratio</code>, <code>co2_flux</code>, <code>atmosphere_sea_ice_bundle</code>),
-  either remove their couples or set <code>debug: {missing_definition_is_fatal: false}</code>.
-  Otherwise YAC stops at "missing definition";</li>
-<li>interpolation: as for ICON-O (conservative). For a <strong>regional MBW</strong> under a larger
+  <code>component</code> is set to) with the grid named in <code>grid</code>. With <code>grid: icon_ocean_grid</code>,
+  ICON-O's own grid name, the couples need no change at all. ICON's atmosphere grid is
+  <code>icon_atmos_grid</code> (names from ICON's source; component names come from ICON's run
+  configuration, so check your coupling YAML);</li>
+<li>the couples stay as they are: all of ICON-O's atmosphere-coupling fields are defined,
+  including the ones ignored or sent as zeros (section 3.2). <code>examples/yac/coupling_icon.yaml</code>
+  couples all 13, and the tests run with it;</li>
+<li>interpolation: as for ICON-O (conservative). For a <strong>regional ocean</strong> under a larger
   ICON domain, leave the <code>fixed</code> fallback out of the ocean-to-atmosphere couples, so
-  ICON cells outside MBW's domain keep ICON's own SST (YAC writes nothing there). For
-  atmosphere-to-ocean couples, keep a fallback. With ICON's sea-ice tiles, ICON sends
-  open-water and ice values separately; MBW uses the open-water component;</li>
-<li>lag: ICON's components exchange at the end of their coupling steps (lag 1). MBW
-  follows whatever the configuration says;</li>
-<li>the bundles can also be coupled to MBW's own convention instead, with
+  ICON cells outside the ocean's domain keep ICON's own SST (YAC writes nothing there).
+  For atmosphere-to-ocean couples, keep a fallback. With ICON's sea-ice tiles, ICON
+  sends open-water and ice values separately; the open-water component is used;</li>
+<li>lag: ICON's components exchange at the end of their coupling steps (lag 1). The
+  coupler follows whatever the configuration says;</li>
+<li>the bundles can also be coupled to the <code>default</code> convention instead, with
   <code>collection_selection</code> on a couple (e.g. <code>collection_selection: [0]</code> sends only the
   open-water stress to <code>taux_east</code>). The sums (heat, freshwater) cannot be done that way,
   which is why the <code>icon</code> convention exists.</li>
 </ul>
 <p>Has this been tested with ICON? <strong>No.</strong> It was tested with a toy atmosphere that defines
 exactly ICON's fields and collection sizes (<code>toy_atmosphere.py icon</code>,
-<code>coupling_icon.yaml</code>). Running a real ICON-LAM with MBW is the next step. ICON's own
-switches for an ocean-coupled atmosphere are in ICON's documentation.</p>
-<h3 id="relation-of-icons-fields-to-mbws">Relation of ICON's fields to MBW's</h3>
+<code>coupling_icon.yaml</code>), with the slab ocean and MBW. Running a real ICON-LAM is the next
+step. ICON's own switches for an ocean-coupled atmosphere are in ICON's documentation.</p>
+<h3 id="relation-of-icons-fields-to-couplerkits">Relation of ICON's fields to couplerkit's</h3>
 <table>
 <thead>
 <tr>
 <th>ICON (ICON-O)</th>
-<th>MBW (<code>mbw.exchange</code>)</th>
+<th>couplerkit (<code>couplerkit.fields</code>)</th>
 <th>conversion</th>
 </tr>
 </thead>
@@ -731,29 +861,35 @@ switches for an ocean-coupled atmosphere are in ICON's documentation.</p>
 <td>none ([2], [3] = 0)</td>
 </tr>
 <tr>
-<td><code>ocean_sea_ice_bundle</code></td>
+<td><code>ocean_sea_ice_bundle</code>, <code>co2_flux</code></td>
 <td>(none)</td>
 <td>0</td>
 </tr>
 <tr>
+<td><code>atmosphere_sea_ice_bundle</code>, <code>10m_wind_speed</code>, <code>co2_mixing_ratio</code>, <code>river_runoff</code></td>
+<td>(none)</td>
+<td>received, ignored</td>
+</tr>
+<tr>
 <td>(none)</td>
 <td><code>ssh</code>, <code>sss</code>, <code>fraction</code></td>
-<td>MBW only</td>
+<td>couplerkit only</td>
 </tr>
 </tbody>
 </table>
-<h2 id="11-limitations-and-open-points">11 Limitations and open points</h2>
+<h2 id="12-limitations-and-open-points">12 Limitations and open points</h2>
 <ul>
-<li><strong>Restarts:</strong> YAC's <code>put/get for restart</code> at the end date is done (the last exchange),
-  but MBW does not yet store the last received fluxes in its restart file. A restarted
-  coupled run with lag 1 starts with the constant <code>fluxes</code> values.</li>
-<li><strong>Sea ice:</strong> MBW sends zeros for ICON's sea-ice fields.</li>
+<li><strong>Restarts:</strong> the coupler exchanges at the end date (YAC's put/get for restart), so the
+  model's state at the end holds the last received fields. Keeping them in the restart
+  is the model's part: MBW does (feature/coupling); other adapters use
+  <code>couplerkit.save_imports</code>/<code>load_imports</code>.</li>
+<li><strong>Sea ice:</strong> zeros for ICON's sea-ice fields.</li>
 <li><strong>Drying:</strong> <code>fraction</code> and the core mask are fixed at the start. Cells that fall dry
-  stay in the exchange. YAC's fractional masks (<code>enable_field_frac_mask</code>) would handle
-  a varying water fraction.</li>
+  stay in the exchange. YAC's fractional masks (<code>enable_field_frac_mask</code>) would handle a
+  varying water fraction.</li>
 <li><strong>One grid, cell centres only:</strong> no fields on velocity points or corners. Vectors are
-  rotated to east and north at the cell centres.</li>
-<li><strong>Not tested with ICON</strong> (section 10), nor with a partner on several processes. The
+  east and north at the cell centres.</li>
+<li><strong>Not tested with ICON</strong> (section 11), nor with a partner on several processes. The
   toy atmosphere used one process.</li>
 </ul>
 <!--

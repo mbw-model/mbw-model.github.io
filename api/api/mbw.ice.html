@@ -1,0 +1,208 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mbw.ice module &mdash; mbw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="mbw.internal_pressure module" href="mbw.internal_pressure.html" />
+    <link rel="prev" title="mbw.envmanager module" href="mbw.envmanager.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            mbw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="mbw.html">mbw package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="mbw.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="mbw.airsea.html">mbw.airsea module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.callgraph.html">mbw.callgraph module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.cli.html">mbw.cli module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component.html">mbw.component module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component_schema.html">mbw.component_schema module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.constants.html">mbw.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.core.html">mbw.core module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.debug.html">mbw.debug module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.density.html">mbw.density module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.domain.html">mbw.domain module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.envmanager.html">mbw.envmanager module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">mbw.ice module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.ice.Base"><code class="docutils literal notranslate"><span class="pre">Base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.ice.Ice"><code class="docutils literal notranslate"><span class="pre">Ice</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.ice.Prescribed"><code class="docutils literal notranslate"><span class="pre">Prescribed</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.internal_pressure.html">mbw.internal_pressure module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.legacy.html">mbw.legacy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.momentum.html">mbw.momentum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.open_boundaries.html">mbw.open_boundaries module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.operators.html">mbw.operators module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.parallel.html">mbw.parallel module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.radiation.html">mbw.radiation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.rivers.html">mbw.rivers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.simulation.html">mbw.simulation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.sources.html">mbw.sources module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.subdiv.html">mbw.subdiv module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.teos10.html">mbw.teos10 module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.tracer.html">mbw.tracer module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_coordinates.html">mbw.vertical_coordinates module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_mixing.html">mbw.vertical_mixing module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.yaml_values.html">mbw.yaml_values module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#module-mbw">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">mbw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mbw.html">mbw package</a></li>
+      <li class="breadcrumb-item active">mbw.ice module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-mbw.ice">
+<span id="mbw-ice-module"></span><h1>mbw.ice module<a class="headerlink" href="#module-mbw.ice" title="Link to this heading"></a></h1>
+<p>Ice cover: its effect on the surface fluxes.</p>
+<p>MBW has no ice dynamics or thermodynamics of its own. The models here only mark where
+the surface is ice-covered and change the surface fluxes there; they are called every
+time step right after the air-sea exchange (and its <code class="docutils literal notranslate"><span class="pre">surface_fluxes</span></code> hook):</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#mbw.ice.Ice" title="mbw.ice.Ice"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ice</span></code></a> (the default): a cell is ice-covered when its surface temperature drops
+below freezing; there the water is not cooled further and the wind stress is switched
+off;</p></li>
+<li><p><a class="reference internal" href="#mbw.ice.Prescribed" title="mbw.ice.Prescribed"><code class="xref py py-class docutils literal notranslate"><span class="pre">Prescribed</span></code></a>: a given ice fraction <code class="xref py py-attr docutils literal notranslate"><span class="pre">Base.ice</span></code>; the ice-covered part is
+kept at the freezing temperature, cooling and wind act on the open water only.</p></li>
+</ul>
+<p>A real sea or lake ice model is a component with the role <code class="docutils literal notranslate"><span class="pre">ice</span></code> that derives from
+<a class="reference internal" href="#mbw.ice.Base" title="mbw.ice.Base"><code class="xref py py-class docutils literal notranslate"><span class="pre">Base</span></code></a>, e.g. the STIM ice models in the package mbw-stim.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.ice.Base">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.ice.</span></span><span class="sig-name descname"><span class="pre">Base</span></span><a class="headerlink" href="#mbw.ice.Base" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Base class for ice models.</p>
+<p>The core calls <code class="docutils literal notranslate"><span class="pre">initialize(grid,</span> <span class="pre">logger)</span></code> once (in the constructor of the
+simulation) and <code class="docutils literal notranslate"><span class="pre">model(macro,</span> <span class="pre">ct_sf,</span> <span class="pre">sa_sf,</span> <span class="pre">airsea)</span></code> every time step, right
+after the air-sea exchange and the <code class="docutils literal notranslate"><span class="pre">surface_fluxes</span></code> hook: the model may change
+the surface temperature (<code class="docutils literal notranslate"><span class="pre">ct_sf</span></code>) and the surface fluxes of <code class="docutils literal notranslate"><span class="pre">airsea</span></code> (heat,
+shortwave, freshwater on macrosteps; stresses every step). It fills <code class="xref py py-attr docutils literal notranslate"><span class="pre">ice</span></code>
+(the ice-covered fraction of a cell).</p>
+<p>A component that provides the role <code class="docutils literal notranslate"><span class="pre">&quot;ice&quot;</span></code> derives from this class (and from
+<code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.Component</span></code>); the core then uses it instead of <a class="reference internal" href="#mbw.ice.Ice" title="mbw.ice.Ice"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ice</span></code></a>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.ice.Base.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.ice.Base.initialize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.ice.Ice">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.ice.</span></span><span class="sig-name descname"><span class="pre">Ice</span></span><a class="headerlink" href="#mbw.ice.Ice" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#mbw.ice.Base" title="mbw.ice.Base"><code class="xref py py-class docutils literal notranslate"><span class="pre">Base</span></code></a></p>
+<p>Simple ice model that assumes a cell is completely ice covered when its
+surface temperature drops below freezing. At that point, surface heat
+fluxes in that cell are clipped to positive values (= no further cooling).
+Surface momentum fluxes for that same cell are switched off altogether.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.ice.Ice.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.ice.Ice.initialize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.ice.Prescribed">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.ice.</span></span><span class="sig-name descname"><span class="pre">Prescribed</span></span><a class="headerlink" href="#mbw.ice.Prescribed" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#mbw.ice.Base" title="mbw.ice.Base"><code class="xref py py-class docutils literal notranslate"><span class="pre">Base</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.ice.Prescribed.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.ice.Prescribed.initialize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mbw.envmanager.html" class="btn btn-neutral float-left" title="mbw.envmanager module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mbw.internal_pressure.html" class="btn btn-neutral float-right" title="mbw.internal_pressure module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, Bolding &amp; Bruggeman ApS.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

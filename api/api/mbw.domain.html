@@ -1,0 +1,856 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mbw.domain module &mdash; mbw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="mbw.envmanager module" href="mbw.envmanager.html" />
+    <link rel="prev" title="mbw.density module" href="mbw.density.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            mbw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="mbw.html">mbw package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="mbw.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="mbw.airsea.html">mbw.airsea module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.callgraph.html">mbw.callgraph module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.cli.html">mbw.cli module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component.html">mbw.component module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component_schema.html">mbw.component_schema module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.constants.html">mbw.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.core.html">mbw.core module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.debug.html">mbw.debug module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.density.html">mbw.density module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">mbw.domain module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.domain.DEFAULT_Z0"><code class="docutils literal notranslate"><span class="pre">DEFAULT_Z0</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.domain.Domain"><code class="docutils literal notranslate"><span class="pre">Domain</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.domain.apply_on_root_and_bcast"><code class="docutils literal notranslate"><span class="pre">apply_on_root_and_bcast()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.domain.apply_only_on_root"><code class="docutils literal notranslate"><span class="pre">apply_only_on_root()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.domain.centers_to_supergrid_1d"><code class="docutils literal notranslate"><span class="pre">centers_to_supergrid_1d()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.domain.centers_to_supergrid_2d"><code class="docutils literal notranslate"><span class="pre">centers_to_supergrid_2d()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.domain.coriolis"><code class="docutils literal notranslate"><span class="pre">coriolis()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.domain.create_cartesian"><code class="docutils literal notranslate"><span class="pre">create_cartesian()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.domain.create_spherical"><code class="docutils literal notranslate"><span class="pre">create_spherical()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.domain.create_spherical_at_resolution"><code class="docutils literal notranslate"><span class="pre">create_spherical_at_resolution()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.domain.expand_2d"><code class="docutils literal notranslate"><span class="pre">expand_2d()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.domain.from_xarray"><code class="docutils literal notranslate"><span class="pre">from_xarray()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.domain.interfaces_to_supergrid_1d"><code class="docutils literal notranslate"><span class="pre">interfaces_to_supergrid_1d()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.domain.interfaces_to_supergrid_2d"><code class="docutils literal notranslate"><span class="pre">interfaces_to_supergrid_2d()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.envmanager.html">mbw.envmanager module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.ice.html">mbw.ice module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.internal_pressure.html">mbw.internal_pressure module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.legacy.html">mbw.legacy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.momentum.html">mbw.momentum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.open_boundaries.html">mbw.open_boundaries module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.operators.html">mbw.operators module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.parallel.html">mbw.parallel module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.radiation.html">mbw.radiation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.rivers.html">mbw.rivers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.simulation.html">mbw.simulation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.sources.html">mbw.sources module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.subdiv.html">mbw.subdiv module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.teos10.html">mbw.teos10 module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.tracer.html">mbw.tracer module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_coordinates.html">mbw.vertical_coordinates module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_mixing.html">mbw.vertical_mixing module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.yaml_values.html">mbw.yaml_values module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#module-mbw">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">mbw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mbw.html">mbw package</a></li>
+      <li class="breadcrumb-item active">mbw.domain module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-mbw.domain">
+<span id="mbw-domain-module"></span><h1>mbw.domain module<a class="headerlink" href="#module-mbw.domain" title="Link to this heading"></a></h1>
+<p>The domain: the horizontal grid with its coordinates, the bathymetry, the land-sea mask,
+the open boundaries and the rivers, before a simulation is made of it.</p>
+<p>A <a class="reference internal" href="#mbw.domain.Domain" title="mbw.domain.Domain"><code class="xref py py-class docutils literal notranslate"><span class="pre">Domain</span></code></a> describes the whole (global) model area with <code class="docutils literal notranslate"><span class="pre">nx</span></code> by <code class="docutils literal notranslate"><span class="pre">ny</span></code> tracer
+(T) points. Create one from coordinates:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#mbw.domain.create_cartesian" title="mbw.domain.create_cartesian"><code class="xref py py-func docutils literal notranslate"><span class="pre">create_cartesian()</span></code></a>: x and y in metres (<code class="docutils literal notranslate"><span class="pre">interfaces=True</span></code> when they are the cell
+edges, otherwise the cell centres), optionally placed on the globe with
+<code class="docutils literal notranslate"><span class="pre">central_lon</span></code>/<code class="docutils literal notranslate"><span class="pre">central_lat</span></code>;</p></li>
+<li><p><a class="reference internal" href="#mbw.domain.create_spherical" title="mbw.domain.create_spherical"><code class="xref py py-func docutils literal notranslate"><span class="pre">create_spherical()</span></code></a>, <a class="reference internal" href="#mbw.domain.create_spherical_at_resolution" title="mbw.domain.create_spherical_at_resolution"><code class="xref py py-func docutils literal notranslate"><span class="pre">create_spherical_at_resolution()</span></code></a>: longitude and
+latitude;</p></li>
+<li><p><a class="reference internal" href="#mbw.domain.from_xarray" title="mbw.domain.from_xarray"><code class="xref py py-func docutils literal notranslate"><span class="pre">from_xarray()</span></code></a>, <a class="reference internal" href="mbw.legacy.html#mbw.legacy.domain_from_topo" title="mbw.legacy.domain_from_topo"><code class="xref py py-func docutils literal notranslate"><span class="pre">mbw.legacy.domain_from_topo()</span></code></a>: from files (legacy GETM’s
+topo.nc).</p></li>
+</ul>
+<p>Internally the coordinates are kept on a <em>supergrid</em> of <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">nx</span> <span class="pre">+</span> <span class="pre">1</span></code> by <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">ny</span> <span class="pre">+</span> <span class="pre">1</span></code>
+points, from which the four staggered grids of the Arakawa C grid (Arakawa &amp; Lamb 1977)
+are taken when a simulation is created (<a class="reference internal" href="#mbw.domain.Domain.create_grids" title="mbw.domain.Domain.create_grids"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Domain.create_grids()</span></code></a>): T at the cell
+centres (elevation, tracers), U at the east faces and V at the north faces (the velocity
+components normal to the faces), X at the corners (vorticity). Metrics (<code class="docutils literal notranslate"><span class="pre">dx</span></code>, <code class="docutils literal notranslate"><span class="pre">dy</span></code>,
+<code class="docutils literal notranslate"><span class="pre">area</span></code>), the Coriolis parameter (from latitude unless <code class="docutils literal notranslate"><span class="pre">f</span></code> is given), the grid’s
+rotation against east and north, and the bottom roughness <code class="docutils literal notranslate"><span class="pre">z0</span></code> are derived or given
+here.</p>
+<p>Editing the domain before the run: set the bathymetry <code class="docutils literal notranslate"><span class="pre">H</span></code> and the <code class="docutils literal notranslate"><span class="pre">mask</span></code> (0 land,
+1 water) directly, or use <a class="reference internal" href="#mbw.domain.Domain.mask_shallow" title="mbw.domain.Domain.mask_shallow"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Domain.mask_shallow()</span></code></a>, <a class="reference internal" href="#mbw.domain.Domain.mask_rectangle" title="mbw.domain.Domain.mask_rectangle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Domain.mask_rectangle()</span></code></a>,
+<a class="reference internal" href="#mbw.domain.Domain.mask_indices" title="mbw.domain.Domain.mask_indices"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Domain.mask_indices()</span></code></a>, <a class="reference internal" href="#mbw.domain.Domain.mask_subbasins" title="mbw.domain.Domain.mask_subbasins"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Domain.mask_subbasins()</span></code></a> (keep the largest basins),
+<a class="reference internal" href="#mbw.domain.Domain.limit_velocity_depth" title="mbw.domain.Domain.limit_velocity_depth"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Domain.limit_velocity_depth()</span></code></a> and <a class="reference internal" href="#mbw.domain.Domain.smooth" title="mbw.domain.Domain.smooth"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Domain.smooth()</span></code></a> (limit the slope factor
+rx0, see <a class="reference internal" href="#mbw.domain.Domain.get_rx0" title="mbw.domain.Domain.get_rx0"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Domain.get_rx0()</span></code></a>; steep slopes cause pressure-gradient errors with
+terrain-following coordinates). <a class="reference internal" href="#mbw.domain.Domain.cfl_check" title="mbw.domain.Domain.cfl_check"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Domain.cfl_check()</span></code></a> gives the largest stable 2D time
+step. Open boundaries are added with <code class="docutils literal notranslate"><span class="pre">domain.open_boundaries.add_left_boundary(...)</span></code>
+etc. (<a class="reference internal" href="mbw.open_boundaries.html#module-mbw.open_boundaries" title="mbw.open_boundaries"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mbw.open_boundaries</span></code></a>) and rivers with <code class="docutils literal notranslate"><span class="pre">domain.rivers.add_by_index(...)</span></code>
+(<a class="reference internal" href="mbw.rivers.html#module-mbw.rivers" title="mbw.rivers"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mbw.rivers</span></code></a>). <a class="reference internal" href="#mbw.domain.Domain.plot" title="mbw.domain.Domain.plot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Domain.plot()</span></code></a> shows the result.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">domain</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">create_cartesian</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">50e3</span><span class="p">,</span> <span class="mi">101</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">20e3</span><span class="p">,</span> <span class="mi">41</span><span class="p">),</span>
+                                     <span class="n">interfaces</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">H</span><span class="o">=</span><span class="n">bathymetry</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="mf">55.0</span><span class="p">)</span>
+<span class="n">domain</span><span class="o">.</span><span class="n">mask_shallow</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">domain</span><span class="o">.</span><span class="n">open_boundaries</span><span class="o">.</span><span class="n">add_right_boundary</span><span class="p">(</span><span class="s2">"sea"</span><span class="p">,</span> <span class="mi">99</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">type_2d</span><span class="o">=</span><span class="n">mbw</span><span class="o">.</span><span class="n">FLATHER_ELEV</span><span class="p">,</span>
+                                          <span class="n">type_3d</span><span class="o">=</span><span class="n">mbw</span><span class="o">.</span><span class="n">SPONGE</span><span class="p">)</span>
+<span class="n">domain</span><span class="o">.</span><span class="n">rivers</span><span class="o">.</span><span class="n">add_by_index</span><span class="p">(</span><span class="s2">"river"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>In a parallel run the domain is created on every process, and many of its operations
+run on the root process and are broadcast; <a class="reference internal" href="#mbw.domain.Domain.create_tiling" title="mbw.domain.Domain.create_tiling"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Domain.create_tiling()</span></code></a> divides it into
+subdomains (<a class="reference internal" href="mbw.parallel.html#module-mbw.parallel" title="mbw.parallel"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mbw.parallel</span></code></a>).</p>
+<p class="rubric">References</p>
+<p>Arakawa, A. and Lamb, V. R. (1977). Computational design of the basic dynamical
+processes of the UCLA general circulation model. Methods in Computational Physics
+17, 173-265.</p>
+<dl class="py data">
+<dt class="sig sig-object py" id="mbw.domain.DEFAULT_Z0">
+<span class="sig-prename descclassname"><span class="pre">mbw.domain.</span></span><span class="sig-name descname"><span class="pre">DEFAULT_Z0</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.01</span></span><a class="headerlink" href="#mbw.domain.DEFAULT_Z0" title="Link to this definition"></a></dt>
+<dd><p>Default minimum hydrodynamic bottom roughness (m), GETM’s default <code class="docutils literal notranslate"><span class="pre">z0_const</span></code>. Never 0 by
+default: 0 switches bottom friction off, and with it the turbulence it makes at the bottom.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.domain.Domain">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.domain.</span></span><span class="sig-name descname"><span class="pre">Domain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ny</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">lon</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coordinate_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.constants.html#mbw.constants.CoordinateType" title="mbw.constants.CoordinateType"><span class="pre">CoordinateType</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">H</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">periodic_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">periodic_y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Comm</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><span class="pre">Logger</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exact_area</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation_lonlat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">refuse_left_handed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.domain.Domain" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Create new domain.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>nx</strong> – number of tracer points in x-direction</p></li>
+<li><p><strong>ny</strong> – number of tracer points in y-direction</p></li>
+<li><p><strong>lon</strong> – longitude (°East)</p></li>
+<li><p><strong>lat</strong> – latitude (°North)</p></li>
+<li><p><strong>x</strong> – x coordinate (m)</p></li>
+<li><p><strong>y</strong> – y coordinate (m)</p></li>
+<li><p><strong>coordinate_type</strong> – preferred coordinate type for plots and output</p></li>
+<li><p><strong>mask</strong> – initial mask (0: land, 1: water)</p></li>
+<li><p><strong>H</strong> – initial bathymetric depth. This is the distance between the bottom and
+some arbitrary depth reference (m, positive if bottom lies below the
+depth reference). Typically the depth reference is mean sea level.
+Points with NaN or masked values will be marked as land in the mask.</p></li>
+<li><p><strong>z0</strong> – minimum hydrodynamic bottom roughness (m), 0.01 by default (GETM’s).
+0 switches bottom friction off (and a turbulence closure then gets no
+bottom turbulence): only for frictionless test cases</p></li>
+<li><p><strong>f</strong> – Coriolis parameter (rad s-1). If not provided, it will be calculated
+from latitude. In that case argument <cite>lat</cite> must be provided.</p></li>
+<li><p><strong>periodic_x</strong> – use periodic boundary in x-direction (left == right)</p></li>
+<li><p><strong>periodic_y</strong> – use periodic boundary in y-direction (top == bottom)</p></li>
+<li><p><strong>comm</strong> – MPI communicator that comprises all processes that should get access
+to the domain</p></li>
+<li><p><strong>logger</strong> – logger for diagnostic messages</p></li>
+<li><p><strong>exact_area</strong> – cell areas of the quadrilateral spanned by the corners of
+each cell (as legacy GETM’s iow branch) instead of dx * dy. Only with
+x and y (planar coordinates); it matters on strongly curved or
+non-orthogonal grids</p></li>
+<li><p><strong>rotation_lonlat</strong> – on a longitude/latitude grid that is not rectilinear
+(rotated pole, curvilinear), the grid angle from the local east and
+north components of the grid lines (longitude differences scaled by
+cos(latitude)); <code class="docutils literal notranslate"><span class="pre">False</span></code> (default, as upstream MBW): from the
+longitude and latitude differences as they are. A rectilinear grid
+has angle 0 either way</p></li>
+<li><p><strong>refuse_left_handed</strong> – stop with an error on a left-handed (mirrored)
+grid; <code class="docutils literal notranslate"><span class="pre">False</span></code> (default): a warning</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.domain.Domain.H">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">H</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.domain.Domain.H" title="Link to this definition"></a></dt>
+<dd><p>bathymetric depth (m)</p>
+<p>This is the distance between the bottom and some arbitrary depth
+reference (m, positive if bottom lies below the depth reference).
+Typically the depth reference is mean sea level.</p>
+<p>It is defined on the supergrid and thus has shape <code class="docutils literal notranslate"><span class="pre">(ny*2+1,</span> <span class="pre">nx*2+1)</span></code>.
+Cell centers (T points) are at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">1::2]</span></code>, interfaces at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">::2]</span></code>
+(U points) and <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">1::2]</span></code> (V points), corners (X points) at <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">::2]</span></code>.</p>
+<p>It can be changed by assigning directly to the attribute or to slices of it.
+If assigning directly, values defined on the T grid <code class="docutils literal notranslate"><span class="pre">(ny</span> <span class="pre">x</span> <span class="pre">nx)</span></code>, the X grid
+<code class="docutils literal notranslate"><span class="pre">(ny+1</span> <span class="pre">x</span> <span class="pre">nx+1)</span></code>, or the supergrid <code class="docutils literal notranslate"><span class="pre">(ny*2+1</span> <span class="pre">x</span> <span class="pre">nx*2+1)</span></code> are accepted,
+as are scalars. Assigned values are then interpolated to the supergrid.
+When assigning directly, masked or NaN values will be marked as land in
+the mask.</p>
+<p>This attribute is None on non-root MPI nodes or if H was not provided yet.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.domain.Domain.area">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">area</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.domain.Domain.area" title="Link to this definition"></a></dt>
+<dd><p>grid cell area (m²)</p>
+<p>It is defined on the supergrid and thus has shape <code class="docutils literal notranslate"><span class="pre">(ny*2+1,</span> <span class="pre">nx*2+1)</span></code>.
+Cell centers (T points) are at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">1::2]</span></code>, interfaces at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">::2]</span></code>
+(U points) and <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">1::2]</span></code> (V points), corners (X points) at <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">::2]</span></code>.</p>
+<p>This attribute is None on non-root MPI nodes.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.domain.Domain.cfl_check">
+<span class="sig-name descname"><span class="pre">cfl_check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_location</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#mbw.domain.Domain.cfl_check" title="Link to this definition"></a></dt>
+<dd><p>Determine maximum time step (s) for depth-integrated equations</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>z</strong> – maximum surface elevation (m)</p></li>
+<li><p><strong>return_location</strong> – whether to also return the location
+and depth that determined the maximum step</p></li>
+</ul>
+</dd>
+</dl>
+<p>Note: this returns global indices for the T grid, not the supergrid</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.domain.Domain.contains">
+<span class="sig-name descname"><span class="pre">contains</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">coordinate_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.constants.html#mbw.constants.CoordinateType" title="mbw.constants.CoordinateType"><span class="pre">CoordinateType</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#mbw.domain.Domain.contains" title="Link to this definition"></a></dt>
+<dd><p>Determine whether the domain contains the specified point.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> – x coordinate</p></li>
+<li><p><strong>y</strong> – y coordinate</p></li>
+<li><p><strong>coordinate_type</strong> – coordinate system of the provided coordinates</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the point falls within the domain, False otherwise</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.domain.Domain.coupled">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">coupled</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.domain.Domain.coupled" title="Link to this definition"></a></dt>
+<dd><p>Cell centers (T points, shape <code class="docutils literal notranslate"><span class="pre">(ny,</span> <span class="pre">nx)</span></code>) whose values are set from
+outside the model, e.g., by nesting. Where these are water, their cell
+type becomes <code class="xref py py-attr docutils literal notranslate"><span class="pre">CellType.COUPLED</span></code>: wet and with open faces, but not
+updated by the model. U, V and X points with coupled T points on all
+sides become coupled too. None (default) if there are no such points.</p>
+<p>This attribute is None on non-root MPI nodes.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.domain.Domain.create_grids">
+<span class="sig-name descname"><span class="pre">create_grids</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">halox</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">haloy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Mapping" title="(in Python v3.15)"><span class="pre">Mapping</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tiling</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.parallel.html#mbw.parallel.Tiling" title="mbw.parallel.Tiling"><span class="pre">Tiling</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_manager</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity_grids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t_postfix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></span><a class="headerlink" href="#mbw.domain.Domain.create_grids" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.domain.Domain.create_tiling">
+<span class="sig-name descname"><span class="pre">create_tiling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="mbw.parallel.html#mbw.parallel.Tiling" title="mbw.parallel.Tiling"><span class="pre">Tiling</span></a></span></span><a class="headerlink" href="#mbw.domain.Domain.create_tiling" title="Link to this definition"></a></dt>
+<dd><p>Create tiling object representing the domain decomposition.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>**kwargs</strong> – Additional arguments to pass to <code class="xref py py-meth docutils literal notranslate"><span class="pre">parallel.Tiling.autodetect()</span></code></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>tiling</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.domain.Domain.dx">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dx</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.domain.Domain.dx" title="Link to this definition"></a></dt>
+<dd><p>grid cell length in x-direction (m)</p>
+<p>It is defined on the supergrid and thus has shape <code class="docutils literal notranslate"><span class="pre">(ny*2+1,</span> <span class="pre">nx*2+1)</span></code>.
+Cell centers (T points) are at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">1::2]</span></code>, interfaces at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">::2]</span></code>
+(U points) and <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">1::2]</span></code> (V points), corners (X points) at <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">::2]</span></code>.</p>
+<p>This attribute is None on non-root MPI nodes.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.domain.Domain.dy">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.domain.Domain.dy" title="Link to this definition"></a></dt>
+<dd><p>grid cell length in y-direction (m)</p>
+<p>It is defined on the supergrid and thus has shape <code class="docutils literal notranslate"><span class="pre">(ny*2+1,</span> <span class="pre">nx*2+1)</span></code>.
+Cell centers (T points) are at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">1::2]</span></code>, interfaces at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">::2]</span></code>
+(U points) and <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">1::2]</span></code> (V points), corners (X points) at <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">::2]</span></code>.</p>
+<p>This attribute is None on non-root MPI nodes.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.domain.Domain.extract_rectangle">
+<span class="sig-name descname"><span class="pre">extract_rectangle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">istart</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">istop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">jstart</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">jstop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#mbw.domain.Domain" title="mbw.domain.Domain"><span class="pre">Domain</span></a></span></span><a class="headerlink" href="#mbw.domain.Domain.extract_rectangle" title="Link to this definition"></a></dt>
+<dd><p>Return a copy of the domain corresponding to the specified rectangle.
+Indices must be provided for the T grid. Negative indices can be used
+to indicate positions relative to the end of the domain. For example,
+istart=1, istop=-1, jstart=1, jstop=-1 removes the outermost strip of cells,
+and thus shrinks the domain by two cells in both x- and y-direction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>istart</strong> – lower x index (first that is included)</p></li>
+<li><p><strong>istop</strong> – upper x index (first that is EXcluded)</p></li>
+<li><p><strong>jstart</strong> – lower y index (first that is included)</p></li>
+<li><p><strong>jstop</strong> – upper y index (first that is EXcluded)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Domain corresponding to the specified rectangle</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.domain.Domain.f">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">f</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.domain.Domain.f" title="Link to this definition"></a></dt>
+<dd><p>Coriolis parameter (rad s-1)</p>
+<p>It is defined on the supergrid and thus has shape <code class="docutils literal notranslate"><span class="pre">(ny*2+1,</span> <span class="pre">nx*2+1)</span></code>.
+Cell centers (T points) are at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">1::2]</span></code>, interfaces at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">::2]</span></code>
+(U points) and <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">1::2]</span></code> (V points), corners (X points) at <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">::2]</span></code>.</p>
+<p>This attribute is None on non-root MPI nodes or if <code class="docutils literal notranslate"><span class="pre">f</span></code> was not provided
+at domain creation. In the latter case, it will be calculated from <a class="reference internal" href="#mbw.domain.Domain.lat" title="mbw.domain.Domain.lat"><code class="xref py py-attr docutils literal notranslate"><span class="pre">lat</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.domain.Domain.get_final_mask">
+<span class="sig-name descname"><span class="pre">get_final_mask</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.domain.Domain.get_final_mask" title="Link to this definition"></a></dt>
+<dd><p>Infer masks for U, V, X points from T point mask.
+This closes interfaces and corners that neighbor one or more dry points.
+Additionally, it sets the mask (values 2,3,4) within and alongside open
+boundaries.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.domain.Domain.get_rx0">
+<span class="sig-name descname"><span class="pre">get_rx0</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">zmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Dmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#mbw.domain.Domain.get_rx0" title="Link to this definition"></a></dt>
+<dd><p>Calculates the slope factor <code class="docutils literal notranslate"><span class="pre">rx0</span></code> as defined in
+<a class="reference external" href="https://doi.org/10.1016/j.ocemod.2009.03.009">https://doi.org/10.1016/j.ocemod.2009.03.009</a></p>
+<p>At interfaces of shallow points (the depth of at least one wet neighbor
+being less than <code class="docutils literal notranslate"><span class="pre">Dmin</span></code>), the surface elevation is clipped to the
+minimum value that still keeps both points wet.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>zmin</strong> – minimum surface elevation (m)</p></li>
+<li><p><strong>Dmin</strong> – minimum depth (m)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>a tuple with slope factors at U and V points,
+positioned at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">2:-2:2]</span></code> and <code class="docutils literal notranslate"><span class="pre">[2:-2:2,</span> <span class="pre">1::2]</span></code>, respectively</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.domain.Domain.lat">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">lat</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.domain.Domain.lat" title="Link to this definition"></a></dt>
+<dd><p>latitude (°North)</p>
+<p>It is defined on the supergrid and thus has shape <code class="docutils literal notranslate"><span class="pre">(ny*2+1,</span> <span class="pre">nx*2+1)</span></code>.
+Cell centers (T points) are at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">1::2]</span></code>, interfaces at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">::2]</span></code>
+(U points) and <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">1::2]</span></code> (V points), corners (X points) at <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">::2]</span></code>.</p>
+<p>This attribute is None on non-root MPI nodes or if <code class="docutils literal notranslate"><span class="pre">lat</span></code> was not provided
+at domain creation (for instance, for Cartesian domains with prescribed
+Coriolis parameter).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.domain.Domain.limit_velocity_depth">
+<span class="sig-name descname"><span class="pre">limit_velocity_depth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">critical_depth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">inf</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.domain.Domain.limit_velocity_depth" title="Link to this definition"></a></dt>
+<dd><p>Decrease bathymetric depth of velocity (U, V) points to the minimum of the
+bathymetric depth of both neighboring T points, wherever one of these two
+points is shallower than the specified critical depth.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>critical_depth</strong> – neighbor depth at which the limiting starts. If either
+neighbor (T grid) is shallower than this value, the depth of velocity
+point (U or V grid) is restricted.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.domain.Domain.lon">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">lon</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.domain.Domain.lon" title="Link to this definition"></a></dt>
+<dd><p>longitude (°East)</p>
+<p>It is defined on the supergrid and thus has shape <code class="docutils literal notranslate"><span class="pre">(ny*2+1,</span> <span class="pre">nx*2+1)</span></code>.
+Cell centers (T points) are at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">1::2]</span></code>, interfaces at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">::2]</span></code>
+(U points) and <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">1::2]</span></code> (V points), corners (X points) at <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">::2]</span></code>.</p>
+<p>This attribute is None on non-root MPI nodes or if <code class="docutils literal notranslate"><span class="pre">lon</span></code> was not provided
+at domain creation (for instance, for Cartesian domains).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.domain.Domain.mask">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">mask</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.domain.Domain.mask" title="Link to this definition"></a></dt>
+<dd><p>water)</p>
+<p>It is defined on the supergrid and thus has shape <code class="docutils literal notranslate"><span class="pre">(ny*2+1,</span> <span class="pre">nx*2+1)</span></code>.
+Cell centers (T points) are at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">1::2]</span></code>, interfaces at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">::2]</span></code>
+(U points) and <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">1::2]</span></code> (V points), corners (X points) at <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">::2]</span></code>.</p>
+<p>It can be changed by assigning directly to the attribute or to slices of it.
+If assigning directly, values defined on the T grid <code class="docutils literal notranslate"><span class="pre">(ny</span> <span class="pre">x</span> <span class="pre">nx)</span></code>, the X grid
+<code class="docutils literal notranslate"><span class="pre">(ny+1</span> <span class="pre">x</span> <span class="pre">nx+1)</span></code>, or the supergrid <code class="docutils literal notranslate"><span class="pre">(ny*2+1</span> <span class="pre">x</span> <span class="pre">nx*2+1)</span></code> are accepted,
+as are scalars. Assigned values are then interpolated to the supergrid.</p>
+<p>This attribute is None on non-root MPI nodes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>land-sea mask (0</p>
+</dd>
+<dt class="field-even">Type<span class="colon">:</span></dt>
+<dd class="field-even"><p>land, 1</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.domain.Domain.mask_indices">
+<span class="sig-name descname"><span class="pre">mask_indices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">istart</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">istop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">jstart</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">jstop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.domain.Domain.mask_indices" title="Link to this definition"></a></dt>
+<dd><p>Mask all points that fall within the specified rectangle.
+Indices must be provided for the T grid, and thus range between 0 and <cite>nx</cite>
+for i, and between 0 and <cite>ny</cite> for j.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>istart</strong> – lower x index (first that is included)</p></li>
+<li><p><strong>istop</strong> – upper x index (first that is EXcluded)</p></li>
+<li><p><strong>jstart</strong> – lower y index (first that is included)</p></li>
+<li><p><strong>jstop</strong> – upper y index (first that is EXcluded)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.domain.Domain.mask_rectangle">
+<span class="sig-name descname"><span class="pre">mask_rectangle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">xmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xmax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ymin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ymax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coordinate_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.constants.html#mbw.constants.CoordinateType" title="mbw.constants.CoordinateType"><span class="pre">CoordinateType</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.domain.Domain.mask_rectangle" title="Link to this definition"></a></dt>
+<dd><p>Mask all points that fall within the specified rectangle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>xmin</strong> – lower native x coordinate of the rectangle to mask
+(default: left boundary of the domain)</p></li>
+<li><p><strong>xmax</strong> – upper native x coordinate of the rectangle to mask
+(default: right boundary of the domain)</p></li>
+<li><p><strong>ymin</strong> – lower native y coordinate of the rectangle to mask
+(default: bottom boundary of the domain)</p></li>
+<li><p><strong>ymax</strong> – upper native y coordinate of the rectangle to mask
+(default: top boundary of the domain)</p></li>
+</ul>
+</dd>
+</dl>
+<p>Coordinates will be interpreted as longitude, latitude if the domain is
+configured as spherical; otherwise they will be interpreted as Cartesian
+x and y (m).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.domain.Domain.mask_shallow">
+<span class="sig-name descname"><span class="pre">mask_shallow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">minimum_depth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.domain.Domain.mask_shallow" title="Link to this definition"></a></dt>
+<dd><p>Mask all points shallower less the specified value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>minimum_depth</strong> – minimum bathmetric depth <a class="reference internal" href="#mbw.domain.Domain.H" title="mbw.domain.Domain.H"><code class="xref py py-attr docutils literal notranslate"><span class="pre">H</span></code></a>; points that are
+shallower will be masked</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.domain.Domain.mask_subbasins">
+<span class="sig-name descname"><span class="pre">mask_subbasins</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nkeep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.domain.Domain.mask_subbasins" title="Link to this definition"></a></dt>
+<dd><p>Identify all separate basins (each a collection of unmasked cell
+centers connected via top/bottom/left/right interfaces), and mask all
+but the largest one(s).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>nkeep</strong> – number of basins to keep</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.domain.Domain.max_rx0">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">max_rx0</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#mbw.domain.Domain.max_rx0" title="Link to this definition"></a></dt>
+<dd><p>//doi.org/10.1016/j.ocemod.2009.03.009</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Maximum slope factor rx0 as defined in https</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.domain.Domain.maxdt">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">maxdt</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#mbw.domain.Domain.maxdt" title="Link to this definition"></a></dt>
+<dd><p>Maximum time step (s) for depth-integrated equations</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.domain.Domain.nearest_point">
+<span class="sig-name descname"><span class="pre">nearest_point</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">coordinate_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.constants.html#mbw.constants.CoordinateType" title="mbw.constants.CoordinateType"><span class="pre">CoordinateType</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_cell_types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Iterable" title="(in Python v3.15)"><span class="pre">Iterable</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="mbw.constants.html#mbw.constants.CellType" title="mbw.constants.CellType"><span class="pre">CellType</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(CellType.ACTIVE,)</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#mbw.domain.Domain.nearest_point" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.domain.Domain.plot">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fig</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="(in Matplotlib v3.11.2)"><span class="pre">matplotlib.figure.Figure</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_bathymetry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_mask</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_mesh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_rivers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_open_boundaries</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_subdomains</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">editable</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coordinate_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.constants.html#mbw.constants.CoordinateType" title="mbw.constants.CoordinateType"><span class="pre">CoordinateType</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tiling</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.parallel.html#mbw.parallel.Tiling" title="mbw.parallel.Tiling"><span class="pre">Tiling</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmap</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.colors.Colormap.html#matplotlib.colors.Colormap" title="(in Matplotlib v3.11.2)"><span class="pre">matplotlib.colors.Colormap</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="(in Matplotlib v3.11.2)"><span class="pre">matplotlib.figure.Figure</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.domain.Domain.plot" title="Link to this definition"></a></dt>
+<dd><p>Plot the domain, optionally including bathymetric depth, mesh and
+river positions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>field</strong> – 2D field to plot. it must be defined on the supergrid.</p></li>
+<li><p><strong>fig</strong> – <a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="(in Matplotlib v3.11.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.figure.Figure</span></code></a> instance to plot to.
+If not provided, a new figure is created.</p></li>
+<li><p><strong>show_bathymetry</strong> – show bathymetry as color map</p></li>
+<li><p><strong>show_mask</strong> – show mask as color map (this disables <code class="docutils literal notranslate"><span class="pre">show_bathymetry</span></code>)</p></li>
+<li><p><strong>show_mesh</strong> – show model grid</p></li>
+<li><p><strong>show_rivers</strong> – show rivers with position and name</p></li>
+<li><p><strong>show_subdomains</strong> – show subdomain decompositon</p></li>
+<li><p><strong>editable</strong> – allow interactive selection of rectangular regions in the domain
+plot that are subsequently masked out</p></li>
+<li><p><strong>coordinate_type</strong> – coordinates to use for x and y axes (x/y, lon/lat, or i/j)</p></li>
+<li><p><strong>tiling</strong> – subdomain decomposition. This must be provided if <cite>show_subdomains</cite>
+is set</p></li>
+<li><p><strong>label</strong> – label for the colorbar of the plotted field</p></li>
+<li><p><strong>cmap</strong> – colormap to use</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="(in Matplotlib v3.11.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.figure.Figure</span></code></a> instance for processes with rank 0,
+otherwise <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.domain.Domain.rotate">
+<span class="sig-name descname"><span class="pre">rotate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#mbw.domain.Domain" title="mbw.domain.Domain"><span class="pre">Domain</span></a></span></span><a class="headerlink" href="#mbw.domain.Domain.rotate" title="Link to this definition"></a></dt>
+<dd><p>Return a copy of the domain rotated 90° clockwise</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.domain.Domain.rotation">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rotation</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.domain.Domain.rotation" title="Link to this definition"></a></dt>
+<dd><p>grid rotation with respect to true North (rad)</p>
+<p>It is defined on the supergrid and thus has shape <code class="docutils literal notranslate"><span class="pre">(ny*2+1,</span> <span class="pre">nx*2+1)</span></code>.
+Cell centers (T points) are at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">1::2]</span></code>, interfaces at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">::2]</span></code>
+(U points) and <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">1::2]</span></code> (V points), corners (X points) at <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">::2]</span></code>.</p>
+<p>This attribute is None on non-root MPI nodes, or if the y-axis points
+to true North in every point (i.e, rotation is zero everywhere).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.domain.Domain.smooth">
+<span class="sig-name descname"><span class="pre">smooth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rx0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.2</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.domain.Domain.smooth" title="Link to this definition"></a></dt>
+<dd><p>Smooth bathymetry by reducing slope factor to specified maximum.</p>
+<p>The criterion to be satisfied at every interface between wet points is:</p>
+<p>abs(H1 - H2) - rx0 * H1 - rx0 * H2 &lt; 0</p>
+<p>Handling abs as described at <a class="reference external" href="https://lpsolve.sourceforge.net/5.1/absolute.htm">https://lpsolve.sourceforge.net/5.1/absolute.htm</a>,
+we obtain the two criteria:</p>
+<p>( 1-rx0) * H1 + (-1-rx0) * H2 &lt; 0
+(-1-rx0) * H1 + ( 1-rx0) * H2 &lt; 0</p>
+<p>Splitting into original bathymetry H and correction H’, and rearranging:</p>
+<p>( 1-rx0)H1’ + (-1-rx0)H2’ &lt; -( 1-rx0)H1 - (-1-rx0)H2
+(-1-rx0)H1’ + ( 1-rx0)H2’ &lt; -(-1-rx0)H1 - ( 1-rx0)H2</p>
+<p>H1’ and H2’ are the corrections to the bathymetry, estimated by linear programming
+as described in <a class="reference external" href="https://doi.org/10.1016/j.ocemod.2009.03.009">https://doi.org/10.1016/j.ocemod.2009.03.009</a></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>rx0</strong> – maximum slope factor</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>bathymetry corrections (m).
+These are defined at T points, that is, at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">1::2]</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.domain.Domain.tiling_mask">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">tiling_mask</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.domain.Domain.tiling_mask" title="Link to this definition"></a></dt>
+<dd><p>Cell centers (T points, shape <code class="docutils literal notranslate"><span class="pre">(ny,</span> <span class="pre">nx)</span></code>) that need a subdomain, in
+addition to being water. Subdomains without such cells are removed like
+all-land subdomains, e.g., where nesting fills a region that nothing
+reads. None (default): every water point needs one.</p>
+<p>This attribute is None on non-root MPI nodes.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.domain.Domain.to_xarray">
+<span class="sig-name descname"><span class="pre">to_xarray</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2026.12.0)"><span class="pre">Dataset</span></a></span></span><a class="headerlink" href="#mbw.domain.Domain.to_xarray" title="Link to this definition"></a></dt>
+<dd><p>Convert domain to <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2026.12.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">xarray.Dataset</span></code></a>.
+The result can be loaded into a domain with <a class="reference internal" href="#mbw.domain.from_xarray" title="mbw.domain.from_xarray"><code class="xref py py-func docutils literal notranslate"><span class="pre">from_xarray()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xarray Dataset with domain data</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.domain.Domain.x">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">x</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.domain.Domain.x" title="Link to this definition"></a></dt>
+<dd><p>x coordinate (m)</p>
+<p>It is defined on the supergrid and thus has shape <code class="docutils literal notranslate"><span class="pre">(ny*2+1,</span> <span class="pre">nx*2+1)</span></code>.
+Cell centers (T points) are at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">1::2]</span></code>, interfaces at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">::2]</span></code>
+(U points) and <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">1::2]</span></code> (V points), corners (X points) at <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">::2]</span></code>.</p>
+<p>This attribute is None on non-root MPI nodes or if <code class="docutils literal notranslate"><span class="pre">x</span></code> was not provided
+at domain creation (for instance, for spherical domains).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.domain.Domain.y">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">y</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.domain.Domain.y" title="Link to this definition"></a></dt>
+<dd><p>y coordinate (m)</p>
+<p>It is defined on the supergrid and thus has shape <code class="docutils literal notranslate"><span class="pre">(ny*2+1,</span> <span class="pre">nx*2+1)</span></code>.
+Cell centers (T points) are at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">1::2]</span></code>, interfaces at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">::2]</span></code>
+(U points) and <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">1::2]</span></code> (V points), corners (X points) at <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">::2]</span></code>.</p>
+<p>This attribute is None on non-root MPI nodes or if <code class="docutils literal notranslate"><span class="pre">y</span></code> was not provided
+at domain creation (for instance, for spherical domains).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.domain.Domain.z0">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">z0</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.domain.Domain.z0" title="Link to this definition"></a></dt>
+<dd><p>minimum hydrodynamic bottom roughness (m)</p>
+<p>It is defined on the supergrid and thus has shape <code class="docutils literal notranslate"><span class="pre">(ny*2+1,</span> <span class="pre">nx*2+1)</span></code>.
+Cell centers (T points) are at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">1::2]</span></code>, interfaces at <code class="docutils literal notranslate"><span class="pre">[1::2,</span> <span class="pre">::2]</span></code>
+(U points) and <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">1::2]</span></code> (V points), corners (X points) at <code class="docutils literal notranslate"><span class="pre">[::2,</span> <span class="pre">::2]</span></code>.</p>
+<p>It can be changed by assigning directly to the attribute or to slices of it.
+If assigning directly, values defined on the T grid <code class="docutils literal notranslate"><span class="pre">(ny</span> <span class="pre">x</span> <span class="pre">nx)</span></code>, the X grid
+<code class="docutils literal notranslate"><span class="pre">(ny+1</span> <span class="pre">x</span> <span class="pre">nx+1)</span></code>, or the supergrid <code class="docutils literal notranslate"><span class="pre">(ny*2+1</span> <span class="pre">x</span> <span class="pre">nx*2+1)</span></code> are accepted,
+as are scalars. Assigned values are then interpolated to the supergrid.</p>
+<p>This attribute is None on non-root MPI nodes</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.domain.apply_on_root_and_bcast">
+<span class="sig-prename descclassname"><span class="pre">mbw.domain.</span></span><span class="sig-name descname"><span class="pre">apply_on_root_and_bcast</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.domain.apply_on_root_and_bcast" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.domain.apply_only_on_root">
+<span class="sig-prename descclassname"><span class="pre">mbw.domain.</span></span><span class="sig-name descname"><span class="pre">apply_only_on_root</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.domain.apply_only_on_root" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.domain.centers_to_supergrid_1d">
+<span class="sig-prename descclassname"><span class="pre">mbw.domain.</span></span><span class="sig-name descname"><span class="pre">centers_to_supergrid_1d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DTypeLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edges</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.constants.html#mbw.constants.EdgeTreatment" title="mbw.constants.EdgeTreatment"><span class="pre">EdgeTreatment</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">EdgeTreatment.MISSING</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">missing_value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">nan</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></span><a class="headerlink" href="#mbw.domain.centers_to_supergrid_1d" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.domain.centers_to_supergrid_2d">
+<span class="sig-prename descclassname"><span class="pre">mbw.domain.</span></span><span class="sig-name descname"><span class="pre">centers_to_supergrid_2d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DTypeLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edges_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.constants.html#mbw.constants.EdgeTreatment" title="mbw.constants.EdgeTreatment"><span class="pre">EdgeTreatment</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">EdgeTreatment.MISSING</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edges_y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.constants.html#mbw.constants.EdgeTreatment" title="mbw.constants.EdgeTreatment"><span class="pre">EdgeTreatment</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">EdgeTreatment.MISSING</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">missing_value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">nan</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></span><a class="headerlink" href="#mbw.domain.centers_to_supergrid_2d" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.domain.coriolis">
+<span class="sig-prename descclassname"><span class="pre">mbw.domain.</span></span><span class="sig-name descname"><span class="pre">coriolis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></span><a class="headerlink" href="#mbw.domain.coriolis" title="Link to this definition"></a></dt>
+<dd><p>Calculate Coriolis parameter f for the given latitude.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>lat</strong> – latitude (°North)</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Coriolis parameter f (rad s-1)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.domain.create_cartesian">
+<span class="sig-prename descclassname"><span class="pre">mbw.domain.</span></span><span class="sig-name descname"><span class="pre">create_cartesian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">interfaces</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">central_lon</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">central_lat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#mbw.domain.Domain" title="mbw.domain.Domain"><span class="pre">Domain</span></a></span></span><a class="headerlink" href="#mbw.domain.create_cartesian" title="Link to this definition"></a></dt>
+<dd><p>Create Cartesian domain from x and y coordinates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> – array with x coordinates (m).
+It can have shape <code class="docutils literal notranslate"><span class="pre">(nx,)</span></code> or <code class="docutils literal notranslate"><span class="pre">(ny,</span> <span class="pre">nx)</span></code>.
+Coordinates are interpreted to be positioned at cell interfaces if
+if <code class="docutils literal notranslate"><span class="pre">interfaces=True</span></code>, at cell centers otherwise.</p></li>
+<li><p><strong>y</strong> – array with y coordinates (m).
+It can have shape <code class="docutils literal notranslate"><span class="pre">(ny,)</span></code> or <code class="docutils literal notranslate"><span class="pre">(ny,</span> <span class="pre">nx)</span></code>.
+Coordinates are interpreted to be positioned at cell interfaces if
+if <code class="docutils literal notranslate"><span class="pre">interfaces=True</span></code>, at cell centers otherwise.</p></li>
+<li><p><strong>interfaces</strong> – coordinates are given at cell interfaces rather than cell centers.</p></li>
+<li><p><strong>central_lon</strong> – longitude of the center of the domain (°East).
+The center is <code class="docutils literal notranslate"><span class="pre">[x.min()</span> <span class="pre">+</span> <span class="pre">x.max()]/2,</span> <span class="pre">[y.min()</span> <span class="pre">+</span> <span class="pre">y.max()]/2</span></code>.</p></li>
+<li><p><strong>central_lat</strong> – latitude of the center of the domain (°North).
+The center is <code class="docutils literal notranslate"><span class="pre">[x.min()</span> <span class="pre">+</span> <span class="pre">x.max()]/2,</span> <span class="pre">[y.min()</span> <span class="pre">+</span> <span class="pre">y.max()]/2</span></code>.</p></li>
+<li><p><strong>**kwargs</strong> – additional arguments passed to <a class="reference internal" href="#mbw.domain.Domain" title="mbw.domain.Domain"><code class="xref py py-class docutils literal notranslate"><span class="pre">Domain</span></code></a></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.domain.create_spherical">
+<span class="sig-prename descclassname"><span class="pre">mbw.domain.</span></span><span class="sig-name descname"><span class="pre">create_spherical</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lon</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">interfaces</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#mbw.domain.Domain" title="mbw.domain.Domain"><span class="pre">Domain</span></a></span></span><a class="headerlink" href="#mbw.domain.create_spherical" title="Link to this definition"></a></dt>
+<dd><p>Create spherical domain from longitudes and latitudes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lon</strong> – array with longitude coordinates (°East).
+It can have shape <code class="docutils literal notranslate"><span class="pre">(nx,)</span></code> or <code class="docutils literal notranslate"><span class="pre">(ny,</span> <span class="pre">nx)</span></code>.
+Coordinates are interpreted to be positioned at cell interfaces if
+if <code class="docutils literal notranslate"><span class="pre">interfaces=True</span></code>, at cell centers otherwise.</p></li>
+<li><p><strong>lat</strong> – array with latitude coordinates (°North).
+It can have shape <code class="docutils literal notranslate"><span class="pre">(ny,)</span></code> or <code class="docutils literal notranslate"><span class="pre">(ny,</span> <span class="pre">nx)</span></code>.
+Coordinates are interpreted to be positioned at cell interfaces if
+if <code class="docutils literal notranslate"><span class="pre">interfaces=True</span></code>, at cell centers otherwise.</p></li>
+<li><p><strong>interfaces</strong> – coordinates are given at cell interfaces rather than cell centers.</p></li>
+<li><p><strong>**kwargs</strong> – additional arguments passed to <a class="reference internal" href="#mbw.domain.Domain" title="mbw.domain.Domain"><code class="xref py py-class docutils literal notranslate"><span class="pre">Domain</span></code></a></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.domain.create_spherical_at_resolution">
+<span class="sig-prename descclassname"><span class="pre">mbw.domain.</span></span><span class="sig-name descname"><span class="pre">create_spherical_at_resolution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">minlon</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxlon</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">minlat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxlat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolution</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#mbw.domain.Domain" title="mbw.domain.Domain"><span class="pre">Domain</span></a></span></span><a class="headerlink" href="#mbw.domain.create_spherical_at_resolution" title="Link to this definition"></a></dt>
+<dd><p>Create spherical domain encompassing the specified longitude range and latitude
+range and desired resolution in m.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>minlon</strong> – minimum longitude (°East)</p></li>
+<li><p><strong>maxlon</strong> – maximum longitude (°East)</p></li>
+<li><p><strong>minlat</strong> – minimum latitude (°North)</p></li>
+<li><p><strong>maxlat</strong> – maximum latitude (°North)</p></li>
+<li><p><strong>resolution</strong> – maximum grid cell length and width (m)</p></li>
+<li><p><strong>**kwargs</strong> – additional arguments passed to <a class="reference internal" href="#mbw.domain.Domain" title="mbw.domain.Domain"><code class="xref py py-class docutils literal notranslate"><span class="pre">Domain</span></code></a></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.domain.expand_2d">
+<span class="sig-prename descclassname"><span class="pre">mbw.domain.</span></span><span class="sig-name descname"><span class="pre">expand_2d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DTypeLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edges_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.constants.html#mbw.constants.EdgeTreatment" title="mbw.constants.EdgeTreatment"><span class="pre">EdgeTreatment</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">EdgeTreatment.MISSING</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edges_y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.constants.html#mbw.constants.EdgeTreatment" title="mbw.constants.EdgeTreatment"><span class="pre">EdgeTreatment</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">EdgeTreatment.MISSING</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">missing_value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">nan</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></span><a class="headerlink" href="#mbw.domain.expand_2d" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.domain.from_xarray">
+<span class="sig-prename descclassname"><span class="pre">mbw.domain.</span></span><span class="sig-name descname"><span class="pre">from_xarray</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2026.12.0)"><span class="pre">Dataset</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#mbw.domain.Domain" title="mbw.domain.Domain"><span class="pre">Domain</span></a></span></span><a class="headerlink" href="#mbw.domain.from_xarray" title="Link to this definition"></a></dt>
+<dd><p>Create domain from <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2026.12.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">xarray.Dataset</span></code></a>.
+This dataset must represent the arguments to <a class="reference internal" href="#mbw.domain.Domain" title="mbw.domain.Domain"><code class="xref py py-class docutils literal notranslate"><span class="pre">Domain</span></code></a> by variables
+(for 2D arrays) or attributes (for scalars) with the same names.
+Such a dataset is produced by <a class="reference internal" href="#mbw.domain.Domain.to_xarray" title="mbw.domain.Domain.to_xarray"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Domain.to_xarray()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ds</strong> – dataset with domain data</p></li>
+<li><p><strong>**kwargs</strong> – additional arguments passed to <a class="reference internal" href="#mbw.domain.Domain" title="mbw.domain.Domain"><code class="xref py py-class docutils literal notranslate"><span class="pre">Domain</span></code></a>.
+These override corresponding values in the dataset.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>domain created from the dataset</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.domain.interfaces_to_supergrid_1d">
+<span class="sig-prename descclassname"><span class="pre">mbw.domain.</span></span><span class="sig-name descname"><span class="pre">interfaces_to_supergrid_1d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DTypeLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></span><a class="headerlink" href="#mbw.domain.interfaces_to_supergrid_1d" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.domain.interfaces_to_supergrid_2d">
+<span class="sig-prename descclassname"><span class="pre">mbw.domain.</span></span><span class="sig-name descname"><span class="pre">interfaces_to_supergrid_2d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DTypeLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></span><a class="headerlink" href="#mbw.domain.interfaces_to_supergrid_2d" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mbw.density.html" class="btn btn-neutral float-left" title="mbw.density module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mbw.envmanager.html" class="btn btn-neutral float-right" title="mbw.envmanager module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, Bolding &amp; Bruggeman ApS.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

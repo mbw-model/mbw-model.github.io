@@ -1,0 +1,143 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mbw.input.igotm module &mdash; mbw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="mbw.input.woa module" href="mbw.input.woa.html" />
+    <link rel="prev" title="mbw.input.gotm module" href="mbw.input.gotm.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            mbw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="mbw.html">mbw package</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="mbw.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="mbw.input.html">mbw.input package</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="mbw.input.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="mbw.input.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mbw.input.html#module-mbw.input">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.output.html">mbw.output package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.util.html">mbw.util package</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#module-mbw">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">mbw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mbw.html">mbw package</a></li>
+          <li class="breadcrumb-item"><a href="mbw.input.html">mbw.input package</a></li>
+      <li class="breadcrumb-item active">mbw.input.igotm module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-mbw.input.igotm">
+<span id="mbw-input-igotm-module"></span><h1>mbw.input.igotm module<a class="headerlink" href="#module-mbw.input.igotm" title="Link to this heading"></a></h1>
+<p>ERA5 time series at given points from the iGOTM service.</p>
+<p>iGOTM (<a class="reference external" href="https://igotm.bolding-bruggeman.com">https://igotm.bolding-bruggeman.com</a>), Bolding &amp; Bruggeman’s interactive GOTM
+service, keeps ERA5 surface data (Hersbach et al., 2020, Q. J. R. Meteorol. Soc. 146,
+1999-2049) as time series per location. <a class="reference internal" href="#mbw.input.igotm.download_era5" title="mbw.input.igotm.download_era5"><code class="xref py py-func docutils literal notranslate"><span class="pre">download_era5()</span></code></a> asks it, point by point,
+for the years <code class="docutils literal notranslate"><span class="pre">start_year</span></code> to <code class="docutils literal notranslate"><span class="pre">stop_year</span></code> at the given longitudes and latitudes
+(arrays of any shape) and returns one <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2026.12.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">xarray.Dataset</span></code></a> with 10 m wind, surface
+pressure, 2 m air and dew point temperature (°C), total cloud cover, net solar radiation
+and precipitation, laid out on the points’ dimensions. It needs no account, so it
+suits small domains (a lake, a few columns) where downloading the ERA5 fields
+(<a class="reference internal" href="mbw.input.era5.html#module-mbw.input.era5" title="mbw.input.era5"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mbw.input.era5</span></code></a>) would be heavy. As a command:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">mbw</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">igotm</span> <span class="n">LON</span> <span class="n">LAT</span> <span class="n">YEAR</span> <span class="n">OUTFILE</span>
+</pre></div>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.input.igotm.download_era5">
+<span class="sig-prename descclassname"><span class="pre">mbw.input.igotm.</span></span><span class="sig-name descname"><span class="pre">download_era5</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lng</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_year</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop_year</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dims</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><span class="pre">Logger</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2026.12.0)"><span class="pre">Dataset</span></a></span></span><a class="headerlink" href="#mbw.input.igotm.download_era5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mbw.input.gotm.html" class="btn btn-neutral float-left" title="mbw.input.gotm module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mbw.input.woa.html" class="btn btn-neutral float-right" title="mbw.input.woa module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, Bolding &amp; Bruggeman ApS.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,235 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mbw.component_schema module &mdash; mbw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="mbw.constants module" href="mbw.constants.html" />
+    <link rel="prev" title="mbw.component module" href="mbw.component.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            mbw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="mbw.html">mbw package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="mbw.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="mbw.airsea.html">mbw.airsea module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.callgraph.html">mbw.callgraph module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.cli.html">mbw.cli module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component.html">mbw.component module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">mbw.component_schema module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component_schema.KINDS"><code class="docutils literal notranslate"><span class="pre">KINDS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component_schema.RUN_OBJECTS"><code class="docutils literal notranslate"><span class="pre">RUN_OBJECTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component_schema.check"><code class="docutils literal notranslate"><span class="pre">check()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component_schema.plain_text"><code class="docutils literal notranslate"><span class="pre">plain_text()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component_schema.schema"><code class="docutils literal notranslate"><span class="pre">schema()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component_schema.settings"><code class="docutils literal notranslate"><span class="pre">settings()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component_schema.short_help"><code class="docutils literal notranslate"><span class="pre">short_help()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component_schema.template"><code class="docutils literal notranslate"><span class="pre">template()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.constants.html">mbw.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.core.html">mbw.core module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.debug.html">mbw.debug module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.density.html">mbw.density module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.domain.html">mbw.domain module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.envmanager.html">mbw.envmanager module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.ice.html">mbw.ice module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.internal_pressure.html">mbw.internal_pressure module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.legacy.html">mbw.legacy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.momentum.html">mbw.momentum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.open_boundaries.html">mbw.open_boundaries module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.operators.html">mbw.operators module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.parallel.html">mbw.parallel module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.radiation.html">mbw.radiation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.rivers.html">mbw.rivers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.simulation.html">mbw.simulation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.sources.html">mbw.sources module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.subdiv.html">mbw.subdiv module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.teos10.html">mbw.teos10 module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.tracer.html">mbw.tracer module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_coordinates.html">mbw.vertical_coordinates module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_mixing.html">mbw.vertical_mixing module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.yaml_values.html">mbw.yaml_values module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#module-mbw">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">mbw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mbw.html">mbw package</a></li>
+      <li class="breadcrumb-item active">mbw.component_schema module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-mbw.component_schema">
+<span id="mbw-component-schema-module"></span><h1>mbw.component_schema module<a class="headerlink" href="#module-mbw.component_schema" title="Link to this heading"></a></h1>
+<p>What a component can be configured with: its settings, read from its constructor.</p>
+<p>A component’s YAML file (<code class="xref py py-meth docutils literal notranslate"><span class="pre">mbw.component.Component.from_yaml()</span></code>) is a mapping of
+its constructor’s arguments. This module describes those arguments for tools that
+write or check such files (mbw-compose, <code class="docutils literal notranslate"><span class="pre">mbw</span> <span class="pre">components</span> <span class="pre">NAME</span> <span class="pre">--schema</span></code>):</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">mbw.component_schema</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cs</span><span class="o">.</span><span class="n">schema</span><span class="p">(</span><span class="n">mbw_water_age</span><span class="o">.</span><span class="n">WaterAge</span><span class="p">)[</span><span class="s2">"settings"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="go">{'name': 'rivers', 'kind': 'list', 'required': False, 'default': None, ...}</span>
+</pre></div>
+</div>
+<p>Everything comes from what the component already has: the signature (names, defaults,
+type hints), <code class="xref py py-attr docutils literal notranslate"><span class="pre">yaml_paths</span></code> and the <code class="docutils literal notranslate"><span class="pre">Args:</span></code> section of
+the constructor’s or the class’s docstring (Google style; <code class="docutils literal notranslate"><span class="pre">a,</span> <span class="pre">b:</span> <span class="pre">...</span></code> documents
+both). A component needs nothing extra to be described.</p>
+<dl class="py data">
+<dt class="sig sig-object py" id="mbw.component_schema.KINDS">
+<span class="sig-prename descclassname"><span class="pre">mbw.component_schema.</span></span><span class="sig-name descname"><span class="pre">KINDS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('bool',</span> <span class="pre">'int',</span> <span class="pre">'float',</span> <span class="pre">'str',</span> <span class="pre">'choice',</span> <span class="pre">'path',</span> <span class="pre">'list',</span> <span class="pre">'mapping',</span> <span class="pre">'any',</span> <span class="pre">'object')</span></span><a class="headerlink" href="#mbw.component_schema.KINDS" title="Link to this definition"></a></dt>
+<dd><p>not expressible in YAML (a domain, a function,
+…); such an argument is given in the run script.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The kinds of setting. <code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mbw.component_schema.RUN_OBJECTS">
+<span class="sig-prename descclassname"><span class="pre">mbw.component_schema.</span></span><span class="sig-name descname"><span class="pre">RUN_OBJECTS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('domain',</span> <span class="pre">'sim',</span> <span class="pre">'simulation',</span> <span class="pre">'grid',</span> <span class="pre">'logger')</span></span><a class="headerlink" href="#mbw.component_schema.RUN_OBJECTS" title="Link to this definition"></a></dt>
+<dd><p>Arguments that are objects of the run itself (never in YAML), even without a type hint.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component_schema.check">
+<span class="sig-prename descclassname"><span class="pre">mbw.component_schema.</span></span><span class="sig-name descname"><span class="pre">check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls_or_schema</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span></span><a class="headerlink" href="#mbw.component_schema.check" title="Link to this definition"></a></dt>
+<dd><p>Problems with <code class="docutils literal notranslate"><span class="pre">data</span></code>, a component’s YAML configuration, as messages (empty:
+fine). <code class="docutils literal notranslate"><span class="pre">cls_or_schema</span></code>: the component class, or its <a class="reference internal" href="#mbw.component_schema.schema" title="mbw.component_schema.schema"><code class="xref py py-func docutils literal notranslate"><span class="pre">schema()</span></code></a> (e.g. as JSON
+from <code class="docutils literal notranslate"><span class="pre">mbw</span> <span class="pre">components</span> <span class="pre">--schema</span></code> in another environment). Checks names, required
+settings, kinds and choices; not the values’ sense.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component_schema.plain_text">
+<span class="sig-prename descclassname"><span class="pre">mbw.component_schema.</span></span><span class="sig-name descname"><span class="pre">plain_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#mbw.component_schema.plain_text" title="Link to this definition"></a></dt>
+<dd><p>Docstring text without reST markup: <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">x</span></code> and <code class="xref py py-meth docutils literal notranslate"><span class="pre">b()</span></code> as x, b.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component_schema.schema">
+<span class="sig-prename descclassname"><span class="pre">mbw.component_schema.</span></span><span class="sig-name descname"><span class="pre">schema</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a></span></span><a class="headerlink" href="#mbw.component_schema.schema" title="Link to this definition"></a></dt>
+<dd><p>What component class <code class="docutils literal notranslate"><span class="pre">cls</span></code> is and how it is configured: <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">class</span></code>,
+<code class="docutils literal notranslate"><span class="pre">summary</span></code> (its docstring’s first paragraph), <code class="docutils literal notranslate"><span class="pre">provides</span></code> ({role: exclusive}),
+<code class="docutils literal notranslate"><span class="pre">settings</span></code> (<a class="reference internal" href="#mbw.component_schema.settings" title="mbw.component_schema.settings"><code class="xref py py-func docutils literal notranslate"><span class="pre">settings()</span></code></a>), <code class="docutils literal notranslate"><span class="pre">extra_settings</span></code> (the constructor takes
+<code class="docutils literal notranslate"><span class="pre">**kwargs</span></code>: other keys are passed on), <code class="docutils literal notranslate"><span class="pre">yaml</span></code> (False: a setting it needs
+cannot be written in YAML, so it is created in the run script) and <code class="docutils literal notranslate"><span class="pre">own_yaml</span></code>
+(its YAML file can also be a file of its own format, e.g. fabm.yaml).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component_schema.settings">
+<span class="sig-prename descclassname"><span class="pre">mbw.component_schema.</span></span><span class="sig-name descname"><span class="pre">settings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span></span><a class="headerlink" href="#mbw.component_schema.settings" title="Link to this definition"></a></dt>
+<dd><p>The settings of component class <code class="docutils literal notranslate"><span class="pre">cls</span></code>: one dict per constructor argument with
+<code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">kind</span></code> (see <a class="reference internal" href="#mbw.component_schema.KINDS" title="mbw.component_schema.KINDS"><code class="xref py py-data docutils literal notranslate"><span class="pre">KINDS</span></code></a>), <code class="docutils literal notranslate"><span class="pre">choices</span></code> (for <code class="docutils literal notranslate"><span class="pre">choice</span></code>), <code class="docutils literal notranslate"><span class="pre">required</span></code>,
+<code class="docutils literal notranslate"><span class="pre">default</span></code> (as in YAML; None also when it cannot be written, see
+<code class="docutils literal notranslate"><span class="pre">default_repr</span></code>), <code class="docutils literal notranslate"><span class="pre">help</span></code> and <code class="docutils literal notranslate"><span class="pre">yaml</span></code> (False: given in the run script only).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component_schema.short_help">
+<span class="sig-prename descclassname"><span class="pre">mbw.component_schema.</span></span><span class="sig-name descname"><span class="pre">short_help</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#mbw.component_schema.short_help" title="Link to this definition"></a></dt>
+<dd><p>The first sentence of <code class="docutils literal notranslate"><span class="pre">text</span></code>, at most <code class="docutils literal notranslate"><span class="pre">width</span></code> characters.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component_schema.template">
+<span class="sig-prename descclassname"><span class="pre">mbw.component_schema.</span></span><span class="sig-name descname"><span class="pre">template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls_or_schema</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#mbw.component_schema.template" title="Link to this definition"></a></dt>
+<dd><p>The component’s YAML file: every setting with its value (from <code class="docutils literal notranslate"><span class="pre">values</span></code>, else
+the default) and its help as a comment; settings that cannot be written in YAML
+are listed as comments. Keys of <code class="docutils literal notranslate"><span class="pre">values</span></code> that are not settings (a component
+with <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code>) follow at the end.</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mbw.component.html" class="btn btn-neutral float-left" title="mbw.component module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mbw.constants.html" class="btn btn-neutral float-right" title="mbw.constants module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, Bolding &amp; Bruggeman ApS.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

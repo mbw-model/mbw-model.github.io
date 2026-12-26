@@ -1,43 +1,47 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Coupling MBW through NUOPC</title><meta name="description" content="package mbw-nuopc; the fields and rules shared by all couplers are on the Coupling page">
+<title>couplerkit&#x27;s NUOPC cap: a water model as a NUOPC component</title><meta name="description" content="couplerkit.nuopc; the fields and rules shared by all couplers are on the Coupling page">
 <link rel="icon" href="theme/logo_stacked.png">
 <link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css"><link rel="stylesheet" href="mbw.css">
 <script src="theme/mode.js"></script></head>
 <body>
-<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="networks.html">River networks</a><a href="coupling.html" aria-current="page">Coupling</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
-<section class="band"><div class="bandin"><h1>Coupling MBW through NUOPC</h1><p>package mbw-nuopc; the fields and rules shared by all couplers are on the Coupling page</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#1-what-the-component-is">1. What the component is</a></li><li><a href="#2-fields">2. Fields</a></li><li><a href="#3-grid-and-decomposition">3. Grid and decomposition</a></li><li><a href="#4-time-stepping">4. Time stepping</a></li><li><a href="#5-mbws-configuration-file">5. MBW&#x27;s configuration file</a></li><li><a href="#6-building">6. Building</a></li><li><a href="#7-running">7. Running</a></li><li><a href="#8-worked-example-the-test">8. Worked example: the test</a></li><li><a href="#9-for-mbw-developers-how-it-works">9. For MBW developers: how it works</a></li></ul></aside><article class="doc"><p>This document is for both sides of a coupling: the <strong>MBW developer</strong> who sets up the ocean
-part, and the <strong>atmosphere developer</strong> (WRF, ICON, or any other NUOPC component) who needs
-to know what MBW sends and expects. It covers the fields, the grid, the time stepping,
-building, linking into a driver (ESMX), running, and a worked example (the package's own
-test).</p>
-<p>Status: alpha (mbw-nuopc 0.1.0, ESMF 8.9.1, conda-forge, Linux). What was tested is marked
-as tested. Everything else is written from the NUOPC and ESMX documentation and has not
-been run.</p>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="networks.html">River networks</a><a href="coupling.html" aria-current="page">Coupling</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a><a href="api/index.html">API</a></nav></div></header>
+<section class="band"><div class="bandin"><h1>couplerkit&#x27;s NUOPC cap: a water model as a NUOPC component</h1><p>couplerkit.nuopc; the fields and rules shared by all couplers are on the Coupling page</p></div></section>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#1-what-the-component-is">1. What the component is</a></li><li><a href="#2-fields">2. Fields</a></li><li><a href="#3-grid-and-decomposition">3. Grid and decomposition</a></li><li><a href="#4-time-stepping">4. Time stepping</a></li><li><a href="#5-the-factory-and-the-configuration">5. The factory and the configuration</a></li><li><a href="#6-building-linking-running">6. Building, linking, running</a></li><li><a href="#7-worked-example-mbw-and-the-tests">7. Worked example: MBW, and the tests</a></li><li><a href="#8-writing-an-adapter-for-another-model">8. Writing an adapter for another model</a></li><li><a href="#9-how-it-works">9. How it works</a></li></ul></aside><article class="doc"><p>This document is for both sides of a coupling. The <strong>model developer</strong> (MBW, a
+gotm-ensemble grid of GOTM columns, or another model with a couplerkit adapter) sets up
+the water side. The <strong>atmosphere developer</strong> (WRF, ICON, or any NUOPC component) needs to
+know what the water model sends and expects. It covers the fields, the grid, the time
+stepping, the factory that creates the model, building, linking into a driver (ESMX),
+running, MBW as a worked example, and how to write an adapter for another model.</p>
+<p>Status: alpha (couplerkit 0.1.0, ESMF 8.9.1 from conda-forge, Linux). What was tested is
+marked as tested. Everything else is written from the NUOPC and ESMX documentation and
+has not been run.</p>
 <h2 id="1-what-the-component-is">1. What the component is</h2>
 <ul>
 <li>A NUOPC <strong>model</strong> component (derived from <code>NUOPC_Model</code>). Its Fortran module is
-  <code>mbw_nuopc_cap</code> and it provides <code>SetServices</code> and <code>SetVM</code>, so ESMX and any NUOPC driver
-  can add it like any other model.</li>
-<li>It lives in the shared library <code>libmbw_nuopc</code> (<code>mbw nuopc</code> prints where). MBW runs in
-  Python: the cap starts an embedded Python interpreter in the same process, and MBW's
-  arrays are copied to and from the ESMF fields at each coupling step.</li>
-<li>It is the same MBW: whatever runs in a plain MBW script runs coupled. The only
-  difference is that the surface fluxes come from the coupler (the component
-  <code>mbw.exchange.ImportedFluxes</code>).</li>
+  <code>couplerkit_nuopc_cap</code>, with <code>SetServices</code> and <code>SetVM</code>, so ESMX and any NUOPC driver
+  add it like any other model.</li>
+<li>It is in the shared library <code>libcouplerkit_nuopc</code> (<code>python -m couplerkit.nuopc</code>
+  prints where). The model runs in Python: the cap starts an embedded Python interpreter
+  in the same process. At each coupling step it copies the fields between the ESMF fields
+  and the model's arrays.</li>
+<li>The cap is <strong>model-neutral</strong>. It talks to couplerkit's <code>Model</code> interface only. The
+  component attribute <code>factory</code> names the Python function that creates the model, so one
+  library serves MBW, GOTM-based models and anything else with an adapter.</li>
 </ul>
 <h2 id="2-fields">2. Fields</h2>
-<p>Names are those of CMEPS (the NUOPC mediator of CESM/UFS), which most NUOPC atmospheres
-know. The cap adds them to the NUOPC field dictionary if they are missing, with the units
-below as canonical units. Fields are 2D and live at the cell centres of MBW's grid (Section
-3). A field that is not connected is not realized: an export nobody wants is simply not
-sent.</p>
-<h3 id="exported-by-mbw-ocean--atmosphere">Exported by MBW (ocean → atmosphere)</h3>
+<p>The fields are <code>couplerkit.fields.EXPORTS</code> and <code>IMPORTS</code>, shared with couplerkit's OASIS3-MCT
+and YAC couplers. On the NUOPC side they have the names of CMEPS (the NUOPC mediator of
+CESM/UFS), which most NUOPC atmospheres know. The cap adds them to the NUOPC field
+dictionary if they are missing, with the units below as canonical units. Fields are 2D at
+the cell centres of the model's grid (Section 3). The cap realizes only connected fields,
+so an export nobody wants is not sent. A model offers only the fields its adapter has.</p>
+<h3 id="exported-water--atmosphere">Exported (water → atmosphere)</h3>
 <table>
 <thead>
 <tr>
 <th>NUOPC name</th>
+<th>couplerkit</th>
 <th>Units</th>
 <th>Meaning</th>
 </tr>
@@ -45,43 +49,58 @@ sent.</p>
 <tbody>
 <tr>
 <td><code>So_t</code></td>
+<td><code>sst</code></td>
 <td>K</td>
-<td>sea surface temperature: in-situ temperature of the top layer (MBW holds degC; the cap adds 273.15)</td>
+<td>sea surface temperature: in-situ temperature of the top layer (the model holds degC; the cap adds 273.15)</td>
 </tr>
 <tr>
 <td><code>So_s</code></td>
-<td>g kg-1</td>
-<td>sea surface salinity: <strong>absolute</strong> salinity (TEOS-10) of the top layer</td>
+<td><code>sss</code></td>
+<td>1</td>
+<td>sea surface salinity: <strong>practical</strong> salinity (PSS-78), as CMEPS's <code>So_s</code>; only from models that can convert (below)</td>
 </tr>
 <tr>
 <td><code>So_u</code></td>
+<td><code>ssu_east</code></td>
 <td>m s-1</td>
-<td>eastward surface velocity (top layer; 2D runs: depth-averaged)</td>
+<td>eastward surface velocity</td>
 </tr>
 <tr>
 <td><code>So_v</code></td>
+<td><code>ssv_north</code></td>
 <td>m s-1</td>
-<td>northward surface velocity (as <code>So_u</code>)</td>
+<td>northward surface velocity</td>
 </tr>
 <tr>
 <td><code>So_ssh</code></td>
+<td><code>ssh</code></td>
 <td>m</td>
 <td>surface elevation</td>
 </tr>
 <tr>
 <td><code>So_omask</code></td>
+<td><code>fraction</code></td>
 <td>1</td>
-<td>water fraction: 1 at water points, 0 on land (constant without drying)</td>
+<td>water fraction: 1 at water points, 0 on land</td>
 </tr>
 </tbody>
 </table>
-<p>Land points carry MBW's fill value, -2e20 (<code>So_omask</code>: 0). A 2D (barotropic) run has no
-temperature or salinity, so <code>So_t</code> and <code>So_s</code> are fill values there.</p>
-<h3 id="imported-by-mbw-atmosphere--ocean">Imported by MBW (atmosphere → ocean)</h3>
+<p><strong>Salinity.</strong> couplerkit's <code>sss</code> is <strong>absolute</strong> salinity (TEOS-10, g kg-1). The OASIS3-MCT
+and YAC couplers send it like that. CMEPS's <code>So_s</code> is practical salinity. The conversion
+needs the model's equation of state and position, so it belongs to the model: the cap
+offers <code>So_s</code> only if the model has the optional method <code>practical_salinity(sss)</code>
+(Section 8), and sends its result. MBW's adapter uses MBW's own TEOS-10 (GSW-Fortran's
+<code>gsw_SP_from_SA</code> at pressure 0 and each cell's longitude and latitude). The model's
+numerics do not change. Practical salinity is about 0.5 % lower (35.0 practical is about
+35.17 g kg-1 absolute).</p>
+<p>Land points carry the fill value -2e20 (<code>So_omask</code>: 0). A field the model does not have
+at a time, such as the SST of a 2D run, is a fill value too.</p>
+<h3 id="imported-atmosphere--water">Imported (atmosphere → water)</h3>
 <table>
 <thead>
 <tr>
 <th>NUOPC name</th>
+<th>couplerkit</th>
 <th>Units</th>
 <th>Sign</th>
 <th>Meaning</th>
@@ -90,221 +109,198 @@ temperature or salinity, so <code>So_t</code> and <code>So_s</code> are fill val
 <tbody>
 <tr>
 <td><code>Foxx_taux</code></td>
+<td><code>taux_east</code></td>
 <td>Pa</td>
 <td>+ eastward</td>
-<td>stress of the air on the water, eastward component</td>
+<td>stress of the air on the water, eastward</td>
 </tr>
 <tr>
 <td><code>Foxx_tauy</code></td>
+<td><code>tauy_north</code></td>
 <td>Pa</td>
 <td>+ northward</td>
 <td>as <code>Foxx_taux</code>, northward</td>
 </tr>
 <tr>
 <td><code>Foxx_nsf</code></td>
+<td><code>nsf</code></td>
 <td>W m-2</td>
 <td>+ into the water</td>
 <td>net non-shortwave heat flux: sensible + latent + net longwave</td>
 </tr>
 <tr>
 <td><code>Foxx_swnet</code></td>
+<td><code>swr</code></td>
 <td>W m-2</td>
 <td>+ into the water</td>
-<td>net shortwave radiation entering the water (after reflection; MBW's albedo is not applied again)</td>
+<td>net shortwave radiation entering the water (after reflection)</td>
 </tr>
 <tr>
 <td><code>Foxx_pe</code></td>
+<td><code>pe</code></td>
 <td>kg m-2 s-1</td>
 <td>+ into the water</td>
-<td>precipitation minus evaporation (the cap divides by 1000 kg m-3 to get MBW's m s-1)</td>
+<td>precipitation minus evaporation (the cap divides by 1000 kg m-3: the model gets m s-1)</td>
 </tr>
 <tr>
 <td><code>Sa_pslv</code></td>
+<td><code>sp</code></td>
 <td>Pa</td>
 <td></td>
-<td>air pressure at the surface (MBW uses its gradient)</td>
+<td>air pressure at the surface</td>
 </tr>
 </tbody>
 </table>
-<p>Notes for the atmosphere side:</p>
+<p>For the atmosphere side:</p>
 <ul>
-<li><strong>Vectors are east/north.</strong> MBW rotates them to and from its own grid directions, so
-  a rotated or curvilinear ocean grid needs nothing from you.</li>
+<li><strong>Vectors are east/north.</strong> The model rotates them to and from its own grid
+  directions, so a rotated or curvilinear water grid needs nothing from you.</li>
 <li><strong>All fluxes are positive downward (into the water).</strong> Evaporation and an upward
   latent heat flux are negative.</li>
 <li>The <strong>heat flux is split</strong>: <code>Foxx_nsf</code> without shortwave, <code>Foxx_swnet</code> the shortwave
-  alone. MBW puts the shortwave into the water column with its own attenuation.</li>
-<li>Fields held over an interval (Section 4) are best sent as <strong>means over the interval
-  that just ended</strong>, not instantaneous values, so that MBW gets the right amounts of heat,
-  water and momentum.</li>
-<li>An import that is not connected keeps the constant given to
-  <code>ImportedFluxes(taux=..., tauy=..., sp=..., nsf=..., swr=..., pe=...)</code> in MBW's
-  configuration (defaults: 0, and 101325 Pa for pressure). For example, a coupling without
-  <code>Sa_pslv</code> runs at constant air pressure.</li>
-<li><strong>Different names on your side?</strong> If your atmosphere uses other standard names (e.g.
-  RegESM's), make them synonyms in the NUOPC field dictionary
-  (<code>NUOPC_FieldDictionarySetSyno</code>) or rename on one side. MBW's names come from
-  <code>mbw.exchange.EXPORTS</code>/<code>IMPORTS</code> (<code>Field.nuopc_name</code>).</li>
+  alone. The water model puts the shortwave into the water column itself.</li>
+<li>The fields are held over an interval (Section 4), so send <strong>means over the interval
+  that just ended</strong>, not instantaneous values. The water then gets the right amounts of
+  heat, water and momentum.</li>
+<li>An import that is not connected keeps whatever the model's adapter starts with. In
+  MBW that is the constants given to <code>ImportedFluxes(...)</code> (0, and 101325 Pa for
+  pressure).</li>
+<li><strong>Different names on your side?</strong> couplerkit keeps the CMEPS names. If your atmosphere
+  uses other standard names (e.g. RegESM's), make them synonyms in the NUOPC field
+  dictionary (<code>NUOPC_FieldDictionarySetSyno</code>, e.g. in the driver before the components
+  advertise) so that the connectors pair them, or rename on one side. The names come
+  from <code>couplerkit.fields</code> (<code>Field.nuopc_name</code>, <code>Field.nuopc_units</code>).</li>
 </ul>
 <h2 id="3-grid-and-decomposition">3. Grid and decomposition</h2>
-<p>The cap gives ESMF an <code>ESMF_Grid</code> of <strong>MBW's T points (cell centres)</strong>:</p>
+<p>The cap gives ESMF an <code>ESMF_Grid</code> built from the model's <code>couplerkit.Grid</code>:</p>
 <ul>
-<li>the index space is MBW's whole grid, <code>nx_glob × ny_glob</code> (i along MBW's x direction,
-  j along y; for a lon/lat grid i is east and j north), with global indexing
-  (<code>ESMF_INDEX_GLOBAL</code>, 1-based);</li>
-<li>coordinates are spherical in degrees (<code>ESMF_COORDSYS_SPH_DEG</code>), at the centres
-  (<code>ESMF_STAGGERLOC_CENTER</code>) and corners (<code>ESMF_STAGGERLOC_CORNER</code>: corner (i, j) is the
-  south-west corner of cell (i, j), from MBW's X grid), so conservative regridding works;</li>
-<li>the mask item (<code>ESMF_GRIDITEM_MASK</code>) is <strong>1 at water points</strong> (open boundaries
-  included) <strong>and 0 on land</strong>; the area item (<code>ESMF_GRIDITEM_AREA</code>) holds MBW's cell areas
-  in m2;</li>
-<li>the DistGrid has <strong>one DE per PET</strong>: MBW's own subdomain decomposition (<code>deBlockList</code>).
-  MBW's subdomains all have the same size, so the last ones may reach past the grid's
-  edge; the cap gives ESMF only the cells within the grid.</li>
+<li>the index space is the model's global grid, <code>nx_glob × ny_glob</code>, with global indexing
+  (<code>ESMF_INDEX_GLOBAL</code>, 1-based; i along x, j along y);</li>
+<li>the coordinates are spherical in degrees (<code>ESMF_COORDSYS_SPH_DEG</code>), at the centres
+  (<code>ESMF_STAGGERLOC_CENTER</code>) and the corners (<code>ESMF_STAGGERLOC_CORNER</code>: corner (i, j) is
+  the south-west corner of cell (i, j)), so conservative regridding works;</li>
+<li>the mask item (<code>ESMF_GRIDITEM_MASK</code>) is <strong>1 at water points and 0 on land</strong>, and the
+  area item (<code>ESMF_GRIDITEM_AREA</code>) holds the cell areas in m2;</li>
+<li>the DistGrid has <strong>one DE per PET</strong>: each PET's <code>Grid</code> block (<code>i0</code>, <code>j0</code>, its shape)
+  becomes its entry of <code>deBlockList</code>. A block may reach past the global grid's edge (as
+  MBW's equally sized subdomains do); only the cells within the grid (<code>Grid.inside</code>) are
+  given to ESMF.</li>
 </ul>
-<p>Limitation: MBW can leave out subdomains that are all land. The cap does not support
-that yet and stops with a message. Use a decomposition without them, e.g.
-<code>tiling=mbw.parallel.Tiling(nrow, ncol, comm=comm)</code> for the simulation (nrow × ncol =
-number of MBW's PETs).</p>
+<p>Limitation: the PETs' blocks must cover the whole global grid. A model that leaves out
+blocks over land (MBW can) is refused with a message. For MBW, use a decomposition
+without them, e.g. <code>tiling=mbw.parallel.Tiling(nrow, ncol, comm=comm)</code>.</p>
 <p><strong>Regridding</strong> is done by the NUOPC connectors, which the driver controls in its run
-sequence. Useful options (from the NUOPC reference; not yet tested with MBW):</p>
+sequence. Useful options, from the NUOPC reference (not tested yet):</p>
 <div class="codehilite"><pre><span></span><code>ATM -&gt; OCN :remapMethod=bilinear:dstMaskValues=0
 OCN -&gt; ATM :remapMethod=bilinear:srcMaskValues=0:unmappedAction=ignore
 </code></pre></div>
 
-<p><code>srcMaskValues=0</code> keeps MBW's land points out of the SST interpolation. Atmosphere cells
-over land then get no ocean values, and the atmosphere uses its own (<code>So_omask</code> regridded
-conservatively is the ocean fraction of each atmosphere cell). For fluxes,
-<code>remapMethod=conserve</code> keeps the totals. When both components are on the same index space
-(as in the test), <code>remapMethod=redist</code> copies the values exactly.</p>
+<p><code>srcMaskValues=0</code> keeps land points out of the SST interpolation. <code>So_omask</code> regridded
+conservatively is the water fraction of each atmosphere cell. For fluxes,
+<code>remapMethod=conserve</code> keeps the totals. When both components share the index space (as
+in the tests), <code>remapMethod=redist</code> copies the values exactly.</p>
 <h2 id="4-time-stepping">4. Time stepping</h2>
 <ul>
-<li>MBW starts at the driver's <strong>start time</strong> (it is passed to <code>make_simulation</code>).</li>
+<li>The model starts at the driver's <strong>start time</strong>, which is passed to the factory.</li>
 <li>The <strong>coupling interval</strong> is the time step the driver gives the component (the <code>@</code>
-  interval of the run sequence). It must be a <strong>whole number of MBW's macro time steps</strong>
-  (<code>timestep × split_factor</code>). Otherwise the cap stops at the first step with an error
-  that names both.</li>
+  interval of the run sequence). The model's <code>check_interval</code> decides whether it can
+  stop there (MBW: a whole number of macro time steps). If it cannot, the cap stops at
+  the first step with the model's message.</li>
 <li>At each step (<code>ModelAdvance</code>, model clock from t to t + Δ):<ol>
-<li>the imports are copied into MBW and <strong>take effect at once</strong>: MBW redoes its
- preparation of the surface forcing with them (<code>Exchange.apply_imports</code>), so they
- drive the whole interval t → t + Δ, held constant;</li>
-<li>MBW runs Δ / (timestep × split_factor) macro time steps;</li>
-<li>the exports are copied out: the state at t + Δ.</li>
+<li>the imports are copied into the model's <code>imports</code> arrays (converted to the model's
+ units);</li>
+<li><code>model.run_until(t + Δ)</code>: the fields act on the whole interval, held constant;</li>
+<li>the exports are copied out (converted): the state at t + Δ.</li>
 </ol>
 </li>
-<li>The exports are also filled once at initialisation (in Realize): the atmosphere has the
-  SST of the start time for its first step.</li>
-<li><strong>Lag.</strong> In the usual explicit sequence</li>
+<li>The cap also fills the exports once in Realize, so the atmosphere has the start
+  time's SST for its first step.</li>
+<li><strong>Lag.</strong> In the usual explicit sequence (<code>ATM -&gt; OCN</code>, <code>OCN -&gt; ATM</code>, <code>ATM</code>, <code>OCN</code>) both
+  models step from t to t + Δ with the other's fields of time t. A sequential sequence
+  (<code>OCN -&gt; ATM</code>, <code>ATM</code>, <code>ATM -&gt; OCN</code>, <code>OCN</code>) gives the water model the fluxes of the same
+  interval, but the models then run one after the other.</li>
+<li>The cap checks that the driver's time is the model's at every step.</li>
 </ul>
-<p><code>@600
-    ATM -&gt; OCN
-    OCN -&gt; ATM
-    ATM
-    OCN
-  @</code></p>
-<p>both models step from t to t + Δ with the other's fields of time t. MBW sees the fluxes
-  the atmosphere exported at the end of its previous step. A sequential sequence
-  (<code>OCN -&gt; ATM</code>, <code>ATM</code>, <code>ATM -&gt; OCN</code>, <code>OCN</code>) gives MBW the fluxes of the same interval,
-  at the price of running the models one after the other.</p>
-<p>Bit-identity: the coupling layer changes nothing in MBW's numerics. A coupled run equals
-a plain MBW run with the same fluxes prescribed (piecewise constant over the intervals),
-bit for bit, on 1 and 2 PETs (tested, Section 8). Copying instead of sharing memory does
-not affect the results.</p>
-<h2 id="5-mbws-configuration-file">5. MBW's configuration file</h2>
-<p>The component's one attribute, <code>config</code>, names a Python file (default
-<code>mbw_nuopc_config.py</code> in the run folder). It defines:</p>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">mbw</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">mbw.exchange</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImportedFluxes</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">make_simulation</span><span class="p">(</span><span class="n">comm</span><span class="p">,</span> <span class="n">start</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;comm: mpi4py communicator of MBW&#39;s PETs; start: the driver&#39;s start time.&quot;&quot;&quot;</span>
-    <span class="n">domain</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">create_spherical</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">H</span><span class="o">=</span><span class="n">H</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">,</span> <span class="n">comm</span><span class="o">=</span><span class="n">comm</span><span class="p">,</span>
-                                         <span class="n">logger</span><span class="o">=</span><span class="n">mbw</span><span class="o">.</span><span class="n">parallel</span><span class="o">.</span><span class="n">get_logger</span><span class="p">(</span><span class="n">comm</span><span class="o">=</span><span class="n">comm</span><span class="p">))</span>
-    <span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">runtype</span><span class="o">=</span><span class="n">mbw</span><span class="o">.</span><span class="n">RunType</span><span class="o">.</span><span class="n">BAROCLINIC</span><span class="p">,</span>
-                         <span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">ImportedFluxes</span><span class="p">(),</span> <span class="p">(</span><span class="s2">&quot;gotm&quot;</span><span class="p">,</span> <span class="s2">&quot;gotm.yaml&quot;</span><span class="p">)])</span>
-    <span class="n">sim</span><span class="o">.</span><span class="n">temp</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>            <span class="c1"># initial conditions, rivers, open boundaries, output: as always</span>
-    <span class="n">sim</span><span class="o">.</span><span class="n">salt</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">sim</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mi">30</span>         <span class="c1"># micro time step (s), split factor: macro step 300 s</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">finalize</span><span class="p">(</span><span class="n">sim</span><span class="p">):</span>               <span class="c1"># optional, before sim.finish()</span>
-    <span class="k">pass</span>
-</code></pre></div>
-
+<p>The coupling layer does not change the model's numerics. A coupled run equals the same
+model with the same fluxes prescribed (piecewise constant over the intervals), bit for
+bit. This was tested for couplerkit's slab ocean and for MBW on 1 and 2 PETs (Section 7).</p>
+<h2 id="5-the-factory-and-the-configuration">5. The factory and the configuration</h2>
+<p>The component has two attributes:</p>
 <ul>
-<li><code>comm</code> must become the domain's communicator (<code>comm=comm</code>): it is the communicator of
-  the PETs the driver gave MBW (a duplicate of the component VM's), not
-  <code>MPI.COMM_WORLD</code>.</li>
-<li><code>ImportedFluxes</code> must be the simulation's air-sea exchange: the cap checks this.</li>
-<li><code>make_simulation</code> may also return a dict with <code>sim</code>, <code>timestep</code>, <code>split_factor</code> and
-  <code>exports</code> (names from <code>mbw.exchange.EXPORTS</code>, to offer fewer fields).</li>
-<li>Output, restarts, rivers, open boundaries and components are set up as in any MBW
-  script. MBW writes its log and output files in the run folder.</li>
+<li><code>factory</code>: <code>"module:function"</code> (required), e.g. <code>mbw.exchange:from_script</code>. The module
+  must be importable by the embedded Python (<code>PYTHONPATH</code>).</li>
+<li><code>config</code>: a string passed to the factory, e.g. the model's configuration file ("" if
+  not set).</li>
 </ul>
-<h2 id="6-building">6. Building</h2>
-<h3 id="esmf-and-python">ESMF and Python</h3>
-<div class="codehilite"><pre><span></span><code>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>mbw-coupled<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>python<span class="w"> </span><span class="s2">&quot;esmf=*=mpi_mpich*&quot;</span><span class="w"> </span>mpi4py<span class="w"> </span><span class="se">\</span>
+<p>The cap calls <code>function(comm, start, config)</code>:</p>
+<ul>
+<li><code>comm</code> is the mpi4py communicator of the component's PETs (a duplicate of the
+  component VM's communicator, not <code>MPI.COMM_WORLD</code>);</li>
+<li><code>start</code> is the driver's start time (a <code>datetime</code>);</li>
+<li><code>config</code> is the attribute.</li>
+</ul>
+<p>The function returns the model, <strong>already started</strong> at <code>start</code>: an object with
+couplerkit's <code>Model</code> interface (Section 8). The model's grid must use <code>comm</code>.</p>
+<h2 id="6-building-linking-running">6. Building, linking, running</h2>
+<h3 id="building">Building</h3>
+<div class="codehilite"><pre><span></span><code>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>coupled<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>python<span class="w"> </span><span class="s2">"esmf=*=mpi_mpich*"</span><span class="w"> </span>mpi4py<span class="w"> </span>numpy<span class="w"> </span>cftime<span class="w"> </span><span class="se">\</span>
 <span class="w">      </span>libpython-static<span class="w"> </span>cython<span class="w"> </span>scikit-build-core<span class="w"> </span>cmake<span class="w"> </span>gfortran
-conda<span class="w"> </span>activate<span class="w"> </span>mbw-coupled<span class="w">       </span><span class="c1"># sets ESMFMKFILE</span>
-<span class="c1"># install MBW and its components as usual, then:</span>
-pip<span class="w"> </span>install<span class="w"> </span>--no-build-isolation<span class="w"> </span>&lt;path<span class="w"> </span>to<span class="w"> </span>mbw-nuopc&gt;
-mbw<span class="w"> </span>nuopc<span class="w">                        </span><span class="c1"># prints the prefix, library, module and CMake package</span>
+conda<span class="w"> </span>activate<span class="w"> </span>coupled<span class="w">                </span><span class="c1"># sets ESMFMKFILE</span>
+pip<span class="w"> </span>install<span class="w"> </span>--no-build-isolation<span class="w"> </span>&lt;path<span class="w"> </span>to<span class="w"> </span>couplerkit&gt;<span class="w">    </span><span class="c1"># builds the NUOPC cap: ESMFMKFILE is set</span>
+python<span class="w"> </span>-m<span class="w"> </span>couplerkit.nuopc<span class="w">            </span><span class="c1"># prints the prefix, the library and the CMake folder</span>
 </code></pre></div>
 
 <ul>
 <li><strong>ESMF</strong> is found through <code>ESMFMKFILE</code> (the path of <code>esmf.mk</code>). On an HPC system, load
-  its ESMF module, which sets <code>ESMFMKFILE</code>. ESMF, mpi4py and the atmosphere must use the
-  <strong>same MPI</strong>.</li>
-<li><strong>Python</strong>: the cap embeds the Python it was built with. A Python with a shared
-  <code>libpython</code> needs nothing extra. conda-forge's Python is linked statically, so install
-  <code>libpython-static</code>; the whole static library goes into <code>libmbw_nuopc</code> (so the library
-  is large, about 40 MB). Another location: <code>-Ccmake.define.MBW_NUOPC_PYTHON_LIBRARY=&lt;path
-  of libpython3.X.a&gt;</code>.</li>
-<li>Compilers: the environment's gfortran (as MBW). With conda's MPICH and no conda C
-  compiler, set <code>MPICH_CC=cc</code>.</li>
+  its ESMF module. ESMF, mpi4py and the atmosphere must use the <strong>same MPI</strong>.</li>
+<li><strong>Python</strong> (the current install route): the cap embeds the Python it was built with. A
+  Python with a shared <code>libpython</code> needs nothing extra. conda-forge's Python is linked
+  statically, so install <code>libpython-static</code>. The whole static library goes into
+  <code>libcouplerkit_nuopc</code>, which makes it large (about 40 MB). If it is somewhere else:
+  <code>-Ccmake.define.COUPLERKIT_NUOPC_PYTHON_LIBRARY=&lt;path of libpython3.X.a&gt;</code>.</li>
+<li>Compilers: the environment's gfortran. With conda's MPICH and no conda C compiler, set
+  <code>MPICH_CC=cc</code> (and <code>CC=cc</code> for pip).</li>
 </ul>
-<p>The pip install puts the library, its Fortran module and the CMake package files inside
-the Python package:</p>
-<div class="codehilite"><pre><span></span><code>&lt;site-packages&gt;/mbw_nuopc/lib/libmbw_nuopc.so
-&lt;site-packages&gt;/mbw_nuopc/include/mbw_nuopc_cap.mod
-&lt;site-packages&gt;/mbw_nuopc/lib/cmake/mbw_nuopc/mbw_nuopcConfig.cmake
+<p>pip puts the library, its Fortran module and the CMake package files inside the Python
+package (tested):</p>
+<div class="codehilite"><pre><span></span><code>&lt;site-packages&gt;/couplerkit/nuopc/lib/libcouplerkit_nuopc.so
+&lt;site-packages&gt;/couplerkit/nuopc/include/couplerkit_nuopc_cap.mod
+&lt;site-packages&gt;/couplerkit/nuopc/lib/cmake/couplerkit_nuopc/couplerkit_nuopcConfig.cmake
 </code></pre></div>
 
-<p>Without pip: <code>cmake -S . -B build &amp;&amp; cmake --build build &amp;&amp; cmake --install build
---prefix &lt;dir&gt;</code> installs the same files under <code>&lt;dir&gt;</code> (lib, include,
-lib/cmake/mbw_nuopc). The Python package must still be installed (pip) or be on
-<code>PYTHONPATH</code>.</p>
+<p>Without pip, <code>cmake -S . -B build -DCOUPLERKIT_NUOPC=ON &amp;&amp; cmake --build build &amp;&amp; cmake
+--install build --prefix &lt;dir&gt;</code> installs the same files under <code>&lt;dir&gt;</code>. The Python package
+must still be installed or be on <code>PYTHONPATH</code>.</p>
 <h3 id="linking-into-esmx-tested">Linking into ESMX (tested)</h3>
-<p><code>mbw nuopc --esmx</code> prints the component's entry for an ESMX build file:</p>
+<p><code>python -m couplerkit.nuopc --esmx</code> prints the component's entry for an ESMX build file:</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">application</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">exe_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">esmx_mbw</span>
+<span class="w">  </span><span class="nt">exe_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">esmx_coupled</span>
 <span class="w">  </span><span class="nt">disable_comps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ESMX_Data</span>
 <span class="nt">components</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">MBW</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">OCEAN</span><span class="p">:</span><span class="w">                        </span><span class="c1"># any name; the model is chosen at run time (factory)</span>
 <span class="w">    </span><span class="nt">build_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">none</span>
-<span class="w">    </span><span class="nt">install_prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;site-packages&gt;/mbw_nuopc</span>
-<span class="w">    </span><span class="nt">fort_module</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mbw_nuopc_cap.mod</span>
-<span class="w">    </span><span class="nt">libraries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mbw_nuopc</span>
-<span class="w">  </span><span class="nt">ATM</span><span class="p">:</span><span class="w">                          </span><span class="c1"># your atmosphere, e.g. built by ESMX from its sources</span>
+<span class="w">    </span><span class="nt">install_prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;site-packages&gt;/couplerkit/nuopc</span>
+<span class="w">    </span><span class="nt">fort_module</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">couplerkit_nuopc_cap.mod</span>
+<span class="w">    </span><span class="nt">libraries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">couplerkit_nuopc</span>
+<span class="w">  </span><span class="nt">ATM</span><span class="p">:</span><span class="w">                          </span><span class="c1"># your atmosphere</span>
 <span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 </code></pre></div>
 
-<p>Build it with</p>
-<div class="codehilite"><pre><span></span><code>ESMX_Builder<span class="w"> </span>--cmake-args<span class="o">=</span><span class="s2">&quot;-DCMAKE_INSTALL_RPATH_USE_LINK_PATH=ON&quot;</span><span class="w"> </span>esmxBuild.yaml
+<div class="codehilite"><pre><span></span><code>ESMX_Builder<span class="w"> </span>--cmake-args<span class="o">=</span><span class="s2">"-DCMAKE_INSTALL_RPATH_USE_LINK_PATH=ON"</span><span class="w"> </span>esmxBuild.yaml
 </code></pre></div>
 
 <p><code>CMAKE_INSTALL_RPATH_USE_LINK_PATH=ON</code> makes the installed executable find
-<code>libmbw_nuopc</code> where pip put it. Without it, set <code>LD_LIBRARY_PATH</code>. With conda's MPICH
-you may also need <code>-DCMAKE_C_COMPILER=cc -DCMAKE_CXX_COMPILER=c++</code>.</p>
+<code>libcouplerkit_nuopc</code> where pip put it (otherwise set <code>LD_LIBRARY_PATH</code>). With conda's
+MPICH you may also need <code>-DCMAKE_C_COMPILER=cc -DCMAKE_CXX_COMPILER=c++</code>. ESMX splits
+option values at commas, so do not pass <code>-Wl,-rpath,...</code> through it.</p>
 <h3 id="linking-into-another-driver-cmake">Linking into another driver (CMake)</h3>
-<div class="codehilite"><pre><span></span><code><span class="nb">find_package</span><span class="p">(</span><span class="s">mbw_nuopc</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span><span class="w">          </span><span class="c"># -Dmbw_nuopc_DIR=$(mbw nuopc --cmake-dir)</span>
-<span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">my_driver</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">mbw_nuopc::mbw_nuopc</span><span class="p">)</span>
+<div class="codehilite"><pre><span></span><code><span class="nb">find_package</span><span class="p">(</span><span class="s">couplerkit_nuopc</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span><span class="w">   </span><span class="c"># -Dcouplerkit_nuopc_DIR=$(python -m couplerkit.nuopc --cmake-dir)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">my_driver</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">couplerkit_nuopc::couplerkit_nuopc</span><span class="p">)</span>
 </code></pre></div>
 
-<p>In Fortran: <code>use mbw_nuopc_cap, only: mbwSS =&gt; SetServices</code> and
-<code>NUOPC_DriverAddComp(driver, "OCN", mbwSS, ...)</code>. Without CMake: add
-<code>-I&lt;prefix&gt;/include</code> and <code>-L&lt;prefix&gt;/lib -lmbw_nuopc -Wl,-rpath,&lt;prefix&gt;/lib</code> to your
-ESMF compile and link lines.</p>
-<h2 id="7-running">7. Running</h2>
+<p>In Fortran: <code>use couplerkit_nuopc_cap, only: oceanSS =&gt; SetServices</code> and
+<code>NUOPC_DriverAddComp(driver, "OCN", oceanSS, ...)</code>.</p>
+<h3 id="running">Running</h3>
 <div class="codehilite"><pre><span></span><code><span class="c1"># esmxRun.yaml</span>
 <span class="nt">ESMX</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">App</span><span class="p">:</span>
@@ -323,103 +319,213 @@ ESMF compile and link lines.</p>
 <span class="nt">ATM</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 <span class="nt">OCN</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MBW</span>
-<span class="w">  </span><span class="nt">petList</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0-7</span><span class="p p-Indicator">]</span><span class="w">                  </span><span class="c1"># optional: MBW on PETs 0-7 only</span>
+<span class="w">  </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OCEAN</span>
+<span class="w">  </span><span class="nt">petList</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0-7</span><span class="p p-Indicator">]</span><span class="w">                  </span><span class="c1"># optional: the water model on PETs 0-7 only</span>
 <span class="w">  </span><span class="nt">attributes</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">config</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mbw_config.py</span>
+<span class="w">    </span><span class="nt">factory</span><span class="p">:</span><span class="w"> </span><span class="s">"mbw.exchange:from_script"</span>
+<span class="w">    </span><span class="nt">config</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ocean.py</span>
 </code></pre></div>
 
-<div class="codehilite"><pre><span></span><code>mpiexec<span class="w"> </span>-n<span class="w"> </span><span class="m">16</span><span class="w"> </span>./esmx_mbw<span class="w"> </span>esmxRun.yaml
+<div class="codehilite"><pre><span></span><code>mpiexec<span class="w"> </span>-n<span class="w"> </span><span class="m">16</span><span class="w"> </span>./esmx_coupled<span class="w"> </span>esmxRun.yaml
 </code></pre></div>
 
 <ul>
-<li>MBW uses as many subdomains as it gets PETs (<code>petList</code>). They are its MPI processes.</li>
+<li>The model gets the component's PETs as its MPI processes (MBW: one subdomain each).</li>
 <li>The embedded Python is the build's. <code>PYTHONHOME</code> overrides where its standard library
-  is, and <code>PYTHONPATH</code> works as usual. With <code>MBW_NUOPC_PYTHON_SITE=0</code> (Python ≥ 3.14) the
-  interpreter starts without <code>site</code>: no <code>.pth</code> or <code>.start</code> files are processed, so
-  <code>PYTHONPATH</code> must name every folder needed (site-packages included). This is useful
-  when an environment's editable installs must not be touched.</li>
-<li>A Python error prints its traceback on stderr. The cap then returns an ESMF error
-  that says where ("MBW (Python) failed in advance"), and ESMX stops the run.</li>
+  is, and <code>PYTHONPATH</code> works as usual. With <strong><code>COUPLERKIT_PYTHON_SITE=0</code></strong> (Python 3.14
+  or newer) the interpreter starts without <code>site</code>: no <code>.pth</code> or <code>.start</code> files are
+  processed, so <code>PYTHONPATH</code> must name every folder needed, site-packages included. Use
+  it when an environment's editable installs must not be triggered.</li>
+<li><strong>MPI.</strong> ESMF initialises MPI once for the whole executable. ESMF 8.9.1 (conda-forge,
+  MPICH 5) asks for <code>MPI_THREAD_MULTIPLE</code>; the cap prints the level it got. The cap's
+  mpi4py neither initialises nor finalises MPI (<code>mpi4py.rc.initialize = False</code>): it
+  only wraps the component's communicator. When Python initialises MPI itself (e.g.
+  <code>couplerkit.nuopc.Cap</code> used from Python), importing <code>couplerkit.nuopc</code> sets mpi4py's
+  thread level to <code>funneled</code>, as mbw-oasis does: with MPICH 5, mpi4py's
+  default (<code>multiple</code>) aborted next to a Fortran partner at <code>MPI_THREAD_SINGLE</code>. Import
+  <code>couplerkit.nuopc</code> before the model (otherwise it warns), or set
+  <code>MPI4PY_RC_THREAD_LEVEL</code>.</li>
+<li>A Python error prints its traceback on stderr. The cap then returns an ESMF error that
+  says where ("the model (Python) failed in advance"), and the driver stops.</li>
 <li>NUOPC's compliance checker: <code>ESMF_RUNTIME_COMPLIANCECHECK: "ON:depth=4"</code> under
-  <code>ESMX/App</code>. With ESMF 8.9.1 it warns about missing attributes (<code>ShortName</code>, ...,
-  <code>Intent</code>, <code>TimeStamp</code>) for every component, NUOPC's own connectors and the ESMX driver
-  included. MBW gets exactly the warnings a minimal NUOPC model gets, and no others
-  (tested).</li>
+  <code>ESMX/App</code>. ESMF 8.9.1 warns about missing attributes (<code>ShortName</code>, ..., <code>Intent</code>,
+  <code>TimeStamp</code>) for every component, NUOPC's connectors and the ESMX driver included. The
+  cap gets exactly the warnings a minimal NUOPC model gets, and no others (tested).</li>
 </ul>
-<h2 id="8-worked-example-the-test">8. Worked example: the test</h2>
-<p><code>tests/</code> holds a complete coupled system, built and run by <code>ctest</code>:</p>
-<ul>
-<li><code>datm.F90</code>: a small <strong>data atmosphere</strong> (a NUOPC model) on a grid with MBW's index
-  space (attributes <code>nx</code>, <code>ny</code>). It exports all six imports of MBW as simple functions of
-  the coupling interval k and the indices i, j (<code>Foxx_pe</code> in kg m-2 s-1). It imports
-  <code>So_t</code> and writes what it receives to <code>datm_So_t.nc</code>.</li>
-<li><code>ocean.py</code>: MBW's configuration file: an 11 × 8 lon/lat basin (land in one corner),
-  baroclinic, 5 σ-layers, micro step 10 s, split factor 5 (macro step 50 s).</li>
-<li><code>run_esmx.py</code>: writes the <code>esmxRun.yaml</code> below, runs the ESMX application on N PETs,
-  and checks the logs and the results. MBW's final elevation, temperature and velocities
-  and the SST the atmosphere received at every coupling time must equal those of
-  <code>reference.py</code>, a plain MBW run with the same fields prescribed as ordinary air-sea
-  fluxes (no coupler), <strong>bit for bit</strong>.</li>
-</ul>
-<div class="codehilite"><pre><span></span><code><span class="nt">ESMX</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">App</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">startTime</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2020-01-01T00:00:00</span>
-<span class="w">    </span><span class="nt">stopTime</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2020-01-01T01:00:00</span>
-<span class="w">    </span><span class="nt">ESMF_RUNTIME_COMPLIANCECHECK</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ON:depth=4&quot;</span>
-<span class="w">  </span><span class="nt">Driver</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">componentList</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ATM</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">OCN</span><span class="p p-Indicator">]</span>
-<span class="w">    </span><span class="nt">runSequence</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
-<span class="w">      </span><span class="no">@600</span>
-<span class="w">        </span><span class="no">ATM -&gt; OCN :remapMethod=redist</span>
-<span class="w">        </span><span class="no">OCN -&gt; ATM :remapMethod=redist</span>
-<span class="w">        </span><span class="no">ATM</span>
-<span class="w">        </span><span class="no">OCN</span>
-<span class="w">      </span><span class="no">@</span>
-<span class="nt">ATM</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DATM</span>
-<span class="w">  </span><span class="nt">attributes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">nx</span><span class="p">:</span><span class="w"> </span><span class="nv">11</span><span class="p p-Indicator">,</span><span class="nt"> ny</span><span class="p">:</span><span class="w"> </span><span class="nv">8</span><span class="p p-Indicator">}</span>
-<span class="nt">OCN</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MBW</span>
-<span class="w">  </span><span class="nt">attributes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">config</span><span class="p">:</span><span class="w"> </span><span class="nv">.../tests/ocean.py</span><span class="p p-Indicator">}</span>
+<h2 id="7-worked-example-mbw-and-the-tests">7. Worked example: MBW, and the tests</h2>
+<h3 id="mbw">MBW</h3>
+<p>MBW's adapter is <code>mbw.exchange</code> (MBW core). Its factory is
+<strong><code>mbw.exchange:from_script</code></strong>, and <code>config</code> is a Python file:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># ocean.py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">mbw</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mbw.exchange</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImportedFluxes</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">make_simulation</span><span class="p">(</span><span class="n">comm</span><span class="p">,</span> <span class="n">start</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""comm: mpi4py communicator of MBW's PETs; start: the driver's start time."""</span>
+    <span class="n">domain</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">create_spherical</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">H</span><span class="o">=</span><span class="n">H</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">,</span> <span class="n">comm</span><span class="o">=</span><span class="n">comm</span><span class="p">,</span>
+                                         <span class="n">logger</span><span class="o">=</span><span class="n">mbw</span><span class="o">.</span><span class="n">parallel</span><span class="o">.</span><span class="n">get_logger</span><span class="p">(</span><span class="n">comm</span><span class="o">=</span><span class="n">comm</span><span class="p">))</span>
+    <span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">runtype</span><span class="o">=</span><span class="n">mbw</span><span class="o">.</span><span class="n">RunType</span><span class="o">.</span><span class="n">BAROCLINIC</span><span class="p">,</span>
+                         <span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">ImportedFluxes</span><span class="p">(),</span> <span class="p">(</span><span class="s2">"gotm"</span><span class="p">,</span> <span class="s2">"gotm.yaml"</span><span class="p">)])</span>
+    <span class="n">sim</span><span class="o">.</span><span class="n">temp</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>      <span class="c1"># initial conditions, rivers, open boundaries, output: as always</span>
+    <span class="n">sim</span><span class="o">.</span><span class="n">salt</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">sim</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mi">30</span>   <span class="c1"># micro time step (s), split factor: macro step 300 s</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">finalize</span><span class="p">(</span><span class="n">sim</span><span class="p">):</span>         <span class="c1"># optional, before sim.finish()</span>
+    <span class="k">pass</span>
 </code></pre></div>
 
-<p>Results (2026-12-25; ESMF 8.9.1, MPICH 5, gfortran 16, Python 3.15): on 1 PET and on 2
-PETs (MBW subdomains of 8 and 3 columns; the data atmosphere decomposed differently and
-connected by redistribution), MBW's state and the received SST equal the reference bit for
-bit, with no compliance warnings beyond those of the data atmosphere. The same holds with
-the cap installed by pip and the application built by <code>ESMX_Builder</code>.</p>
-<p>To build and run it:</p>
-<div class="codehilite"><pre><span></span><code>cmake<span class="w"> </span>-S<span class="w"> </span>&lt;mbw-nuopc&gt;<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DMBW_NUOPC_TESTS<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
-<span class="w">      </span>-DMBW_NUOPC_TEST_ENVIRONMENT<span class="o">=</span><span class="s2">&quot;PYTHONPATH=...;LC_ALL=C.UTF-8&quot;</span>
+<ul>
+<li>The domain must use <code>comm</code> (<code>comm=comm</code>).</li>
+<li><code>ImportedFluxes</code> must be the simulation's air-sea exchange; <code>Exchange</code> checks it.</li>
+<li><code>make_simulation</code> may also return a dict with <code>sim</code>, <code>timestep</code>, <code>split_factor</code>,
+  optionally <code>exports</code> (names of <code>couplerkit.fields.EXPORTS</code>, to offer fewer fields) and
+  <code>start</code> (used when the coupler gives none).</li>
+<li><code>from_script</code> creates the <code>mbw.exchange.Exchange</code> (MBW's <code>couplerkit.Model</code>), starts the
+  simulation at the driver's start time and returns it. <code>Exchange.practical_salinity</code>
+  gives <code>So_s</code> with <code>mbw.teos10.sp_from_sa</code>. <code>Exchange.finish</code> calls <code>finalize(sim)</code> and
+  <code>sim.finish()</code>. The fluxes last received are part of MBW's restart.</li>
+<li>Output, restarts, rivers, open boundaries and components are set up as in any MBW
+  script.</li>
+</ul>
+<h3 id="the-tests-testsnuopc">The tests (<code>tests/nuopc</code>)</h3>
+<p>A complete coupled system, built with <code>-DCOUPLERKIT_NUOPC_TESTS=ON</code> and run by <code>ctest</code>:</p>
+<ul>
+<li><code>datm.F90</code>: a small <strong>data atmosphere</strong> (a NUOPC model) on a grid with the water
+  model's index space (attributes <code>nx</code>, <code>ny</code>). It exports the six imports as simple
+  functions of the coupling interval k and the indices i, j (<code>atmosphere.py</code> computes the
+  same values), imports <code>So_t</code> and <code>So_s</code>, and writes what it receives to <code>datm_So_t.nc</code>
+  and <code>datm_So_s.nc</code>.</li>
+<li><code>slab_model.py</code>: couplerkit's <code>SlabOcean</code> with a salinity and a made-up
+  <code>practical_salinity</code>, its factory <code>slab_model:make</code>, and its plain Python reference.
+  <strong>No MBW, no GOTM.</strong></li>
+<li><code>mbw_ocean.py</code>, <code>mbw_common.py</code>, <code>mbw_reference.py</code>: MBW (factory
+  <code>mbw.exchange:from_script</code>): an 11 × 8 lon/lat basin with land in one corner,
+  baroclinic, 5 σ-layers, micro step 10 s, split factor 5. The reference is a plain MBW
+  run with the same fields prescribed as ordinary air-sea fluxes (no coupler).</li>
+<li><code>run_esmx.py --model slab|mbw</code>: writes <code>esmxRun.yaml</code> (redist connectors, compliance
+  checker on), runs the ESMX application on N PETs, and checks the logs. The model's
+  final state and the SST and practical salinity the atmosphere received at every
+  coupling time must equal the reference <strong>bit for bit</strong>. Without MBW the MBW runs are
+  skipped (status 77).</li>
+<li><code>test_nuopc_cap.py</code> (pytest): <code>couplerkit.nuopc.Cap</code> driven from Python as the Fortran
+  cap drives it, against the same references; the MBW test is skipped without MBW.</li>
+</ul>
+<div class="codehilite"><pre><span></span><code>cmake<span class="w"> </span>-S<span class="w"> </span>&lt;couplerkit&gt;<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DCOUPLERKIT_NUOPC_TESTS<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>-DCOUPLERKIT_NUOPC_TEST_ENVIRONMENT<span class="o">=</span><span class="s2">"PYTHONPATH=...;LC_ALL=C.UTF-8;COUPLERKIT_PYTHON_SITE=0"</span>
 cmake<span class="w"> </span>--build<span class="w"> </span>build
-ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>--output-on-failure
+ctest<span class="w"> </span>--test-dir<span class="w"> </span>build/tests/nuopc<span class="w"> </span>--output-on-failure
 </code></pre></div>
 
-<p><code>MBW_NUOPC_TEST_PYTHON</code> is the Python command (a list) that runs the checks and
-<code>MBW_NUOPC_TEST_ENVIRONMENT</code> the environment of the tests. <code>LC_ALL=C.UTF-8</code> avoids locales
-whose number format breaks MPI's environment parsing.</p>
-<h2 id="9-for-mbw-developers-how-it-works">9. For MBW developers: how it works</h2>
+<p><code>COUPLERKIT_NUOPC_TEST_PYTHON</code> is the Python command (a list) that runs the checks.
+<code>COUPLERKIT_NUOPC_TEST_ENVIRONMENT</code> is the environment of the tests. <code>LC_ALL=C.UTF-8</code>
+avoids locales whose number format breaks MPI's environment parsing.</p>
+<p>Results (2026-12-25; ESMF 8.9.1, MPICH 5, gfortran 16, Python 3.15): the slab ocean and
+MBW pass on 1 PET and on 2 PETs. On 2 PETs the slab is cut into blocks of 6 and 5
+columns, MBW into subdomains of 8 and 3 columns, and the data atmosphere is decomposed
+differently and connected by redistribution. The state and the received SST and practical
+salinity equal the references bit for bit. There are no compliance warnings beyond those
+of the data atmosphere. The same holds with couplerkit installed by pip and the
+application built by <code>ESMX_Builder</code> (2 PETs, slab and MBW).</p>
+<h2 id="8-writing-an-adapter-for-another-model">8. Writing an adapter for another model</h2>
+<p>An adapter is a Python object with couplerkit's <code>Model</code> interface (<code>couplerkit.model</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Attribute / method</th>
+<th>What the cap does with it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grid</code>: <code>couplerkit.Grid</code></td>
+<td>builds the ESMF grid and the decomposition from it (centres, corners, areas, mask, <code>i0</code>, <code>j0</code>, <code>nx_glob</code>, <code>ny_glob</code>, <code>comm</code>)</td>
+</tr>
+<tr>
+<td><code>time</code></td>
+<td>checks it against the driver's clock at each step (a <code>datetime</code> or <code>cftime</code> datetime)</td>
+</tr>
+<tr>
+<td><code>exports</code>: name → array <code>[ny, nx]</code></td>
+<td>read after <code>run_until</code> and once at the start; fill value on land; the cap converts to NUOPC units</td>
+</tr>
+<tr>
+<td><code>imports</code>: name → <strong>writable</strong> array <code>[ny, nx]</code></td>
+<td>the cap writes the received fields (converted to the model's units) into them before <code>run_until</code></td>
+</tr>
+<tr>
+<td><code>check_interval(seconds) -&gt; int</code></td>
+<td>must raise if the model cannot stop after <code>seconds</code></td>
+</tr>
+<tr>
+<td><code>run_until(time) -&gt; int</code></td>
+<td>advances the model; the values in <code>imports</code> act on the whole interval</td>
+</tr>
+<tr>
+<td><code>finish()</code> (optional)</td>
+<td>called in the cap's Finalize</td>
+</tr>
+<tr>
+<td><code>practical_salinity(sss)</code> (optional)</td>
+<td>gives <code>So_s</code> from the <code>sss</code> export (<code>[ny, nx]</code>, fill value kept); without it <code>So_s</code> is not offered</td>
+</tr>
+</tbody>
+</table>
+<p>The names are those of <code>couplerkit.fields</code> (<code>sst</code>, <code>sss</code>, ..., <code>taux_east</code>, ...). Their units
+are the model-side units of the tables in Section 2 (degC, g kg-1, m s-1). Arrays are C
+order <code>[y, x]</code> over the process's block, including any cells outside the global grid
+(they are ignored). <code>couplerkit.check_model(model)</code> tells what is missing.</p>
+<p>Then write a factory:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># my_model/coupling.py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">couplerkit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">my_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">Model</span> <span class="k">as</span> <span class="n">Mine</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Adapter</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">comm</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">model</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">grid</span> <span class="o">=</span> <span class="n">couplerkit</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">lon_corners</span><span class="p">,</span> <span class="n">lat_corners</span><span class="p">,</span> <span class="n">area</span><span class="p">,</span> <span class="n">mask</span><span class="p">,</span>
+                                    <span class="n">i0</span><span class="o">=...</span><span class="p">,</span> <span class="n">j0</span><span class="o">=...</span><span class="p">,</span> <span class="n">nx_glob</span><span class="o">=...</span><span class="p">,</span> <span class="n">ny_glob</span><span class="o">=...</span><span class="p">,</span> <span class="n">comm</span><span class="o">=</span><span class="n">comm</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">imports</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"taux_east"</span><span class="p">:</span> <span class="n">model</span><span class="o">.</span><span class="n">taux</span><span class="p">,</span> <span class="s2">"nsf"</span><span class="p">:</span> <span class="n">model</span><span class="o">.</span><span class="n">heat_flux</span><span class="p">,</span> <span class="o">...</span><span class="p">}</span>  <span class="c1"># writable views</span>
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">time</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">time</span>
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">exports</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="p">{</span><span class="s2">"sst"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">sst_with_fill</span><span class="p">(),</span> <span class="o">...</span><span class="p">}</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_interval</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seconds</span><span class="p">):</span> <span class="o">...</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run_until</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time</span><span class="p">):</span> <span class="o">...</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">make</span><span class="p">(</span><span class="n">comm</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">config</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Mine</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">comm</span><span class="o">=</span><span class="n">comm</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">start</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Adapter</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">comm</span><span class="p">)</span>
+</code></pre></div>
+
+<p>and name it in the run configuration: <code>factory: "my_model.coupling:make"</code>,
+<code>config: my_model.yaml</code>. <code>couplerkit.testing.SlabOcean</code> is the smallest complete
+example; <code>tests/nuopc/slab_model.py</code> adds the optional methods.</p>
+<p>Bit-identity hints: the cap copies values; it only converts units (adds 273.15 to <code>sst</code>,
+divides <code>Foxx_pe</code> by 1000). For a coupled run to equal an uncoupled one, the model must
+use the received fields exactly as it uses prescribed ones. MBW's <code>Exchange.apply_imports</code>
+shows what that can take: MBW prepares a step's surface forcing at the end of the previous
+step, so the adapter redoes that preparation when new fields arrive.</p>
+<h2 id="9-how-it-works">9. How it works</h2>
 <ul>
-<li><code>src/fortran/mbw_nuopc_cap.F90</code>: the NUOPC model (Advertise, RealizeProvided, Advance,
-  Finalize specialised). <code>src/fortran/mbw_nuopc_bridge.F90</code>: <code>bind(c)</code> interfaces to the
-  bridge and to the few functions of Python's C API that start the interpreter (PEP 741's
-  <code>PyInitConfig</code> on Python ≥ 3.14).</li>
-<li><code>src/mbw_nuopc/_bridge.pyx</code>: <code>cdef public</code> C functions (init, grid, fields, start,
-  set_import, get_export, advance, finalize). It is compiled into the library as the
-  built-in module <code>_mbw_nuopc_bridge</code> (Cython <code>--module-name</code>; registered before the
+<li><code>src/couplerkit/nuopc/couplerkit_nuopc_cap.F90</code>: the NUOPC model (Advertise,
+  RealizeProvided, Advance and Finalize specialised).
+  <code>couplerkit_nuopc_bridge.F90</code>: <code>bind(c)</code> interfaces to the bridge and to the few
+  functions of Python's C API that start the interpreter (PEP 741's <code>PyInitConfig</code> on
+  Python 3.14 or newer).</li>
+<li><code>src/couplerkit/nuopc/_bridge.pyx</code>: <code>cdef public</code> C functions (init, grid, fields,
+  set_import, get_export, advance, finalize), compiled into the library as the built-in
+  module <code>_couplerkit_nuopc_bridge</code> (Cython <code>--module-name</code>, registered before the
   interpreter starts), not imported from a file.</li>
-<li><code>src/mbw_nuopc/cap.py</code>: <code>Cap</code>, the MBW side. It knows nothing of ESMF, so it can be
-  driven from Python (<code>tests/test_cap.py</code> does that and compares with the reference). It
-  holds the unit conversions (<code>CONVERSIONS</code>) and the decomposition blocks.</li>
-<li><code>mbw.exchange</code> (MBW core): the fields, the local grid and <code>Exchange</code> (export and import
-  arrays, <code>apply_imports</code>, <code>run_until</code>). It is shared with mbw-oasis and mbw-yac, so all
-  three couplers send and receive the same things.</li>
+<li><code>src/couplerkit/nuopc/__init__.py</code>: <code>Cap</code>, the Python side. It knows nothing of ESMF, so
+  it can be driven from Python (<code>test_nuopc_cap.py</code> does). It loads the factory, holds the
+  decomposition blocks and does the unit conversions (<code>couplerkit.fields.to_nuopc</code>,
+  <code>from_nuopc</code>) and the practical-salinity call.</li>
 </ul>
-<p>Open points: subdomains left out over land; Python already running in the process (e.g.
-another embedded-Python component); field names other than CMEPS's; zero-copy fields;
-MBW restarts driven by NUOPC's restart alarms; loading the cap as a shared object at run
-time (ESMX <code>model: libmbw_nuopc.so</code>) instead of linking it.</p>
+<p>Open points: blocks left out over land; Python already running in the process (another
+embedded-Python component); zero-copy fields; restarts driven by NUOPC's restart alarms;
+loading the cap as a shared object at run time (ESMX <code>model: libcouplerkit_nuopc.so</code>)
+instead of linking it.</p>
 <!--
 SPDX-FileCopyrightText: 2026 Bolding & Bruggeman ApS
 SPDX-License-Identifier: EUPL-1.2

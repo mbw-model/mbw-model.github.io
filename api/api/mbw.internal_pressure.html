@@ -1,0 +1,263 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mbw.internal_pressure module &mdash; mbw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="mbw.legacy module" href="mbw.legacy.html" />
+    <link rel="prev" title="mbw.ice module" href="mbw.ice.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            mbw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="mbw.html">mbw package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="mbw.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="mbw.airsea.html">mbw.airsea module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.callgraph.html">mbw.callgraph module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.cli.html">mbw.cli module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component.html">mbw.component module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component_schema.html">mbw.component_schema module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.constants.html">mbw.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.core.html">mbw.core module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.debug.html">mbw.debug module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.density.html">mbw.density module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.domain.html">mbw.domain module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.envmanager.html">mbw.envmanager module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.ice.html">mbw.ice module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">mbw.internal_pressure module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.internal_pressure.Base"><code class="docutils literal notranslate"><span class="pre">Base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.internal_pressure.BlumbergMellor"><code class="docutils literal notranslate"><span class="pre">BlumbergMellor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.internal_pressure.Prescribed"><code class="docutils literal notranslate"><span class="pre">Prescribed</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.internal_pressure.ShchepetkinMcwilliams"><code class="docutils literal notranslate"><span class="pre">ShchepetkinMcwilliams</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.legacy.html">mbw.legacy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.momentum.html">mbw.momentum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.open_boundaries.html">mbw.open_boundaries module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.operators.html">mbw.operators module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.parallel.html">mbw.parallel module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.radiation.html">mbw.radiation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.rivers.html">mbw.rivers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.simulation.html">mbw.simulation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.sources.html">mbw.sources module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.subdiv.html">mbw.subdiv module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.teos10.html">mbw.teos10 module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.tracer.html">mbw.tracer module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_coordinates.html">mbw.vertical_coordinates module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_mixing.html">mbw.vertical_mixing module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.yaml_values.html">mbw.yaml_values module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#module-mbw">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">mbw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mbw.html">mbw package</a></li>
+      <li class="breadcrumb-item active">mbw.internal_pressure module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-mbw.internal_pressure">
+<span id="mbw-internal-pressure-module"></span><h1>mbw.internal_pressure module<a class="headerlink" href="#module-mbw.internal_pressure" title="Link to this heading"></a></h1>
+<p>The internal (baroclinic) pressure gradient.</p>
+<p>In a baroclinic run the horizontal pressure gradient has an external part, from the
+slope of the surface elevation, and an internal part, from the density field. The
+momentum equations take the internal part as layer-integrated tendencies
+<a class="reference internal" href="#mbw.internal_pressure.Base.idpdx" title="mbw.internal_pressure.Base.idpdx"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Base.idpdx</span></code></a>, <a class="reference internal" href="#mbw.internal_pressure.Base.idpdy" title="mbw.internal_pressure.Base.idpdy"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Base.idpdy</span></code></a> (m² s⁻²), computed from the buoyancy at the start
+of each macro time step (<code class="docutils literal notranslate"><span class="pre">internal_pressure(buoy)</span></code>, called by the simulation after the
+density update). Their depth integrals enter the 2D mode as a slow term, the layer
+values the 3D momentum.</p>
+<p>On terrain-following (sigma-like) layers the gradient is a small difference of large
+terms and prone to the classical pressure-gradient error over steep bathymetry. MBW
+offers:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#mbw.internal_pressure.ShchepetkinMcwilliams" title="mbw.internal_pressure.ShchepetkinMcwilliams"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShchepetkinMcwilliams</span></code></a>: the density-Jacobian method of Shchepetkin &amp;
+McWilliams (2003), the default in baroclinic runs;</p></li>
+<li><p><a class="reference internal" href="#mbw.internal_pressure.BlumbergMellor" title="mbw.internal_pressure.BlumbergMellor"><code class="xref py py-class docutils literal notranslate"><span class="pre">BlumbergMellor</span></code></a>: the straightforward sigma-coordinate form of Blumberg &amp;
+Mellor (1987);</p></li>
+<li><p><a class="reference internal" href="#mbw.internal_pressure.Prescribed" title="mbw.internal_pressure.Prescribed"><code class="xref py py-class docutils literal notranslate"><span class="pre">Prescribed</span></code></a>: given tendencies (zero in barotropic 3D runs).</p></li>
+</ul>
+<p>The computations are Fortran kernels (<code class="docutils literal notranslate"><span class="pre">src/fortran/cgetm</span></code>) behind <code class="xref py py-mod docutils literal notranslate"><span class="pre">mbw._mbw</span></code>.
+Choose one with <code class="docutils literal notranslate"><span class="pre">Simulation(internal_pressure=...)</span></code>.</p>
+<p class="rubric">References</p>
+<p>Shchepetkin, A. F., and J. C. McWilliams (2003): A method for computing horizontal
+pressure-gradient force in an oceanic model with a nonaligned vertical coordinate.
+Journal of Geophysical Research 108(C3), 3090, doi:10.1029/2001JC001047.</p>
+<p>Blumberg, A. F., and G. L. Mellor (1987): A description of a three-dimensional
+coastal ocean circulation model. In: Three-Dimensional Coastal Ocean Models
+(N. S. Heaps, ed.), Coastal and Estuarine Sciences 4, AGU, 1–16,
+doi:10.1029/CO004p0001.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.internal_pressure.Base">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.internal_pressure.</span></span><span class="sig-name descname"><span class="pre">Base</span></span><a class="headerlink" href="#mbw.internal_pressure.Base" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Base class for calculating the internal pressure gradient
+in x- and y-direction.</p>
+<p>These gradients are represented by internal-pressure-associated tendencies
+of layer-integrated velocity, which equal the difference between tendencies
+associated with the total horizontal pressure gradient DP/dx (or DP/dy) and
+those associated with the external pressure gradient, which follows from
+the horizontal gradient in free surface elevation (dz/dx or dz/dy):</p>
+<blockquote>
+<div><p>idpdx = -hu/rho0 * dP/dx + hu * g * dz/dx
+idpdy = -hv/rho0 * dP/dy + hv * g * dz/dy</p>
+</div></blockquote>
+<p>with all quantities defined at the current (tracer) time level.
+Note that the rightmost terms, which remove the external pressure gradient,
+will be subtracted again in the momentum equations to recover the impact of the
+total pressure gradient.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.internal_pressure.Base.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">buoy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.internal_pressure.Base.__call__" title="Link to this definition"></a></dt>
+<dd><p>Update tendencies of layer-integrated velocity due to internal pressure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>buoy</strong> – buoyancy (m s-2)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.internal_pressure.Base.idpdx">
+<span class="sig-name descname"><span class="pre">idpdx</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span><a class="headerlink" href="#mbw.internal_pressure.Base.idpdx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.internal_pressure.Base.idpdy">
+<span class="sig-name descname"><span class="pre">idpdy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span><a class="headerlink" href="#mbw.internal_pressure.Base.idpdy" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.internal_pressure.Base.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ugrid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">vgrid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.internal_pressure.Base.initialize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.internal_pressure.BlumbergMellor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.internal_pressure.</span></span><span class="sig-name descname"><span class="pre">BlumbergMellor</span></span><a class="headerlink" href="#mbw.internal_pressure.BlumbergMellor" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#mbw.internal_pressure.Base" title="mbw.internal_pressure.Base"><code class="xref py py-class docutils literal notranslate"><span class="pre">Base</span></code></a></p>
+<p>Internal pressure gradient calculated as described by <a class="reference external" href="https://doi.org/10.1029/CO004p0001">Blumberg and Mellor (1987)</a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.internal_pressure.Prescribed">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.internal_pressure.</span></span><span class="sig-name descname"><span class="pre">Prescribed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idpdx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">idpdy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.internal_pressure.Prescribed" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#mbw.internal_pressure.Base" title="mbw.internal_pressure.Base"><code class="xref py py-class docutils literal notranslate"><span class="pre">Base</span></code></a></p>
+<p>Prescribed internal pressure gradient.</p>
+<p>To set the gradients, provide arguments <cite>idpdx</cite> and <cite>idpdy</cite> when creating
+an instance, or call <a class="reference internal" href="mbw.core.html#mbw.core.Array.set" title="mbw.core.Array.set"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mbw.core.Array.set()</span></code></a> on the <cite>idpdx</cite> and <cite>idpdy</cite>
+attributes of the instance after initialization.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>idpdx</strong> – initial tendency of layer-integrated x-velocity (m2 s-2)</p></li>
+<li><p><strong>idpdy</strong> – initial tendency of layer-integrated y-velocity (m2 s-2)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.internal_pressure.Prescribed.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ugrid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">vgrid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.internal_pressure.Prescribed.initialize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.internal_pressure.ShchepetkinMcwilliams">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.internal_pressure.</span></span><span class="sig-name descname"><span class="pre">ShchepetkinMcwilliams</span></span><a class="headerlink" href="#mbw.internal_pressure.ShchepetkinMcwilliams" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#mbw.internal_pressure.Base" title="mbw.internal_pressure.Base"><code class="xref py py-class docutils literal notranslate"><span class="pre">Base</span></code></a></p>
+<p>Internal pressure gradient calculated as described by <a class="reference external" href="https://doi.org/10.1029/2001JC001047">Shchepetkin and McWilliams
+(2003)</a>.</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mbw.ice.html" class="btn btn-neutral float-left" title="mbw.ice module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mbw.legacy.html" class="btn btn-neutral float-right" title="mbw.legacy module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, Bolding &amp; Bruggeman ApS.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

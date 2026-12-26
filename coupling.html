@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css"><link rel="stylesheet" href="mbw.css">
 <script src="theme/mode.js"></script></head>
 <body>
-<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="networks.html">River networks</a><a href="coupling.html" aria-current="page">Coupling</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="networks.html">River networks</a><a href="coupling.html" aria-current="page">Coupling</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a><a href="api/index.html">API</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Coupling</h1><p>MBW coupled to an atmosphere (WRF, ICON, ...) through NUOPC, OASIS3-MCT or YAC</p></div></section>
 <main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#the-same-fields-units-and-rules-for-every-coupler">The same fields, units and rules for every coupler</a></li><li><a href="#verified">Verified</a></li></ul></aside><article class="doc"><p>MBW can run coupled to another model, typically a regional atmosphere such as WRF or
 ICON: both models run at the same time, and at fixed coupling times MBW sends its surface
@@ -14,17 +14,19 @@ state (temperature, currents, elevation) and receives the fluxes at the sea surf
 atmosphere then sees the ocean's own sea surface temperature instead of a prescribed one,
 and MBW is driven by the fluxes the atmosphere computed with it.</p>
 <p>Three couplers are in use in the atmosphere and climate community, and MBW speaks all
-three, each through its own package:</p>
+three through <strong>couplerkit</strong>, a package of the GOTM project shared by MBW and GOTM's
+gotm-ensemble (a grid of GOTM water columns): the couplers are written once, for any water
+model, and each model brings a small adapter. MBW's is <code>mbw.exchange.Exchange</code> in the core.</p>
 <ul>
-<li><strong><a href="coupling-nuopc.html">NUOPC (ESMF)</a></strong>, package mbw-nuopc (alpha: first version, tested with a test atmosphere): drivers built on ESMF/NUOPC: ESMX, CMEPS, regional systems with WRF such as RegESM; MBW is a NUOPC model component (a library linked into the driver).</li>
-<li><strong><a href="coupling-oasis.html">OASIS3-MCT</a></strong>, package mbw-oasis (alpha: first version, tested with a test atmosphere): WRF, regional ICON (as in ICON-CLM with NEMO) and many European climate models; MBW runs as its own program next to the other model.</li>
-<li><strong><a href="coupling-yac.html">YAC</a></strong>, package mbw-yac (alpha: first version, tested with a test atmosphere): ICON's own coupler; MBW takes ICON-O's place, with ICON-O's field names as an option; MBW runs as its own program next to ICON.</li>
+<li><strong><a href="coupling-nuopc.html">NUOPC (ESMF)</a></strong>, <code>couplerkit.nuopc</code> (alpha: first version, tested with a test atmosphere): drivers built on ESMF/NUOPC: ESMX, CMEPS, regional systems with WRF such as RegESM; the water model is a NUOPC model component (a library linked into the driver).</li>
+<li><strong><a href="coupling-oasis.html">OASIS3-MCT</a></strong>, <code>couplerkit.oasis</code> (alpha: first version, tested with a test atmosphere): WRF, regional ICON (as in ICON-CLM with NEMO) and many European climate models; the water model runs as its own program next to the other model.</li>
+<li><strong><a href="coupling-yac.html">YAC</a></strong>, <code>couplerkit.yac</code> (alpha: first version, tested with a test atmosphere): ICON's own coupler; the water model takes ICON-O's place, with ICON-O's field names as an option; it runs as its own program next to ICON.</li>
 </ul>
 <h2 id="the-same-fields-units-and-rules-for-every-coupler">The same fields, units and rules for every coupler</h2>
-<p>The three packages share MBW's coupling interface (the module <code>mbw.exchange</code> of the core),
-so whichever coupler is used, MBW exchanges the same fields with the same units and signs,
-describes its grid the same way and follows the same rules in time. That is also what the
-other model's developers need to know first.</p>
+<p>The three couplers share couplerkit's interface (its field table, its grid description
+and its model interface), so whichever coupler is used, MBW exchanges the same fields with
+the same units and signs, describes its grid the same way and follows the same rules in
+time. That is also what the other model's developers need to know first.</p>
 <p><strong>Grid.</strong> Fields are exchanged at the centres of MBW's cells (the T points), on MBW's own
 grid: longitude and latitude of the centres and the four corners of every cell, the cell
 areas and a water mask (land cells are masked and carry no values). In a parallel run each
@@ -40,7 +42,7 @@ The fields received at a coupling time act on MBW for the whole interval that fo
 <table>
 <thead>
 <tr>
-<th>MBW name</th>
+<th>name</th>
 <th>CF standard name</th>
 <th>units</th>
 <th>meaning</th>
@@ -59,8 +61,8 @@ The fields received at a coupling time act on MBW for the whole interval that fo
 <td><code>sss</code></td>
 <td>sea_surface_salinity</td>
 <td>g kg-1</td>
-<td>absolute salinity of the top layer</td>
-<td><code>So_s</code></td>
+<td>absolute salinity of the top layer (NUOPC: practical salinity, converted with TEOS-10)</td>
+<td><code>So_s (1)</code></td>
 </tr>
 <tr>
 <td><code>ssu_east</code></td>
@@ -96,7 +98,7 @@ The fields received at a coupling time act on MBW for the whole interval that fo
 <table>
 <thead>
 <tr>
-<th>MBW name</th>
+<th>name</th>
 <th>CF standard name</th>
 <th>units</th>
 <th>meaning</th>
@@ -149,11 +151,15 @@ The fields received at a coupling time act on MBW for the whole interval that fo
 </tbody>
 </table>
 <p>The NUOPC names are those of the CMEPS field dictionary; with OASIS and YAC the names are
-free (set in the namcouple or the coupling configuration) and default to MBW's.</p>
+free (set in the namcouple or the coupling configuration) and default to couplerkit's.
+With NUOPC, MBW also sends <code>So_s</code> as practical salinity (CMEPS's convention, from MBW's
+absolute salinity with TEOS-10); OASIS and YAC send the absolute salinity <code>sss</code>.</p>
 <h2 id="verified">Verified</h2>
 <p>For each coupler, a coupled run with a small test atmosphere on MBW's own grid gives
 exactly the same result, bit for bit, as MBW run alone with the same fluxes prescribed,
-on one and on several processes; with an atmosphere on a different grid, the coupler's
+on one and on several processes (the same holds for couplerkit's slab ocean and for
+gotm-ensemble's columns); a restarted coupled run continues bit for bit, as MBW's restart
+keeps the fields last received; with an atmosphere on a different grid, the coupler's
 conservative remapping is used. Runs with the real WRF and ICON are the next step.</p></article></div></main>
 <footer class="foot"><div class="footin"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"><div><p>Bolding &amp; Bruggeman · <a href="https://www.bolding-bruggeman.com">www.bolding-bruggeman.com</a></p><!-- <p class="bb-related" data-self="mbw-docs"></p> --><p class="note">MBW: Model for Bodies of Water. Built from the MBW repository (docs/site). The code repositories are private for now. Text and figures of this site: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; code on it: EUPL-1.2, as MBW; logos excepted (<a href="LICENSE.md">details</a>).</p></div></div></footer><!-- <script src="theme/related.js" defer></script> -->
 </body></html>

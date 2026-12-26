@@ -1,0 +1,416 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mbw.vertical_coordinates module &mdash; mbw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="mbw.vertical_mixing module" href="mbw.vertical_mixing.html" />
+    <link rel="prev" title="mbw.tracer module" href="mbw.tracer.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            mbw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="mbw.html">mbw package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="mbw.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="mbw.airsea.html">mbw.airsea module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.callgraph.html">mbw.callgraph module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.cli.html">mbw.cli module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component.html">mbw.component module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component_schema.html">mbw.component_schema module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.constants.html">mbw.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.core.html">mbw.core module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.debug.html">mbw.debug module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.density.html">mbw.density module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.domain.html">mbw.domain module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.envmanager.html">mbw.envmanager module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.ice.html">mbw.ice module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.internal_pressure.html">mbw.internal_pressure module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.legacy.html">mbw.legacy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.momentum.html">mbw.momentum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.open_boundaries.html">mbw.open_boundaries module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.operators.html">mbw.operators module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.parallel.html">mbw.parallel module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.radiation.html">mbw.radiation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.rivers.html">mbw.rivers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.simulation.html">mbw.simulation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.sources.html">mbw.sources module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.subdiv.html">mbw.subdiv module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.teos10.html">mbw.teos10 module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.tracer.html">mbw.tracer module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">mbw.vertical_coordinates module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.vertical_coordinates.Adaptive"><code class="docutils literal notranslate"><span class="pre">Adaptive</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.vertical_coordinates.Base"><code class="docutils literal notranslate"><span class="pre">Base</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.vertical_coordinates.FromTGrid"><code class="docutils literal notranslate"><span class="pre">FromTGrid</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.vertical_coordinates.GVC"><code class="docutils literal notranslate"><span class="pre">GVC</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.vertical_coordinates.PerGrid"><code class="docutils literal notranslate"><span class="pre">PerGrid</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.vertical_coordinates.Sigma"><code class="docutils literal notranslate"><span class="pre">Sigma</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.vertical_coordinates.calculate_sigma"><code class="docutils literal notranslate"><span class="pre">calculate_sigma()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_mixing.html">mbw.vertical_mixing module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.yaml_values.html">mbw.yaml_values module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#module-mbw">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">mbw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mbw.html">mbw package</a></li>
+      <li class="breadcrumb-item active">mbw.vertical_coordinates module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-mbw.vertical_coordinates">
+<span id="mbw-vertical-coordinates-module"></span><h1>mbw.vertical_coordinates module<a class="headerlink" href="#module-mbw.vertical_coordinates" title="Link to this heading"></a></h1>
+<p>Vertical coordinates: how the water column is divided into layers.</p>
+<p>MBW’s layers follow the surface and the bottom: their number <code class="docutils literal notranslate"><span class="pre">nz</span></code> is the same
+everywhere, and their thicknesses <code class="docutils literal notranslate"><span class="pre">hn</span></code> change with the water depth and, for the
+adaptive coordinates, with the flow. Each macro time step the simulation calls the
+coordinates’ <code class="docutils literal notranslate"><span class="pre">update</span></code> after the new elevation is known; the thicknesses of the T grid
+are computed and interpolated (half a step behind) to the U, V and X grids, scaled so
+that they add up to the water depth there.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#mbw.vertical_coordinates.Sigma" title="mbw.vertical_coordinates.Sigma"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sigma</span></code></a>: fixed fractions of the depth, equidistant or zoomed towards the
+bottom (<code class="docutils literal notranslate"><span class="pre">ddl</span></code>) and the surface (<code class="docutils literal notranslate"><span class="pre">ddu</span></code>) with the tanh formula of
+<a class="reference internal" href="#mbw.vertical_coordinates.calculate_sigma" title="mbw.vertical_coordinates.calculate_sigma"><code class="xref py py-func docutils literal notranslate"><span class="pre">calculate_sigma()</span></code></a>.</p></li>
+<li><p><a class="reference internal" href="#mbw.vertical_coordinates.GVC" title="mbw.vertical_coordinates.GVC"><code class="xref py py-class docutils literal notranslate"><span class="pre">GVC</span></code></a>: generalized vertical coordinates (Burchard &amp; Petersen 1997), which keep
+the surface or bottom layer near a given thickness in deep water and fall back to
+sigma coordinates in shallow water.</p></li>
+<li><p><a class="reference internal" href="#mbw.vertical_coordinates.Adaptive" title="mbw.vertical_coordinates.Adaptive"><code class="xref py py-class docutils literal notranslate"><span class="pre">Adaptive</span></code></a>: adaptive coordinates after Hofmeister et al. (2010), which move
+the interfaces towards stratification and shear, with relaxation in time (their GETM
+implementation).</p></li>
+</ul>
+<p>2D runs have no vertical coordinates. Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">vertical_coordinates</span><span class="o">=</span><span class="n">mbw</span><span class="o">.</span><span class="n">vertical_coordinates</span><span class="o">.</span><span class="n">Sigma</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="n">ddu</span><span class="o">=</span><span class="mf">1.0</span><span class="p">),</span> <span class="o">...</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="rubric">References</p>
+<p>Burchard, H., and O. Petersen (1997): Hybrid vertical coordinates in
+three-dimensional numerical models. International Journal for Numerical Methods in
+Fluids 25, 1003–1023.</p>
+<p>Hofmeister, R., H. Burchard and J.-M. Beckers (2010): Non-uniform adaptive vertical
+grids for 3D numerical ocean models. Ocean Modelling 33, 70–86,
+doi:10.1016/j.ocemod.2009.12.003.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.vertical_coordinates.Adaptive">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.vertical_coordinates.</span></span><span class="sig-name descname"><span class="pre">Adaptive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">ddu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ddl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma_surf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Dgamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">csigma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cgvc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chsurf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hsurf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chmidd</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hmidd</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-4.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chbott</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hbott</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-0.25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decay</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.6666666666666666</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hpow</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cneigh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rneigh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cNN</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drho</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cSS</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dvel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nvfilter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vfilter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nhfilter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hfilter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timescale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">14400.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.vertical_coordinates.Adaptive" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#mbw.vertical_coordinates.FromTGrid" title="mbw.vertical_coordinates.FromTGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">FromTGrid</span></code></a></p>
+<p>Adaptive vertical coordinates based on <a class="reference external" href="https://doi.org/10.1016/j.ocemod.2009.12.003">Hofmeister et al. (2010)</a> and <a class="reference external" href="https://sourceforge.net/p/getm/code/ci/iow/tree/src/3d/adaptive_coordinates_6.F90">their GETM
+implementation</a></p>
+<p>Initial layer thicknesses are based on Generalized Vertical Coordinates
+(<a class="reference internal" href="#mbw.vertical_coordinates.GVC" title="mbw.vertical_coordinates.GVC"><code class="xref py py-class docutils literal notranslate"><span class="pre">GVC</span></code></a>), parameterized by <cite>ddu</cite>, <cite>ddl</cite>, <cite>gamma_surf</cite>, and <cite>Dgamma</cite>.
+This is equivalent to uniform sigma coordinates when both <cite>ddu</cite> and <cite>ddl</cite>,
+are zero, and to zoomed sigma coordinates when <cite>Dgamma</cite> is zero.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>nz</strong> – number of layers</p></li>
+<li><p><strong>ddu</strong> – zoom factor at surface (0: no zooming, 2: strong zooming)</p></li>
+<li><p><strong>ddl</strong> – zoom factor at bottom (0: no zooming, 2: strong zooming)</p></li>
+<li><p><strong>gamma_surf</strong> – use layers of constant thickness <cite>Dgamma/nz</cite> at surface (otherwise, at bottom)</p></li>
+<li><p><strong>Dgamma</strong> – water depth below which to use equal layer thicknesses</p></li>
+<li><p><strong>csigma</strong> – tendency towards equal layer thicknesses (uniform sigma)
+DEPRECATED: for (zoomed) sigma background, use cgvc&gt;0.0 with Dgamma=0 instead</p></li>
+<li><p><strong>cgvc</strong> – tendency towards Generalized Vertical Coordinates (<a class="reference internal" href="#mbw.vertical_coordinates.GVC" title="mbw.vertical_coordinates.GVC"><code class="xref py py-class docutils literal notranslate"><span class="pre">GVC</span></code></a>),
+as parameterized by <cite>ddu</cite>, <cite>ddl</cite>, <cite>gamma_surf</cite>, <cite>Dgamma</cite>.
+LEAVE AT 1, so that all other tendencies are relative to this background,
+and tune timescale to adjust the rate of convergence</p></li>
+<li><p><strong>chsurf</strong> – tendency to zoom in (prefer thinner layers) towards the surface</p></li>
+<li><p><strong>hsurf</strong> – reference thickness for surface layer
+(absolute thickness in m if &gt;0, relative to average thickness D/nz if &lt;0)</p></li>
+<li><p><strong>chmidd</strong> – tendency to keep all layers bounded</p></li>
+<li><p><strong>hmidd</strong> – reference thickness for other layers
+(absolute thickness in m if &gt;0, relative to average thickness D/nz if &lt;0)</p></li>
+<li><p><strong>chbott</strong> – tendency to zoom in (prefer thinner layers) towards the bottom</p></li>
+<li><p><strong>hbott</strong> – reference thickness for bottom layer
+(absolute thickness in m if &gt;0, relative to average thickness D/nz if &lt;0)</p></li>
+<li><p><strong>decay</strong> – fraction of surface/bottom zooming tendencies (controlled by <cite>chsurf</cite>,
+<cite>chbott</cite>) to preserve for each additional layer away from surface/bottom.
+It must range between 0 (only apply tendency in targeted layer) and
+1 (apply same tendency in all layers)</p></li>
+<li><p><strong>hpow</strong> – exponent for ramp of tendencies focused on reference thicknesses,
+that is, the tendencies controlled by <cite>chsurf</cite>, <cite>chbott</cite>, <cite>chmidd</cite>.</p></li>
+<li><p><strong>cneigh</strong> – tendency to keep neighbors of similar size</p></li>
+<li><p><strong>rneigh</strong> – relative difference with the thinnest neighbor where
+size-ratio-limiting tendency reaches its maximum value <cite>cneigh</cite></p></li>
+<li><p><strong>cNN</strong> – tendency to zoom in on stable density gradients</p></li>
+<li><p><strong>drho</strong> – local density difference over distance D/nz (average layer thickness)
+where to stop zooming in further on stable density gradients.
+There the tendency reaches its maximum value of <cite>cNN</cite></p></li>
+<li><p><strong>cSS</strong> – tendency to zoom in on horizontal velocity gradients (shear)</p></li>
+<li><p><strong>dvel</strong> – local difference in horizontal velocity over distance D/nz (average
+layer thickness) where to stop zooming in further on velocity gradients.
+There the tendency reaches its maximum value of <cite>cSS</cite></p></li>
+<li><p><strong>chmin</strong> – tendency towards equal layer thicknesses in shallow-water regions,
+maximized when average layer thickness D/nz drops below 2/3 hmin,
+and reduced to zero when average layer thickness exceeds hmin</p></li>
+<li><p><strong>hmin</strong> – minimum layer thickness (m)</p></li>
+<li><p><strong>nvfilter</strong> – number of vertical filter iterations</p></li>
+<li><p><strong>vfilter</strong> – strength of vertical filter-of-Dgrid [0:~0.5]</p></li>
+<li><p><strong>nhfilter</strong> – number of horizontal filter iterations</p></li>
+<li><p><strong>hfilter</strong> – strength of horizontal filter-of-Dgrid [0:~0.5]</p></li>
+<li><p><strong>timescale</strong> – time scale of grid adaptation (s)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.vertical_coordinates.Adaptive.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tgrid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">other_grids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.vertical_coordinates.Adaptive.initialize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.vertical_coordinates.Adaptive.update_T_grid">
+<span class="sig-name descname"><span class="pre">update_T_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.vertical_coordinates.Adaptive.update_T_grid" title="Link to this definition"></a></dt>
+<dd><p>Update thicknesses <cite>hn</cite> for T grid</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.vertical_coordinates.Base">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.vertical_coordinates.</span></span><span class="sig-name descname"><span class="pre">Base</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.vertical_coordinates.Base" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Base class. It is responsible for updating layer thicknesses
+<code class="docutils literal notranslate"><span class="pre">hn</span></code> for all grids provided to initialize</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>nz</strong> – the number of layers</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.vertical_coordinates.Base.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tgrid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">other_grids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.vertical_coordinates.Base.initialize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.vertical_coordinates.Base.logger">
+<span class="sig-name descname"><span class="pre">logger</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><span class="pre">Logger</span></a></span><a class="headerlink" href="#mbw.vertical_coordinates.Base.logger" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.vertical_coordinates.Base.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.vertical_coordinates.Base.update" title="Link to this definition"></a></dt>
+<dd><p>Update layer thicknesses hn for all grids</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.vertical_coordinates.FromTGrid">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.vertical_coordinates.</span></span><span class="sig-name descname"><span class="pre">FromTGrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.vertical_coordinates.FromTGrid" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#mbw.vertical_coordinates.Base" title="mbw.vertical_coordinates.Base"><code class="xref py py-class docutils literal notranslate"><span class="pre">Base</span></code></a></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>nz</strong> – the number of layers</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.vertical_coordinates.FromTGrid.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.vertical_coordinates.FromTGrid.update" title="Link to this definition"></a></dt>
+<dd><p>Update layer thicknesses hn for all grids</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.vertical_coordinates.FromTGrid.update_T_grid">
+<span class="sig-name descname"><span class="pre">update_T_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.vertical_coordinates.FromTGrid.update_T_grid" title="Link to this definition"></a></dt>
+<dd><p>Update thicknesses <cite>hn</cite> for T grid</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.vertical_coordinates.GVC">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.vertical_coordinates.</span></span><span class="sig-name descname"><span class="pre">GVC</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">ddl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ddu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma_surf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Dgamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.vertical_coordinates.GVC" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#mbw.vertical_coordinates.PerGrid" title="mbw.vertical_coordinates.PerGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">PerGrid</span></code></a></p>
+<p>Generalized Vertical Coordinates</p>
+<p>This blends equidistant and surface/bottom-zoomed coordinates as described in
+<a class="reference external" href="https://doi.org/10.1002/(SICI)1097-0363(19971115)25%3A9%3C1003%3A%3AAID-FLD600%3E3.0.CO%3B2-E">Burchard &amp; Petersen (1997)</a>.
+It is designed to keep the thickness of either the surface or bottom layer at a constant
+value, except in shallow water where all layers are assigned equal thickness.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>nz</strong> – number of layers</p></li>
+<li><p><strong>ddl</strong> – zoom factor at bottom (0: no zooming, 2: strong zooming)</p></li>
+<li><p><strong>ddu</strong> – zoom factor at surface (0: no zooming, 2: strong zooming)</p></li>
+<li><p><strong>gamma_surf</strong> – use layers of constant thickness <code class="docutils literal notranslate"><span class="pre">Dgamma/nz</span></code> at surface
+(otherwise, at bottom)</p></li>
+<li><p><strong>Dgamma</strong> – water depth below which to use equal layer thicknesses</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.vertical_coordinates.GVC.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">grids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.vertical_coordinates.GVC.initialize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.vertical_coordinates.PerGrid">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.vertical_coordinates.</span></span><span class="sig-name descname"><span class="pre">PerGrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.vertical_coordinates.PerGrid" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#mbw.vertical_coordinates.Base" title="mbw.vertical_coordinates.Base"><code class="xref py py-class docutils literal notranslate"><span class="pre">Base</span></code></a></p>
+<p>Base class for vertical coordinate types that apply the same operation
+to every grid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>nz</strong> – the number of layers</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.vertical_coordinates.PerGrid.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">D</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">where</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ArrayLike</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.vertical_coordinates.PerGrid.__call__" title="Link to this definition"></a></dt>
+<dd><p>Calculate layer thicknesses</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>D</strong> – water depths (m)</p></li>
+<li><p><strong>out</strong> – array to hold layer thicknesses. It must have shape <code class="docutils literal notranslate"><span class="pre">(nz,)</span> <span class="pre">+</span> <span class="pre">D.shape</span></code></p></li>
+<li><p><strong>where</strong> – locations where to compute thicknesses (typically: water points).
+It must be broadcastable to the shape of <code class="docutils literal notranslate"><span class="pre">D</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.vertical_coordinates.PerGrid.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">grids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.vertical_coordinates.PerGrid.initialize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.vertical_coordinates.PerGrid.prepare_update_args">
+<span class="sig-name descname"><span class="pre">prepare_update_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.vertical_coordinates.PerGrid.prepare_update_args" title="Link to this definition"></a></dt>
+<dd><p>Prepare grid-specific information that will be passed as
+arguments to __call__</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.vertical_coordinates.PerGrid.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.vertical_coordinates.PerGrid.update" title="Link to this definition"></a></dt>
+<dd><p>Update all grids</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.vertical_coordinates.Sigma">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.vertical_coordinates.</span></span><span class="sig-name descname"><span class="pre">Sigma</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">ddl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ddu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.vertical_coordinates.Sigma" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#mbw.vertical_coordinates.PerGrid" title="mbw.vertical_coordinates.PerGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">PerGrid</span></code></a></p>
+<p>Sigma coordinates with optional zooming towards bottom and surface</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>nz</strong> – number of layers</p></li>
+<li><p><strong>ddl</strong> – zoom factor at bottom (0: no zooming, 2: strong zooming)</p></li>
+<li><p><strong>ddu</strong> – zoom factor at surface (0: no zooming, 2: strong zooming)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.vertical_coordinates.calculate_sigma">
+<span class="sig-prename descclassname"><span class="pre">mbw.vertical_coordinates.</span></span><span class="sig-name descname"><span class="pre">calculate_sigma</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ddl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ddu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></span><a class="headerlink" href="#mbw.vertical_coordinates.calculate_sigma" title="Link to this definition"></a></dt>
+<dd><p>Return sigma thicknesses (fraction of column depth) of all layers,
+using a formulation that allows zooming towards the surface and bottom.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>nz</strong> – number of layers</p></li>
+<li><p><strong>ddl</strong> – zoom factor at bottom (0: no zooming, 2: strong zooming)</p></li>
+<li><p><strong>ddu</strong> – zoom factor at surface (0: no zooming, 2: strong zooming)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mbw.tracer.html" class="btn btn-neutral float-left" title="mbw.tracer module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mbw.vertical_mixing.html" class="btn btn-neutral float-right" title="mbw.vertical_mixing module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, Bolding &amp; Bruggeman ApS.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

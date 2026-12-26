@@ -1,0 +1,252 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mbw.legacy module &mdash; mbw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="mbw.momentum module" href="mbw.momentum.html" />
+    <link rel="prev" title="mbw.internal_pressure module" href="mbw.internal_pressure.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            mbw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="mbw.html">mbw package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="mbw.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="mbw.airsea.html">mbw.airsea module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.callgraph.html">mbw.callgraph module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.cli.html">mbw.cli module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component.html">mbw.component module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component_schema.html">mbw.component_schema module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.constants.html">mbw.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.core.html">mbw.core module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.debug.html">mbw.debug module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.density.html">mbw.density module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.domain.html">mbw.domain module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.envmanager.html">mbw.envmanager module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.ice.html">mbw.ice module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.internal_pressure.html">mbw.internal_pressure module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">mbw.legacy module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.legacy.DatFile"><code class="docutils literal notranslate"><span class="pre">DatFile</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.legacy.domain_from_topo"><code class="docutils literal notranslate"><span class="pre">domain_from_topo()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.legacy.load_bdyinfo"><code class="docutils literal notranslate"><span class="pre">load_bdyinfo()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.legacy.load_riverinfo"><code class="docutils literal notranslate"><span class="pre">load_riverinfo()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.legacy.supergrid_from_corners"><code class="docutils literal notranslate"><span class="pre">supergrid_from_corners()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.momentum.html">mbw.momentum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.open_boundaries.html">mbw.open_boundaries module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.operators.html">mbw.operators module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.parallel.html">mbw.parallel module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.radiation.html">mbw.radiation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.rivers.html">mbw.rivers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.simulation.html">mbw.simulation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.sources.html">mbw.sources module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.subdiv.html">mbw.subdiv module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.teos10.html">mbw.teos10 module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.tracer.html">mbw.tracer module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_coordinates.html">mbw.vertical_coordinates module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_mixing.html">mbw.vertical_mixing module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.yaml_values.html">mbw.yaml_values module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#module-mbw">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">mbw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mbw.html">mbw package</a></li>
+      <li class="breadcrumb-item active">mbw.legacy module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-mbw.legacy">
+<span id="mbw-legacy-module"></span><h1>mbw.legacy module<a class="headerlink" href="#module-mbw.legacy" title="Link to this heading"></a></h1>
+<p>Reading the input files of legacy (Fortran) GETM, to run its setups in MBW.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#mbw.legacy.domain_from_topo" title="mbw.legacy.domain_from_topo"><code class="xref py py-func docutils literal notranslate"><span class="pre">domain_from_topo()</span></code></a>: a <a class="reference internal" href="mbw.domain.html#mbw.domain.Domain" title="mbw.domain.Domain"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.domain.Domain</span></code></a> from GETM’s <code class="docutils literal notranslate"><span class="pre">topo.nc</span></code>
+(bathymetry and the grid: Cartesian, spherical or curvilinear, with GETM’s rules for
+regularly spaced axes; bottom roughness <code class="docutils literal notranslate"><span class="pre">z0</span></code> from the file or the argument);</p></li>
+<li><p><a class="reference internal" href="#mbw.legacy.load_bdyinfo" title="mbw.legacy.load_bdyinfo"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_bdyinfo()</span></code></a>: the open boundaries from <code class="docutils literal notranslate"><span class="pre">bdyinfo.dat</span></code>;</p></li>
+<li><p><a class="reference internal" href="#mbw.legacy.load_riverinfo" title="mbw.legacy.load_riverinfo"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_riverinfo()</span></code></a>: the rivers from <code class="docutils literal notranslate"><span class="pre">riverinfo.dat</span></code> (a river given in several
+cells is split over them, each with a numbered name);</p></li>
+<li><p><a class="reference internal" href="#mbw.legacy.DatFile" title="mbw.legacy.DatFile"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatFile</span></code></a>: reads GETM’s <code class="docutils literal notranslate"><span class="pre">.dat</span></code> files, with comments after <code class="docutils literal notranslate"><span class="pre">!</span></code> or <code class="docutils literal notranslate"><span class="pre">#</span></code>.</p></li>
+</ul>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">domain</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">legacy</span><span class="o">.</span><span class="n">domain_from_topo</span><span class="p">(</span><span class="s2">"topo.nc"</span><span class="p">,</span> <span class="n">z0</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+<span class="n">mbw</span><span class="o">.</span><span class="n">legacy</span><span class="o">.</span><span class="n">load_bdyinfo</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="s2">"bdyinfo.dat"</span><span class="p">)</span>
+<span class="n">mbw</span><span class="o">.</span><span class="n">legacy</span><span class="o">.</span><span class="n">load_riverinfo</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="s2">"riverinfo.dat"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Boundary data (<code class="docutils literal notranslate"><span class="pre">bdy_2d.nc</span></code>, <code class="docutils literal notranslate"><span class="pre">bdy_3d.nc</span></code>) and meteorology are read with
+<a class="reference internal" href="mbw.input.html#module-mbw.input" title="mbw.input"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mbw.input</span></code></a> and set on the simulation’s arrays.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.legacy.DatFile">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.legacy.</span></span><span class="sig-name descname"><span class="pre">DatFile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><span class="pre">PathLike</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.legacy.DatFile" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Support for reading GETM dat files with comments indicated by ! or #.
+Whitespace-only lines are skipped.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.legacy.DatFile.get_line">
+<span class="sig-name descname"><span class="pre">get_line</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#mbw.legacy.DatFile.get_line" title="Link to this definition"></a></dt>
+<dd><p>Return next non-empty line</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.legacy.domain_from_topo">
+<span class="sig-prename descclassname"><span class="pre">mbw.legacy.</span></span><span class="sig-name descname"><span class="pre">domain_from_topo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><span class="pre">PathLike</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="mbw.domain.html#mbw.domain.Domain" title="mbw.domain.Domain"><span class="pre">Domain</span></a></span></span><a class="headerlink" href="#mbw.legacy.domain_from_topo" title="Link to this definition"></a></dt>
+<dd><p>Create a domain object from a topo.nc file used by legacy GETM.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> – NetCDF file with legacy domain topography</p></li>
+<li><p><strong>**kwargs</strong> – keyword arguments that are ultimately passed to
+<a class="reference internal" href="mbw.domain.html#mbw.domain.Domain" title="mbw.domain.Domain"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.domain.Domain</span></code></a></p></li>
+</ul>
+</dd>
+</dl>
+<p>Bottom roughness can be prescribed with keyword argument <code class="docutils literal notranslate"><span class="pre">z0</span></code>,
+which will be passed to <a class="reference internal" href="mbw.domain.html#mbw.domain.Domain" title="mbw.domain.Domain"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.domain.Domain</span></code></a>. This argument <cite>must</cite>
+be provided if the topo file does not contain bottom roughness <code class="docutils literal notranslate"><span class="pre">z0</span></code>.
+If <code class="docutils literal notranslate"><span class="pre">z0</span></code> is present in the argument list as well as the topo file, the
+argument takes priority.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.legacy.load_bdyinfo">
+<span class="sig-prename descclassname"><span class="pre">mbw.legacy.</span></span><span class="sig-name descname"><span class="pre">load_bdyinfo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">domain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.domain.html#mbw.domain.Domain" title="mbw.domain.Domain"><span class="pre">Domain</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><span class="pre">PathLike</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type_2d</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type_3d</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.legacy.load_bdyinfo" title="Link to this definition"></a></dt>
+<dd><p>Add open boundaries from bdyinfo.dat to domain.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>domain</strong> – domain to add open boundaries to</p></li>
+<li><p><strong>path</strong> – data file with open boundary information</p></li>
+<li><p><strong>type_2d</strong> – type of 2D open boundary condition to use.
+If provided, this overrides the type configured in the file.</p></li>
+<li><p><strong>type_3d</strong> – type of 3D open boundary condition to use.
+If provided, this overrides the type configured in the file.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.legacy.load_riverinfo">
+<span class="sig-prename descclassname"><span class="pre">mbw.legacy.</span></span><span class="sig-name descname"><span class="pre">load_riverinfo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">domain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.domain.html#mbw.domain.Domain" title="mbw.domain.Domain"><span class="pre">Domain</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><span class="pre">PathLike</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.legacy.load_riverinfo" title="Link to this definition"></a></dt>
+<dd><p>Add rivers from riverinfo.dat to domain</p>
+<p>Rivers that appear multiple times in the file are meant to be split over multiple
+cells. For each entry of such rivers, an index is appended to the river name to
+generate a unique name for the cell-specific “river mouth”. The original river
+name and the number of cells it is split over are stored as attributes
+<code class="docutils literal notranslate"><span class="pre">original_name</span></code> and <code class="docutils literal notranslate"><span class="pre">split</span></code>. These attributes can be used when accessing
+river forcing for all mouths combined, for instance, the combined flow rate
+stored under <code class="docutils literal notranslate"><span class="pre">original_name</span></code> can be divided by <code class="docutils literal notranslate"><span class="pre">split</span></code> to get the
+flow rate for each mouth.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>domain</strong> – domain to add rivers to</p></li>
+<li><p><strong>path</strong> – data file with river information</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.legacy.supergrid_from_corners">
+<span class="sig-prename descclassname"><span class="pre">mbw.legacy.</span></span><span class="sig-name descname"><span class="pre">supergrid_from_corners</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">corners</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></span><a class="headerlink" href="#mbw.legacy.supergrid_from_corners" title="Link to this definition"></a></dt>
+<dd><p>Supergrid (2 ny + 1, 2 nx + 1) from the coordinates of the cell corners
+(ny + 1, nx + 1), placed as in legacy GETM: the corners (X points) on the even
+supergrid points, T points at the mean of their four corners, U and V points
+halfway between the two corners of their face.</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mbw.internal_pressure.html" class="btn btn-neutral float-left" title="mbw.internal_pressure module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mbw.momentum.html" class="btn btn-neutral float-right" title="mbw.momentum module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, Bolding &amp; Bruggeman ApS.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

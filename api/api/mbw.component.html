@@ -1,0 +1,995 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mbw.component module &mdash; mbw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="mbw.component_schema module" href="mbw.component_schema.html" />
+    <link rel="prev" title="mbw.cli module" href="mbw.cli.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            mbw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="mbw.html">mbw package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="mbw.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="mbw.airsea.html">mbw.airsea module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.callgraph.html">mbw.callgraph module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.cli.html">mbw.cli module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">mbw.component module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.Component"><code class="docutils literal notranslate"><span class="pre">Component</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.Coupler"><code class="docutils literal notranslate"><span class="pre">Coupler</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.ENTRY_POINT_GROUP"><code class="docutils literal notranslate"><span class="pre">ENTRY_POINT_GROUP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.HOOK_API"><code class="docutils literal notranslate"><span class="pre">HOOK_API</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.HOOK_OLDER"><code class="docutils literal notranslate"><span class="pre">HOOK_OLDER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.HOOK_VERSIONS"><code class="docutils literal notranslate"><span class="pre">HOOK_VERSIONS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.HookTable"><code class="docutils literal notranslate"><span class="pre">HookTable</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.NOTIFICATIONS"><code class="docutils literal notranslate"><span class="pre">NOTIFICATIONS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.ROLES"><code class="docutils literal notranslate"><span class="pre">ROLES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.Role"><code class="docutils literal notranslate"><span class="pre">Role</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.available_components"><code class="docutils literal notranslate"><span class="pre">available_components()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.callable_versions"><code class="docutils literal notranslate"><span class="pre">callable_versions()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.check_hooks"><code class="docutils literal notranslate"><span class="pre">check_hooks()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.component_from_yaml"><code class="docutils literal notranslate"><span class="pre">component_from_yaml()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.find_component"><code class="docutils literal notranslate"><span class="pre">find_component()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.hook"><code class="docutils literal notranslate"><span class="pre">hook()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.hook_versions"><code class="docutils literal notranslate"><span class="pre">hook_versions()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.load_component"><code class="docutils literal notranslate"><span class="pre">load_component()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.provided_roles"><code class="docutils literal notranslate"><span class="pre">provided_roles()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.providers"><code class="docutils literal notranslate"><span class="pre">providers()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.qualified_name"><code class="docutils literal notranslate"><span class="pre">qualified_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.register_role"><code class="docutils literal notranslate"><span class="pre">register_role()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.repository"><code class="docutils literal notranslate"><span class="pre">repository()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.component.resolve_components"><code class="docutils literal notranslate"><span class="pre">resolve_components()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component_schema.html">mbw.component_schema module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.constants.html">mbw.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.core.html">mbw.core module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.debug.html">mbw.debug module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.density.html">mbw.density module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.domain.html">mbw.domain module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.envmanager.html">mbw.envmanager module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.ice.html">mbw.ice module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.internal_pressure.html">mbw.internal_pressure module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.legacy.html">mbw.legacy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.momentum.html">mbw.momentum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.open_boundaries.html">mbw.open_boundaries module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.operators.html">mbw.operators module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.parallel.html">mbw.parallel module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.radiation.html">mbw.radiation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.rivers.html">mbw.rivers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.simulation.html">mbw.simulation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.sources.html">mbw.sources module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.subdiv.html">mbw.subdiv module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.teos10.html">mbw.teos10 module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.tracer.html">mbw.tracer module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_coordinates.html">mbw.vertical_coordinates module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_mixing.html">mbw.vertical_mixing module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.yaml_values.html">mbw.yaml_values module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#module-mbw">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">mbw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mbw.html">mbw package</a></li>
+      <li class="breadcrumb-item active">mbw.component module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-mbw.component">
+<span id="mbw-component-module"></span><h1>mbw.component module<a class="headerlink" href="#module-mbw.component" title="Link to this heading"></a></h1>
+<p>Pluggable components: the core’s hook points and their dispatch.</p>
+<p>The core does not know its optional modules (FABM, nesting, …). It names <em>places</em>
+in the simulation (hook points), and components from other packages fill them. This
+is the Python counterpart of <code class="docutils literal notranslate"><span class="pre">#ifdef</span></code> in compiled code: when a
+<a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><code class="xref py py-class docutils literal notranslate"><span class="pre">Simulation</span></code></a> is created, a <a class="reference internal" href="#mbw.component.HookTable" title="mbw.component.HookTable"><code class="xref py py-class docutils literal notranslate"><span class="pre">HookTable</span></code></a> is built once.
+For every hook point it holds a tuple with the bound methods of the components that
+implement that hook, in dependency order. A hook nobody implements is an empty tuple,
+so the core’s <code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">f</span> <span class="pre">in</span> <span class="pre">self.hooks.update_sources:</span> <span class="pre">f(self)</span></code> does nothing.</p>
+<p>Components are passed to the simulation (<code class="docutils literal notranslate"><span class="pre">Simulation(domain,</span> <span class="pre">components=[...])</span></code>)
+or found by name among the installed packages (entry-point group
+<code class="docutils literal notranslate"><span class="pre">mbw.components</span></code>, see <a class="reference internal" href="#mbw.component.load_component" title="mbw.component.load_component"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_component()</span></code></a>).</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.component.Component">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">Component</span></span><a class="headerlink" href="#mbw.component.Component" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Configurable</span></code></p>
+<p>Base class of pluggable components.</p>
+<p>Every hook is optional: override only the ones you need. The others are not in the
+hook table and cost nothing. Mark each hook you implement with the version of the
+hook it works with, <code class="docutils literal notranslate"><span class="pre">&#64;mbw.hook(1)</span></code>, or several, <code class="docutils literal notranslate"><span class="pre">&#64;mbw.hook(1,</span> <span class="pre">2)</span></code> (see
+<a class="reference internal" href="#mbw.component.HOOK_VERSIONS" title="mbw.component.HOOK_VERSIONS"><code class="xref py py-data docutils literal notranslate"><span class="pre">HOOK_VERSIONS</span></code></a>); MBW refuses a component with a hook that has no version, or
+none it calls. Only the hooks a component implements count. The hooks, in the order the core calls them:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Set-up (once, in this order)
+----------------------------
+prepare_domain(domain)
+                     Not a hook (no version, not in the hook table): an optional
+                     method, called in the :class:`~mbw.simulation.Simulation`
+                     constructor right after the components are resolved and before
+                     the grids are created, for every component given there that
+                     defines it. Change the domain while that is still possible: add
+                     rivers (``domain.rivers.add_by_location``) for a component
+                     configured from YAML, as sluices or weirs need. It must do
+                     nothing when there is nothing to add (it may be called for a
+                     component that was set up with its domain already). Components
+                     added later with ``sim.add_component`` are too late for it: the
+                     component itself reports that, if it matters.
+configure(sim)       In the :class:`~mbw.simulation.Simulation` constructor, after the
+                     grids, tracers, momentum and turbulence exist, before temperature
+                     and salinity are added. Register tracers, fields and outputs.
+start(sim)           In :meth:`~mbw.simulation.Simulation.start`, after the
+                     initial state is set and before the first diagnostics. Look up
+                     dependencies (by standard name).
+
+after_start(sim)     At the end of :meth:`~mbw.simulation.Simulation.start`, after the
+                     initial diagnostics, before inputs are updated for the first
+                     time (nesting: plans, partner checks).
+
+Time loop: notifications (``macro``: the microstep completes a macrostep)
+------------------------------------------------------------------------
+before_state_update(sim, macro)   time incremented, state not yet updated
+transports_2d(sim, macro)         depth-integrated transports U, V updated
+elevation(sim, macro)             surface elevation updated
+transports_before_diagnostics(sim, macro)
+                     3D macrostep: layer transports updated, before the momentum
+                     diagnostics, which then follow what was changed (only called
+                     when a component declares ``replaces_transports``)
+momentum_3d(sim, macro)           layer transports, velocities, turbulence updated
+tracers_advected(sim, timestep)   3D macrostep: tracers advected (with horizontal
+                     diffusion), before their vertical diffusion (diagnostics of the
+                     two transport steps apart, e.g. mixing between water masses)
+tracers_updated(sim, macro)       tracers transported and mixed
+after_state_update(sim, macro)    state updated, before inputs and diagnostics
+before_transport(sim, timestep)
+                     3D macrostep, before tracers change by freshwater fluxes,
+                     transport or mixing (FABM: integrate the source terms).
+surface_fluxes(sim)  Right after the core's air-sea exchange, before ice: change or
+                     replace the surface fluxes (sim.airsea: taux, tauy, shf, pe, ...),
+                     e.g. a coupled atmosphere or a wind deficit behind wind farms.
+                     (An ice model is not a hook: a component providing the role
+                     "ice" derives from mbw.ice.Base and replaces the core's.)
+update_sources(sim)  3D macrostep, last action of the diagnostics update, after
+                     radiation and turbulence (FABM: compute source terms).
+totals(sim)          Before domain integrals are reported.
+finish(sim)          In :meth:`~mbw.simulation.Simulation.finish`, before the
+                     output is closed.
+
+Time loop: contributions (the core combines the answers)
+--------------------------------------------------------
+light_attenuation(sim) -&gt; Array | None
+                     Extra attenuation of photosynthetic radiation (1/m) per
+                     layer. The core passes the sum to the radiation model.
+momentum_forcing(sim) -&gt; (Array, Array) | None
+                     Explicit forcing of the layer transports on the U and V grids,
+                     as layer-integrated tendencies (m2 s-2). Needs a 3D simulation.
+                     Version 2: at the end of each 3D macrostep (and of sim.start()),
+                     with the slow terms; the depth integral of the sum drives the
+                     2D momentum in the microsteps of the next macrostep (slow term
+                     SxA, as the internal pressure with delay_slow_ip=False) and the
+                     sum the 3D momentum at its end, so both see the same forcing at
+                     the same time. The core does not copy the arrays: they must
+                     keep their values until that 3D momentum update.
+                     Version 1 (still called, HOOK_OLDER): before the 3D momentum;
+                     the 3D momentum gets it at once, its depth integral reaches the
+                     2D momentum one macrostep later.
+momentum_drag(sim) -&gt; (Array, Array) | None
+                     3D macrostep, before the 3D momentum: an implicit drag on the
+                     layer transports, d(transport)/dt = -r * transport, with r (1/s)
+                     per layer on the U and V grids (a quadratic drag gives
+                     r = C |u|). Its depth integral goes into the slow friction term.
+bottom_stress(sim) -&gt; (Array, Array) | None
+                     3D macrostep, in the momentum's diagnostics, just after the
+                     core's bottom friction: factors (U and V grids, 2D) that
+                     multiply the bottom drag coefficients rru, rrv (the bottom
+                     stress per velocity), e.g. the waves' enhancement of the bottom
+                     stress. The 3D momentum, the bottom stress and ustar_b (so the
+                     turbulence, GOTM's bottom ustar, and taub) see it, and the 2D
+                     momentum through the slow friction term. The core's rru, rrv and
+                     the bottom velocities u_bot, v_bot are current when it is asked.
+                     Factors of several components multiply.
+momentum_transport(sim) -&gt; (Array, Array, bool) | None
+                     3D macrostep, before the 3D momentum: extra layer transports
+                     (m2 s-1) on the U and V grids that, added to the core's, advect
+                     the momentum (the vertical velocity from the continuity of the
+                     total): the waves' Stokes drift, as GETM advects momentum with
+                     the Lagrangian transport. The bool says what is advected: True
+                     the velocity of the total transport (the Lagrangian velocity:
+                     GETM's radiation stress form), False the core's own (Eulerian)
+                     velocity (GETM's vortex force form). The advection's tendency
+                     goes into the 3D momentum and, through the slow terms, the 2D;
+                     the 2D advection of the microsteps stays the core's. Faces that
+                     are land must get zero. All answers must agree on the bool.
+turbulence_production(sim) -&gt; Array | None
+                     3D macrostep, before the turbulence update: extra production
+                     of turbulent kinetic energy (m2 s-3, W/kg) at the interfaces of
+                     the T grid. Passed to GOTM as extra shear (SS + P/num), which
+                     is exact for the production term (see vertical_mixing).
+transport_velocity(sim) -&gt; (Array, Array) | None
+                     3D macrostep, before the tracer advection: extra layer
+                     transports (m2 s-1) on the U and V grids that advect the
+                     tracers, and only them (not momentum, not the elevation): e.g.
+                     the Stokes drift, for Lagrangian transport. The core adds the sum
+                     to the layer transports, divides by the layer thicknesses and
+                     takes the vertical velocity from the continuity of the total.
+                     Faces that are land must get zero. Tracer content stays
+                     conserved; a column whose extra transports do not integrate to
+                     zero divergence (e.g. at a closed boundary) changes its
+                     concentrations, as the depth-integrated extra transport is not
+                     in the elevation (unless it is also given as stokes_transport).
+stokes_transport(sim) -&gt; (Array, Array) | None
+                     every microstep, before the surface elevation is advanced: a
+                     depth-integrated transport (m2 s-1, 2D arrays on the U and V grids)
+                     that the continuity adds to the core's transports U, V. With it
+                     the core's transports are the Eulerian ones (as GETM's UEuler: the
+                     bottom friction and the open boundaries see them) and the water
+                     moves with their sum, the Lagrangian transport: the waves' Stokes
+                     drift (plan item 3, phase 3). Its divergence raises or lowers the
+                     surface, and the pressure gradient drives the Eulerian return
+                     flow. A component that answers must also give the same transport
+                     in layers through transport_velocity (3D), so the tracers move
+                     with the water. Faces that are land must get zero.
+
+Providers (asked once, after ``after_start``; at most one component may answer)
+--------------------------------------------------------------------------------
+tracer_boundary_flux(sim) -&gt; Callable[[Tracer], (Array, Array) | None] | None
+                     Arrays to which the advection adds each tracer's amounts
+                     through the U and V faces (nesting: flux matching).
+advection_between_sweeps(sim) -&gt; Callable[[int], None] | None
+                     Called before the first and after each further sweep of the
+                     tracer advection (nesting: ring and rim refreshed).
+
+Registrations (asked once, after ``after_start``; all answers are used)
+------------------------------------------------------------------------
+volume_sources(sim) -&gt; VolumeSource | list[VolumeSource] | None
+                     Water entering or leaving per cell and layer
+                     (:class:`mbw.sources.VolumeSource`), applied like the rivers:
+                     in the surface elevation every step, in the layers and tracers
+                     every 3D step.
+
+Declarations
+------------
+replaces_transports  The component may change transports after the momentum
+                     update; the core then recomputes the diagnostics (and
+                     Coriolis) from them, as after a restart.
+needs_exact_restart  The default restart mode continues exactly as the unbroken
+                     run (``Simulation(exact_restart=None)``).
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.advection_between_sweeps">
+<span class="sig-name descname"><span class="pre">advection_between_sweeps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.advection_between_sweeps" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.Component.after">
+<span class="sig-name descname"><span class="pre">after</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">()</span></span><a class="headerlink" href="#mbw.component.Component.after" title="Link to this definition"></a></dt>
+<dd><p>Names of components whose hooks must run before this one’s.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.after_start">
+<span class="sig-name descname"><span class="pre">after_start</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.after_start" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.after_state_update">
+<span class="sig-name descname"><span class="pre">after_state_update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">macro</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.after_state_update" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.before_state_update">
+<span class="sig-name descname"><span class="pre">before_state_update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">macro</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.before_state_update" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.before_transport">
+<span class="sig-name descname"><span class="pre">before_transport</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.before_transport" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.bottom_stress">
+<span class="sig-name descname"><span class="pre">bottom_stress</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.bottom_stress" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.configure">
+<span class="sig-name descname"><span class="pre">configure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.configure" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.elevation">
+<span class="sig-name descname"><span class="pre">elevation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">macro</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.elevation" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.finish">
+<span class="sig-name descname"><span class="pre">finish</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.finish" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.Component.hook_api">
+<span class="sig-name descname"><span class="pre">hook_api</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(1,)</span></span><a class="headerlink" href="#mbw.component.Component.hook_api" title="Link to this definition"></a></dt>
+<dd><p>Hook API versions this component works with.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.light_attenuation">
+<span class="sig-name descname"><span class="pre">light_attenuation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="s"><span class="pre">'core.Array'</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.light_attenuation" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.momentum_3d">
+<span class="sig-name descname"><span class="pre">momentum_3d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">macro</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.momentum_3d" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.momentum_drag">
+<span class="sig-name descname"><span class="pre">momentum_drag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.momentum_drag" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.momentum_forcing">
+<span class="sig-name descname"><span class="pre">momentum_forcing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.momentum_forcing" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.momentum_transport">
+<span class="sig-name descname"><span class="pre">momentum_transport</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.momentum_transport" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.Component.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></span><a class="headerlink" href="#mbw.component.Component.name" title="Link to this definition"></a></dt>
+<dd><p>Name used in setups, in <code class="docutils literal notranslate"><span class="pre">after</span></code> lists and for lookup (<code class="docutils literal notranslate"><span class="pre">sim[&quot;fabm&quot;]</span></code>).
+Defaults to the lower-case class name.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.Component.needs_exact_restart">
+<span class="sig-name descname"><span class="pre">needs_exact_restart</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#mbw.component.Component.needs_exact_restart" title="Link to this definition"></a></dt>
+<dd><p>Needs restarts to continue exactly as the unbroken run by default.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.Component.origin">
+<span class="sig-name descname"><span class="pre">origin</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></span><a class="headerlink" href="#mbw.component.Component.origin" title="Link to this definition"></a></dt>
+<dd><p>Where the code comes from, in words, for <code class="docutils literal notranslate"><span class="pre">mbw</span> <span class="pre">components</span> <span class="pre">-v</span></code> (optional).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.Component.provides">
+<span class="sig-name descname"><span class="pre">provides</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">()</span></span><a class="headerlink" href="#mbw.component.Component.provides" title="Link to this definition"></a></dt>
+<dd><p>The roles this component fills (see <a class="reference internal" href="#mbw.component.ROLES" title="mbw.component.ROLES"><code class="xref py py-data docutils literal notranslate"><span class="pre">ROLES</span></code></a>), e.g. <code class="docutils literal notranslate"><span class="pre">(&quot;airsea&quot;,)</span></code>. At most
+one component in a simulation may fill an exclusive role.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.Component.replaces_transports">
+<span class="sig-name descname"><span class="pre">replaces_transports</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#mbw.component.Component.replaces_transports" title="Link to this definition"></a></dt>
+<dd><p>May change transports after the momentum update (see class docstring).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.start" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.stokes_transport">
+<span class="sig-name descname"><span class="pre">stokes_transport</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.stokes_transport" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.surface_fluxes">
+<span class="sig-name descname"><span class="pre">surface_fluxes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.surface_fluxes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.totals">
+<span class="sig-name descname"><span class="pre">totals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.totals" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.tracer_boundary_flux">
+<span class="sig-name descname"><span class="pre">tracer_boundary_flux</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.tracer_boundary_flux" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.tracers_advected">
+<span class="sig-name descname"><span class="pre">tracers_advected</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.tracers_advected" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.tracers_updated">
+<span class="sig-name descname"><span class="pre">tracers_updated</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">macro</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.tracers_updated" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.transport_velocity">
+<span class="sig-name descname"><span class="pre">transport_velocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.transport_velocity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.transports_2d">
+<span class="sig-name descname"><span class="pre">transports_2d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">macro</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.transports_2d" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.transports_before_diagnostics">
+<span class="sig-name descname"><span class="pre">transports_before_diagnostics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">macro</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.transports_before_diagnostics" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.turbulence_production">
+<span class="sig-name descname"><span class="pre">turbulence_production</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="s"><span class="pre">'core.Array'</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.turbulence_production" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.update_sources">
+<span class="sig-name descname"><span class="pre">update_sources</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Component.update_sources" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Component.volume_sources">
+<span class="sig-name descname"><span class="pre">volume_sources</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#mbw.component.Component.volume_sources" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.component.Coupler">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">Coupler</span></span><a class="headerlink" href="#mbw.component.Coupler" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#mbw.component.Component" title="mbw.component.Component"><code class="xref py py-class docutils literal notranslate"><span class="pre">Component</span></code></a></p>
+<p>Deprecated adapter for couplers written for the nesting fork of pyGETM.</p>
+<p>Subclasses override <code class="docutils literal notranslate"><span class="pre">on_start</span></code>, <code class="docutils literal notranslate"><span class="pre">on_stage(sim,</span> <span class="pre">stage,</span> <span class="pre">macro_active)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">before_state_update</span></code>, <code class="docutils literal notranslate"><span class="pre">after_state_update</span></code> and <code class="docutils literal notranslate"><span class="pre">on_finish</span></code>. These are
+mapped onto the hooks of <a class="reference internal" href="#mbw.component.Component" title="mbw.component.Component"><code class="xref py py-class docutils literal notranslate"><span class="pre">Component</span></code></a>. As before, a coupler makes the core
+recompute diagnostics from replaced transports and restart exactly by default.
+Write new code against <a class="reference internal" href="#mbw.component.Component" title="mbw.component.Component"><code class="xref py py-class docutils literal notranslate"><span class="pre">Component</span></code></a>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Coupler.after_start">
+<span class="sig-name descname"><span class="pre">after_start</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.component.Coupler.after_start" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Coupler.elevation">
+<span class="sig-name descname"><span class="pre">elevation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">macro</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.component.Coupler.elevation" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Coupler.finish">
+<span class="sig-name descname"><span class="pre">finish</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.component.Coupler.finish" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Coupler.momentum_3d">
+<span class="sig-name descname"><span class="pre">momentum_3d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">macro</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.component.Coupler.momentum_3d" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.Coupler.needs_exact_restart">
+<span class="sig-name descname"><span class="pre">needs_exact_restart</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#mbw.component.Coupler.needs_exact_restart" title="Link to this definition"></a></dt>
+<dd><p>Needs restarts to continue exactly as the unbroken run by default.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Coupler.on_finish">
+<span class="sig-name descname"><span class="pre">on_finish</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Coupler.on_finish" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Coupler.on_stage">
+<span class="sig-name descname"><span class="pre">on_stage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">stage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">macro_active</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Coupler.on_stage" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Coupler.on_start">
+<span class="sig-name descname"><span class="pre">on_start</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.Coupler.on_start" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.Coupler.replaces_transports">
+<span class="sig-name descname"><span class="pre">replaces_transports</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#mbw.component.Coupler.replaces_transports" title="Link to this definition"></a></dt>
+<dd><p>May change transports after the momentum update (see class docstring).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Coupler.tracers_updated">
+<span class="sig-name descname"><span class="pre">tracers_updated</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">macro</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.component.Coupler.tracers_updated" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Coupler.transports_2d">
+<span class="sig-name descname"><span class="pre">transports_2d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">macro</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.component.Coupler.transports_2d" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.Coupler.transports_before_diagnostics">
+<span class="sig-name descname"><span class="pre">transports_before_diagnostics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">macro</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.component.Coupler.transports_before_diagnostics" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mbw.component.ENTRY_POINT_GROUP">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">ENTRY_POINT_GROUP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'mbw.components'</span></span><a class="headerlink" href="#mbw.component.ENTRY_POINT_GROUP" title="Link to this definition"></a></dt>
+<dd><p>Entry-point group in which packages register their components.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mbw.component.HOOK_API">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">HOOK_API</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#mbw.component.HOOK_API" title="Link to this definition"></a></dt>
+<dd><p>Version of the hook API. A component lists the versions it supports in
+<a class="reference internal" href="#mbw.component.Component.hook_api" title="mbw.component.Component.hook_api"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Component.hook_api</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mbw.component.HOOK_OLDER">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">HOOK_OLDER</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'momentum_forcing':</span> <span class="pre">(1,)}</span></span><a class="headerlink" href="#mbw.component.HOOK_OLDER" title="Link to this definition"></a></dt>
+<dd><p>Older versions of a hook that the core still calls, per hook. When a hook changes,
+its previous version may be kept here for a while, with the core calling those
+components the old way (<a class="reference internal" href="#mbw.component.HookTable.called_as" title="mbw.component.HookTable.called_as"><code class="xref py py-meth docutils literal notranslate"><span class="pre">HookTable.called_as()</span></code></a>).</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mbw.component.HOOK_VERSIONS">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">HOOK_VERSIONS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'advection_between_sweeps':</span> <span class="pre">1,</span> <span class="pre">'after_start':</span> <span class="pre">1,</span> <span class="pre">'after_state_update':</span> <span class="pre">1,</span> <span class="pre">'before_state_update':</span> <span class="pre">1,</span> <span class="pre">'before_transport':</span> <span class="pre">1,</span> <span class="pre">'bottom_stress':</span> <span class="pre">1,</span> <span class="pre">'configure':</span> <span class="pre">1,</span> <span class="pre">'elevation':</span> <span class="pre">1,</span> <span class="pre">'finish':</span> <span class="pre">1,</span> <span class="pre">'light_attenuation':</span> <span class="pre">1,</span> <span class="pre">'momentum_3d':</span> <span class="pre">1,</span> <span class="pre">'momentum_drag':</span> <span class="pre">1,</span> <span class="pre">'momentum_forcing':</span> <span class="pre">2,</span> <span class="pre">'momentum_transport':</span> <span class="pre">1,</span> <span class="pre">'start':</span> <span class="pre">1,</span> <span class="pre">'stokes_transport':</span> <span class="pre">1,</span> <span class="pre">'surface_fluxes':</span> <span class="pre">1,</span> <span class="pre">'totals':</span> <span class="pre">1,</span> <span class="pre">'tracer_boundary_flux':</span> <span class="pre">1,</span> <span class="pre">'tracers_advected':</span> <span class="pre">1,</span> <span class="pre">'tracers_updated':</span> <span class="pre">1,</span> <span class="pre">'transport_velocity':</span> <span class="pre">1,</span> <span class="pre">'transports_2d':</span> <span class="pre">1,</span> <span class="pre">'transports_before_diagnostics':</span> <span class="pre">1,</span> <span class="pre">'turbulence_production':</span> <span class="pre">1,</span> <span class="pre">'update_sources':</span> <span class="pre">1,</span> <span class="pre">'volume_sources':</span> <span class="pre">1}</span></span><a class="headerlink" href="#mbw.component.HOOK_VERSIONS" title="Link to this definition"></a></dt>
+<dd><p>The version of each hook. A hook’s version goes up when its arguments, its answer,
+or when and how often the core calls it change; the other hooks keep theirs, so a
+component is affected only by changes to the hooks it implements. A component states
+the versions each of its hooks works with with <a class="reference internal" href="#mbw.component.hook" title="mbw.component.hook"><code class="xref py py-func docutils literal notranslate"><span class="pre">hook()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.component.HookTable">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">HookTable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">components</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Iterable" title="(in Python v3.15)"><span class="pre">Iterable</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#mbw.component.Component" title="mbw.component.Component"><span class="pre">Component</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.component.HookTable" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Per hook point, a tuple of bound methods; built once, read every time step.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>components</strong> – the simulation’s components; they are put in dependency order
+(<code class="docutils literal notranslate"><span class="pre">after</span></code>/<code class="docutils literal notranslate"><span class="pre">before</span></code>), and two providers of an exclusive role or a
+hook without a version the core calls are refused</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.advection_between_sweeps">
+<span class="sig-name descname"><span class="pre">advection_between_sweeps</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.advection_between_sweeps" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.after_start">
+<span class="sig-name descname"><span class="pre">after_start</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.after_start" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.after_state_update">
+<span class="sig-name descname"><span class="pre">after_state_update</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.after_state_update" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.before_state_update">
+<span class="sig-name descname"><span class="pre">before_state_update</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.before_state_update" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.before_transport">
+<span class="sig-name descname"><span class="pre">before_transport</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.before_transport" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.bottom_stress">
+<span class="sig-name descname"><span class="pre">bottom_stress</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.bottom_stress" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.HookTable.called_as">
+<span class="sig-name descname"><span class="pre">called_as</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hook</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span></span><a class="headerlink" href="#mbw.component.HookTable.called_as" title="Link to this definition"></a></dt>
+<dd><p>The components’ methods of a hook that the core calls as the given version:
+the current version for those that work with it, else the newest older version
+(<a class="reference internal" href="#mbw.component.HOOK_OLDER" title="mbw.component.HOOK_OLDER"><code class="xref py py-data docutils literal notranslate"><span class="pre">HOOK_OLDER</span></code></a>) they work with.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.components">
+<span class="sig-name descname"><span class="pre">components</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#mbw.component.Component" title="mbw.component.Component"><span class="pre">Component</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mbw.component.HookTable.components" title="Link to this definition"></a></dt>
+<dd><p>The components, in dependency order.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.configure">
+<span class="sig-name descname"><span class="pre">configure</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.configure" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.HookTable.contributions">
+<span class="sig-name descname"><span class="pre">contributions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hook</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span></span><a class="headerlink" href="#mbw.component.HookTable.contributions" title="Link to this definition"></a></dt>
+<dd><p>The non-None answers of all components to a contribution hook.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.elevation">
+<span class="sig-name descname"><span class="pre">elevation</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.elevation" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.finish">
+<span class="sig-name descname"><span class="pre">finish</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.finish" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.HookTable.get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#mbw.component.Component" title="mbw.component.Component"><span class="pre">Component</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.HookTable.get" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.HookTable.graph">
+<span class="sig-name descname"><span class="pre">graph</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">all_hooks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extended</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.component.HookTable.graph" title="Link to this definition"></a></dt>
+<dd><p>Write the call graph of one time step with these components (<code class="docutils literal notranslate"><span class="pre">.svg</span></code>, <code class="docutils literal notranslate"><span class="pre">.png</span></code>,
+<code class="docutils literal notranslate"><span class="pre">.pdf</span></code> through Graphviz, or <code class="docutils literal notranslate"><span class="pre">.dot</span></code>); <code class="docutils literal notranslate"><span class="pre">extended</span></code>: also where the core calls each
+hook and one graph per hook; see <a class="reference internal" href="mbw.callgraph.html#module-mbw.callgraph" title="mbw.callgraph"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mbw.callgraph</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.light_attenuation">
+<span class="sig-name descname"><span class="pre">light_attenuation</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.light_attenuation" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.momentum_3d">
+<span class="sig-name descname"><span class="pre">momentum_3d</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.momentum_3d" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.momentum_drag">
+<span class="sig-name descname"><span class="pre">momentum_drag</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.momentum_drag" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.momentum_forcing">
+<span class="sig-name descname"><span class="pre">momentum_forcing</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.momentum_forcing" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.momentum_transport">
+<span class="sig-name descname"><span class="pre">momentum_transport</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.momentum_transport" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.needs_exact_restart">
+<span class="sig-name descname"><span class="pre">needs_exact_restart</span></span><a class="headerlink" href="#mbw.component.HookTable.needs_exact_restart" title="Link to this definition"></a></dt>
+<dd><p>Whether any component needs exact restarts (<code class="docutils literal notranslate"><span class="pre">needs_exact_restart</span></code>)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.HookTable.provider">
+<span class="sig-name descname"><span class="pre">provider</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hook</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.HookTable.provider" title="Link to this definition"></a></dt>
+<dd><p>The one answer to a provider hook (None if no component gives one).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.HookTable.registrations">
+<span class="sig-name descname"><span class="pre">registrations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hook</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.simulation.html#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><span class="pre">Simulation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span></span><a class="headerlink" href="#mbw.component.HookTable.registrations" title="Link to this definition"></a></dt>
+<dd><p>All answers to a registration hook, flattened (an answer may be a list).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.replaces_transports">
+<span class="sig-name descname"><span class="pre">replaces_transports</span></span><a class="headerlink" href="#mbw.component.HookTable.replaces_transports" title="Link to this definition"></a></dt>
+<dd><p>Whether any component may replace transports (<code class="docutils literal notranslate"><span class="pre">replaces_transports</span></code>)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.roles">
+<span class="sig-name descname"><span class="pre">roles</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a></span><a class="headerlink" href="#mbw.component.HookTable.roles" title="Link to this definition"></a></dt>
+<dd><p>The components filling each role, after checking the exclusive ones</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.start" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.stokes_transport">
+<span class="sig-name descname"><span class="pre">stokes_transport</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.stokes_transport" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.component.HookTable.summary">
+<span class="sig-name descname"><span class="pre">summary</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#mbw.component.HookTable.summary" title="Link to this definition"></a></dt>
+<dd><p>One line per hook with the components that implement it.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.surface_fluxes">
+<span class="sig-name descname"><span class="pre">surface_fluxes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.surface_fluxes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.totals">
+<span class="sig-name descname"><span class="pre">totals</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.totals" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.tracer_boundary_flux">
+<span class="sig-name descname"><span class="pre">tracer_boundary_flux</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.tracer_boundary_flux" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.tracers_advected">
+<span class="sig-name descname"><span class="pre">tracers_advected</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.tracers_advected" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.tracers_updated">
+<span class="sig-name descname"><span class="pre">tracers_updated</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.tracers_updated" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.transport_velocity">
+<span class="sig-name descname"><span class="pre">transport_velocity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.transport_velocity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.transports_2d">
+<span class="sig-name descname"><span class="pre">transports_2d</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.transports_2d" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.transports_before_diagnostics">
+<span class="sig-name descname"><span class="pre">transports_before_diagnostics</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.transports_before_diagnostics" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.turbulence_production">
+<span class="sig-name descname"><span class="pre">turbulence_production</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.turbulence_production" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.update_sources">
+<span class="sig-name descname"><span class="pre">update_sources</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.update_sources" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.component.HookTable.volume_sources">
+<span class="sig-name descname"><span class="pre">volume_sources</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><a class="headerlink" href="#mbw.component.HookTable.volume_sources" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mbw.component.NOTIFICATIONS">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">NOTIFICATIONS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('configure',</span> <span class="pre">'start',</span> <span class="pre">'after_start',</span> <span class="pre">'before_state_update',</span> <span class="pre">'transports_2d',</span> <span class="pre">'elevation',</span> <span class="pre">'transports_before_diagnostics',</span> <span class="pre">'momentum_3d',</span> <span class="pre">'tracers_advected',</span> <span class="pre">'tracers_updated',</span> <span class="pre">'after_state_update',</span> <span class="pre">'before_transport',</span> <span class="pre">'surface_fluxes',</span> <span class="pre">'update_sources',</span> <span class="pre">'totals',</span> <span class="pre">'finish')</span></span><a class="headerlink" href="#mbw.component.NOTIFICATIONS" title="Link to this definition"></a></dt>
+<dd><p>The hook points of the core. Adding one means adding it here, to
+<a class="reference internal" href="#mbw.component.Component" title="mbw.component.Component"><code class="xref py py-class docutils literal notranslate"><span class="pre">Component</span></code></a> and <a class="reference internal" href="#mbw.component.HookTable" title="mbw.component.HookTable"><code class="xref py py-class docutils literal notranslate"><span class="pre">HookTable</span></code></a>, and a call site in the core.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mbw.component.ROLES">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">ROLES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'airsea':</span> <span class="pre">&lt;mbw.component.Role</span> <span class="pre">object&gt;,</span> <span class="pre">'biogeochemistry':</span> <span class="pre">&lt;mbw.component.Role</span> <span class="pre">object&gt;,</span> <span class="pre">'diagnostics':</span> <span class="pre">&lt;mbw.component.Role</span> <span class="pre">object&gt;,</span> <span class="pre">'freshwater':</span> <span class="pre">&lt;mbw.component.Role</span> <span class="pre">object&gt;,</span> <span class="pre">'ice':</span> <span class="pre">&lt;mbw.component.Role</span> <span class="pre">object&gt;,</span> <span class="pre">'nesting':</span> <span class="pre">&lt;mbw.component.Role</span> <span class="pre">object&gt;,</span> <span class="pre">'radiation':</span> <span class="pre">&lt;mbw.component.Role</span> <span class="pre">object&gt;,</span> <span class="pre">'rivers':</span> <span class="pre">&lt;mbw.component.Role</span> <span class="pre">object&gt;,</span> <span class="pre">'structures':</span> <span class="pre">&lt;mbw.component.Role</span> <span class="pre">object&gt;,</span> <span class="pre">'turbulence':</span> <span class="pre">&lt;mbw.component.Role</span> <span class="pre">object&gt;,</span> <span class="pre">'waves':</span> <span class="pre">&lt;mbw.component.Role</span> <span class="pre">object&gt;}</span></span><a class="headerlink" href="#mbw.component.ROLES" title="Link to this definition"></a></dt>
+<dd><p>The roles the core knows. A component may also provide roles not listed here (they are
+then not exclusive); a package adds a role with <a class="reference internal" href="#mbw.component.register_role" title="mbw.component.register_role"><code class="xref py py-func docutils literal notranslate"><span class="pre">register_role()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.component.Role">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">Role</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclusive</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">api</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.component.Role" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>A part of the model that components may provide (<code class="docutils literal notranslate"><span class="pre">Component.provides</span></code>).</p>
+<p><code class="docutils literal notranslate"><span class="pre">exclusive</span></code>: at most one component in a simulation may fill it (two air-sea
+exchanges cannot both set the surface fluxes); otherwise several may (biogeochemical
+models side by side). <code class="docutils literal notranslate"><span class="pre">api</span></code>: the role’s interface version, which providers state as
+<code class="docutils literal notranslate"><span class="pre">provides</span> <span class="pre">=</span> <span class="pre">(&quot;airsea&quot;,)</span></code> for the current one or <code class="docutils literal notranslate"><span class="pre">{&quot;airsea&quot;:</span> <span class="pre">1}</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> – the role’s name, as components give it in <code class="docutils literal notranslate"><span class="pre">provides</span></code></p></li>
+<li><p><strong>exclusive</strong> – whether at most one component may provide it</p></li>
+<li><p><strong>description</strong> – what the role is, in a few words (<code class="docutils literal notranslate"><span class="pre">mbw</span> <span class="pre">components</span> <span class="pre">-v</span></code>)</p></li>
+<li><p><strong>api</strong> – the version of the role’s interface</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component.available_components">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">available_components</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#mbw.component.available_components" title="Link to this definition"></a></dt>
+<dd><p>Names and import targets of the installed components. A name that two packages
+use appears only in its qualified form, <code class="docutils literal notranslate"><span class="pre">&lt;package&gt;:&lt;name&gt;</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component.callable_versions">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">callable_versions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hook_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#mbw.component.callable_versions" title="Link to this definition"></a></dt>
+<dd><p>The versions of a hook this MBW calls: the current one and the older ones kept.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component.check_hooks">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">check_hooks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#mbw.component.check_hooks" title="Link to this definition"></a></dt>
+<dd><p>What is wrong with the hook versions of a component class (empty: nothing).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component.component_from_yaml">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">component_from_yaml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#mbw.component.Component" title="mbw.component.Component"><span class="pre">Component</span></a></span></span><a class="headerlink" href="#mbw.component.component_from_yaml" title="Link to this definition"></a></dt>
+<dd><p>The installed component <code class="docutils literal notranslate"><span class="pre">name</span></code> (a name, <code class="docutils literal notranslate"><span class="pre">&lt;package&gt;:&lt;name&gt;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&lt;owner&gt;/&lt;repo&gt;:&lt;name&gt;</span></code>), configured from a YAML file of any name, a section
+<code class="docutils literal notranslate"><span class="pre">(file,</span> <span class="pre">key,</span> <span class="pre">...)</span></code> of one, an open file or a mapping (<code class="xref py py-meth docutils literal notranslate"><span class="pre">Component.from_yaml()</span></code>).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component.find_component">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">find_component</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.component.find_component" title="Link to this definition"></a></dt>
+<dd><p>The entry point of an installed component, by its name, <code class="docutils literal notranslate"><span class="pre">&lt;owner&gt;/&lt;repo&gt;:&lt;name&gt;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&lt;package&gt;:&lt;name&gt;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&lt;owner&gt;/&lt;repo&gt;</span></code> when that package has only one.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component.hook">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">hook</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">versions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">_F</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">_F</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#mbw.component.hook" title="Link to this definition"></a></dt>
+<dd><p>Mark a component method as its implementation of the hook of the same name, and
+state the versions of that hook it works with (see <a class="reference internal" href="#mbw.component.HOOK_VERSIONS" title="mbw.component.HOOK_VERSIONS"><code class="xref py py-data docutils literal notranslate"><span class="pre">HOOK_VERSIONS</span></code></a>):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">WaterAge</span><span class="p">(</span><span class="n">mbw</span><span class="o">.</span><span class="n">Component</span><span class="p">):</span>
+    <span class="nd">@mbw</span><span class="o">.</span><span class="n">hook</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">configure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sim</span><span class="p">):</span> <span class="o">...</span>
+
+    <span class="nd">@mbw</span><span class="o">.</span><span class="n">hook</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>   <span class="c1"># works with both: version 2 changed nothing it uses</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">after_state_update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sim</span><span class="p">,</span> <span class="n">macro</span><span class="p">):</span> <span class="o">...</span>
+</pre></div>
+</div>
+<p>Every hook a component implements must carry this mark. MBW refuses a component
+with a hook that has no version, or none that this MBW calls. Only the hooks a
+component implements count: when another hook changes, the component is not
+affected.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component.hook_versions">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">hook_versions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#mbw.component.hook_versions" title="Link to this definition"></a></dt>
+<dd><p>The hooks a component class implements and the versions each works with (an
+empty tuple: not stated).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component.load_component">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">load_component</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#mbw.component.Component" title="mbw.component.Component"><span class="pre">Component</span></a></span></span><a class="headerlink" href="#mbw.component.load_component" title="Link to this definition"></a></dt>
+<dd><p>Create an installed component by name, e.g. <code class="docutils literal notranslate"><span class="pre">load_component(&quot;fabm&quot;,</span> <span class="pre">&quot;fabm.yaml&quot;)</span></code>,
+or by <code class="docutils literal notranslate"><span class="pre">&lt;package&gt;:&lt;name&gt;</span></code> when two packages use the same name. Raises
+<a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#LookupError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">LookupError</span></code></a> if none or several packages provide it.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component.provided_roles">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">provided_roles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a></span></span><a class="headerlink" href="#mbw.component.provided_roles" title="Link to this definition"></a></dt>
+<dd><p>The roles a component (or component class) provides, with their API versions.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component.providers">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">providers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">role</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span></span><a class="headerlink" href="#mbw.component.providers" title="Link to this definition"></a></dt>
+<dd><p>Qualified names of the installed components that provide <code class="docutils literal notranslate"><span class="pre">role</span></code> (this loads
+their classes).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component.qualified_name">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">qualified_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ep</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#mbw.component.qualified_name" title="Link to this definition"></a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">&lt;owner&gt;/&lt;repo&gt;:&lt;name&gt;</span></code> (or <code class="docutils literal notranslate"><span class="pre">&lt;package&gt;:&lt;name&gt;</span></code> when the repository is not
+known): unique even when two packages use the same component name.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component.register_role">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">register_role</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclusive</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">api</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#mbw.component.Role" title="mbw.component.Role"><span class="pre">Role</span></a></span></span><a class="headerlink" href="#mbw.component.register_role" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component.repository">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">repository</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ep</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.component.repository" title="Link to this definition"></a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">owner/repo</span></code> of the package that provides an installed component, or None.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.component.resolve_components">
+<span class="sig-prename descclassname"><span class="pre">mbw.component.</span></span><span class="sig-name descname"><span class="pre">resolve_components</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">components</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Iterable" title="(in Python v3.15)"><span class="pre">Iterable</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">left_out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#mbw.component.Component" title="mbw.component.Component"><span class="pre">Component</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#mbw.component.resolve_components" title="Link to this definition"></a></dt>
+<dd><p>The components given to a simulation: component objects as they are, and
+<code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">YAML</span> <span class="pre">configuration)</span></code> pairs, e.g. <code class="docutils literal notranslate"><span class="pre">(&quot;tpxo&quot;,</span> <span class="pre">&quot;tides_test.yaml&quot;)</span></code>, or a
+section of a file that already exists, <code class="docutils literal notranslate"><span class="pre">(&quot;tpxo&quot;,</span> <span class="pre">(&quot;setup.yaml&quot;,</span> <span class="pre">&quot;tpxo&quot;))</span></code>, through
+<a class="reference internal" href="#mbw.component.component_from_yaml" title="mbw.component.component_from_yaml"><code class="xref py py-func docutils literal notranslate"><span class="pre">component_from_yaml()</span></code></a>. The file is linked to its component by the pair, so it
+can have any name. Components that are not active (<code class="docutils literal notranslate"><span class="pre">active:</span> <span class="pre">false</span></code> in their YAML
+file, or <code class="docutils literal notranslate"><span class="pre">component.active</span> <span class="pre">=</span> <span class="pre">False</span></code>) are left out; their names are appended to
+<code class="docutils literal notranslate"><span class="pre">left_out</span></code>.</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mbw.cli.html" class="btn btn-neutral float-left" title="mbw.cli module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mbw.component_schema.html" class="btn btn-neutral float-right" title="mbw.component_schema module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, Bolding &amp; Bruggeman ApS.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,354 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mbw.callgraph module &mdash; mbw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="mbw.cli module" href="mbw.cli.html" />
+    <link rel="prev" title="mbw.airsea module" href="mbw.airsea.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            mbw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="mbw.html">mbw package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="mbw.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="mbw.airsea.html">mbw.airsea module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">mbw.callgraph module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.callgraph.Call"><code class="docutils literal notranslate"><span class="pre">Call</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.callgraph.CallSite"><code class="docutils literal notranslate"><span class="pre">CallSite</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.callgraph.HOOK_NOTE"><code class="docutils literal notranslate"><span class="pre">HOOK_NOTE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.callgraph.STAGES"><code class="docutils literal notranslate"><span class="pre">STAGES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.callgraph.Stage"><code class="docutils literal notranslate"><span class="pre">Stage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.callgraph.body_lines"><code class="docutils literal notranslate"><span class="pre">body_lines()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.callgraph.component_calls"><code class="docutils literal notranslate"><span class="pre">component_calls()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.callgraph.core_call_sites"><code class="docutils literal notranslate"><span class="pre">core_call_sites()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.callgraph.dot"><code class="docutils literal notranslate"><span class="pre">dot()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.callgraph.dot_hook"><code class="docutils literal notranslate"><span class="pre">dot_hook()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.callgraph.implementation"><code class="docutils literal notranslate"><span class="pre">implementation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.callgraph.kind"><code class="docutils literal notranslate"><span class="pre">kind()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.callgraph.write"><code class="docutils literal notranslate"><span class="pre">write()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.callgraph.write_all"><code class="docutils literal notranslate"><span class="pre">write_all()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.cli.html">mbw.cli module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component.html">mbw.component module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component_schema.html">mbw.component_schema module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.constants.html">mbw.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.core.html">mbw.core module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.debug.html">mbw.debug module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.density.html">mbw.density module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.domain.html">mbw.domain module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.envmanager.html">mbw.envmanager module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.ice.html">mbw.ice module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.internal_pressure.html">mbw.internal_pressure module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.legacy.html">mbw.legacy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.momentum.html">mbw.momentum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.open_boundaries.html">mbw.open_boundaries module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.operators.html">mbw.operators module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.parallel.html">mbw.parallel module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.radiation.html">mbw.radiation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.rivers.html">mbw.rivers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.simulation.html">mbw.simulation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.sources.html">mbw.sources module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.subdiv.html">mbw.subdiv module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.teos10.html">mbw.teos10 module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.tracer.html">mbw.tracer module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_coordinates.html">mbw.vertical_coordinates module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_mixing.html">mbw.vertical_mixing module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.yaml_values.html">mbw.yaml_values module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#module-mbw">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">mbw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mbw.html">mbw package</a></li>
+      <li class="breadcrumb-item active">mbw.callgraph module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-mbw.callgraph">
+<span id="mbw-callgraph-module"></span><h1>mbw.callgraph module<a class="headerlink" href="#module-mbw.callgraph" title="Link to this heading"></a></h1>
+<p>The call graph of a configured simulation: one time step of MBW’s core, stage by stage,
+with each component wired to the hooks it implements.</p>
+<blockquote>
+<div><p>import mbw.callgraph
+mbw.callgraph.write(sim, “step.svg”)        # or .dot, .png, .pdf
+sim.hooks.graph(“step.svg”)                 # the same</p>
+<p>mbw graph run_script.py -o step.svg         # a script, stopped at sim.start
+mbw graph –components fabm,water_age -o step.svg   # installed components by name
+mbw graph run_script.py -o step.svg –extended      # + one graph per hook (step_&lt;hook&gt;.svg)</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">--extended</span></code> (<code class="docutils literal notranslate"><span class="pre">extended=True</span></code>) adds where the core calls each hook (<a class="reference external" href="file:line">file:line</a> and the
+core’s function, found in the source with <a class="reference internal" href="#mbw.callgraph.core_call_sites" title="mbw.callgraph.core_call_sites"><code class="xref py py-func docutils literal notranslate"><span class="pre">core_call_sites()</span></code></a>) and writes one graph per
+hook used: the core’s call sites, the hook, each component’s method for it and the calls that
+method makes, read from the code a few levels deep (<a class="reference internal" href="#mbw.callgraph.component_calls" title="mbw.callgraph.component_calls"><code class="xref py py-func docutils literal notranslate"><span class="pre">component_calls()</span></code></a>). In the SVG the
+hooks of the main graph link to these graphs.</p>
+<p>The stages and the hooks they call are listed in <a class="reference internal" href="#mbw.callgraph.STAGES" title="mbw.callgraph.STAGES"><code class="xref py py-data docutils literal notranslate"><span class="pre">STAGES</span></code></a>, in the order of
+<code class="docutils literal notranslate"><span class="pre">simulation.py</span></code>. A unit test checks that every hook of <code class="xref py py-data docutils literal notranslate"><span class="pre">mbw.component.HOOKS</span></code>
+appears there exactly once. Rendering to SVG, PNG or PDF needs Graphviz’s <code class="docutils literal notranslate"><span class="pre">dot</span></code>.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.callgraph.Call">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.callgraph.</span></span><span class="sig-name descname"><span class="pre">Call</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">where</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">more</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.callgraph.Call" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>A call in a component’s code: what is called, where, and (resolved) what that calls.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.callgraph.Call.calls">
+<span class="sig-name descname"><span class="pre">calls</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span><a class="headerlink" href="#mbw.callgraph.Call.calls" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.callgraph.Call.label">
+<span class="sig-name descname"><span class="pre">label</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#mbw.callgraph.Call.label" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.callgraph.Call.more">
+<span class="sig-name descname"><span class="pre">more</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#mbw.callgraph.Call.more" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.callgraph.Call.target">
+<span class="sig-name descname"><span class="pre">target</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></span><a class="headerlink" href="#mbw.callgraph.Call.target" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.callgraph.Call.where">
+<span class="sig-name descname"><span class="pre">where</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></span><a class="headerlink" href="#mbw.callgraph.Call.where" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.callgraph.CallSite">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.callgraph.</span></span><span class="sig-name descname"><span class="pre">CallSite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hook</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">line</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">code</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.callgraph.CallSite" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>A place in the core’s code where a hook is called.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.callgraph.CallSite.code">
+<span class="sig-name descname"><span class="pre">code</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#mbw.callgraph.CallSite.code" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.callgraph.CallSite.file">
+<span class="sig-name descname"><span class="pre">file</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#mbw.callgraph.CallSite.file" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.callgraph.CallSite.function">
+<span class="sig-name descname"><span class="pre">function</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#mbw.callgraph.CallSite.function" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.callgraph.CallSite.hook">
+<span class="sig-name descname"><span class="pre">hook</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#mbw.callgraph.CallSite.hook" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.callgraph.CallSite.line">
+<span class="sig-name descname"><span class="pre">line</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#mbw.callgraph.CallSite.line" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.callgraph.CallSite.where">
+<span class="sig-name descname"><span class="pre">where</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#mbw.callgraph.CallSite.where" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mbw.callgraph.HOOK_NOTE">
+<span class="sig-prename descclassname"><span class="pre">mbw.callgraph.</span></span><span class="sig-name descname"><span class="pre">HOOK_NOTE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'advection_between_sweeps':</span> <span class="pre">'asked</span> <span class="pre">at</span> <span class="pre">the</span> <span class="pre">end</span> <span class="pre">of</span> <span class="pre">sim.start()',</span> <span class="pre">'bottom_stress':</span> <span class="pre">'factors</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">bottom</span> <span class="pre">drag</span> <span class="pre">(waves:</span> <span class="pre">wave-enhanced</span> <span class="pre">bottom</span> <span class="pre">stress)',</span> <span class="pre">'momentum_forcing':</span> <span class="pre">'version</span> <span class="pre">2;</span> <span class="pre">version</span> <span class="pre">1</span> <span class="pre">(still</span> <span class="pre">called)</span> <span class="pre">at</span> <span class="pre">the</span> <span class="pre">3D</span> <span class="pre">momentum,</span> <span class="pre">its</span> <span class="pre">depth</span> <span class="pre">integral</span> <span class="pre">a</span> <span class="pre">macrostep</span> <span class="pre">later',</span> <span class="pre">'momentum_transport':</span> <span class="pre">'extra</span> <span class="pre">layer</span> <span class="pre">transports</span> <span class="pre">that</span> <span class="pre">advect</span> <span class="pre">momentum</span> <span class="pre">(Stokes</span> <span class="pre">drift:</span> <span class="pre">Lagrangian</span> <span class="pre">advection)',</span> <span class="pre">'stokes_transport':</span> <span class="pre">'depth-integrated</span> <span class="pre">Stokes</span> <span class="pre">transport</span> <span class="pre">added</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">continuity</span> <span class="pre">(U</span> <span class="pre">=</span> <span class="pre">UEuler</span> <span class="pre">+</span> <span class="pre">UStokes)',</span> <span class="pre">'tracer_boundary_flux':</span> <span class="pre">'asked</span> <span class="pre">at</span> <span class="pre">the</span> <span class="pre">end</span> <span class="pre">of</span> <span class="pre">sim.start()',</span> <span class="pre">'transport_velocity':</span> <span class="pre">'extra</span> <span class="pre">transports</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">tracers</span> <span class="pre">only</span> <span class="pre">(Stokes</span> <span class="pre">drift:</span> <span class="pre">Lagrangian</span> <span class="pre">transport)',</span> <span class="pre">'transports_before_diagnostics':</span> <span class="pre">'only</span> <span class="pre">if</span> <span class="pre">a</span> <span class="pre">component</span> <span class="pre">replaces</span> <span class="pre">transports',</span> <span class="pre">'turbulence_production':</span> <span class="pre">'extra</span> <span class="pre">production</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">turbulence</span> <span class="pre">closure</span> <span class="pre">(GOTM:</span> <span class="pre">xP)',</span> <span class="pre">'volume_sources':</span> <span class="pre">'registered</span> <span class="pre">at</span> <span class="pre">the</span> <span class="pre">end</span> <span class="pre">of</span> <span class="pre">sim.start()'}</span></span><a class="headerlink" href="#mbw.callgraph.HOOK_NOTE" title="Link to this definition"></a></dt>
+<dd><p>Remarks shown with a hook.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mbw.callgraph.STAGES">
+<span class="sig-prename descclassname"><span class="pre">mbw.callgraph.</span></span><span class="sig-name descname"><span class="pre">STAGES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(Stage(section='setup',</span> <span class="pre">label='mbw.Simulation(...)\ngrids,</span> <span class="pre">core</span> <span class="pre">physics,</span> <span class="pre">tracers',</span> <span class="pre">hooks=('configure',),</span> <span class="pre">note=''),</span> <span class="pre">Stage(section='setup',</span> <span class="pre">label='sim.start()\ninitial</span> <span class="pre">state</span> <span class="pre">or</span> <span class="pre">restart,</span> <span class="pre">first</span> <span class="pre">diagnostics',</span> <span class="pre">hooks=('start',),</span> <span class="pre">note=''),</span> <span class="pre">Stage(section='setup',</span> <span class="pre">label='end</span> <span class="pre">of</span> <span class="pre">sim.start()',</span> <span class="pre">hooks=('after_start',),</span> <span class="pre">note=''),</span> <span class="pre">Stage(section='step',</span> <span class="pre">label='before</span> <span class="pre">the</span> <span class="pre">state</span> <span class="pre">update',</span> <span class="pre">hooks=('before_state_update',),</span> <span class="pre">note=''),</span> <span class="pre">Stage(section='step',</span> <span class="pre">label='2D</span> <span class="pre">momentum\ndepth-integrated</span> <span class="pre">transports</span> <span class="pre">U,</span> <span class="pre">V',</span> <span class="pre">hooks=('transports_2d',),</span> <span class="pre">note=''),</span> <span class="pre">Stage(section='step',</span> <span class="pre">label='surface</span> <span class="pre">elevation',</span> <span class="pre">hooks=('stokes_transport',</span> <span class="pre">'elevation'),</span> <span class="pre">note=''),</span> <span class="pre">Stage(section='macro',</span> <span class="pre">label='before</span> <span class="pre">tracer</span> <span class="pre">transport\n(sources</span> <span class="pre">valid</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">old</span> <span class="pre">state)',</span> <span class="pre">hooks=('before_transport',),</span> <span class="pre">note=''),</span> <span class="pre">Stage(section='macro',</span> <span class="pre">label='rivers,</span> <span class="pre">precipitation,</span> <span class="pre">evaporation\nwater</span> <span class="pre">depth,</span> <span class="pre">layer</span> <span class="pre">thicknesses',</span> <span class="pre">hooks=('volume_sources',),</span> <span class="pre">note=''),</span> <span class="pre">Stage(section='macro',</span> <span class="pre">label='3D</span> <span class="pre">momentum\nlayer</span> <span class="pre">transports,</span> <span class="pre">then</span> <span class="pre">their</span> <span class="pre">diagnostics',</span> <span class="pre">hooks=('momentum_drag',</span> <span class="pre">'momentum_transport',</span> <span class="pre">'transports_before_diagnostics',</span> <span class="pre">'bottom_stress'),</span> <span class="pre">note=''),</span> <span class="pre">Stage(section='macro',</span> <span class="pre">label='turbulence</span> <span class="pre">(vertical</span> <span class="pre">mixing)',</span> <span class="pre">hooks=('turbulence_production',</span> <span class="pre">'momentum_3d'),</span> <span class="pre">note=''),</span> <span class="pre">Stage(section='macro',</span> <span class="pre">label='tracer</span> <span class="pre">advection,</span> <span class="pre">then</span> <span class="pre">vertical</span> <span class="pre">diffusion',</span> <span class="pre">hooks=('transport_velocity',</span> <span class="pre">'tracer_boundary_flux',</span> <span class="pre">'advection_between_sweeps',</span> <span class="pre">'tracers_advected',</span> <span class="pre">'tracers_updated'),</span> <span class="pre">note=''),</span> <span class="pre">Stage(section='step',</span> <span class="pre">label='after</span> <span class="pre">the</span> <span class="pre">state</span> <span class="pre">update',</span> <span class="pre">hooks=('after_state_update',),</span> <span class="pre">note=''),</span> <span class="pre">Stage(section='step',</span> <span class="pre">label='forcing</span> <span class="pre">and</span> <span class="pre">diagnostics\nopen</span> <span class="pre">boundaries,</span> <span class="pre">density,</span> <span class="pre">internal</span> <span class="pre">pressure,\n2D</span> <span class="pre">slow</span> <span class="pre">terms',</span> <span class="pre">hooks=(),</span> <span class="pre">note=''),</span> <span class="pre">Stage(section='step',</span> <span class="pre">label='air-sea</span> <span class="pre">exchange,</span> <span class="pre">then</span> <span class="pre">ice',</span> <span class="pre">hooks=('surface_fluxes',),</span> <span class="pre">note=''),</span> <span class="pre">Stage(section='macro',</span> <span class="pre">label='radiation</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">water</span> <span class="pre">column',</span> <span class="pre">hooks=('light_attenuation',),</span> <span class="pre">note=''),</span> <span class="pre">Stage(section='macro',</span> <span class="pre">label='tracer</span> <span class="pre">sources</span> <span class="pre">(for</span> <span class="pre">the</span> <span class="pre">next</span> <span class="pre">step)',</span> <span class="pre">hooks=('update_sources',),</span> <span class="pre">note=''),</span> <span class="pre">Stage(section='macro',</span> <span class="pre">label='momentum</span> <span class="pre">forcing</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">next</span> <span class="pre">macrostep\n(its</span> <span class="pre">depth</span> <span class="pre">integral</span> <span class="pre">into</span> <span class="pre">the</span> <span class="pre">2D</span> <span class="pre">slow</span> <span class="pre">terms)',</span> <span class="pre">hooks=('momentum_forcing',),</span> <span class="pre">note=''),</span> <span class="pre">Stage(section='step',</span> <span class="pre">label='domain</span> <span class="pre">totals</span> <span class="pre">(when</span> <span class="pre">reported)',</span> <span class="pre">hooks=('totals',),</span> <span class="pre">note=''),</span> <span class="pre">Stage(section='step',</span> <span class="pre">label='output',</span> <span class="pre">hooks=(),</span> <span class="pre">note=''),</span> <span class="pre">Stage(section='end',</span> <span class="pre">label='sim.finish()',</span> <span class="pre">hooks=('finish',),</span> <span class="pre">note=''))</span></span><a class="headerlink" href="#mbw.callgraph.STAGES" title="Link to this definition"></a></dt>
+<dd><p>One simulation, stage by stage, as in simulation.py.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.callgraph.Stage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.callgraph.</span></span><span class="sig-name descname"><span class="pre">Stage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">section</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">hooks</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">note</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.callgraph.Stage" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.callgraph.Stage.hooks">
+<span class="sig-name descname"><span class="pre">hooks</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">()</span></span><a class="headerlink" href="#mbw.callgraph.Stage.hooks" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.callgraph.Stage.label">
+<span class="sig-name descname"><span class="pre">label</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#mbw.callgraph.Stage.label" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.callgraph.Stage.note">
+<span class="sig-name descname"><span class="pre">note</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></span><a class="headerlink" href="#mbw.callgraph.Stage.note" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.callgraph.Stage.section">
+<span class="sig-name descname"><span class="pre">section</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#mbw.callgraph.Stage.section" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.callgraph.body_lines">
+<span class="sig-prename descclassname"><span class="pre">mbw.callgraph.</span></span><span class="sig-name descname"><span class="pre">body_lines</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_lines</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">6</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span></span><a class="headerlink" href="#mbw.callgraph.body_lines" title="Link to this definition"></a></dt>
+<dd><p>The first lines of <code class="docutils literal notranslate"><span class="pre">func</span></code>’s body (no signature, docstring or blank lines).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.callgraph.component_calls">
+<span class="sig-prename descclassname"><span class="pre">mbw.callgraph.</span></span><span class="sig-name descname"><span class="pre">component_calls</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.open_boundaries.html#mbw.open_boundaries.ArrayOpenBoundaries.type" title="mbw.open_boundaries.ArrayOpenBoundaries.type"><span class="pre">type</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_calls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_seen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="(in Python v3.15)"><span class="pre">set</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span></span><a class="headerlink" href="#mbw.callgraph.component_calls" title="Link to this definition"></a></dt>
+<dd><p>The calls <code class="docutils literal notranslate"><span class="pre">func</span></code> makes, in the order of its code, read from its source; calls of the
+component’s own methods (<code class="docutils literal notranslate"><span class="pre">self.x(...)</span></code>) and of Python functions it imports are followed
+<code class="docutils literal notranslate"><span class="pre">depth</span></code> levels deep.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.callgraph.core_call_sites">
+<span class="sig-prename descclassname"><span class="pre">mbw.callgraph.</span></span><span class="sig-name descname"><span class="pre">core_call_sites</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">package_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><span class="pre">Path</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a></span></span><a class="headerlink" href="#mbw.callgraph.core_call_sites" title="Link to this definition"></a></dt>
+<dd><p>{hook: [CallSite, …]}: where MBW’s core calls each hook, found in its source.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.callgraph.dot">
+<span class="sig-prename descclassname"><span class="pre">mbw.callgraph.</span></span><span class="sig-name descname"><span class="pre">dot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.component.html#mbw.component.HookTable" title="mbw.component.HookTable"><span class="pre">HookTable</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Iterable" title="(in Python v3.15)"><span class="pre">Iterable</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">all_hooks</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extended</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">links</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#mbw.callgraph.dot" title="Link to this definition"></a></dt>
+<dd><p>The graph in Graphviz’s DOT language.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>target</strong> – a Simulation, its HookTable, a list of components, or (name, class) pairs</p></li>
+<li><p><strong>title</strong> – the graph’s title (default: the number of components)</p></li>
+<li><p><strong>all_hooks</strong> – show every hook point, also those no component uses</p></li>
+<li><p><strong>extended</strong> – show where the core calls each hook (<a class="reference external" href="file:line">file:line</a>, function)</p></li>
+<li><p><strong>links</strong> – {hook: URL} for the hook points (the per-hook graphs in an SVG)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.callgraph.dot_hook">
+<span class="sig-prename descclassname"><span class="pre">mbw.callgraph.</span></span><span class="sig-name descname"><span class="pre">dot_hook</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hook</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#mbw.callgraph.dot_hook" title="Link to this definition"></a></dt>
+<dd><p>The graph of one hook: where the core calls it, and what each component does there.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.callgraph.implementation">
+<span class="sig-prename descclassname"><span class="pre">mbw.callgraph.</span></span><span class="sig-name descname"><span class="pre">implementation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.open_boundaries.html#mbw.open_boundaries.ArrayOpenBoundaries.type" title="mbw.open_boundaries.ArrayOpenBoundaries.type"><span class="pre">type</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">hook</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.callgraph.implementation" title="Link to this definition"></a></dt>
+<dd><p>The function that implements <code class="docutils literal notranslate"><span class="pre">hook</span></code> in <code class="docutils literal notranslate"><span class="pre">cls</span></code> (None: the Component default).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.callgraph.kind">
+<span class="sig-prename descclassname"><span class="pre">mbw.callgraph.</span></span><span class="sig-name descname"><span class="pre">kind</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hook</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#mbw.callgraph.kind" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.callgraph.write">
+<span class="sig-prename descclassname"><span class="pre">mbw.callgraph.</span></span><span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><span class="pre">Path</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">all_hooks</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extended</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><span class="pre">Path</span></a></span></span><a class="headerlink" href="#mbw.callgraph.write" title="Link to this definition"></a></dt>
+<dd><p>Write the graph to <code class="docutils literal notranslate"><span class="pre">path</span></code> (see <a class="reference internal" href="#mbw.callgraph.write_all" title="mbw.callgraph.write_all"><code class="xref py py-func docutils literal notranslate"><span class="pre">write_all()</span></code></a>); returns <code class="docutils literal notranslate"><span class="pre">path</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.callgraph.write_all">
+<span class="sig-prename descclassname"><span class="pre">mbw.callgraph.</span></span><span class="sig-name descname"><span class="pre">write_all</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><span class="pre">Path</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">all_hooks</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extended</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span></span><a class="headerlink" href="#mbw.callgraph.write_all" title="Link to this definition"></a></dt>
+<dd><p>Write the graph to <code class="docutils literal notranslate"><span class="pre">path</span></code>: <code class="docutils literal notranslate"><span class="pre">.dot</span></code> as text, any other suffix (<code class="docutils literal notranslate"><span class="pre">.svg</span></code>, <code class="docutils literal notranslate"><span class="pre">.png</span></code>,
+<code class="docutils literal notranslate"><span class="pre">.pdf</span></code>) rendered with Graphviz’s <code class="docutils literal notranslate"><span class="pre">dot</span></code>. <code class="docutils literal notranslate"><span class="pre">extended</span></code>: also where the core calls each
+hook, and one graph per hook used (<code class="docutils literal notranslate"><span class="pre">&lt;stem&gt;_&lt;hook&gt;&lt;suffix&gt;</span></code>, its component calls
+<code class="docutils literal notranslate"><span class="pre">depth</span></code> levels deep). Returns the files written, the main graph first.</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mbw.airsea.html" class="btn btn-neutral float-left" title="mbw.airsea module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mbw.cli.html" class="btn btn-neutral float-right" title="mbw.cli module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, Bolding &amp; Bruggeman ApS.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

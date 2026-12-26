@@ -1,0 +1,475 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mbw.rivers module &mdash; mbw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="mbw.simulation module" href="mbw.simulation.html" />
+    <link rel="prev" title="mbw.radiation module" href="mbw.radiation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            mbw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="mbw.html">mbw package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="mbw.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="mbw.airsea.html">mbw.airsea module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.callgraph.html">mbw.callgraph module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.cli.html">mbw.cli module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component.html">mbw.component module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component_schema.html">mbw.component_schema module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.constants.html">mbw.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.core.html">mbw.core module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.debug.html">mbw.debug module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.density.html">mbw.density module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.domain.html">mbw.domain module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.envmanager.html">mbw.envmanager module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.ice.html">mbw.ice module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.internal_pressure.html">mbw.internal_pressure module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.legacy.html">mbw.legacy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.momentum.html">mbw.momentum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.open_boundaries.html">mbw.open_boundaries module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.operators.html">mbw.operators module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.parallel.html">mbw.parallel module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.radiation.html">mbw.radiation module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">mbw.rivers module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.rivers.GlobalRiver"><code class="docutils literal notranslate"><span class="pre">GlobalRiver</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.rivers.GlobalRiverCollection"><code class="docutils literal notranslate"><span class="pre">GlobalRiverCollection</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.rivers.LocalRiver"><code class="docutils literal notranslate"><span class="pre">LocalRiver</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.rivers.LocalRiverCollection"><code class="docutils literal notranslate"><span class="pre">LocalRiverCollection</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.rivers.PLACEMENTS"><code class="docutils literal notranslate"><span class="pre">PLACEMENTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.rivers.Physics"><code class="docutils literal notranslate"><span class="pre">Physics</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.rivers.RiverTracer"><code class="docutils literal notranslate"><span class="pre">RiverTracer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.rivers.VerticalPosition"><code class="docutils literal notranslate"><span class="pre">VerticalPosition</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.simulation.html">mbw.simulation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.sources.html">mbw.sources module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.subdiv.html">mbw.subdiv module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.teos10.html">mbw.teos10 module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.tracer.html">mbw.tracer module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_coordinates.html">mbw.vertical_coordinates module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_mixing.html">mbw.vertical_mixing module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.yaml_values.html">mbw.yaml_values module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#module-mbw">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">mbw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mbw.html">mbw package</a></li>
+      <li class="breadcrumb-item active">mbw.rivers module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-mbw.rivers">
+<span id="mbw-rivers-module"></span><h1>mbw.rivers module<a class="headerlink" href="#module-mbw.rivers" title="Link to this heading"></a></h1>
+<p>Rivers: where they enter, how much water they bring and what is in it.</p>
+<p>The core keeps the rivers’ data; how their water enters the model is a component’s job
+(the role <code class="docutils literal notranslate"><span class="pre">rivers</span></code>, <a class="reference internal" href="#mbw.rivers.Physics" title="mbw.rivers.Physics"><code class="xref py py-class docutils literal notranslate"><span class="pre">Physics</span></code></a>).</p>
+<ul class="simple">
+<li><p>In the domain, rivers are added by position or index
+(<code class="docutils literal notranslate"><span class="pre">domain.rivers.add_by_location</span></code>, <code class="docutils literal notranslate"><span class="pre">add_by_index</span></code>; <a class="reference internal" href="#mbw.rivers.GlobalRiverCollection" title="mbw.rivers.GlobalRiverCollection"><code class="xref py py-class docutils literal notranslate"><span class="pre">GlobalRiverCollection</span></code></a>).
+By default its water enters over the whole column; <code class="docutils literal notranslate"><span class="pre">zl</span></code>, <code class="docutils literal notranslate"><span class="pre">zu</span></code> and
+<a class="reference internal" href="#mbw.rivers.VerticalPosition" title="mbw.rivers.VerticalPosition"><code class="xref py py-class docutils literal notranslate"><span class="pre">VerticalPosition</span></code></a> limit that to a depth range, and <code class="docutils literal notranslate"><span class="pre">placement</span></code> asks the rivers
+component for another placement (e.g. surface, bottom or neutral buoyancy).</p></li>
+<li><p>In the simulation, <code class="docutils literal notranslate"><span class="pre">sim.rivers</span></code> (<a class="reference internal" href="#mbw.rivers.LocalRiverCollection" title="mbw.rivers.LocalRiverCollection"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalRiverCollection</span></code></a>) holds the rivers of
+the subdomain: their flow (m³ s⁻¹, input that may vary in time) and, per tracer,
+the value in the river water (<a class="reference internal" href="#mbw.rivers.RiverTracer" title="mbw.rivers.RiverTracer"><code class="xref py py-class docutils literal notranslate"><span class="pre">RiverTracer</span></code></a>) or whether the river takes the
+value of the cell it flows into (<code class="docutils literal notranslate"><span class="pre">follow</span></code>).</p></li>
+<li><p>The component with the role <code class="docutils literal notranslate"><span class="pre">rivers</span></code> (mbw-freshwater’s <code class="docutils literal notranslate"><span class="pre">Rivers</span></code>, loaded by
+default when the domain has rivers) implements <a class="reference internal" href="#mbw.rivers.Physics" title="mbw.rivers.Physics"><code class="xref py py-class docutils literal notranslate"><span class="pre">Physics</span></code></a>: every micro step it
+accumulates the flows and adds their flux to the surface elevation; every macro step
+of a 3D run it puts the water into the layers (spread over the column, at the
+surface, at the bottom, or at the depth of neutral buoyancy) and mixes the tracers.</p></li>
+</ul>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">domain</span><span class="o">.</span><span class="n">rivers</span><span class="o">.</span><span class="n">add_by_location</span><span class="p">(</span><span class="s2">"elbe"</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">,</span> <span class="mf">53.9</span><span class="p">,</span> <span class="n">coordinate_type</span><span class="o">=</span><span class="n">mbw</span><span class="o">.</span><span class="n">CoordinateType</span><span class="o">.</span><span class="n">LONLAT</span><span class="p">)</span>
+<span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+<span class="n">sim</span><span class="o">.</span><span class="n">rivers</span><span class="p">[</span><span class="s2">"elbe"</span><span class="p">]</span><span class="o">.</span><span class="n">flow</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="mf">700.0</span><span class="p">)</span>
+<span class="n">sim</span><span class="o">.</span><span class="n">rivers</span><span class="p">[</span><span class="s2">"elbe"</span><span class="p">][</span><span class="s2">"salt"</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.rivers.GlobalRiver">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.rivers.</span></span><span class="sig-name descname"><span class="pre">GlobalRiver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">coordinate_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.constants.html#mbw.constants.CoordinateType" title="mbw.constants.CoordinateType"><span class="pre">CoordinateType</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">CoordinateType.IJ</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">attrs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.rivers.GlobalRiver" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Single river in the global domain.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> – unique name for this river</p></li>
+<li><p><strong>x</strong> – x coordinate of river</p></li>
+<li><p><strong>y</strong> – y coordinate of river</p></li>
+<li><p><strong>coordinate_type</strong> – coordinate type of x and y
+(LONLAT spherical, XY for Cartesian coordinates)</p></li>
+<li><p><strong>**attrs</strong> – additional attributes for this river</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.rivers.GlobalRiver.i">
+<span class="sig-name descname"><span class="pre">i</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.rivers.GlobalRiver.i" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.rivers.GlobalRiver.j">
+<span class="sig-name descname"><span class="pre">j</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.rivers.GlobalRiver.j" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.rivers.GlobalRiver.locate">
+<span class="sig-name descname"><span class="pre">locate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">locator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Locator" title="mbw.core.Locator"><span class="pre">Locator</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.rivers.GlobalRiver.locate" title="Link to this definition"></a></dt>
+<dd><p>If this river position is specified by (lon, lat) or (x, y), map it
+to the nearest non-masked grid cell.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.rivers.GlobalRiver.to_local_grid">
+<span class="sig-name descname"><span class="pre">to_local_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#mbw.rivers.LocalRiver" title="mbw.rivers.LocalRiver"><span class="pre">LocalRiver</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.rivers.GlobalRiver.to_local_grid" title="Link to this definition"></a></dt>
+<dd><p>Map river to local subdomain.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>grid</strong> – local grid</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>local river instance, or None if the river falls outside the local subdomain</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.rivers.GlobalRiverCollection">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.rivers.</span></span><span class="sig-name descname"><span class="pre">GlobalRiverCollection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ny</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_coordinate_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.constants.html#mbw.constants.CoordinateType" title="mbw.constants.CoordinateType"><span class="pre">CoordinateType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.rivers.GlobalRiverCollection" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Mapping" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mapping</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference internal" href="#mbw.rivers.GlobalRiver" title="mbw.rivers.GlobalRiver"><code class="xref py py-class docutils literal notranslate"><span class="pre">GlobalRiver</span></code></a>]</p>
+<p>Collection of rivers in the global domain.</p>
+<p>It acts as a mapping from river names to <a class="reference internal" href="#mbw.rivers.GlobalRiver" title="mbw.rivers.GlobalRiver"><code class="xref py py-class docutils literal notranslate"><span class="pre">GlobalRiver</span></code></a> instances.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.rivers.GlobalRiverCollection.add_by_index">
+<span class="sig-name descname"><span class="pre">add_by_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">i</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">j</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#mbw.rivers.GlobalRiver" title="mbw.rivers.GlobalRiver"><span class="pre">GlobalRiver</span></a></span></span><a class="headerlink" href="#mbw.rivers.GlobalRiverCollection.add_by_index" title="Link to this definition"></a></dt>
+<dd><p>Add a river at a location specified by the indices of a tracer point</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> – river name</p></li>
+<li><p><strong>i</strong> – global domain index in x-direction (0-based)</p></li>
+<li><p><strong>j</strong> – global domain index in y-direction (0-based)</p></li>
+<li><p><strong>**kwargs</strong> – additional keyword arguments passed to <a class="reference internal" href="#mbw.rivers.GlobalRiverCollection.add_by_location" title="mbw.rivers.GlobalRiverCollection.add_by_location"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_by_location()</span></code></a></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>river instance</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.rivers.GlobalRiverCollection.add_by_location">
+<span class="sig-name descname"><span class="pre">add_by_location</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">coordinate_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.constants.html#mbw.constants.CoordinateType" title="mbw.constants.CoordinateType"><span class="pre">CoordinateType</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertical_position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#mbw.rivers.VerticalPosition" title="mbw.rivers.VerticalPosition"><span class="pre">VerticalPosition</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">VerticalPosition.DistanceFromSurface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">placement</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">momentum</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">attrs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#mbw.rivers.GlobalRiver" title="mbw.rivers.GlobalRiver"><span class="pre">GlobalRiver</span></a></span></span><a class="headerlink" href="#mbw.rivers.GlobalRiverCollection.add_by_location" title="Link to this definition"></a></dt>
+<dd><p>Add a river at a location specified by the nearest coordinates.</p>
+<p>By default, the river will spread over the entire water column.
+Distance limits <cite>zl</cite> and <cite>zu</cite> can be specified to control the vertical
+extent of river penetration. They can be identical,
+in which case the river will only affect a single layer. For instance,
+use <cite>zl=zu=0.0</cite> to have the river enter the surface layer, or <cite>zl=zu=0.0</cite>
+with <code class="xref py py-attr docutils literal notranslate"><span class="pre">vertical_position=VerticalPosition.DistanceFromBottom</span></code>
+to have the river enter the bottom layer. If <cite>zu</cite> and/or <cite>zl</cite> exceed
+the current water depth, they will be clipped to that water depth.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> – river name</p></li>
+<li><p><strong>x</strong> – x coordinate of river</p></li>
+<li><p><strong>y</strong> – y coordinate of river</p></li>
+<li><p><strong>coordinate_type</strong> – coordinate type of x and y
+(<code class="xref py py-attr docutils literal notranslate"><span class="pre">CoordinateType.LONLAT</span></code> for spherical, <code class="xref py py-attr docutils literal notranslate"><span class="pre">CoordinateType.XY</span></code>
+for Cartesian coordinates, <code class="xref py py-attr docutils literal notranslate"><span class="pre">CoordinateType.IJ</span></code> for 0-based indices
+into the global tracer grid). If not provided, the default coordinate
+type of the domain will be used.</p></li>
+<li><p><strong>zl</strong> – lower limit (deepest point) of river penetration (m; &gt;=0).
+This is the distance from the surface or bottom, depending on <cite>vertical_position</cite>.
+Its default value corresponds to the position of the bottom.</p></li>
+<li><p><strong>zu</strong> – upper limit of river penetration (m; &gt;=0).
+This is the distance from the surface or bottom, depending on <cite>vertical_position</cite>.
+Its default value corresponds to the position of the water surface.</p></li>
+<li><p><strong>vertical_position</strong> – whether depth limits <cite>zl</cite> and <cite>zu</cite> are distances
+from the surface or from the bottom. If set to
+<a class="reference internal" href="#mbw.rivers.VerticalPosition.DistanceFromSurface" title="mbw.rivers.VerticalPosition.DistanceFromSurface"><code class="xref py py-attr docutils literal notranslate"><span class="pre">VerticalPosition.DistanceFromSurface</span></code></a>, then <cite>zl</cite> must be &gt;= <cite>zu</cite>.
+If set to <a class="reference internal" href="#mbw.rivers.VerticalPosition.DistanceFromBottom" title="mbw.rivers.VerticalPosition.DistanceFromBottom"><code class="xref py py-attr docutils literal notranslate"><span class="pre">VerticalPosition.DistanceFromBottom</span></code></a>, then <cite>zl</cite> must be
+&lt;= <cite>zu</cite>.</p></li>
+<li><p><strong>placement</strong> – where the river’s water enters the column: <code class="docutils literal notranslate"><span class="pre">&quot;range&quot;</span></code>
+(between <cite>zl</cite> and <cite>zu</cite>, by layer thickness), <code class="docutils literal notranslate"><span class="pre">&quot;surface&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;bottom&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;neutral&quot;</span></code> (at its level of neutral buoyancy, GOTM’s
+streams). Default (None): the rivers component’s default, <code class="docutils literal notranslate"><span class="pre">&quot;range&quot;</span></code>
+unless configured otherwise. Applied by the component with the role
+<code class="docutils literal notranslate"><span class="pre">rivers</span></code> (mbw-freshwater’s <code class="docutils literal notranslate"><span class="pre">Rivers</span></code>); <cite>zl</cite> and <cite>zu</cite> only go with
+<code class="docutils literal notranslate"><span class="pre">&quot;range&quot;</span></code>.</p></li>
+<li><p><strong>momentum</strong> – the momentum the river’s water brings (3D runs; none without):
+<code class="docutils literal notranslate"><span class="pre">{&quot;active&quot;:</span> <span class="pre">True,</span> <span class="pre">&quot;angle&quot;:</span> <span class="pre">90.0,</span> <span class="pre">&quot;area&quot;:</span> <span class="pre">40.0}</span></code>: the water flows toward
+<code class="docutils literal notranslate"><span class="pre">angle</span></code> (degrees, compass bearing: 0 north, 90 east) at Q/<code class="docutils literal notranslate"><span class="pre">area</span></code>
+(m2), or at <code class="docutils literal notranslate"><span class="pre">&quot;velocity&quot;</span></code> (m/s) instead of <code class="docutils literal notranslate"><span class="pre">&quot;area&quot;</span></code>; <code class="docutils literal notranslate"><span class="pre">active:</span> <span class="pre">false</span></code>
+switches it off. Applied by the rivers component (mbw-freshwater’s
+<code class="docutils literal notranslate"><span class="pre">Rivers</span></code>), which also checks it.</p></li>
+<li><p><strong>**attrs</strong> – additional attributes for this river</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>river instance</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.rivers.GlobalRiverCollection.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#mbw.rivers.LocalRiverCollection" title="mbw.rivers.LocalRiverCollection"><span class="pre">LocalRiverCollection</span></a></span></span><a class="headerlink" href="#mbw.rivers.GlobalRiverCollection.initialize" title="Link to this definition"></a></dt>
+<dd><p>Return a collection of only those rivers that fall within the local subdomain.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.rivers.GlobalRiverCollection.map_to_grid">
+<span class="sig-name descname"><span class="pre">map_to_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">locator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Locator" title="mbw.core.Locator"><span class="pre">Locator</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.rivers.GlobalRiverCollection.map_to_grid" title="Link to this definition"></a></dt>
+<dd><p>Map rivers to cell centers.
+This can only be called on MPI nodes that have the full domain
+(typically the root node only).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.rivers.GlobalRiverCollection.remove">
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.rivers.GlobalRiverCollection.remove" title="Link to this definition"></a></dt>
+<dd><p>Remove the river <code class="docutils literal notranslate"><span class="pre">name</span></code> (e.g. one that another nested level computes).</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.rivers.LocalRiver">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.rivers.</span></span><span class="sig-name descname"><span class="pre">LocalRiver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">i</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">j</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">zl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">zu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertical_position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#mbw.rivers.VerticalPosition" title="mbw.rivers.VerticalPosition"><span class="pre">VerticalPosition</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">attrs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.rivers.LocalRiver" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Mapping" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mapping</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference internal" href="#mbw.rivers.RiverTracer" title="mbw.rivers.RiverTracer"><code class="xref py py-class docutils literal notranslate"><span class="pre">RiverTracer</span></code></a>]</p>
+<p>Single river in the local subdomain.</p>
+<p>It acts as a mapping from tracer names to <a class="reference internal" href="#mbw.rivers.RiverTracer" title="mbw.rivers.RiverTracer"><code class="xref py py-class docutils literal notranslate"><span class="pre">RiverTracer</span></code></a> instances,
+allowing you to access and control the value of each tracer in this river.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.rivers.LocalRiverCollection">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.rivers.</span></span><span class="sig-name descname"><span class="pre">LocalRiverCollection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">rivers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Iterable" title="(in Python v3.15)"><span class="pre">Iterable</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#mbw.rivers.LocalRiver" title="mbw.rivers.LocalRiver"><span class="pre">LocalRiver</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><span class="pre">Logger</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.rivers.LocalRiverCollection" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Mapping" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mapping</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference internal" href="#mbw.rivers.LocalRiver" title="mbw.rivers.LocalRiver"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalRiver</span></code></a>]</p>
+<p>Collection of rivers that fall within the local subdomain.</p>
+<p>It acts as a mapping from river names to <a class="reference internal" href="#mbw.rivers.LocalRiver" title="mbw.rivers.LocalRiver"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalRiver</span></code></a> instances</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.rivers.LocalRiverCollection.flag_prescribed_tracers">
+<span class="sig-name descname"><span class="pre">flag_prescribed_tracers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#mbw.rivers.LocalRiverCollection.flag_prescribed_tracers" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.rivers.LocalRiverCollection.get_active_part_of_layers">
+<span class="sig-name descname"><span class="pre">get_active_part_of_layers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></span><a class="headerlink" href="#mbw.rivers.LocalRiverCollection.get_active_part_of_layers" title="Link to this definition"></a></dt>
+<dd><p>For each layer of each river cell, get the part (m) affected by the river</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>h</strong> – layer thicknesses for each river cell (shape: nz x nrivers)</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>nz x nrivers)</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>part of each layer affected by the river (<a class="reference internal" href="mbw.core.html#mbw.core.Array.shape" title="mbw.core.Array.shape">shape</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.rivers.LocalRiverCollection.placement">
+<span class="sig-name descname"><span class="pre">placement</span></span><a class="headerlink" href="#mbw.rivers.LocalRiverCollection.placement" title="Link to this definition"></a></dt>
+<dd><p>its placement, or None (the rivers component’s default)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>per river</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mbw.rivers.PLACEMENTS">
+<span class="sig-prename descclassname"><span class="pre">mbw.rivers.</span></span><span class="sig-name descname"><span class="pre">PLACEMENTS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('range',</span> <span class="pre">'surface',</span> <span class="pre">'bottom',</span> <span class="pre">'neutral')</span></span><a class="headerlink" href="#mbw.rivers.PLACEMENTS" title="Link to this definition"></a></dt>
+<dd><p>Where a river’s water enters the column (see <a class="reference internal" href="#mbw.rivers.GlobalRiverCollection.add_by_location" title="mbw.rivers.GlobalRiverCollection.add_by_location"><code class="xref py py-meth docutils literal notranslate"><span class="pre">GlobalRiverCollection.add_by_location()</span></code></a>)</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.rivers.Physics">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.rivers.</span></span><span class="sig-name descname"><span class="pre">Physics</span></span><a class="headerlink" href="#mbw.rivers.Physics" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>How the rivers’ water and tracers enter the model: the interface of the
+component with the role <code class="docutils literal notranslate"><span class="pre">rivers</span></code> (mbw-freshwater’s <code class="docutils literal notranslate"><span class="pre">Rivers</span></code>).</p>
+<p>The core keeps the rivers’ data (where they are, their flows, the values of the
+tracers in their water: <a class="reference internal" href="#mbw.rivers.LocalRiverCollection" title="mbw.rivers.LocalRiverCollection"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalRiverCollection</span></code></a>, <code class="docutils literal notranslate"><span class="pre">tracer.river_values</span></code>,
+<code class="docutils literal notranslate"><span class="pre">tracer.river_follow</span></code>) and calls these methods; the component decides where in the
+column the water goes and how the tracers change. A simulation with rivers and
+without such a component loads mbw-freshwater’s <code class="docutils literal notranslate"><span class="pre">Rivers</span></code> if installed.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.rivers.Physics.accumulate">
+<span class="sig-name descname"><span class="pre">accumulate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.rivers.Physics.accumulate" title="Link to this definition"></a></dt>
+<dd><p>Called every (micro) time step after the surface elevation is advanced: the
+rivers’ flows (<code class="docutils literal notranslate"><span class="pre">sim.rivers.flow</span></code>, m3 s-1) over <code class="docutils literal notranslate"><span class="pre">timestep</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.rivers.Physics.add_elevation">
+<span class="sig-name descname"><span class="pre">add_elevation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.rivers.Physics.add_elevation" title="Link to this definition"></a></dt>
+<dd><p>3D simulations, after <a class="reference internal" href="#mbw.rivers.Physics.apply" title="mbw.rivers.Physics.apply"><code class="xref py py-meth docutils literal notranslate"><span class="pre">apply()</span></code></a>: add the depth of water that <a class="reference internal" href="#mbw.rivers.Physics.apply" title="mbw.rivers.Physics.apply"><code class="xref py py-meth docutils literal notranslate"><span class="pre">apply()</span></code></a>
+put in (m) to <code class="docutils literal notranslate"><span class="pre">dz</span></code> (all values of the T grid; the core adds <code class="docutils literal notranslate"><span class="pre">dz</span></code> to the
+surface elevation together with precipitation and evaporation).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.rivers.Physics.add_flux">
+<span class="sig-name descname"><span class="pre">add_flux</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fwf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.rivers.Physics.add_flux" title="Link to this definition"></a></dt>
+<dd><p>Add the rivers’ depth-integrated flux (m s-1) to <code class="docutils literal notranslate"><span class="pre">fwf</span></code> (all values of the T
+grid), for the surface elevation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.rivers.Physics.apply">
+<span class="sig-name descname"><span class="pre">apply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.rivers.Physics.apply" title="Link to this definition"></a></dt>
+<dd><p>3D simulations, every macro step: put the water accumulated since the last
+call into the layer thicknesses (<code class="docutils literal notranslate"><span class="pre">sim.T.hn</span></code>) and change the tracers.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.rivers.Physics.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#mbw.rivers.Physics.initialize" title="Link to this definition"></a></dt>
+<dd><p>Called once, when the simulation is created (its grids and rivers exist).</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.rivers.RiverTracer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.rivers.</span></span><span class="sig-name descname"><span class="pre">RiverTracer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">river_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">tracer_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">follow</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.rivers.RiverTracer" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><code class="xref py py-class docutils literal notranslate"><span class="pre">Array</span></code></a></p>
+<p>Single tracer in a single river.</p>
+<p>Call <a class="reference internal" href="mbw.core.html#mbw.core.Array.set" title="mbw.core.Array.set"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mbw.core.Array.set()</span></code></a> on this object to prescribe the tracer
+value in the river, or set the <a class="reference internal" href="#mbw.rivers.RiverTracer.follow_target_cell" title="mbw.rivers.RiverTracer.follow_target_cell"><code class="xref py py-attr docutils literal notranslate"><span class="pre">follow_target_cell</span></code></a> attribute
+to <cite>True</cite> to take the river’s tracer value from the model cell it flows
+into.</p>
+<p>If you prescribe the tracer value, the <a class="reference internal" href="#mbw.rivers.RiverTracer.follow_target_cell" title="mbw.rivers.RiverTracer.follow_target_cell"><code class="xref py py-attr docutils literal notranslate"><span class="pre">follow_target_cell</span></code></a> attribute
+will automatically be set to <cite>False</cite>.</p>
+<p>If you do not prescribe the tracer value and <a class="reference internal" href="#mbw.rivers.RiverTracer.follow_target_cell" title="mbw.rivers.RiverTracer.follow_target_cell"><code class="xref py py-attr docutils literal notranslate"><span class="pre">follow_target_cell</span></code></a>
+is <cite>False</cite>, the tracer value will default to 0.0.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.rivers.RiverTracer.follow_target_cell">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">follow_target_cell</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#mbw.rivers.RiverTracer.follow_target_cell" title="Link to this definition"></a></dt>
+<dd><p>Whether to take the tracer value in the river from the model cell it
+flows into.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.rivers.VerticalPosition">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.rivers.</span></span><span class="sig-name descname"><span class="pre">VerticalPosition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.rivers.VerticalPosition" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.Enum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.rivers.VerticalPosition.DistanceFromBottom">
+<span class="sig-name descname"><span class="pre">DistanceFromBottom</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#mbw.rivers.VerticalPosition.DistanceFromBottom" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.rivers.VerticalPosition.DistanceFromSurface">
+<span class="sig-name descname"><span class="pre">DistanceFromSurface</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#mbw.rivers.VerticalPosition.DistanceFromSurface" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mbw.radiation.html" class="btn btn-neutral float-left" title="mbw.radiation module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mbw.simulation.html" class="btn btn-neutral float-right" title="mbw.simulation module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, Bolding &amp; Bruggeman ApS.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

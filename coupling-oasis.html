@@ -1,36 +1,48 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Coupling MBW through OASIS3-MCT</title><meta name="description" content="package mbw-oasis; the fields and rules shared by all couplers are on the Coupling page">
+<title>Coupling a water model through OASIS3-MCT: couplerkit.oasis</title><meta name="description" content="couplerkit.oasis; the fields and rules shared by all couplers are on the Coupling page">
 <link rel="icon" href="theme/logo_stacked.png">
 <link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css"><link rel="stylesheet" href="mbw.css">
 <script src="theme/mode.js"></script></head>
 <body>
-<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="networks.html">River networks</a><a href="coupling.html" aria-current="page">Coupling</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a></nav></div></header>
-<section class="band"><div class="bandin"><h1>Coupling MBW through OASIS3-MCT</h1><p>package mbw-oasis; the fields and rules shared by all couplers are on the Coupling page</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#1-how-it-works">1 How it works</a></li><li><a href="#2-fields">2 Fields</a></li><li><a href="#3-grid-and-partition">3 Grid and partition</a></li><li><a href="#4-time-and-coupling-periods">4 Time and coupling periods</a></li><li><a href="#5-the-namcouple">5 The namcouple</a></li><li><a href="#6-checklist-for-the-other-model">6 Checklist for the other model</a></li><li><a href="#7-mbws-side">7 MBW&#x27;s side</a></li><li><a href="#8-building">8 Building</a></li><li><a href="#9-launching">9 Launching</a></li><li><a href="#10-worked-example">10 Worked example</a></li><li><a href="#11-limits-and-open-points">11 Limits and open points</a></li></ul></aside><article class="doc"><p>This page is for both sides of a coupling: <strong>MBW developers and users</strong> who set up a
-coupled run, and <strong>the developers of the other model</strong> (WRF, ICON, or any atmosphere,
-wave or land model with an OASIS3-MCT interface) who need to know what MBW sends, what it
-expects and how it behaves in time. It ends with a worked example that runs on a laptop
-and is part of the tests.</p>
-<p>Contents: <a href="#1-how-it-works">1 How it works</a> ·
-<a href="#2-fields">2 Fields</a> · <a href="#3-grid-and-partition">3 Grid and partition</a> ·
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="networks.html">River networks</a><a href="coupling.html" aria-current="page">Coupling</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a><a href="api/index.html">API</a></nav></div></header>
+<section class="band"><div class="bandin"><h1>Coupling a water model through OASIS3-MCT: couplerkit.oasis</h1><p>couplerkit.oasis; the fields and rules shared by all couplers are on the Coupling page</p></div></section>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#1-how-it-works">1 How it works</a></li><li><a href="#2-fields">2 Fields</a></li><li><a href="#3-grid-and-partition">3 Grid and partition</a></li><li><a href="#4-time-and-coupling-periods">4 Time and coupling periods</a></li><li><a href="#5-the-namcouple">5 The namcouple</a></li><li><a href="#6-checklist-for-the-other-model">6 Checklist for the other model</a></li><li><a href="#7-the-water-models-side">7 The water model&#x27;s side</a></li><li><a href="#8-building">8 Building</a></li><li><a href="#9-launching">9 Launching</a></li><li><a href="#10-worked-examples">10 Worked examples</a></li><li><a href="#11-limits-and-open-points">11 Limits and open points</a></li><li><a href="#12-your-own-models-adapter">12 Your own model&#x27;s adapter</a></li></ul></aside><article class="doc"><p>This page is for both sides of a coupling: the <strong>developers and users of the water
+model</strong> (MBW, a grid of GOTM columns in gotm-ensemble, or any model with a couplerkit
+adapter) who set up a coupled run, and <strong>the developers of the other model</strong> (WRF, ICON,
+or any atmosphere, wave or land model with an OASIS3-MCT interface) who need to know what
+the water model sends, what it expects and how it behaves in time. MBW is the worked
+example throughout; section 12 shows what your own model's adapter needs. The examples
+run on a laptop and are part of the tests.</p>
+<p>Contents: <a href="#1-how-it-works">1 How it works</a> · <a href="#2-fields">2 Fields</a> ·
+<a href="#3-grid-and-partition">3 Grid and partition</a> ·
 <a href="#4-time-and-coupling-periods">4 Time and coupling periods</a> ·
 <a href="#5-the-namcouple">5 The namcouple</a> ·
 <a href="#6-checklist-for-the-other-model">6 Checklist for the other model</a> ·
-<a href="#7-mbws-side">7 MBW's side</a> · <a href="#8-building">8 Building</a> · <a href="#9-launching">9 Launching</a> ·
-<a href="#10-worked-example">10 Worked example</a> · <a href="#11-limits-and-open-points">11 Limits and open points</a></p>
+<a href="#7-the-water-models-side">7 The water model's side</a> · <a href="#8-building">8 Building</a> ·
+<a href="#9-launching">9 Launching</a> · <a href="#10-worked-examples">10 Worked examples</a> ·
+<a href="#11-limits-and-open-points">11 Limits and open points</a> ·
+<a href="#12-your-own-models-adapter">12 Your own model's adapter</a></p>
 <h2 id="1-how-it-works">1 How it works</h2>
 <p>OASIS3-MCT couples programs that run <strong>side by side</strong>, each on its own MPI processes,
 started together by one <code>mpirun</code> (MPMD):</p>
 <div class="codehilite"><pre><span></span><code>mpirun -np 64 ./wrf.exe : -np 16 python run.py
 </code></pre></div>
 
-<p>MBW runs as its own Python program (<code>run.py</code>); there is no embedding of MBW in the other
-model or the other way round. The OASIS library inside each program exchanges the fields
-directly between the processes; a file called <code>namcouple</code> in the run folder says which
-fields go where, how often, with which remapping and time lag.</p>
-<p>The package <code>mbw-oasis</code> gives MBW one class, <code>mbw_oasis.Coupler</code>, which does what every
-OASIS component does:</p>
+<p>The water model runs as its own (Python) program, <code>run.py</code>; nothing is embedded in the
+other model. The OASIS library inside each program exchanges the fields directly
+between the processes; a file called <code>namcouple</code> in the run folder says which fields go
+where, how often, with which remapping and time lag.</p>
+<p>couplerkit separates what is the same for every model from the model itself:</p>
+<ul>
+<li><code>couplerkit.fields</code>: the exchanged fields (names, units, signs);</li>
+<li><code>couplerkit.Grid</code>: one process's block of the model's grid;</li>
+<li><code>couplerkit.Model</code>: the interface of a model adapter (<code>grid</code>, <code>time</code>, <code>exports</code>,
+  <code>imports</code>, <code>check_interval</code>, <code>run_until</code>); MBW's adapter is <code>mbw.exchange.Exchange</code>,
+  the test model <code>couplerkit.testing.SlabOcean</code>;</li>
+<li><code>couplerkit.oasis.Coupler</code>: the OASIS side, for any such model.</li>
+</ul>
+<p>The <code>Coupler</code> does what every OASIS component does:</p>
 <table>
 <thead>
 <tr>
@@ -41,24 +53,24 @@ OASIS component does:</p>
 </thead>
 <tbody>
 <tr>
-<td>join the coupled system, get MBW's own communicator</td>
+<td>join the coupled system, get the model's own communicator</td>
 <td><code>oasis_init_comp</code>, <code>oasis_get_localcomm</code></td>
 <td><code>init()</code></td>
 </tr>
 <tr>
-<td>describe MBW's grid and decomposition</td>
+<td>describe the grid and decomposition</td>
 <td><code>oasis_def_partition</code>, <code>oasis_write_grid/corner/mask/area</code></td>
-<td><code>define(sim)</code></td>
+<td><code>define(model)</code></td>
 </tr>
 <tr>
 <td>declare the fields</td>
 <td><code>oasis_def_var</code></td>
-<td><code>define(sim)</code></td>
+<td><code>define(model)</code></td>
 </tr>
 <tr>
 <td>end of definitions</td>
 <td><code>oasis_enddef</code></td>
-<td><code>define(sim)</code></td>
+<td><code>define(model)</code></td>
 </tr>
 <tr>
 <td>exchange at every coupling time</td>
@@ -72,25 +84,20 @@ OASIS component does:</p>
 </tr>
 </tbody>
 </table>
-<p>The fields, their units, signs and grid points are MBW's coupler-neutral definitions in
-<code>mbw.exchange</code> (the same for NUOPC, OASIS and YAC couplings). MBW's air-sea exchange in a
-coupled run is <code>mbw.exchange.ImportedFluxes</code>: MBW computes no bulk fluxes; it takes the
-stress, heat, shortwave and freshwater fluxes and the air pressure from the coupler.</p>
-<p><code>mbw-oasis</code> talks to OASIS through OASIS's own C interface (<code>oasis_c.h</code>, library
-<code>liboasis.cbind</code>), wrapped by a small Cython module (<code>mbw_oasis._oasis</code>). It does not use
-<code>pyoasis</code> (OASIS's Python interface, which is built on ctypes; MBW's compiled code is
-Fortran and Cython only).</p>
+<p>It talks to OASIS through OASIS's own C interface (<code>oasis_c.h</code>, library
+<code>liboasis.cbind</code>), wrapped by a small Cython module (<code>couplerkit.oasis._oasis</code>); it does
+not use <code>pyoasis</code> (OASIS's ctypes-based Python interface).</p>
 <h2 id="2-fields">2 Fields</h2>
-<p>All fields are two-dimensional, double precision, at MBW's <strong>T points (cell centres)</strong>.
-Vectors are exchanged as <strong>eastward and northward</strong> components, whatever MBW's grid
-(MBW rotates them to and from its grid directions itself). Fluxes are positive
-<strong>downward, into the water</strong>.</p>
-<h3 id="sent-by-mbw-exports">Sent by MBW (exports)</h3>
+<p>All fields are two-dimensional, double precision, at the model's <strong>cell centres</strong>.
+Vectors are exchanged as <strong>eastward and northward</strong> components whatever the model's
+grid (the adapter rotates them; MBW does). Fluxes are positive <strong>downward, into the
+water</strong>. A model exchanges the fields its adapter offers (the keys of <code>model.exports</code>
+and <code>model.imports</code>); MBW offers all of them, the slab ocean all but <code>sss</code>.</p>
+<h3 id="sent-by-the-water-model-exports">Sent by the water model (exports)</h3>
 <table>
 <thead>
 <tr>
-<th>MBW name</th>
-<th>default OASIS name</th>
+<th>name</th>
 <th>units</th>
 <th>meaning</th>
 <th>CF standard name</th>
@@ -99,34 +106,29 @@ Vectors are exchanged as <strong>eastward and northward</strong> components, wha
 <tbody>
 <tr>
 <td><code>sst</code></td>
-<td><code>sst</code></td>
 <td>degC</td>
-<td>in-situ temperature of the top layer (a 2D run sends the fill value)</td>
+<td>temperature of the surface layer (MBW: in-situ, top layer; a 2D run sends the fill value)</td>
 <td>sea_surface_temperature</td>
 </tr>
 <tr>
 <td><code>sss</code></td>
-<td><code>sss</code></td>
 <td>g kg-1</td>
-<td>absolute salinity of the top layer (2D: fill value)</td>
+<td>absolute salinity of the surface layer</td>
 <td>sea_surface_salinity</td>
 </tr>
 <tr>
 <td><code>ssu_east</code></td>
-<td><code>ssu_east</code></td>
 <td>m s-1</td>
-<td>eastward velocity of the top layer (2D: depth-averaged)</td>
+<td>eastward surface velocity (MBW 2D: depth-averaged)</td>
 <td>surface_eastward_sea_water_velocity</td>
 </tr>
 <tr>
 <td><code>ssv_north</code></td>
-<td><code>ssv_north</code></td>
 <td>m s-1</td>
-<td>northward velocity of the top layer (2D: depth-averaged)</td>
+<td>northward surface velocity</td>
 <td>surface_northward_sea_water_velocity</td>
 </tr>
 <tr>
-<td><code>ssh</code></td>
 <td><code>ssh</code></td>
 <td>m</td>
 <td>surface elevation</td>
@@ -134,25 +136,22 @@ Vectors are exchanged as <strong>eastward and northward</strong> components, wha
 </tr>
 <tr>
 <td><code>fraction</code></td>
-<td><code>fraction</code></td>
 <td>1</td>
-<td>1 at water points, 0 on land (constant without drying)</td>
+<td>1 at water points, 0 on land</td>
 <td>sea_area_fraction</td>
 </tr>
 </tbody>
 </table>
-<p>On land points MBW sends the fill value <strong>-2e20</strong> (and 0 for <code>fraction</code>). MBW's land is
-masked in the grid it gives OASIS (section 3), so with any remapping these values are
-never used; on the same grid without remapping the other model receives them and must
-ignore them (use MBW's mask or <code>fraction</code>).</p>
-<p>Most atmospheres want the SST in kelvin: add 273.15 in the namcouple (<code>BLASNEW</code>,
-section 5) or in the atmosphere.</p>
-<h3 id="received-by-mbw-imports">Received by MBW (imports)</h3>
+<p>On land points the model sends the fill value <strong>-2e20</strong> (<code>couplerkit.FILL_VALUE</code>; 0 for
+<code>fraction</code>). Land is masked in the grid given to OASIS (section 3), so with any remapping
+these values are never used; on the same grid without remapping the other model receives
+them and must ignore them (mask or <code>fraction</code>). Most atmospheres want the SST in kelvin:
+add 273.15 in the namcouple (<code>BLASNEW</code>, section 5) or in the atmosphere.</p>
+<h3 id="received-by-the-water-model-imports">Received by the water model (imports)</h3>
 <table>
 <thead>
 <tr>
-<th>MBW name</th>
-<th>default OASIS name</th>
+<th>name</th>
 <th>units</th>
 <th>meaning, sign</th>
 <th>CF standard name</th>
@@ -161,13 +160,11 @@ section 5) or in the atmosphere.</p>
 <tbody>
 <tr>
 <td><code>taux_east</code></td>
-<td><code>taux_east</code></td>
 <td>Pa</td>
 <td>eastward stress of the air on the water</td>
 <td>surface_downward_eastward_stress</td>
 </tr>
 <tr>
-<td><code>tauy_north</code></td>
 <td><code>tauy_north</code></td>
 <td>Pa</td>
 <td>northward stress of the air on the water</td>
@@ -175,27 +172,23 @@ section 5) or in the atmosphere.</p>
 </tr>
 <tr>
 <td><code>nsf</code></td>
-<td><code>nsf</code></td>
 <td>W m-2</td>
 <td>net non-solar heat flux: sensible + latent + net longwave, positive into the water</td>
 <td>surface_downward_non_shortwave_heat_flux_in_sea_water</td>
 </tr>
 <tr>
 <td><code>swr</code></td>
-<td><code>swr</code></td>
 <td>W m-2</td>
-<td>net shortwave radiation entering the water (after reflection: albedo is the atmosphere's)</td>
+<td>net shortwave radiation entering the water (after reflection)</td>
 <td>net_downward_shortwave_flux_at_sea_water_surface</td>
 </tr>
 <tr>
-<td><code>pe</code></td>
 <td><code>pe</code></td>
 <td>m s-1</td>
 <td>precipitation minus evaporation as a water height per time, positive into the water</td>
 <td>water_flux_into_sea_water</td>
 </tr>
 <tr>
-<td><code>sp</code></td>
 <td><code>sp</code></td>
 <td>Pa</td>
 <td>air pressure at the surface</td>
@@ -207,170 +200,167 @@ section 5) or in the atmosphere.</p>
 <ul>
 <li>A freshwater flux in kg m-2 s-1 becomes m s-1 by dividing by 1000 (<code>BLASNEW 0.001 0</code>
   in the namcouple). Evaporation counts negative.</li>
-<li>MBW uses the imports at its water points only; values on MBW's land are ignored.</li>
-<li>Until the first fields arrive, <code>ImportedFluxes</code>' constructor values hold (zero fluxes,
+<li>The imports are used at water points only; values on the model's land are ignored.</li>
+<li>Until the first fields arrive, the model's initial values hold (MBW: zero fluxes,
   101325 Pa); in practice the first fields arrive at time 0 (section 4).</li>
-<li>Every import is optional: an import the namcouple does not name keeps its initial
-  value. A 2D (barotropic) MBW run uses only the stress and the air pressure.</li>
+<li>Every import is optional: an import the namcouple does not name keeps its value. A 2D
+  (barotropic) MBW run uses only the stress and the air pressure.</li>
 </ul>
-<p>The OASIS names can be changed per field in MBW's configuration (section 7); the
-namcouple uses those names on MBW's side and the other model's own names on its side.</p>
+<p>The names used in the namcouple can be set per field (section 7); by default they are
+the names above.</p>
 <h2 id="3-grid-and-partition">3 Grid and partition</h2>
-<p>MBW gives OASIS its T grid under one grid name (default <code>mbwt</code>, configurable):</p>
+<p>The model gives OASIS its grid under one grid name (default <code>ocnt</code>, configurable):</p>
 <ul>
-<li><strong>global index</strong>: the grid has <code>nx</code> × <code>ny</code> cells; cell <code>(i, j)</code> (0-based, <code>i</code> along
-  x, <code>j</code> along y) is OASIS point <code>j * nx + i</code>, i.e. <strong>x varies fastest</strong>, as a Fortran
-  array <code>field(nx, ny)</code>.</li>
-<li><strong>partition</strong>: each MBW process has a rectangular subdomain and declares it as an OASIS
-  <code>BOX</code> partition: <code>[OASIS_Box, offset, nx_loc, ny_loc, nx]</code> with
-  <code>offset = j0 * nx + i0</code>. Processes whose subdomains extend past the global grid declare
-  only the cells inside it. Subdomains that are entirely land do not exist (MBW leaves
-  them out), so a BOX can be absent for some land areas; those points are land anyway.</li>
-<li><strong>grid files</strong> (written in the run folder at <code>oasis_enddef</code>, MBW writes its part from
-  every process, OASIS's decomposed grid writing): <code>grids.nc</code> (<code>mbwt.lon</code>, <code>mbwt.lat</code>:
-  centres in degrees east and north; <code>mbwt.clo</code>, <code>mbwt.cla</code>: the 4 corners of each cell,
-  counterclockwise starting south-west on an unrotated grid), <code>masks.nc</code> (<code>mbwt.msk</code>:
-  OASIS's convention, <strong>0 water, 1 land</strong>), <code>areas.nc</code> (<code>mbwt.srf</code>: cell areas in m2).
-  Remapping needs them; set <code>write_grids: false</code> only if they are made otherwise.</li>
-<li>MBW's grid is regional (no periodicity): use <code>R 0</code> for it on the namcouple's third
-  line of a field.</li>
+<li><strong>global index</strong>: the grid has <code>nx</code> × <code>ny</code> cells; cell <code>(i, j)</code> (0-based) is OASIS
+  point <code>j * nx + i</code>, i.e. <strong>x varies fastest</strong>, as a Fortran array <code>field(nx, ny)</code>.</li>
+<li><strong>partition</strong>: each process has a rectangular block (<code>couplerkit.Grid</code>: <code>i0</code>, <code>j0</code>,
+  <code>nx_glob</code>, <code>ny_glob</code>) and declares it as an OASIS <code>BOX</code>:
+  <code>[OASIS_Box, offset, nx_loc, ny_loc, nx]</code> with <code>offset = j0 * nx + i0</code>. Blocks that
+  extend past the global grid (MBW's subdomains all have the same shape) declare only
+  the cells inside it (<code>Grid.inside</code>). Blocks need not cover land areas (MBW leaves out
+  subdomains that are entirely land).</li>
+<li><strong>grid files</strong> (written in the run folder at <code>oasis_enddef</code>; every process writes its
+  block, OASIS's decomposed grid writing): <code>grids.nc</code> (<code>&lt;grid&gt;.lon</code>, <code>&lt;grid&gt;.lat</code>:
+  centres in degrees east and north; <code>&lt;grid&gt;.clo</code>, <code>&lt;grid&gt;.cla</code>: the 4 corners of each
+  cell, counterclockwise from the south-west on an unrotated grid), <code>masks.nc</code>
+  (<code>&lt;grid&gt;.msk</code>: OASIS's convention, <strong>0 water, 1 land</strong>), <code>areas.nc</code> (<code>&lt;grid&gt;.srf</code>:
+  cell areas in m2). Remapping needs them; <code>write_grids: false</code> only if they are made
+  otherwise.</li>
+<li>the grid is regional (no periodicity): <code>R 0</code> for it on a field's third namcouple line.</li>
 </ul>
-<p>The domain must have longitudes and latitudes (a spherical or a curvilinear grid; a
-Cartesian MBW domain needs <code>lon</code>/<code>lat</code> given).</p>
 <h2 id="4-time-and-coupling-periods">4 Time and coupling periods</h2>
 <p>OASIS identifies a coupling time by the <code>date</code> argument of <code>oasis_put</code>/<code>oasis_get</code>:
-<strong>seconds since the start of the coupled run</strong>, an integer, the same in all models. MBW
-uses the time of its state since <code>sim.start</code>.</p>
-<p>At every coupling time <code>t</code> before the end of the run MBW does, in this order:</p>
+<strong>seconds since the start of the coupled run</strong>, an integer, the same in all models. The
+<code>Coupler</code> uses <code>model.time</code> minus the model's time at the first exchange.</p>
+<p>At every coupling time <code>t</code> before the end of the run the <code>Coupler</code> does, in this order:</p>
 <ol>
-<li><code>oasis_put</code> of all its coupled exports with date <code>t</code>: <strong>the state at time <code>t</code></strong>;</li>
-<li><code>oasis_get</code> of all its coupled imports with date <code>t</code>;</li>
-<li>advance through the interval <code>[t, t + interval)</code>, holding the received fields
-   constant (they act from the first step of the interval: MBW redoes the surface
-   forcing it had prepared with the old values, <code>mbw.exchange.Exchange.apply_imports</code>).</li>
+<li><code>oasis_put</code> of all coupled exports with date <code>t</code>: <strong>the state at time <code>t</code></strong>;</li>
+<li><code>oasis_get</code> of all coupled imports with date <code>t</code> (written into <code>model.imports</code>);</li>
+<li><code>model.run_until(t + interval)</code>: the received fields act through the whole interval
+   (MBW redoes the surface forcing it had prepared with the old values).</li>
 </ol>
-<p><code>interval</code> is the greatest common divisor of the coupling periods of all of MBW's
-coupled fields in the namcouple. Rules:</p>
+<p><code>interval</code> is the greatest common divisor of the coupling periods of all of the model's
+coupled fields. Rules:</p>
 <ul>
-<li>Every coupling period of an MBW field must be a <strong>whole number of MBW's macro time
-  steps</strong> (the 3D time step = micro step × split factor; in a 2D run the same product).
-  MBW checks this at the start and stops with a message naming the field.</li>
-<li>MBW never calls OASIS at the end time: OASIS requires every date to be strictly smaller
-  than <code>$RUNTIME</code>. A run may stop before <code>$RUNTIME</code> and continue with another
-  <code>Coupler.run</code>.</li>
-<li>Because MBW puts before it gets at the same date, a partner that does the same needs
-  <strong>no lag</strong>: <code>LAG=0</code> in both directions, no coupling restart files, and both models run
-  their intervals at the same time (concurrently).</li>
+<li>Every coupling period must suit the model (<code>model.check_interval</code>; MBW: a <strong>whole
+  number of macro time steps</strong>; the slab ocean: of its time step). The <code>Coupler</code> checks
+  this at <code>define</code>, or at the first exchange for a model that knows its time step only
+  once started (MBW before <code>sim.start</code>), and stops with a message naming the field.</li>
+<li>The <code>Coupler</code> never calls OASIS at the end time: OASIS requires every date to be
+  strictly smaller than <code>$RUNTIME</code>. A run may stop before <code>$RUNTIME</code> and continue with
+  another <code>Coupler.run</code>.</li>
+<li>Because the water model puts before it gets at the same date, a partner that does the
+  same needs <strong>no lag</strong>: <code>LAG=0</code> in both directions, no coupling restart files, and both
+  models run their intervals at the same time.</li>
 </ul>
-<p>Choosing <code>LAG</code> for the other model's fields (MBW's own fields always take <code>LAG=0</code>):</p>
+<p>Choosing <code>LAG</code> for the other model's fields (the water model's own fields always take
+<code>LAG=0</code>):</p>
 <ul>
-<li>the other model puts the fields valid at <code>t</code> before it gets MBW's fields at <code>t</code>
-  (as the toy atmosphere does): <code>LAG=0</code>;</li>
+<li>the other model puts the fields valid at <code>t</code> before it gets the water model's fields
+  at <code>t</code> (as the toy atmospheres do): <code>LAG=0</code>;</li>
 <li>the other model gets at the start of its time step and puts the step's fluxes at the
   end with the step's start date (the usual way of WRF and ICON couplings):
-  <code>LAG=+dt_atm</code> (its time step), so the fields put with date <code>t - dt_atm</code> reach MBW's get
-  at <code>t</code>. OASIS then needs a coupling restart file for those fields at the first coupling
-  time (named on the field's first namcouple line; read by the other model's OASIS at
-  <code>oasis_enddef</code>; OASIS writes it again at the end of the run);</li>
+  <code>LAG=+dt_atm</code> (its time step), so the fields put with date <code>t - dt_atm</code> reach the water
+  model's get at <code>t</code>. OASIS then needs a coupling restart file for those fields at the
+  first coupling time (named on the field's first namcouple line, read by the other
+  model's OASIS at <code>oasis_enddef</code>; OASIS writes it again at the end of the run);</li>
 <li><code>SEQ</code> is not needed for two models; with more models follow the OASIS user guide.</li>
 </ul>
-<p>If MBW waited for a field that the partner puts only after receiving MBW's next fields,
-both would wait for ever: check the order of puts and gets on both sides against the
-lags.</p>
+<p>If the water model waited for a field that the partner puts only after receiving the
+water model's next fields, both would wait for ever: check the order of puts and gets
+on both sides against the lags.</p>
 <h2 id="5-the-namcouple">5 The namcouple</h2>
 <p>One entry per field (or per group of fields with the same settings, separated by <code>:</code>).
-MBW's component name is <code>mbw</code> and its grid <code>mbwt</code> unless configured otherwise. The
-grid sizes on the second line are only used for OASIS's debug output (give them anyway).</p>
+OASIS3-MCT's namcouple has no model list: the component names come from
+<code>oasis_init_comp</code>. The grid sizes on the second line are only used for OASIS's debug
+output (give them anyway). The examples call the water model's fields <code>OCN_*</code> and its
+grid <code>ocnt</code>.</p>
 <h3 id="same-grid-no-remapping-bit-for-bit">Same grid, no remapping (bit for bit)</h3>
-<p>When the other model works on MBW's grid (same points, same order, a partition over
-<code>nx*ny</code> points), no transformation is needed; the fields arrive unchanged:</p>
-<div class="codehilite"><pre><span></span><code># atmosphere -&gt; MBW
-ATM_TAUX MBW_TAUX 1 300 0 atm_rst.nc EXPORTED
-11 8 11 8 mbwt mbwt LAG=0
+<p>When the other model works on the water model's grid (same points, same order), no
+transformation is needed; the fields arrive unchanged:</p>
+<div class="codehilite"><pre><span></span><code># atmosphere -&gt; water model
+ATM_TAUX OCN_TAUX 1 300 0 atm_rst.nc EXPORTED
+11 8 11 8 ocnt ocnt LAG=0
 R 0 R 0
-# MBW -&gt; atmosphere
-MBW_SSH ATM_SSH 1 300 0 mbw_rst.nc EXPORTED
-11 8 11 8 mbwt mbwt LAG=0
+# water model -&gt; atmosphere
+OCN_SSH ATM_SSH 1 300 0 ocn_rst.nc EXPORTED
+11 8 11 8 ocnt ocnt LAG=0
 R 0 R 0
 </code></pre></div>
 
 <p>(<code>300</code>: the coupling period in seconds; <code>0</code>: number of transformations; <code>atm_rst.nc</code>:
 the coupling restart file, required on the line even when unused.)</p>
 <h3 id="different-grids-conservative-remapping">Different grids: conservative remapping</h3>
-<p>Fluxes from the atmosphere to MBW: first-order conservative remapping keeps the
-area-integrated fluxes. <code>FRACNNEI</code> gives MBW cells that overlap no unmasked atmosphere
-cell the value of the nearest one (an MBW coastal cell under an atmosphere land cell):</p>
-<div class="codehilite"><pre><span></span><code>ATM_TAUX:ATM_TAUY:ATM_NSF:ATM_SWR:ATM_PE:ATM_PSL MBW_TAUX:MBW_TAUY:MBW_NSF:MBW_SWR:MBW_PE:MBW_PSL 1 3600 1 atm_rst.nc EXPORTED
-ATMX ATMY 11 8 atmt mbwt LAG=+600
+<p>Fluxes from the atmosphere: first-order conservative remapping keeps the area-integrated
+fluxes; <code>FRACNNEI</code> gives water cells that overlap no unmasked atmosphere cell the value
+of the nearest one:</p>
+<div class="codehilite"><pre><span></span><code>ATM_TAUX:ATM_TAUY:ATM_NSF:ATM_SWR:ATM_PE:ATM_PSL OCN_TAUX:OCN_TAUY:OCN_NSF:OCN_SWR:OCN_PE:OCN_PSL 1 3600 1 atm_rst.nc EXPORTED
+ATMX ATMY 11 8 atmt ocnt LAG=+600
 R 0 R 0
 SCRIPR
 CONSERV LR SCALAR LATLON 1 FRACNNEI FIRST
 </code></pre></div>
 
-<p>MBW's state to the atmosphere: <code>FRACAREA</code> gives each atmosphere cell the mean over the
-MBW water inside it; for the fraction of each atmosphere cell covered by MBW's water use
-<code>DESTAREA</code>, and combine the two in the atmosphere (MBW's SST only where MBW is, the
-atmosphere's own SST elsewhere):</p>
-<div class="codehilite"><pre><span></span><code>MBW_SST ATM_SST 1 3600 2 mbw_rst.nc EXPORTED
-11 8 ATMX ATMY mbwt atmt LAG=0
+<p>The state to the atmosphere: <code>FRACAREA</code> gives each atmosphere cell the mean over the
+water inside it; for the part of each atmosphere cell covered by the water model use
+<code>DESTAREA</code> on <code>fraction</code>, and combine the two in the atmosphere:</p>
+<div class="codehilite"><pre><span></span><code>OCN_SST ATM_SST 1 3600 2 ocn_rst.nc EXPORTED
+11 8 ATMX ATMY ocnt atmt LAG=0
 R 0 R 0
 SCRIPR BLASNEW
 CONSERV LR SCALAR LATLON 1 FRACAREA FIRST
 1.0 1
 CONSTANT 273.15
 #
-MBW_FRAC ATM_FRAC 1 3600 1 mbw_rst.nc EXPORTED
-11 8 ATMX ATMY mbwt atmt LAG=0
+OCN_FRAC ATM_FRAC 1 3600 1 ocn_rst.nc EXPORTED
+11 8 ATMX ATMY ocnt atmt LAG=0
 R 0 R 0
 SCRIPR
 CONSERV LR SCALAR LATLON 1 DESTAREA FIRST
 </code></pre></div>
 
 <p>(<code>ATMX ATMY</code>: the atmosphere grid's size, <code>atmt</code> its grid name; <code>LAG=+600</code>: an
-atmosphere with 600 s steps that puts each step's fluxes at its end, section 4.
-<code>BLASNEW 1.0 1</code> + <code>CONSTANT 273.15</code>: SST in kelvin on the atmosphere's side.) The
-velocity components are remapped as two scalars (<code>SCALAR</code>), which is right for regional
-grids away from the poles. <code>BILINEAR LR SCALAR LATLON 1</code> is an alternative for the state
-fields. OASIS computes the weights on the first run (<code>rmp_mbwt_to_atmt_*.nc</code>) and reuses
-them later; delete them after a change of either grid or mask.</p>
-<p>Other transformations that may be useful: <code>LOCTRANS</code> <code>AVERAGE</code> on the atmosphere's fields
-when it calls <code>oasis_put</code> every time step (the mean over the coupling period instead of
-the instantaneous value), <code>BLASNEW 0.001 0</code> for a freshwater flux in kg m-2 s-1.</p>
+atmosphere with 600 s steps that puts each step's fluxes at its end, section 4;
+<code>BLASNEW 1.0 1</code> + <code>CONSTANT 273.15</code>: SST in kelvin on the atmosphere's side.) Velocity
+components are remapped as two scalars (<code>SCALAR</code>), right for regional grids away from
+the poles; <code>BILINEAR LR SCALAR LATLON 1</code> is an alternative for the state fields. OASIS
+computes the weights on the first run (<code>rmp_&lt;src&gt;_to_&lt;dst&gt;_*.nc</code>) and reuses them; delete
+them after a change of either grid or mask. Also useful: <code>LOCTRANS</code> <code>AVERAGE</code> on the
+atmosphere's fields when it puts every time step.</p>
 <h2 id="6-checklist-for-the-other-model">6 Checklist for the other model</h2>
-<p>What the developers of WRF, ICON or another model need to do and check:</p>
 <ol>
-<li>Component names: MBW's is <code>mbw</code> (configurable); OASIS3-MCT learns the names from
-   <code>oasis_init_comp</code> (the namcouple has no model list); they must differ.</li>
+<li>Component names: the water model's is <code>ocean</code> by default (configurable); they must
+   differ from yours.</li>
 <li>Your grid: write it (<code>oasis_write_grid</code>, <code>_corner</code>, <code>_mask</code>, <code>_area</code>) unless you use
-   MBW's grid, in which case use MBW's point order (section 3) and no remapping.</li>
-<li>Field names: your <code>oasis_def_var</code> names on your side of the namcouple entries; MBW's
-   names (defaults in section 2, or as configured) on the other.</li>
+   the water model's grid, then use its point order (section 3) and no remapping.</li>
+<li>Field names: your <code>oasis_def_var</code> names on your side of the namcouple entries, the
+   water model's configured names on the other.</li>
 <li>Units and signs as in section 2: stress on the water in Pa (eastward, northward),
    heat fluxes in W m-2 positive downward with the shortwave separate and net of the
-   albedo, P-E in m s-1 positive downward, air pressure at the surface in Pa. MBW sends
-   SST in degC and velocities in m s-1, eastward and northward.</li>
-<li>Dates: seconds since the common start; the same <code>$RUNTIME</code>; calls only at dates
-   smaller than <code>$RUNTIME</code>.</li>
+   albedo, P-E in m s-1 positive downward, surface air pressure in Pa. SST comes in degC,
+   velocities in m s-1, eastward and northward.</li>
+<li>Dates: seconds since the common start; the same <code>$RUNTIME</code>; dates below <code>$RUNTIME</code>.</li>
 <li>Order and lag (section 4): put before get at the same date with <code>LAG=0</code>, or your usual
    order with <code>LAG=+dt</code> on your fields and a coupling restart file for them.</li>
-<li>Coupling period: a multiple of MBW's macro time step and of your own time step.</li>
-<li>MPI: the same MPI library as MBW's processes. With MPICH, a model at
-   <code>MPI_THREAD_MULTIPLE</code> next to one at <code>MPI_THREAD_SINGLE</code> failed in <code>oasis_init_comp</code>
-   in our tests; <code>mbw_oasis</code> sets MBW's processes to <code>MPI_THREAD_FUNNELED</code>, which works
-   next to both <code>SINGLE</code> (OASIS's own <code>MPI_Init</code>) and higher levels.</li>
+<li>Coupling period: a multiple of the water model's step (MBW: macro step) and of yours.</li>
+<li>MPI: the same MPI library. With MPICH 5, a program at <code>MPI_THREAD_MULTIPLE</code> next to
+   one at <code>MPI_THREAD_SINGLE</code> failed in <code>oasis_init_comp</code> in our tests;
+   <code>import couplerkit.oasis</code> sets the water model's processes to <code>MPI_THREAD_FUNNELED</code>,
+   which worked next to <code>SINGLE</code> (OASIS's own <code>MPI_Init</code>) and next to <code>FUNNELED</code>.</li>
 </ol>
-<h2 id="7-mbws-side">7 MBW's side</h2>
-<p><code>run.py</code> (MBW's program in the coupled system):</p>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">mbw_oasis</span>                      <span class="c1"># first: chooses MPI&#39;s thread level (section 6.8)</span>
+<h2 id="7-the-water-models-side">7 The water model's side</h2>
+<p>MBW's <code>run.py</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">couplerkit.oasis</span>               <span class="c1"># first: MPI's thread level (section 6.8)</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">mbw</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">mbw.exchange</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImportedFluxes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mbw.exchange</span><span class="w"> </span><span class="kn">import</span> <span class="n">Exchange</span><span class="p">,</span> <span class="n">ImportedFluxes</span>
 
-<span class="n">cpl</span> <span class="o">=</span> <span class="n">mbw_oasis</span><span class="o">.</span><span class="n">Coupler</span><span class="o">.</span><span class="n">from_yaml</span><span class="p">(</span><span class="s2">&quot;oasis.yaml&quot;</span><span class="p">)</span>
-<span class="n">comm</span> <span class="o">=</span> <span class="n">cpl</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>                     <span class="c1"># oasis_init_comp; MBW&#39;s own processes</span>
-<span class="n">domain</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">create_spherical</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">H</span><span class="o">=</span><span class="n">H</span><span class="p">,</span> <span class="n">comm</span><span class="o">=</span><span class="n">comm</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">cpl</span><span class="o">.</span><span class="n">logger</span><span class="p">())</span>
+<span class="n">cpl</span> <span class="o">=</span> <span class="n">couplerkit</span><span class="o">.</span><span class="n">oasis</span><span class="o">.</span><span class="n">Coupler</span><span class="o">.</span><span class="n">from_yaml</span><span class="p">(</span><span class="s2">"oasis.yaml"</span><span class="p">)</span>
+<span class="n">comm</span> <span class="o">=</span> <span class="n">cpl</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>                     <span class="c1"># oasis_init_comp; the model's own processes</span>
+<span class="n">domain</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">create_spherical</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">H</span><span class="o">=</span><span class="n">H</span><span class="p">,</span> <span class="n">comm</span><span class="o">=</span><span class="n">comm</span><span class="p">,</span>
+                                     <span class="n">logger</span><span class="o">=</span><span class="n">mbw</span><span class="o">.</span><span class="n">parallel</span><span class="o">.</span><span class="n">get_logger</span><span class="p">(</span><span class="n">comm</span><span class="o">=</span><span class="n">comm</span><span class="p">))</span>
 <span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">ImportedFluxes</span><span class="p">()],</span> <span class="o">...</span><span class="p">)</span>
-<span class="n">cpl</span><span class="o">.</span><span class="n">define</span><span class="p">(</span><span class="n">sim</span><span class="p">)</span>                       <span class="c1"># partition, grid files, fields, oasis_enddef</span>
+<span class="n">cpl</span><span class="o">.</span><span class="n">define</span><span class="p">(</span><span class="n">Exchange</span><span class="p">(</span><span class="n">sim</span><span class="p">))</span>             <span class="c1"># partition, grid files, fields, oasis_enddef</span>
 <span class="n">sim</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">timestep</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">split_factor</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 <span class="n">cpl</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">datetime</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>
 <span class="n">sim</span><span class="o">.</span><span class="n">finish</span><span class="p">()</span>
@@ -378,38 +368,38 @@ the instantaneous value), <code>BLASNEW 0.001 0</code> for a freshwater flux in 
 </code></pre></div>
 
 <ul>
-<li>The domain must get the communicator from <code>cpl.init()</code> (otherwise MBW would try to
-  use all processes of the coupled system); <code>cpl.logger()</code> is MBW's logger on it.</li>
-<li>Output, input files, other components (rivers, tides, FABM, ...) work as in any MBW
-  run; only the air-sea exchange comes from the coupler.</li>
-<li><code>cpl.run(stop)</code> loops over the coupling intervals; <code>cpl.step()</code> advances one interval
-  (for drivers that do more between intervals); <code>cpl.put()</code>/<code>cpl.get()</code> exchange at the
-  current time.</li>
+<li>The model must use the communicator from <code>cpl.init()</code> (not <code>MPI_COMM_WORLD</code>, which
+  holds the other models' processes too).</li>
+<li><code>cpl.run(stop)</code> loops over the coupling intervals; <code>cpl.step()</code> advances one interval;
+  <code>cpl.put()</code>/<code>cpl.get()</code> exchange at the current time once the run has started.</li>
+<li>An uncaught exception in the water model's program calls <code>oasis_abort</code>, so the other
+  programs stop too instead of waiting for ever.</li>
+<li><code>cpl.terminate()</code> calls <code>model.finish()</code> if the adapter has one.</li>
 </ul>
-<p><code>oasis.yaml</code> (every key optional; <code>Coupler.from_yaml</code> also takes a key of a shared file,
-<code>("setup.yaml", "oasis")</code>, or a mapping):</p>
-<div class="codehilite"><pre><span></span><code><span class="nt">component</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mbw</span><span class="w">          </span><span class="c1"># the component name (oasis_init_comp)</span>
-<span class="nt">grid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mbwt</span><span class="w">              </span><span class="c1"># MBW&#39;s grid name in the grid files and the namcouple</span>
-<span class="nt">exports</span><span class="p">:</span><span class="w">                </span><span class="c1"># MBW&#39;s name: the name in the namcouple (null: MBW&#39;s name; false: not declared)</span>
-<span class="w">  </span><span class="nt">sst</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MBW_SST</span>
-<span class="w">  </span><span class="nt">ssh</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MBW_SSH</span>
-<span class="w">  </span><span class="nt">ssu_east</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MBW_SSU</span>
-<span class="w">  </span><span class="nt">ssv_north</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MBW_SSV</span>
-<span class="w">  </span><span class="nt">fraction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MBW_FRAC</span>
-<span class="nt">imports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">taux_east</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">tauy_north</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">nsf</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">swr</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">pe</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">sp</span><span class="p p-Indicator">]</span><span class="w">   </span><span class="c1"># a list: OASIS names = MBW&#39;s</span>
-<span class="nt">write_grids</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">       </span><span class="c1"># write MBW&#39;s grid for OASIS&#39;s remapping</span>
-<span class="nt">debug</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">                </span><span class="c1"># OASIS&#39;s debug level (oasis_set_debug)</span>
+<p><code>oasis.yaml</code> (every key optional; <code>Coupler.from_yaml</code> also takes <code>(file, key, ...)</code> for a
+section of a shared file, YAML text or a mapping):</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">component</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ocean</span><span class="w">        </span><span class="c1"># the component name (oasis_init_comp)</span>
+<span class="nt">grid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ocnt</span><span class="w">              </span><span class="c1"># the grid name in the grid files and the namcouple</span>
+<span class="nt">exports</span><span class="p">:</span><span class="w">                </span><span class="c1"># couplerkit name: name in the namcouple (null: the same; false: not declared)</span>
+<span class="w">  </span><span class="nt">sst</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OCN_SST</span>
+<span class="w">  </span><span class="nt">ssh</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OCN_SSH</span>
+<span class="w">  </span><span class="nt">ssu_east</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OCN_SSU</span>
+<span class="w">  </span><span class="nt">ssv_north</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OCN_SSV</span>
+<span class="w">  </span><span class="nt">fraction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OCN_FRAC</span>
+<span class="nt">imports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">taux_east</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">tauy_north</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">nsf</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">swr</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">pe</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">sp</span><span class="p p-Indicator">]</span><span class="w">   </span><span class="c1"># a list: names in the namcouple = couplerkit's</span>
+<span class="nt">write_grids</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">       </span><span class="c1"># write the grid for OASIS's remapping</span>
+<span class="nt">debug</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">                </span><span class="c1"># OASIS's debug level (oasis_set_debug)</span>
 </code></pre></div>
 
-<p>All declared fields are offered to OASIS; the namcouple decides which are exchanged. MBW
-logs the coupled fields and their periods at the start.</p>
+<p>All declared fields are offered to OASIS; the namcouple decides which are exchanged.
+The coupled fields and their periods are logged (logger <code>couplerkit.oasis</code>).</p>
 <h2 id="8-building">8 Building</h2>
 <h3 id="oasis3-mct">OASIS3-MCT</h3>
 <p>OASIS3-MCT (https://oasis.cerfacs.fr, <code>https://gitlab.com/cerfacs/oasis3-mct</code>, LGPL-3)
-is built separately, with the MPI and Fortran compiler of the MBW environment (and of
-the other model). In <code>util/make_dir</code>, copy a <code>make.*</code> file for your machine (compilers
-<code>mpif90</code>/<code>mpicc</code>, NetCDF include and library flags, <code>-fPIC</code>, <code>ARCHDIR</code> = the build
-folder), point <code>make.inc</code> at it and build the static and the <strong>shared</strong> libraries:</p>
+is built separately, with the MPI and Fortran compiler of the water model's environment
+(and of the other model). In <code>util/make_dir</code>, copy a <code>make.*</code> file for your machine
+(compilers <code>mpif90</code>/<code>mpicc</code>, NetCDF flags, <code>-fPIC</code>, <code>ARCHDIR</code> = the build folder), point
+<code>make.inc</code> at it and build the static and the <strong>shared</strong> libraries:</p>
 <div class="codehilite"><pre><span></span><code>cd oasis3-mct/util/make_dir
 make -f TopMakefileOasis3            # static
 make -f TopMakefileOasis3 libshared  # shared, including liboasis.cbind (the C interface)
@@ -418,81 +408,122 @@ make -f TopMakefileOasis3 libshared  # shared, including liboasis.cbind (the C i
 <p><code>ARCHDIR/lib</code> then holds <code>liboasis.cbind.so</code>, <code>libpsmile.MPI1.so</code>, <code>libscrip.so</code>,
 <code>libmct.so</code>, <code>libmpeu.so</code>, and <code>ARCHDIR/include</code> <code>oasis_c.h</code>. With conda's MPICH, whose
 <code>mpicc</code> may ask for a compiler that is not installed, set <code>MPICH_CC=cc</code> (also for the
-next step). Fortran models (WRF, ICON) link <code>libpsmile.MPI1</code> and use its modules in
+next step). Fortran models link <code>libpsmile.MPI1</code> and use its modules in
 <code>ARCHDIR/build/lib/psmile.MPI1</code>.</p>
-<h3 id="mbw-oasis">mbw-oasis</h3>
-<p>In the MBW environment (with <code>mbw</code>, <code>mpi4py</code>, Cython, scikit-build-core), name OASIS's
-<code>ARCHDIR</code> with the CMake cache variable <code>OASIS_ROOT</code> (or the environment variable of the
-same name):</p>
-<div class="codehilite"><pre><span></span><code>pip install --no-build-isolation -Ccmake.define.OASIS_ROOT=/path/to/oasis-build .
+<h3 id="couplerkit-with-oasis">couplerkit with OASIS</h3>
+<div class="codehilite"><pre><span></span><code>pip install --no-build-isolation -Ccmake.define.OASIS_ROOT=/path/to/oasis/ARCHDIR .
 </code></pre></div>
 
-<p>The module links OASIS's shared libraries and finds them at run time through its RPATH
+<p>(<code>OASIS_ROOT</code> may also be an environment variable; it switches <code>COUPLERKIT_OASIS</code> on.)
+The module links OASIS's shared libraries and finds them at run time through its RPATH
 (<code>OASIS_ROOT/lib</code>); keep that folder. <code>OASIS_CHAN</code> (default <code>MPI1</code>) selects
-<code>libpsmile.&lt;CHAN&gt;</code>.</p>
+<code>libpsmile.&lt;CHAN&gt;</code>. Without OASIS, <code>import couplerkit.oasis</code> says how to rebuild.</p>
 <h2 id="9-launching">9 Launching</h2>
-<p>All programs start in <strong>one run folder</strong> that holds the <code>namcouple</code> (and the coupling
+<p>All programs start in <strong>one run folder</strong> that holds the <code>namcouple</code> (and coupling
 restart files, if lags need them). OASIS writes there its log files (<code>nout.000000</code>,
 <code>debug.*</code>), the grid files and the remapping weights.</p>
 <div class="codehilite"><pre><span></span><code>mpirun -np 64 ./wrf.exe : -np 16 python run.py
 </code></pre></div>
 
-<p>MBW's processes may be any number (MBW decomposes its domain over them). MBW writes
-its own log files as usual.</p>
-<h2 id="10-worked-example">10 Worked example</h2>
-<p><code>examples/toy/</code> is a complete coupled system small enough for a laptop, and the basis
-of the tests (<code>tests/test_toy.py</code>):</p>
+<p>The water model's processes may be any number its adapter supports (MBW decomposes its
+domain over them).</p>
+<h2 id="10-worked-examples">10 Worked examples</h2>
+<p><code>examples/oasis/</code> is a complete coupled system small enough for a laptop, the basis of
+the tests (<code>tests/oasis/test_oasis.py</code>):</p>
 <ul>
-<li><code>toy.py</code>: MBW's domain (11 × 8 cells around 8.25° E, 54.15° N, land in one corner),
-  the times (10 s micro steps, 50 s macro steps, coupling every 300 s, one hour) and the
-  atmosphere's fluxes (plain arithmetic of cell index and time);</li>
-<li><code>toy_atmosphere.py</code>: the atmosphere in Python, through <code>mbw_oasis._oasis</code>
-  (<code>--grid same</code>: on MBW's grid; <code>--grid own</code>: on its own coarser grid <code>toya</code>, which it
-  writes for OASIS);</li>
+<li><code>toy.py</code>: the grid (11 × 8 cells around 8.25° E, 54.15° N, land in one corner), the
+  times (coupling every 300 s for one hour) and the atmosphere's fluxes (plain
+  arithmetic of cell index and time); the two water models: couplerkit's slab ocean
+  (60 s steps, the columns split over the processes) and MBW (10 s micro steps, 50 s
+  macro steps; 2D or 3D with 5 layers);</li>
+<li><code>toy_atmosphere.py</code>: the atmosphere in Python through <code>couplerkit.oasis._oasis</code>
+  (<code>--grid same</code>: on the water model's grid; <code>--grid own</code>: on its own coarser grid
+  <code>toya</code>, which it writes for OASIS);</li>
 <li><code>toy_atmosphere.F90</code>: the same atmosphere in Fortran, calling OASIS directly: the
   calls a WRF or ICON developer makes (build line in its header);</li>
-<li><code>mbw_ocean.py</code> + <code>oasis.yaml</code>: MBW's side, as in section 7;</li>
-<li><code>reference.py</code>: the same MBW run without OASIS, the same fluxes prescribed;</li>
+<li><code>water_model.py</code> (<code>--model slab|mbw</code>) + <code>oasis.yaml</code>: the water model's side, as in
+  section 7;</li>
+<li><code>reference.py</code>: the same water model run without OASIS, the same fluxes prescribed
+  through the same <code>couplerkit.Model</code> interface;</li>
 <li><code>namcouple_same</code> (no remapping, <code>LAG=0</code> both ways) and <code>namcouple_remap</code>
   (conservative remapping, section 5).</li>
 </ul>
-<p>Run it (from an empty folder):</p>
-<div class="codehilite"><pre><span></span><code>cp examples/toy/namcouple_same namcouple
-mpirun -np 1 python examples/toy/toy_atmosphere.py --grid same : \
-       -np 2 python examples/toy/mbw_ocean.py
-python examples/toy/reference.py reference.npz
+<p>Run it from an empty folder:</p>
+<div class="codehilite"><pre><span></span><code>cp examples/oasis/namcouple_same namcouple
+mpirun -np 1 python examples/oasis/toy_atmosphere.py --grid same : \
+       -np 2 python examples/oasis/water_model.py --model mbw
+python examples/oasis/reference.py reference.npz mbw
 </code></pre></div>
 
-<p>What the tests check (all verified on 2026-12-25 with OASIS3-MCT from gitlab
-2026-12-09, MPICH 5.0.2, gfortran 16):</p>
+<p>What the tests check (verified 2026-12-25: OASIS3-MCT from gitlab 2026-12-09,
+MPICH 5.0.2, gfortran 16; for each of the slab ocean and MBW):</p>
 <ul>
-<li>same grid, 2D, MBW on 1 and on 2 processes, Python atmosphere: MBW's final elevation
-  and every field the atmosphere received at every coupling time (SST, SSH, velocities,
-  fraction) are <strong>bit-identical</strong> to the reference run;</li>
-<li>same grid, 3D (5 layers): elevation, temperature, velocities and the received fields
-  bit-identical (2 MBW processes);</li>
-<li>the Fortran atmosphere with 2 MBW processes: MBW's elevation and the last SSH the
-  atmosphere received bit-identical;</li>
+<li>same grid, Python atmosphere, the water model on 1 and on 2 processes: its final state
+  and every field the atmosphere received at every coupling time are <strong>bit-identical</strong>
+  to the reference run; for MBW also in 3D (temperature, velocities) on 2 processes;</li>
+<li>the Fortran atmosphere with 2 processes of the water model: its state and the last SSH
+  the atmosphere received bit-identical;</li>
 <li>the atmosphere on its own grid: OASIS remaps conservatively both ways; the fraction
-  the atmosphere receives is 1 for its cells inside MBW's water and between 0 and 1 at
-  the edges; MBW's state differs from the reference (remapped fluxes), as it should.</li>
+  the atmosphere receives is 1 over the water, between 0 and 1 at the edges, and its
+  area integral equals the model's water area within 1 %; the model's state differs from
+  the reference (remapped fluxes), as it should.</li>
 </ul>
 <p>Run the tests with</p>
-<div class="codehilite"><pre><span></span><code>MPIEXEC=mpiexec OASIS_ROOT=/path/to/oasis-build python -m pytest tests
+<div class="codehilite"><pre><span></span><code>MPIEXEC=mpiexec OASIS_ROOT=/path/to/oasis/ARCHDIR python -m pytest tests/oasis
 </code></pre></div>
 
-<p>(<code>MBW_OASIS_PYTHON</code> sets the command that runs Python with MBW and mbw-oasis,
-<code>MBW_OASIS_RUN_DIR</code> where the runs go).</p>
+<p>(<code>COUPLERKIT_PYTHON</code>: the command that runs Python with couplerkit (and MBW);
+<code>COUPLERKIT_RUN_DIR</code>: where the runs go. The MBW tests are skipped when <code>mbw</code> with its
+couplerkit adapter is not installed.)</p>
 <h2 id="11-limits-and-open-points">11 Limits and open points</h2>
 <ul>
-<li>MBW exchanges at T points only, two-dimensional fields only; no sea ice, no waves yet
-  (the field list is <code>mbw.exchange</code>'s and grows there for all couplers).</li>
-<li>MBW does not write or read OASIS coupling restart files itself; with <code>LAG=0</code> on MBW's
-  fields none are needed. A restart of a coupled run restarts MBW from its own restart
-  file and OASIS from the partner's coupling restart files.</li>
-<li>Drying and flooding: <code>fraction</code> is MBW's fixed mask, not the wet area.</li>
+<li>Cell centres only, two-dimensional fields only; no sea ice, no waves yet (the field
+  list is <code>couplerkit.fields</code> and grows there for all couplers).</li>
+<li>The <code>Coupler</code> writes no OASIS coupling restart files itself; with <code>LAG=0</code> on the water
+  model's fields none are needed. The last received fields belong in the model's own
+  restart (<code>couplerkit.save_imports</code>/<code>load_imports</code>; MBW keeps them in its restart).</li>
+<li><code>fraction</code> is the model's fixed mask (MBW: no drying in it).</li>
 <li><code>oasis_put_with_frac</code> (fractional weights per cell) is not used.</li>
 </ul>
+<h2 id="12-your-own-models-adapter">12 Your own model's adapter</h2>
+<p>Any model couples through <code>couplerkit.oasis</code> once it has an adapter with
+<code>couplerkit.Model</code>'s interface (<code>couplerkit/model.py</code>; <code>couplerkit.testing.SlabOcean</code> is
+the smallest complete example, <code>mbw.exchange.Exchange</code> a full one):</p>
+<div class="codehilite"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MyAdapter</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">comm</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">model</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">grid</span> <span class="o">=</span> <span class="n">couplerkit</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">lon_corners</span><span class="p">,</span> <span class="n">lat_corners</span><span class="p">,</span> <span class="n">area</span><span class="p">,</span> <span class="n">mask</span><span class="p">,</span>
+                                    <span class="n">i0</span><span class="o">=</span><span class="n">i0</span><span class="p">,</span> <span class="n">j0</span><span class="o">=</span><span class="n">j0</span><span class="p">,</span> <span class="n">nx_glob</span><span class="o">=</span><span class="n">nx</span><span class="p">,</span> <span class="n">ny_glob</span><span class="o">=</span><span class="n">ny</span><span class="p">,</span> <span class="n">comm</span><span class="o">=</span><span class="n">comm</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">imports</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"taux_east"</span><span class="p">:</span> <span class="o">...</span><span class="p">,</span> <span class="s2">"nsf"</span><span class="p">:</span> <span class="o">...</span><span class="p">}</span>   <span class="c1"># writable [ny, nx] arrays the model reads</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">time</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>                     <span class="c1"># datetime or cftime datetime</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">time</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">exports</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>                  <span class="c1"># {"sst": [ny, nx], ...}: current state, land = FILL_VALUE</span>
+        <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_interval</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seconds</span><span class="p">):</span>  <span class="c1"># steps in a coupling interval; ValueError if not whole</span>
+        <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run_until</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time</span><span class="p">):</span>          <span class="c1"># the imports drive the coming steps; advance to time</span>
+        <span class="o">...</span>
+</code></pre></div>
+
+<p>Points to get right:</p>
+<ul>
+<li>the grid block is this process's part only; <code>i0</code>/<code>j0</code> place it in the global grid;
+  the communicator is the one from <code>Coupler.init()</code>;</li>
+<li><code>imports</code> must be the arrays the model really uses (or be copied into them at the start
+  of <code>run_until</code>), and fields received at a coupling time must act from the first step
+  after it: if the model prepares a step's forcing at the end of the step before, redo
+  that preparation in <code>run_until</code> (MBW: <code>Exchange.apply_imports</code>);</li>
+<li><code>exports</code> is read after <code>run_until</code>: it must describe the state at <code>model.time</code>;</li>
+<li>vectors eastward/northward, fluxes positive downward, units as in section 2;</li>
+<li>keep the imports in the model's restart for a restart that continues exactly.</li>
+</ul>
+<p>Then <code>cpl.define(MyAdapter(model, comm))</code> and <code>cpl.run(stop)</code> as in section 7.</p>
 <!--
 SPDX-FileCopyrightText: 2026 Bolding & Bruggeman ApS
 SPDX-License-Identifier: EUPL-1.2

@@ -1,0 +1,878 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mbw.simulation module &mdash; mbw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="mbw.sources module" href="mbw.sources.html" />
+    <link rel="prev" title="mbw.rivers module" href="mbw.rivers.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            mbw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="mbw.html">mbw package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="mbw.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="mbw.airsea.html">mbw.airsea module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.callgraph.html">mbw.callgraph module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.cli.html">mbw.cli module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component.html">mbw.component module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component_schema.html">mbw.component_schema module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.constants.html">mbw.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.core.html">mbw.core module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.debug.html">mbw.debug module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.density.html">mbw.density module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.domain.html">mbw.domain module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.envmanager.html">mbw.envmanager module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.ice.html">mbw.ice module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.internal_pressure.html">mbw.internal_pressure module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.legacy.html">mbw.legacy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.momentum.html">mbw.momentum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.open_boundaries.html">mbw.open_boundaries module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.operators.html">mbw.operators module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.parallel.html">mbw.parallel module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.radiation.html">mbw.radiation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.rivers.html">mbw.rivers module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">mbw.simulation module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.simulation.BaseSimulation"><code class="docutils literal notranslate"><span class="pre">BaseSimulation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.simulation.COUPLING_STAGES"><code class="docutils literal notranslate"><span class="pre">COUPLING_STAGES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.simulation.Simulation"><code class="docutils literal notranslate"><span class="pre">Simulation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.simulation.log_exceptions"><code class="docutils literal notranslate"><span class="pre">log_exceptions()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.simulation.to_cftime"><code class="docutils literal notranslate"><span class="pre">to_cftime()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.sources.html">mbw.sources module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.subdiv.html">mbw.subdiv module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.teos10.html">mbw.teos10 module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.tracer.html">mbw.tracer module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_coordinates.html">mbw.vertical_coordinates module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_mixing.html">mbw.vertical_mixing module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.yaml_values.html">mbw.yaml_values module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#module-mbw">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">mbw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mbw.html">mbw package</a></li>
+      <li class="breadcrumb-item active">mbw.simulation module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-mbw.simulation">
+<span id="mbw-simulation-module"></span><h1>mbw.simulation module<a class="headerlink" href="#module-mbw.simulation" title="Link to this heading"></a></h1>
+<p>The model run: <a class="reference internal" href="#mbw.simulation.Simulation" title="mbw.simulation.Simulation"><code class="xref py py-class docutils literal notranslate"><span class="pre">Simulation</span></code></a> builds the grids of a domain, holds the state and the
+components, and steps it forward in time.</p>
+<p><strong>Setting up.</strong> <code class="docutils literal notranslate"><span class="pre">Simulation(domain,</span> <span class="pre">...)</span></code> takes the domain (<a class="reference internal" href="mbw.domain.html#module-mbw.domain" title="mbw.domain"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mbw.domain</span></code></a>), the run
+type (<code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.RunType</span></code>: a 2D barotropic run, a barotropic 3D run, or a baroclinic run
+with temperature and salinity; the default), the advection scheme, the physics objects
+of the core (momentum, density, radiation, internal pressure, vertical coordinates) and
+the components (<a class="reference internal" href="mbw.component.html#module-mbw.component" title="mbw.component"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mbw.component</span></code></a>; e.g. <code class="docutils literal notranslate"><span class="pre">(&quot;gotm&quot;,</span> <span class="pre">&quot;gotm.yaml&quot;)</span></code>). The constructor
+creates the T, U, V and X grids (<a class="reference internal" href="mbw.core.html#module-mbw.core" title="mbw.core"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mbw.core</span></code></a>) on the subdomain of this MPI process
+(<a class="reference internal" href="mbw.parallel.html#module-mbw.parallel" title="mbw.parallel"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mbw.parallel</span></code></a>), the fields of the state (<code class="docutils literal notranslate"><span class="pre">sim.salt</span></code>, <code class="docutils literal notranslate"><span class="pre">sim.temp</span></code>, <code class="docutils literal notranslate"><span class="pre">sim.T.z</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sim.momentum.uk</span></code>, …) and the components’ fields. Fields are reached by name as
+<code class="docutils literal notranslate"><span class="pre">sim[&quot;salt&quot;]</span></code>; forcing and initial values are given with <code class="docutils literal notranslate"><span class="pre">array.set(value_or_data)</span></code>,
+which also accepts xarray data from <a class="reference internal" href="mbw.input.html#module-mbw.input" title="mbw.input"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mbw.input</span></code></a> that is then interpolated in space
+and time while the model runs.</p>
+<p><strong>Time stepping.</strong> MBW uses GETM’s mode splitting. The fast external (barotropic) mode,
+the surface elevation and the depth-integrated transports, is advanced with the short
+<em>micro</em> time step <code class="docutils literal notranslate"><span class="pre">timestep</span></code> given to <code class="xref py py-meth docutils literal notranslate"><span class="pre">Simulation.start()</span></code>; every <code class="docutils literal notranslate"><span class="pre">split_factor</span></code>
+micro steps make one <em>macro</em> time step, in which the slow internal mode is advanced: the
+3D velocities, the turbulence, the density and the tracers. The 2D step feels the 3D
+flow through slow terms (advection, friction and internal pressure integrated over the
+depth) and the 3D transports are adjusted to the 2D ones at the end of each macro step,
+so that the two modes stay consistent (Burchard &amp; Bolding 2002, section on mode
+splitting). A run is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sim</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">start_time</span><span class="p">,</span> <span class="n">timestep</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">split_factor</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>   <span class="c1"># also: restart files</span>
+<span class="k">while</span> <span class="n">sim</span><span class="o">.</span><span class="n">time</span> <span class="o">&lt;</span> <span class="n">stop_time</span><span class="p">:</span>
+    <span class="n">sim</span><span class="o">.</span><span class="n">advance</span><span class="p">()</span>                                    <span class="c1"># one micro step</span>
+<span class="n">sim</span><span class="o">.</span><span class="n">finish</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><strong>One step, and where components come in.</strong> <code class="xref py py-meth docutils literal notranslate"><span class="pre">Simulation.advance()</span></code> advances the time
+and calls, in order: the hooks <code class="docutils literal notranslate"><span class="pre">before_state_update</span></code>; the state update (2D momentum
+and elevation every micro step; at the end of a macro step the 3D momentum, the
+turbulence closure, the hooks <code class="docutils literal notranslate"><span class="pre">momentum_3d</span></code>, the tracers’ advection and diffusion with
+<code class="docutils literal notranslate"><span class="pre">tracers_advected</span></code> in between, and <code class="docutils literal notranslate"><span class="pre">tracers_updated</span></code>); <code class="docutils literal notranslate"><span class="pre">after_state_update</span></code>; then
+the inputs and the forcing of the next step: open-boundary values, density, buoyancy
+frequency and internal pressure, the water depths, the surface fluxes (<code class="docutils literal notranslate"><span class="pre">airsea</span></code> or its
+component, then the hooks <code class="docutils literal notranslate"><span class="pre">surface_fluxes</span></code>), ice, rivers and sources
+(<code class="docutils literal notranslate"><span class="pre">update_sources</span></code>). <a class="reference internal" href="mbw.callgraph.html#mbw.callgraph.STAGES" title="mbw.callgraph.STAGES"><code class="xref py py-data docutils literal notranslate"><span class="pre">mbw.callgraph.STAGES</span></code></a> lists the stages and hook points in this
+order, and <code class="docutils literal notranslate"><span class="pre">mbw</span> <span class="pre">graph</span> <span class="pre">run.py</span></code> draws them for a given setup.</p>
+<p><strong>Other things here.</strong> <code class="xref py py-meth docutils literal notranslate"><span class="pre">Simulation.load_restart()</span></code> and <code class="docutils literal notranslate"><span class="pre">exact_restart</span></code> (continue a
+run bit for bit), <a class="reference internal" href="#mbw.simulation.Simulation.totals" title="mbw.simulation.Simulation.totals"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Simulation.totals()</span></code></a> and the reports of domain integrals,
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">Simulation.check_finite()</span></code>, and <code class="xref py py-attr docutils literal notranslate"><span class="pre">Simulation.output_manager</span></code> /
+<code class="xref py py-attr docutils literal notranslate"><span class="pre">Simulation.input_manager</span></code> for files.</p>
+<p class="rubric">References</p>
+<p>Burchard, H. and Bolding, K. (2002). GETM - a General Estuarine Transport Model.
+Scientific Documentation. European Commission, Joint Research Centre, Report
+EUR 20253 EN.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.simulation.</span></span><span class="sig-name descname"><span class="pre">BaseSimulation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">domain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.domain.html#mbw.domain.Domain" title="mbw.domain.Domain"><span class="pre">Domain</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tiling</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.parallel.html#mbw.parallel.Tiling" title="mbw.parallel.Tiling"><span class="pre">Tiling</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.simulation.BaseSimulation" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>What every simulation has: logging, the subdomain decomposition, input and output
+managers and the clock.</p>
+<p>The time stepping, input and output that every simulation has.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>domain</strong> – simulation domain (<a class="reference internal" href="mbw.domain.html#mbw.domain.Domain" title="mbw.domain.Domain"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.domain.Domain</span></code></a>)</p></li>
+<li><p><strong>log_level</strong> – the level of the domain’s logger, which the simulation uses;
+default: unchanged</p></li>
+<li><p><strong>tiling</strong> – subdomain decomposition (<a class="reference internal" href="mbw.parallel.html#mbw.parallel.Tiling" title="mbw.parallel.Tiling"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.parallel.Tiling</span></code></a>); default:
+chosen from the land-sea mask and the number of MPI processes</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.add_component">
+<span class="sig-name descname"><span class="pre">add_component</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">component</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.component.html#mbw.component.Component" title="mbw.component.Component"><span class="pre">Component</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.simulation.BaseSimulation.add_component" title="Link to this definition"></a></dt>
+<dd><p>Add a component (or a <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">YAML</span> <span class="pre">file)</span></code> pair) after the simulation was
+created (it must be done before <a class="reference internal" href="#mbw.simulation.BaseSimulation.start" title="mbw.simulation.BaseSimulation.start"><code class="xref py py-meth docutils literal notranslate"><span class="pre">start()</span></code></a>). Its <code class="docutils literal notranslate"><span class="pre">configure</span></code> hook, if any,
+is called right away.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.add_coupler">
+<span class="sig-name descname"><span class="pre">add_coupler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coupler</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.component.html#mbw.component.Component" title="mbw.component.Component"><span class="pre">Component</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.simulation.BaseSimulation.add_coupler" title="Link to this definition"></a></dt>
+<dd><p>Deprecated name of <a class="reference internal" href="#mbw.simulation.BaseSimulation.add_component" title="mbw.simulation.BaseSimulation.add_component"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_component()</span></code></a> (couplers of the nesting fork).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.advance">
+<span class="sig-name descname"><span class="pre">advance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">check_finite</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.simulation.BaseSimulation.advance" title="Link to this definition"></a></dt>
+<dd><p>Advance the model state by one microtimestep.
+If this completes the current macrotimestep, the part of the state associated
+with that timestep will be advanced too.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>check_finite</strong> – after the state update, verify that all fields only contain
+finite values</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.check_finite">
+<span class="sig-name descname"><span class="pre">check_finite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">macro_active</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dump</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#mbw.simulation.BaseSimulation.check_finite" title="Link to this definition"></a></dt>
+<dd><p>Verify that all fields available for output contain finite values.
+Fields with non-finite values are reported in the log as error messages.
+Finally, if any non-finite values were found, an exception is raised.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>macro_active</strong> – also check fields updated on the 3d (macro) timestep</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.default_time_reference">
+<span class="sig-name descname"><span class="pre">default_time_reference</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://unidata.github.io/cftime/api.html#cftime.datetime" title="(in cftime)"><span class="pre">datetime</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.simulation.BaseSimulation.default_time_reference" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.exact_restart">
+<span class="sig-name descname"><span class="pre">exact_restart</span></span><a class="headerlink" href="#mbw.simulation.BaseSimulation.exact_restart" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.finish">
+<span class="sig-name descname"><span class="pre">finish</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#mbw.simulation.BaseSimulation.finish" title="Link to this definition"></a></dt>
+<dd><p>Clean-up after simulation: save profiling result (if any), write output
+where appropriate (restarts), and close output files</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.hooks">
+<span class="sig-name descname"><span class="pre">hooks</span></span><a class="headerlink" href="#mbw.simulation.BaseSimulation.hooks" title="Link to this definition"></a></dt>
+<dd><p>Hook table of the components (<a class="reference internal" href="mbw.component.html#module-mbw.component" title="mbw.component"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mbw.component</span></code></a>); empty without components</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.input_manager">
+<span class="sig-name descname"><span class="pre">input_manager</span></span><a class="headerlink" href="#mbw.simulation.BaseSimulation.input_manager" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.istep">
+<span class="sig-name descname"><span class="pre">istep</span></span><a class="headerlink" href="#mbw.simulation.BaseSimulation.istep" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.load_restart">
+<span class="sig-name descname"><span class="pre">load_restart</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><span class="pre">PathLike</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://unidata.github.io/cftime/api.html#cftime.datetime" title="(in cftime)"><span class="pre">datetime</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://unidata.github.io/cftime/api.html#cftime.datetime" title="(in cftime)"><span class="pre">datetime</span></a></span></span><a class="headerlink" href="#mbw.simulation.BaseSimulation.load_restart" title="Link to this definition"></a></dt>
+<dd><p>Load the model state from a restart file.
+This must be called before <a class="reference internal" href="#mbw.simulation.BaseSimulation.start" title="mbw.simulation.BaseSimulation.start"><code class="xref py py-meth docutils literal notranslate"><span class="pre">start()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> – NetCDF file to load restart state from</p></li>
+<li><p><strong>time</strong> – time coordinate to take restart information from. This is only
+relevant of the restart file contains the model state at multiple times.
+If not provided, the last time from the file will be used.</p></li>
+<li><p><strong>**kwargs</strong> – additional keyword arguments passed to <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.open_dataset.html#xarray.open_dataset" title="(in xarray v2026.12.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">xarray.open_dataset()</span></code></a></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The time from which the restart information was taken.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.logger">
+<span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#mbw.simulation.BaseSimulation.logger" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.macrotimestep">
+<span class="sig-name descname"><span class="pre">macrotimestep</span></span><a class="headerlink" href="#mbw.simulation.BaseSimulation.macrotimestep" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.output_manager">
+<span class="sig-name descname"><span class="pre">output_manager</span></span><a class="headerlink" href="#mbw.simulation.BaseSimulation.output_manager" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.report">
+<span class="sig-name descname"><span class="pre">report</span></span><a class="headerlink" href="#mbw.simulation.BaseSimulation.report" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.report_totals">
+<span class="sig-name descname"><span class="pre">report_totals</span></span><a class="headerlink" href="#mbw.simulation.BaseSimulation.report_totals" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.split_factor">
+<span class="sig-name descname"><span class="pre">split_factor</span></span><a class="headerlink" href="#mbw.simulation.BaseSimulation.split_factor" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://unidata.github.io/cftime/api.html#cftime.datetime" title="(in cftime)"><span class="pre">datetime</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><span class="pre">datetime</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.timedelta" title="(in Python v3.15)"><span class="pre">timedelta</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">split_factor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">report</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.timedelta" title="(in Python v3.15)"><span class="pre">timedelta</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">report_totals</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.timedelta" title="(in Python v3.15)"><span class="pre">timedelta</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">datetime.timedelta(days=1)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profile</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dump_on_error</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.simulation.BaseSimulation.start" title="Link to this definition"></a></dt>
+<dd><p>Start a simulation by configuring the time, zeroing velocities, updating
+diagnostics to match the start time, and optionally saving output.</p>
+<p>This should be called after the output configuration is complete
+(because we need to know when variables need to be saved),
+and after the FABM model has been provided with all dependencies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>time</strong> (<a class="reference external" href="https://unidata.github.io/cftime/api.html#cftime.datetime" title="(in cftime)"><code class="xref py py-class docutils literal notranslate"><span class="pre">cftime.datetime</span></code></a>) – start time</p></li>
+<li><p><strong>timestep</strong> – micro time step (s) used for 2D barotropic processes</p></li>
+<li><p><strong>split_factor</strong> – number of microtimesteps per macrotimestep</p></li>
+<li><p><strong>report</strong> – time interval or number of microtimesteps between reporting of the
+current time, used as indicator of simulation progress</p></li>
+<li><p><strong>report_totals</strong> – time interval or number of microtimesteps between reporting
+of integrals over the global domain</p></li>
+<li><p><strong>profile</strong> – base name for the file to write profiling results to. The process
+rank and extension <code class="docutils literal notranslate"><span class="pre">.prof</span></code> will be appended, so that the final name
+becomes <code class="docutils literal notranslate"><span class="pre">&lt;profile&gt;-&lt;rank&gt;.prof</span></code>. If the argument is not provided,
+profiling is disabled.</p></li>
+<li><p><strong>dump_on_error</strong> – if True, when non-finite values are detected in the model
+state or forcing, the current state will be saved to a NetCDF file
+for debugging purposes.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.tiling">
+<span class="sig-name descname"><span class="pre">tiling</span></span><a class="headerlink" href="#mbw.simulation.BaseSimulation.tiling" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.time">
+<span class="sig-name descname"><span class="pre">time</span></span><a class="headerlink" href="#mbw.simulation.BaseSimulation.time" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.timedelta">
+<span class="sig-name descname"><span class="pre">timedelta</span></span><a class="headerlink" href="#mbw.simulation.BaseSimulation.timedelta" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.BaseSimulation.timestep">
+<span class="sig-name descname"><span class="pre">timestep</span></span><a class="headerlink" href="#mbw.simulation.BaseSimulation.timestep" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mbw.simulation.COUPLING_STAGES">
+<span class="sig-prename descclassname"><span class="pre">mbw.simulation.</span></span><span class="sig-name descname"><span class="pre">COUPLING_STAGES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('transports_2d',</span> <span class="pre">'elevation',</span> <span class="pre">'momentum_3d_transports',</span> <span class="pre">'momentum_3d',</span> <span class="pre">'tracers')</span></span><a class="headerlink" href="#mbw.simulation.COUPLING_STAGES" title="Link to this definition"></a></dt>
+<dd><p>Names of the coupling stages of the deprecated <a class="reference internal" href="mbw.component.html#mbw.component.Coupler" title="mbw.component.Coupler"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coupler</span></code></a>;
+each is a hook of <a class="reference internal" href="mbw.component.html#mbw.component.Component" title="mbw.component.Component"><code class="xref py py-class docutils literal notranslate"><span class="pre">Component</span></code></a> (<code class="docutils literal notranslate"><span class="pre">momentum_3d_transports</span></code>:
+<code class="docutils literal notranslate"><span class="pre">transports_before_diagnostics</span></code>).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.simulation.</span></span><span class="sig-name descname"><span class="pre">Simulation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">domain</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.domain.html#mbw.domain.Domain" title="mbw.domain.Domain"><span class="pre">Domain</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">runtype</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.constants.html#mbw.constants.RunType" title="mbw.constants.RunType"><span class="pre">RunType</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">RunType.BAROCLINIC</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">advection_scheme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.operators.html#mbw.operators.AdvectionScheme" title="mbw.operators.AdvectionScheme"><span class="pre">AdvectionScheme</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">AdvectionScheme.SUPERBEE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">components</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Iterable" title="(in Python v3.15)"><span class="pre">Iterable</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="mbw.component.html#mbw.component.Component" title="mbw.component.Component"><span class="pre">Component</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fabm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.component.html#mbw.component.Component" title="mbw.component.Component"><span class="pre">Component</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><span class="pre">PathLike</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Mapping" title="(in Python v3.15)"><span class="pre">Mapping</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gotm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><span class="pre">PathLike</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">momentum</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.momentum.html#mbw.momentum.Momentum" title="mbw.momentum.Momentum"><span class="pre">Momentum</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertical_mixing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.vertical_mixing.html#mbw.vertical_mixing.VerticalMixing" title="mbw.vertical_mixing.VerticalMixing"><span class="pre">VerticalMixing</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">airsea</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.airsea.html#mbw.airsea.Fluxes" title="mbw.airsea.Fluxes"><span class="pre">Fluxes</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">density</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.density.html#mbw.density.Density" title="mbw.density.Density"><span class="pre">Density</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radiation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.radiation.html#mbw.radiation.Radiation" title="mbw.radiation.Radiation"><span class="pre">Radiation</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">internal_pressure</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.internal_pressure.html#mbw.internal_pressure.Base" title="mbw.internal_pressure.Base"><span class="pre">Base</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertical_coordinates</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.vertical_coordinates.html#mbw.vertical_coordinates.Base" title="mbw.vertical_coordinates.Base"><span class="pre">Base</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Dmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.02</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Dcrit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><span class="pre">Logger</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay_slow_ip</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tiling</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.parallel.html#mbw.parallel.Tiling" title="mbw.parallel.Tiling"><span class="pre">Tiling</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exact_restart</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.simulation.Simulation" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#mbw.simulation.BaseSimulation" title="mbw.simulation.BaseSimulation"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseSimulation</span></code></a></p>
+<p>A model run: the domain’s grids and state, the components and the time stepping
+(<code class="xref py py-meth docutils literal notranslate"><span class="pre">start()</span></code>, <code class="xref py py-meth docutils literal notranslate"><span class="pre">advance()</span></code>, <code class="xref py py-meth docutils literal notranslate"><span class="pre">finish()</span></code>).</p>
+<p>The model: grids, state and time stepping over a domain, with its components.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>domain</strong> – simulation domain (<a class="reference internal" href="mbw.domain.html#mbw.domain.Domain" title="mbw.domain.Domain"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.domain.Domain</span></code></a>)</p></li>
+<li><p><strong>runtype</strong> – simulation run type (<code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.RunType</span></code>): <code class="docutils literal notranslate"><span class="pre">BAROTROPIC_2D</span></code>,
+<code class="docutils literal notranslate"><span class="pre">BAROTROPIC_3D</span></code> or <code class="docutils literal notranslate"><span class="pre">BAROCLINIC</span></code> (the default)</p></li>
+<li><p><strong>advection_scheme</strong> – the advection scheme of momentum and tracers
+(<code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.AdvectionScheme</span></code>; default: <code class="docutils literal notranslate"><span class="pre">DEFAULT</span></code>, i.e.
+<code class="docutils literal notranslate"><span class="pre">SUPERBEE</span></code>)</p></li>
+<li><p><strong>components</strong> – pluggable components (<a class="reference internal" href="mbw.component.html#mbw.component.Component" title="mbw.component.Component"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.component.Component</span></code></a>), e.g.
+<code class="docutils literal notranslate"><span class="pre">mbw_fabm.FABM(&quot;fabm.yaml&quot;)</span></code> from the package mbw-fabm, or
+<code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">YAML</span> <span class="pre">file)</span></code> pairs: the component configured from a YAML file
+of any name, e.g. <code class="docutils literal notranslate"><span class="pre">(&quot;tpxo&quot;,</span> <span class="pre">&quot;tides_test.yaml&quot;)</span></code> (also
+<code class="docutils literal notranslate"><span class="pre">mbw_tpxo.TPXO.from_yaml(&quot;tides_test.yaml&quot;)</span></code>; see
+<a class="reference internal" href="mbw.component.html#mbw.component.resolve_components" title="mbw.component.resolve_components"><code class="xref py py-func docutils literal notranslate"><span class="pre">mbw.component.resolve_components()</span></code></a>)</p></li>
+<li><p><strong>gotm</strong> – deprecated; GOTM is the turbulence component <code class="docutils literal notranslate"><span class="pre">mbw_gotm.GOTM</span></code>
+(package mbw-gotm): <code class="docutils literal notranslate"><span class="pre">components=[(&quot;gotm&quot;,</span> <span class="pre">&quot;gotm.yaml&quot;)]</span></code>. A path to
+gotm.yaml given here is turned into that component.</p></li>
+<li><p><strong>airsea</strong> – the air-water fluxes, if not given as a component with the role
+<code class="docutils literal notranslate"><span class="pre">airsea</span></code>: a <a class="reference internal" href="mbw.airsea.html#mbw.airsea.Fluxes" title="mbw.airsea.Fluxes"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.airsea.Fluxes</span></code></a>, e.g. prescribed fluxes
+<code class="docutils literal notranslate"><span class="pre">mbw.airsea.Fluxes(...)</span></code>. Without either, the component mbw-airsea
+(<code class="docutils literal notranslate"><span class="pre">mbw_airsea.FluxesFromMeteo</span></code>: fluxes from meteorology) with its
+default settings, if installed.</p></li>
+<li><p><strong>vertical_mixing</strong> – the turbulence closure, if not given as a component
+with the role <code class="docutils literal notranslate"><span class="pre">turbulence</span></code>. A 3D simulation needs one: given here,
+as a component, or (with mbw-gotm installed) GOTM with its defaults.</p></li>
+<li><p><strong>momentum</strong> – the 2D and 3D momentum (<a class="reference internal" href="mbw.momentum.html#mbw.momentum.Momentum" title="mbw.momentum.Momentum"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.momentum.Momentum</span></code></a>, e.g.
+with a Smagorinsky viscosity <code class="docutils literal notranslate"><span class="pre">Momentum(Cs=0.28)</span></code>); default:
+<code class="docutils literal notranslate"><span class="pre">Momentum()</span></code> with its defaults</p></li>
+<li><p><strong>density</strong> – the equation of state (<a class="reference internal" href="mbw.density.html#mbw.density.Density" title="mbw.density.Density"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.density.Density</span></code></a>, TEOS-10);
+used in baroclinic runs only; default: <code class="docutils literal notranslate"><span class="pre">Density()</span></code></p></li>
+<li><p><strong>radiation</strong> – the shortwave radiation in the water column
+(<a class="reference internal" href="mbw.radiation.html#mbw.radiation.Radiation" title="mbw.radiation.Radiation"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.radiation.Radiation</span></code></a>), if not given as a component with
+the role <code class="docutils literal notranslate"><span class="pre">radiation</span></code>; default in baroclinic runs:
+<a class="reference internal" href="mbw.radiation.html#mbw.radiation.TwoBand" title="mbw.radiation.TwoBand"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.radiation.TwoBand</span></code></a>, otherwise none</p></li>
+<li><p><strong>internal_pressure</strong> – the internal pressure gradient method
+(<a class="reference internal" href="mbw.internal_pressure.html#mbw.internal_pressure.Base" title="mbw.internal_pressure.Base"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.internal_pressure.Base</span></code></a>); default in baroclinic runs:
+<a class="reference internal" href="mbw.internal_pressure.html#mbw.internal_pressure.ShchepetkinMcwilliams" title="mbw.internal_pressure.ShchepetkinMcwilliams"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.internal_pressure.ShchepetkinMcwilliams</span></code></a>; none in 2D runs
+and zero (prescribed) in barotropic 3D runs, whatever is given</p></li>
+<li><p><strong>vertical_coordinates</strong> – the vertical coordinates of 3D runs
+(<a class="reference internal" href="mbw.vertical_coordinates.html#mbw.vertical_coordinates.Base" title="mbw.vertical_coordinates.Base"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.vertical_coordinates.Base</span></code></a>, e.g. <code class="docutils literal notranslate"><span class="pre">Sigma(20)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">GVC(...)</span></code>); default: one layer (with a warning); ignored in 2D runs</p></li>
+<li><p><strong>fabm</strong> – deprecated; FABM is the component <code class="docutils literal notranslate"><span class="pre">mbw_fabm.FABM</span></code> (package
+mbw-fabm). A FABM object, a path to or contents of fabm.yaml, or True
+(fabm.yaml) is turned into that component and added to <code class="docutils literal notranslate"><span class="pre">components</span></code>.</p></li>
+<li><p><strong>Dmin</strong> – minimum depth (m) for wet points. At this depth, all hydrodynamic
+terms except the pressure gradient and bottom friction are switched off.</p></li>
+<li><p><strong>Dcrit</strong> – depth (m) at which tapering off of hydrodynamic processes
+(all except pressure gradient and bottom friction) begins.</p></li>
+<li><p><strong>logger</strong> – not used (kept for compatibility); the simulation logs to the
+domain’s logger (<code class="docutils literal notranslate"><span class="pre">domain.root_logger</span></code>)</p></li>
+<li><p><strong>log_level</strong> – the level of that logger (e.g. <code class="docutils literal notranslate"><span class="pre">logging.DEBUG</span></code>); default:
+unchanged</p></li>
+<li><p><strong>delay_slow_ip</strong> – let slow internal pressure terms lag one macrotimestep
+behind the 3d internal pressure terms. This can help stabilize
+density-driven flows in deep water</p></li>
+<li><p><strong>tiling</strong> – subdomain decomposition. If not provided, an optimal subdomain
+division is determined automatically based on the land-sea mask and
+the number of active CPU cores</p></li>
+<li><p><strong>exact_restart</strong> – continue from a restart file exactly as the unbroken run
+would (the elevation at open boundaries from before their update,
+the transports summed over the current macrotimestep and the order
+of the split steps from the file, the depths and thicknesses along
+open boundaries kept instead of mirrored, no sponge relaxation at
+the start). <code class="docutils literal notranslate"><span class="pre">None</span></code> (default): only with couplers (nesting), else
+as upstream MBW; <code class="docutils literal notranslate"><span class="pre">True</span></code>/<code class="docutils literal notranslate"><span class="pre">False</span></code>: always/never</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.D_halo_update">
+<span class="sig-name descname"><span class="pre">D_halo_update</span></span><a class="headerlink" href="#mbw.simulation.Simulation.D_halo_update" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.Dcrit">
+<span class="sig-name descname"><span class="pre">Dcrit</span></span><a class="headerlink" href="#mbw.simulation.Simulation.Dcrit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.Dmin">
+<span class="sig-name descname"><span class="pre">Dmin</span></span><a class="headerlink" href="#mbw.simulation.Simulation.Dmin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.Ekin">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Ekin</span></span><a class="headerlink" href="#mbw.simulation.Simulation.Ekin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.NN">
+<span class="sig-name descname"><span class="pre">NN</span></span><a class="headerlink" href="#mbw.simulation.Simulation.NN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.T">
+<span class="sig-name descname"><span class="pre">T</span></span><a class="headerlink" href="#mbw.simulation.Simulation.T" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.U">
+<span class="sig-name descname"><span class="pre">U</span></span><a class="headerlink" href="#mbw.simulation.Simulation.U" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.V">
+<span class="sig-name descname"><span class="pre">V</span></span><a class="headerlink" href="#mbw.simulation.Simulation.V" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.X">
+<span class="sig-name descname"><span class="pre">X</span></span><a class="headerlink" href="#mbw.simulation.Simulation.X" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.add_freshwater_inputs">
+<span class="sig-name descname"><span class="pre">add_freshwater_inputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.simulation.Simulation.add_freshwater_inputs" title="Link to this definition"></a></dt>
+<dd><p>Update layer thicknesses and tracer concentrations to account for
+precipitation, evaporation and river inflow.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.advance_surface_elevation">
+<span class="sig-name descname"><span class="pre">advance_surface_elevation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">U</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">V</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fwf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.simulation.Simulation.advance_surface_elevation" title="Link to this definition"></a></dt>
+<dd><p>Advance surface elevation (T grid only)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>timestep</strong> – time step (s)</p></li>
+<li><p><strong>U</strong> – depth-integrated velocity in x-direction (m2 s-1)</p></li>
+<li><p><strong>V</strong> – depth-integrated velocity in y-direction (m2 s-1)</p></li>
+<li><p><strong>fwf</strong> – freshwater flux (m s-1)</p></li>
+</ul>
+</dd>
+</dl>
+<p>This method does <cite>not</cite> update elevation on the U, V, X grids, nor water depths,
+layer thicknesses or vertical coordinates.
+This is done by <a class="reference internal" href="#mbw.simulation.Simulation.update_depth" title="mbw.simulation.Simulation.update_depth"><code class="xref py py-meth docutils literal notranslate"><span class="pre">update_depth()</span></code></a> instead.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.airsea">
+<span class="sig-name descname"><span class="pre">airsea</span></span><a class="headerlink" href="#mbw.simulation.Simulation.airsea" title="Link to this definition"></a></dt>
+<dd><p>Provider of air-water fluxes of heat and momentum (a
+<a class="reference internal" href="mbw.airsea.html#mbw.airsea.Fluxes" title="mbw.airsea.Fluxes"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.airsea.Fluxes</span></code></a>): <code class="docutils literal notranslate"><span class="pre">airsea=</span></code>, else the component with the role
+<code class="docutils literal notranslate"><span class="pre">airsea</span></code>, else mbw-airsea’s FluxesFromMeteo with its defaults</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.airsea_halo_update">
+<span class="sig-name descname"><span class="pre">airsea_halo_update</span></span><a class="headerlink" href="#mbw.simulation.Simulation.airsea_halo_update" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.buoy">
+<span class="sig-name descname"><span class="pre">buoy</span></span><a class="headerlink" href="#mbw.simulation.Simulation.buoy" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.delay_slow_ip">
+<span class="sig-name descname"><span class="pre">delay_slow_ip</span></span><a class="headerlink" href="#mbw.simulation.Simulation.delay_slow_ip" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.density">
+<span class="sig-name descname"><span class="pre">density</span></span><a class="headerlink" href="#mbw.simulation.Simulation.density" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.depth">
+<span class="sig-name descname"><span class="pre">depth</span></span><a class="headerlink" href="#mbw.simulation.Simulation.depth" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.dpdx">
+<span class="sig-name descname"><span class="pre">dpdx</span></span><a class="headerlink" href="#mbw.simulation.Simulation.dpdx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.dpdxo">
+<span class="sig-name descname"><span class="pre">dpdxo</span></span><a class="headerlink" href="#mbw.simulation.Simulation.dpdxo" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.dpdy">
+<span class="sig-name descname"><span class="pre">dpdy</span></span><a class="headerlink" href="#mbw.simulation.Simulation.dpdy" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.dpdyo">
+<span class="sig-name descname"><span class="pre">dpdyo</span></span><a class="headerlink" href="#mbw.simulation.Simulation.dpdyo" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.fabm">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fabm</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="mbw.component.html#mbw.component.Component" title="mbw.component.Component"><span class="pre">Component</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.simulation.Simulation.fabm" title="Link to this definition"></a></dt>
+<dd><p>The FABM component (<code class="docutils literal notranslate"><span class="pre">mbw_fabm.FABM</span></code>), or None. Kept for scripts written
+for pyGETM; prefer <code class="docutils literal notranslate"><span class="pre">sim.hooks.get(&quot;fabm&quot;)</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.fwf">
+<span class="sig-name descname"><span class="pre">fwf</span></span><a class="headerlink" href="#mbw.simulation.Simulation.fwf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.ice">
+<span class="sig-name descname"><span class="pre">ice</span></span><a class="headerlink" href="#mbw.simulation.Simulation.ice" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.initialize_depth">
+<span class="sig-name descname"><span class="pre">initialize_depth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">keep_all_z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_ho</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_hn</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.simulation.Simulation.initialize_depth" title="Link to this definition"></a></dt>
+<dd><p>Initialize elevations, water depths, layer thicknesses and vertical
+coordinates on all grids, and where applicable, on old and new time levels.
+By default, these are all derived from the current surface elevation on
+the T grid (<code class="xref py py-attr docutils literal notranslate"><span class="pre">self.T.z</span></code>).</p>
+<p>For 3D simulations (runtype &gt; RunType.BAROTROPIC_2D) runs, all metrics
+(notably total water depth and U/V dampening factors) are for the macro
+timestep. They are thus are based on <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.T.zin</span></code> and - for U and
+V grids - <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.T.zio</span></code>. At simulation start, an initial call to
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">_update_forcing_and_diagnostics()</span></code> will call <a class="reference internal" href="#mbw.simulation.Simulation.update_depth" title="mbw.simulation.Simulation.update_depth"><code class="xref py py-meth docutils literal notranslate"><span class="pre">update_depth()</span></code></a>
+to replace these metrics with values based on <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.T.z</span></code> and
+<code class="xref py py-attr docutils literal notranslate"><span class="pre">self.T.zo</span></code> to prepare for the first micro timestep.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>keep_all_z</strong> – if True, preserve values of elevation for the old
+micro time level (<code class="xref py py-attr docutils literal notranslate"><span class="pre">self.T.zo</span></code>), and old and new elevations
+for the old macro time level (<code class="xref py py-attr docutils literal notranslate"><span class="pre">self.T.zio</span></code>, <code class="xref py py-attr docutils literal notranslate"><span class="pre">self.T.zin</span></code>)</p></li>
+<li><p><strong>keep_ho</strong> – if True, preserve values of layer thickness at the old
+macro time level (<code class="xref py py-attr docutils literal notranslate"><span class="pre">self.T.ho</span></code>)</p></li>
+<li><p><strong>keep_hn</strong> – if True, preserve values of layer thickness at the new
+macro time level (<code class="xref py py-attr docutils literal notranslate"><span class="pre">self.T.hn</span></code>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.internal_pressure">
+<span class="sig-name descname"><span class="pre">internal_pressure</span></span><a class="headerlink" href="#mbw.simulation.Simulation.internal_pressure" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.momentum">
+<span class="sig-name descname"><span class="pre">momentum</span></span><a class="headerlink" href="#mbw.simulation.Simulation.momentum" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.open_boundaries">
+<span class="sig-name descname"><span class="pre">open_boundaries</span></span><a class="headerlink" href="#mbw.simulation.Simulation.open_boundaries" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.par">
+<span class="sig-name descname"><span class="pre">par</span></span><a class="headerlink" href="#mbw.simulation.Simulation.par" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.par0">
+<span class="sig-name descname"><span class="pre">par0</span></span><a class="headerlink" href="#mbw.simulation.Simulation.par0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.pres">
+<span class="sig-name descname"><span class="pre">pres</span></span><a class="headerlink" href="#mbw.simulation.Simulation.pres" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.rad">
+<span class="sig-name descname"><span class="pre">rad</span></span><a class="headerlink" href="#mbw.simulation.Simulation.rad" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.radiation">
+<span class="sig-name descname"><span class="pre">radiation</span></span><a class="headerlink" href="#mbw.simulation.Simulation.radiation" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.report_domain_integrals">
+<span class="sig-name descname"><span class="pre">report_domain_integrals</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#mbw.simulation.Simulation.report_domain_integrals" title="Link to this definition"></a></dt>
+<dd><p>Write totals of selected variables over the global domain
+(those in <a class="reference internal" href="#mbw.simulation.Simulation.tracer_totals" title="mbw.simulation.Simulation.tracer_totals"><code class="xref py py-attr docutils literal notranslate"><span class="pre">tracer_totals</span></code></a>) to the log.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.rho">
+<span class="sig-name descname"><span class="pre">rho</span></span><a class="headerlink" href="#mbw.simulation.Simulation.rho" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.rivers">
+<span class="sig-name descname"><span class="pre">rivers</span></span><a class="headerlink" href="#mbw.simulation.Simulation.rivers" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.runtype">
+<span class="sig-name descname"><span class="pre">runtype</span></span><a class="headerlink" href="#mbw.simulation.Simulation.runtype" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.salt">
+<span class="sig-name descname"><span class="pre">salt</span></span><a class="headerlink" href="#mbw.simulation.Simulation.salt" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.salt_sf">
+<span class="sig-name descname"><span class="pre">salt_sf</span></span><a class="headerlink" href="#mbw.simulation.Simulation.salt_sf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.sst">
+<span class="sig-name descname"><span class="pre">sst</span></span><a class="headerlink" href="#mbw.simulation.Simulation.sst" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.ssu">
+<span class="sig-name descname"><span class="pre">ssu</span></span><a class="headerlink" href="#mbw.simulation.Simulation.ssu" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.ssu_U">
+<span class="sig-name descname"><span class="pre">ssu_U</span></span><a class="headerlink" href="#mbw.simulation.Simulation.ssu_U" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.ssv">
+<span class="sig-name descname"><span class="pre">ssv</span></span><a class="headerlink" href="#mbw.simulation.Simulation.ssv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.ssv_V">
+<span class="sig-name descname"><span class="pre">ssv_V</span></span><a class="headerlink" href="#mbw.simulation.Simulation.ssv_V" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.tausx">
+<span class="sig-name descname"><span class="pre">tausx</span></span><a class="headerlink" href="#mbw.simulation.Simulation.tausx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.tausxo">
+<span class="sig-name descname"><span class="pre">tausxo</span></span><a class="headerlink" href="#mbw.simulation.Simulation.tausxo" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.tausy">
+<span class="sig-name descname"><span class="pre">tausy</span></span><a class="headerlink" href="#mbw.simulation.Simulation.tausy" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.tausyo">
+<span class="sig-name descname"><span class="pre">tausyo</span></span><a class="headerlink" href="#mbw.simulation.Simulation.tausyo" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.temp">
+<span class="sig-name descname"><span class="pre">temp</span></span><a class="headerlink" href="#mbw.simulation.Simulation.temp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.temp_sf">
+<span class="sig-name descname"><span class="pre">temp_sf</span></span><a class="headerlink" href="#mbw.simulation.Simulation.temp_sf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.total_area">
+<span class="sig-name descname"><span class="pre">total_area</span></span><a class="headerlink" href="#mbw.simulation.Simulation.total_area" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.total_volume_ref">
+<span class="sig-name descname"><span class="pre">total_volume_ref</span></span><a class="headerlink" href="#mbw.simulation.Simulation.total_volume_ref" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.totals">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">totals</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Sequence" title="(in Python v3.15)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="mbw.tracer.html#mbw.tracer.TracerTotal" title="mbw.tracer.TracerTotal"><span class="pre">TracerTotal</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mbw.simulation.Simulation.totals" title="Link to this definition"></a></dt>
+<dd><p>Global totals of volume and tracers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A tuple with total volume and a list with (tracer_total, total, mean)
+tuples on the root subdomains. On non-root subdomains it returns None, None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.tracer_totals">
+<span class="sig-name descname"><span class="pre">tracer_totals</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="mbw.tracer.html#mbw.tracer.TracerTotal" title="mbw.tracer.TracerTotal"><span class="pre">TracerTotal</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mbw.simulation.Simulation.tracer_totals" title="Link to this definition"></a></dt>
+<dd><p>List of variables for which the domain-integrated total needs to be reported.
+These can be depth-integrated (2D) or depth-explicit (3D).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.tracers">
+<span class="sig-name descname"><span class="pre">tracers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="mbw.tracer.html#mbw.tracer.TracerCollection" title="mbw.tracer.TracerCollection"><span class="pre">TracerCollection</span></a></span><a class="headerlink" href="#mbw.simulation.Simulation.tracers" title="Link to this definition"></a></dt>
+<dd><p>Collection of tracers that are to be transported.
+Optionally they can have sources, open boundary conditions
+and riverine concentrations set.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.update_depth">
+<span class="sig-name descname"><span class="pre">update_depth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_3d</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.simulation.Simulation.update_depth" title="Link to this definition"></a></dt>
+<dd><p>Use old and new surface elevation on T grid to calculate elevations on
+U, V, X grids. Subsequently update total water depth <code class="docutils literal notranslate"><span class="pre">D</span></code> on all grids.
+If <code class="docutils literal notranslate"><span class="pre">_3d</span></code> is True, also update layer thicknesses <code class="docutils literal notranslate"><span class="pre">hn</span></code>, layer center
+depths <code class="docutils literal notranslate"><span class="pre">zc</span></code> and interface depths <code class="docutils literal notranslate"><span class="pre">zf</span></code> on all grids.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>_3d</strong> – update elevations of the macrotimestep (<code class="docutils literal notranslate"><span class="pre">zin</span></code>) rather than
+elevations of the microtimestep (<code class="docutils literal notranslate"><span class="pre">z</span></code>).This first synchronizes the
+elevations of the macrotimestep on the T grid (<code class="docutils literal notranslate"><span class="pre">self.T.zin</span></code>) with
+those of the microtimestep (<code class="docutils literal notranslate"><span class="pre">self.T.z</span></code>). It also updates layer
+thicknesses <code class="docutils literal notranslate"><span class="pre">hn</span></code>, layer center depths <code class="docutils literal notranslate"><span class="pre">zc</span></code> and interface depths
+<code class="docutils literal notranslate"><span class="pre">zf</span></code> on all grids.</p></li>
+<li><p><strong>timestep</strong> – time step (s) for layer thickness change
+if 0, any layer height relaxation is disabled</p></li>
+</ul>
+</dd>
+</dl>
+<p>This routine will ensure values are up to date in the domain interior and in
+the halos, but that this requires that <code class="docutils literal notranslate"><span class="pre">self.T.z</span></code> (and old elevations
+<code class="docutils literal notranslate"><span class="pre">self.T.zo</span></code> or <code class="docutils literal notranslate"><span class="pre">self.T.zio</span></code>) are already up to date in halos.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.update_surface_pressure_gradient">
+<span class="sig-name descname"><span class="pre">update_surface_pressure_gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.simulation.Simulation.update_surface_pressure_gradient" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.ustar_s">
+<span class="sig-name descname"><span class="pre">ustar_s</span></span><a class="headerlink" href="#mbw.simulation.Simulation.ustar_s" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.vertical_coordinates">
+<span class="sig-name descname"><span class="pre">vertical_coordinates</span></span><a class="headerlink" href="#mbw.simulation.Simulation.vertical_coordinates" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.vertical_mixing">
+<span class="sig-name descname"><span class="pre">vertical_mixing</span></span><a class="headerlink" href="#mbw.simulation.Simulation.vertical_mixing" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.z0b">
+<span class="sig-name descname"><span class="pre">z0b</span></span><a class="headerlink" href="#mbw.simulation.Simulation.z0b" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.simulation.Simulation.z0s">
+<span class="sig-name descname"><span class="pre">z0s</span></span><a class="headerlink" href="#mbw.simulation.Simulation.z0s" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.simulation.log_exceptions">
+<span class="sig-prename descclassname"><span class="pre">mbw.simulation.</span></span><span class="sig-name descname"><span class="pre">log_exceptions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.simulation.log_exceptions" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.simulation.to_cftime">
+<span class="sig-prename descclassname"><span class="pre">mbw.simulation.</span></span><span class="sig-name descname"><span class="pre">to_cftime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><span class="pre">datetime</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://unidata.github.io/cftime/api.html#cftime.datetime" title="(in cftime)"><span class="pre">datetime</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://unidata.github.io/cftime/api.html#cftime.datetime" title="(in cftime)"><span class="pre">datetime</span></a></span></span><a class="headerlink" href="#mbw.simulation.to_cftime" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mbw.rivers.html" class="btn btn-neutral float-left" title="mbw.rivers module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mbw.sources.html" class="btn btn-neutral float-right" title="mbw.sources module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, Bolding &amp; Bruggeman ApS.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

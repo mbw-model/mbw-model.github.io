@@ -1,0 +1,329 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mbw.constants module &mdash; mbw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="mbw.core module" href="mbw.core.html" />
+    <link rel="prev" title="mbw.component_schema module" href="mbw.component_schema.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            mbw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="mbw.html">mbw package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="mbw.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="mbw.airsea.html">mbw.airsea module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.callgraph.html">mbw.callgraph module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.cli.html">mbw.cli module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component.html">mbw.component module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component_schema.html">mbw.component_schema module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">mbw.constants module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.constants.CellType"><code class="docutils literal notranslate"><span class="pre">CellType</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.constants.CoordinateType"><code class="docutils literal notranslate"><span class="pre">CoordinateType</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.constants.EdgeTreatment"><code class="docutils literal notranslate"><span class="pre">EdgeTreatment</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.constants.GRAVITY"><code class="docutils literal notranslate"><span class="pre">GRAVITY</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.constants.RunType"><code class="docutils literal notranslate"><span class="pre">RunType</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.constants.TimeVarying"><code class="docutils literal notranslate"><span class="pre">TimeVarying</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.core.html">mbw.core module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.debug.html">mbw.debug module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.density.html">mbw.density module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.domain.html">mbw.domain module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.envmanager.html">mbw.envmanager module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.ice.html">mbw.ice module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.internal_pressure.html">mbw.internal_pressure module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.legacy.html">mbw.legacy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.momentum.html">mbw.momentum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.open_boundaries.html">mbw.open_boundaries module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.operators.html">mbw.operators module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.parallel.html">mbw.parallel module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.radiation.html">mbw.radiation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.rivers.html">mbw.rivers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.simulation.html">mbw.simulation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.sources.html">mbw.sources module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.subdiv.html">mbw.subdiv module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.teos10.html">mbw.teos10 module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.tracer.html">mbw.tracer module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_coordinates.html">mbw.vertical_coordinates module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_mixing.html">mbw.vertical_mixing module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.yaml_values.html">mbw.yaml_values module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#module-mbw">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">mbw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mbw.html">mbw package</a></li>
+      <li class="breadcrumb-item active">mbw.constants module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-mbw.constants">
+<span id="mbw-constants-module"></span><h1>mbw.constants module<a class="headerlink" href="#module-mbw.constants" title="Link to this heading"></a></h1>
+<p>Constants and enumerations shared by the core and the components.</p>
+<ul class="simple">
+<li><p>Physical constants: <code class="xref py py-data docutils literal notranslate"><span class="pre">RHO0</span></code> (reference density, kg m-3, of the Boussinesq
+approximation) and <a class="reference internal" href="#mbw.constants.GRAVITY" title="mbw.constants.GRAVITY"><code class="xref py py-data docutils literal notranslate"><span class="pre">GRAVITY</span></code></a> (m s-2).</p></li>
+<li><p>Vertical positions of 3D arrays: <code class="xref py py-data docutils literal notranslate"><span class="pre">CENTERS</span></code> (layer centres) and
+<code class="xref py py-data docutils literal notranslate"><span class="pre">INTERFACES</span></code> (layer interfaces, one more than layers).</p></li>
+<li><p>Open-boundary types (<code class="docutils literal notranslate"><span class="pre">type_2d</span></code>, <code class="docutils literal notranslate"><span class="pre">type_3d</span></code> and <code class="docutils literal notranslate"><span class="pre">array.open_boundaries.type</span></code>; see
+<a class="reference internal" href="mbw.open_boundaries.html#module-mbw.open_boundaries" title="mbw.open_boundaries"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mbw.open_boundaries</span></code></a>): <code class="xref py py-data docutils literal notranslate"><span class="pre">ZERO_GRADIENT</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">CLAMPED</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">SPONGE</span></code>,
+<code class="xref py py-data docutils literal notranslate"><span class="pre">FLATHER_ELEV</span></code> (Flather’s condition with a prescribed elevation and velocity)
+and <code class="xref py py-data docutils literal notranslate"><span class="pre">FLATHER_TRANSPORT</span></code> (with a prescribed transport). <code class="xref py py-data docutils literal notranslate"><span class="pre">SOMMERFELD</span></code> is
+defined but not implemented.</p></li>
+<li><p><code class="xref py py-data docutils literal notranslate"><span class="pre">FILL_VALUE</span></code>: the value of masked points in arrays and output files.</p></li>
+<li><p><a class="reference internal" href="#mbw.constants.RunType" title="mbw.constants.RunType"><code class="xref py py-class docutils literal notranslate"><span class="pre">RunType</span></code></a>: 2D barotropic, barotropic 3D, frozen density, baroclinic.</p></li>
+<li><p><a class="reference internal" href="#mbw.constants.CellType" title="mbw.constants.CellType"><code class="xref py py-class docutils literal notranslate"><span class="pre">CellType</span></code></a>: the values of grid masks (land, active water, open boundary,
+mirrored points, points coupled to another model as in nesting, coastline edges).</p></li>
+<li><p><a class="reference internal" href="#mbw.constants.CoordinateType" title="mbw.constants.CoordinateType"><code class="xref py py-class docutils literal notranslate"><span class="pre">CoordinateType</span></code></a> (x/y, lon/lat or indices), <a class="reference internal" href="#mbw.constants.TimeVarying" title="mbw.constants.TimeVarying"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeVarying</span></code></a> (whether a
+field changes every micro or macro time step) and <a class="reference internal" href="#mbw.constants.EdgeTreatment" title="mbw.constants.EdgeTreatment"><code class="xref py py-class docutils literal notranslate"><span class="pre">EdgeTreatment</span></code></a> (how input
+interpolation treats the edges of the source data).</p></li>
+</ul>
+<p>All are also available from <a class="reference internal" href="mbw.html#module-mbw" title="mbw"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mbw</span></code></a> itself (<code class="docutils literal notranslate"><span class="pre">mbw.SPONGE</span></code>, <code class="docutils literal notranslate"><span class="pre">mbw.RunType</span></code>).</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.constants.CellType">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.constants.</span></span><span class="sig-name descname"><span class="pre">CellType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.constants.CellType" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.IntEnum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.CellType.ACTIVE">
+<span class="sig-name descname"><span class="pre">ACTIVE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#mbw.constants.CellType.ACTIVE" title="Link to this definition"></a></dt>
+<dd><p>actively modeled wet point</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.CellType.BOUNDARY">
+<span class="sig-name descname"><span class="pre">BOUNDARY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#mbw.constants.CellType.BOUNDARY" title="Link to this definition"></a></dt>
+<dd><p>wet point that is part of an open boundary</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.CellType.COUPLED">
+<span class="sig-name descname"><span class="pre">COUPLED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#mbw.constants.CellType.COUPLED" title="Link to this definition"></a></dt>
+<dd><p>wet point whose values are set by a coupled model (e.g., by nesting:
+the ring of a child domain or the hole of a parent domain). It is not
+updated by the model, but valid wherever ACTIVE points are, and fluxes
+through its faces are computed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.CellType.EDGE_X">
+<span class="sig-name descname"><span class="pre">EDGE_X</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-1</span></span><a class="headerlink" href="#mbw.constants.CellType.EDGE_X" title="Link to this definition"></a></dt>
+<dd><p>edge between actively modeled and unresolved points (e.g., coastlines)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.CellType.EDGE_Y">
+<span class="sig-name descname"><span class="pre">EDGE_Y</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-2</span></span><a class="headerlink" href="#mbw.constants.CellType.EDGE_Y" title="Link to this definition"></a></dt>
+<dd><p>edge between actively modeled and unresolved points (e.g., coastlines)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.CellType.MIRROR_EXT">
+<span class="sig-name descname"><span class="pre">MIRROR_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#mbw.constants.CellType.MIRROR_EXT" title="Link to this definition"></a></dt>
+<dd><p>wet point just outside boundary, set by mirroring the interior</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.CellType.MIRROR_INT">
+<span class="sig-name descname"><span class="pre">MIRROR_INT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#mbw.constants.CellType.MIRROR_INT" title="Link to this definition"></a></dt>
+<dd><p>wet point within boundary, set by mirroring the interior</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.CellType.UNRESOLVED">
+<span class="sig-name descname"><span class="pre">UNRESOLVED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#mbw.constants.CellType.UNRESOLVED" title="Link to this definition"></a></dt>
+<dd><p>land point</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.constants.CoordinateType">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.constants.</span></span><span class="sig-name descname"><span class="pre">CoordinateType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.constants.CoordinateType" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.Enum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.CoordinateType.IJ">
+<span class="sig-name descname"><span class="pre">IJ</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#mbw.constants.CoordinateType.IJ" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.CoordinateType.LONLAT">
+<span class="sig-name descname"><span class="pre">LONLAT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#mbw.constants.CoordinateType.LONLAT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.CoordinateType.XY">
+<span class="sig-name descname"><span class="pre">XY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#mbw.constants.CoordinateType.XY" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.constants.EdgeTreatment">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.constants.</span></span><span class="sig-name descname"><span class="pre">EdgeTreatment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.constants.EdgeTreatment" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.Enum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.EdgeTreatment.CLAMP">
+<span class="sig-name descname"><span class="pre">CLAMP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#mbw.constants.EdgeTreatment.CLAMP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.EdgeTreatment.EXTRAPOLATE">
+<span class="sig-name descname"><span class="pre">EXTRAPOLATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#mbw.constants.EdgeTreatment.EXTRAPOLATE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.EdgeTreatment.EXTRAPOLATE_PERIODIC">
+<span class="sig-name descname"><span class="pre">EXTRAPOLATE_PERIODIC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#mbw.constants.EdgeTreatment.EXTRAPOLATE_PERIODIC" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.EdgeTreatment.MISSING">
+<span class="sig-name descname"><span class="pre">MISSING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#mbw.constants.EdgeTreatment.MISSING" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.EdgeTreatment.PERIODIC">
+<span class="sig-name descname"><span class="pre">PERIODIC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#mbw.constants.EdgeTreatment.PERIODIC" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mbw.constants.GRAVITY">
+<span class="sig-prename descclassname"><span class="pre">mbw.constants.</span></span><span class="sig-name descname"><span class="pre">GRAVITY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9.81</span></span><a class="headerlink" href="#mbw.constants.GRAVITY" title="Link to this definition"></a></dt>
+<dd><p>gravitational acceleration</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.constants.RunType">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.constants.</span></span><span class="sig-name descname"><span class="pre">RunType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.constants.RunType" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.IntEnum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.RunType.BAROCLINIC">
+<span class="sig-name descname"><span class="pre">BAROCLINIC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#mbw.constants.RunType.BAROCLINIC" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.RunType.BAROTROPIC_2D">
+<span class="sig-name descname"><span class="pre">BAROTROPIC_2D</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#mbw.constants.RunType.BAROTROPIC_2D" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.RunType.BAROTROPIC_3D">
+<span class="sig-name descname"><span class="pre">BAROTROPIC_3D</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#mbw.constants.RunType.BAROTROPIC_3D" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.RunType.FROZEN_DENSITY">
+<span class="sig-name descname"><span class="pre">FROZEN_DENSITY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#mbw.constants.RunType.FROZEN_DENSITY" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.constants.TimeVarying">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.constants.</span></span><span class="sig-name descname"><span class="pre">TimeVarying</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.constants.TimeVarying" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.Enum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.TimeVarying.MACRO">
+<span class="sig-name descname"><span class="pre">MACRO</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#mbw.constants.TimeVarying.MACRO" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.constants.TimeVarying.MICRO">
+<span class="sig-name descname"><span class="pre">MICRO</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#mbw.constants.TimeVarying.MICRO" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mbw.component_schema.html" class="btn btn-neutral float-left" title="mbw.component_schema module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mbw.core.html" class="btn btn-neutral float-right" title="mbw.core module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, Bolding &amp; Bruggeman ApS.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

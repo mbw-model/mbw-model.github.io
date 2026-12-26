@@ -1,0 +1,456 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mbw.tracer module &mdash; mbw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="mbw.vertical_coordinates module" href="mbw.vertical_coordinates.html" />
+    <link rel="prev" title="mbw.teos10 module" href="mbw.teos10.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            mbw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="mbw.html">mbw package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="mbw.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="mbw.airsea.html">mbw.airsea module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.callgraph.html">mbw.callgraph module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.cli.html">mbw.cli module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component.html">mbw.component module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component_schema.html">mbw.component_schema module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.constants.html">mbw.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.core.html">mbw.core module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.debug.html">mbw.debug module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.density.html">mbw.density module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.domain.html">mbw.domain module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.envmanager.html">mbw.envmanager module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.ice.html">mbw.ice module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.internal_pressure.html">mbw.internal_pressure module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.legacy.html">mbw.legacy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.momentum.html">mbw.momentum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.open_boundaries.html">mbw.open_boundaries module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.operators.html">mbw.operators module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.parallel.html">mbw.parallel module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.radiation.html">mbw.radiation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.rivers.html">mbw.rivers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.simulation.html">mbw.simulation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.sources.html">mbw.sources module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.subdiv.html">mbw.subdiv module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.teos10.html">mbw.teos10 module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">mbw.tracer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.tracer.Tracer"><code class="docutils literal notranslate"><span class="pre">Tracer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.tracer.TracerCollection"><code class="docutils literal notranslate"><span class="pre">TracerCollection</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.tracer.TracerTotal"><code class="docutils literal notranslate"><span class="pre">TracerTotal</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_coordinates.html">mbw.vertical_coordinates module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_mixing.html">mbw.vertical_mixing module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.yaml_values.html">mbw.yaml_values module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#module-mbw">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">mbw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mbw.html">mbw package</a></li>
+      <li class="breadcrumb-item active">mbw.tracer module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-mbw.tracer">
+<span id="mbw-tracer-module"></span><h1>mbw.tracer module<a class="headerlink" href="#module-mbw.tracer" title="Link to this heading"></a></h1>
+<p>Tracers: salinity, temperature and any other quantity carried by the water.</p>
+<p>A <a class="reference internal" href="#mbw.tracer.Tracer" title="mbw.tracer.Tracer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tracer</span></code></a> is a 3D field on the T grid with what its transport needs: an optional
+source and surface flux, a vertical velocity of its own (sinking or rising), molecular
+diffusivity, open-boundary values and the values in river water. The simulation’s
+<a class="reference internal" href="#mbw.tracer.TracerCollection" title="mbw.tracer.TracerCollection"><code class="xref py py-class docutils literal notranslate"><span class="pre">TracerCollection</span></code></a> (<code class="docutils literal notranslate"><span class="pre">sim.tracers</span></code>) holds all transported tracers; components add
+theirs with <code class="docutils literal notranslate"><span class="pre">sim.tracers.add(...)</span></code>.</p>
+<p>Each macro time step of a 3D run <a class="reference internal" href="#mbw.tracer.TracerCollection.advance" title="mbw.tracer.TracerCollection.advance"><code class="xref py py-meth docutils literal notranslate"><span class="pre">TracerCollection.advance()</span></code></a> moves all tracers
+together, with operator splitting:</p>
+<ol class="arabic simple">
+<li><p>advection and horizontal diffusion with the velocities halfway the step, by the
+directionally split finite-volume schemes of <a class="reference internal" href="mbw.operators.html#mbw.operators.Advection" title="mbw.operators.Advection"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.operators.Advection</span></code></a>
+(u/2, v/2, w, v/2, u/2), which conserve the tracers and keep them within their
+bounds (flux-limited schemes; Pietrzak 1998);</p></li>
+<li><p>the hook <code class="docutils literal notranslate"><span class="pre">tracers_advected</span></code> (components that need the two steps apart);</p></li>
+<li><p>vertical diffusion with the turbulence closure’s diffusivity plus the molecular one,
+implicit (Crank-Nicolson parameter <code class="docutils literal notranslate"><span class="pre">cnpar</span></code>), together with the sources and surface
+fluxes.</p></li>
+</ol>
+<p>The horizontal diffusivity <code class="xref py py-attr docutils literal notranslate"><span class="pre">TracerCollection.Ah</span></code> is constant or given per cell, or
+follows the Smagorinsky viscosity of the momentum (<a class="reference internal" href="#mbw.tracer.TracerCollection.Ah_prandtl" title="mbw.tracer.TracerCollection.Ah_prandtl"><code class="xref py py-attr docutils literal notranslate"><span class="pre">TracerCollection.Ah_prandtl</span></code></a>).
+Rivers, precipitation and open boundaries set the tracers’ values where water enters.</p>
+<p>Diagnostics of the transport itself, per advection sweep, come from
+<a class="reference internal" href="#mbw.tracer.TracerCollection.add_sweep_observer" title="mbw.tracer.TracerCollection.add_sweep_observer"><code class="xref py py-meth docutils literal notranslate"><span class="pre">TracerCollection.add_sweep_observer()</span></code></a> (the discrete variance decay of Klingbeil et
+al. 2014, the coincidence index, the total exchange flow).</p>
+<p class="rubric">References</p>
+<p>Pietrzak, J. (1998): The use of TVD limiters for forward-in-time upstream-biased
+advection schemes in ocean modeling. Monthly Weather Review 126, 812–830.</p>
+<p>Klingbeil, K., M. Mohammadi-Aragh, U. Gräwe and H. Burchard (2014): Quantification
+of spurious dissipation and mixing – discrete variance decay in a finite-volume
+framework. Ocean Modelling 81, 49–64.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.tracer.Tracer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.tracer.</span></span><span class="sig-name descname"><span class="pre">Tracer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">surface_flux</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertical_velocity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rivers_follow_target_cell</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">precipitation_follows_target_cell</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">molecular_diffusivity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.tracer.Tracer" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><code class="xref py py-class docutils literal notranslate"><span class="pre">Array</span></code></a></p>
+<p>A tracer transported by advection and diffusion, with optional source term,
+surface flux and vertical velocity (e.g., sinking, floating)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>grid</strong> – the grid on which the tracer is defined</p></li>
+<li><p><strong>data</strong> – a NumPy array that will hold the values of the tracer.
+If not provided, a new one will be created.</p></li>
+<li><p><strong>source</strong> – array with source terms that after multiplication with
+<code class="docutils literal notranslate"><span class="pre">source_scale</span></code> must have tracer units per time, multiplied by layer
+thickness. Defaults to 0.</p></li>
+<li><p><strong>surface_flux</strong> – array with surface flux values that after multiplication with
+<code class="docutils literal notranslate"><span class="pre">source_scale</span></code> must have tracer units per time, multiplied by layer
+thickness. Defaults to 0.</p></li>
+<li><p><strong>source_scale</strong> – scale factor for source terms and surface flux</p></li>
+<li><p><strong>vertical_velocity</strong> – array with vertical velocities (m s-1) describing
+movement through the water, not water movement itself. Positive for
+upward movement (e.g. floating), negative for downward movement
+(e.g. sinking). Defaults to 0 (no movement independent of the water).</p></li>
+<li><p><strong>rivers_follow_target_cell</strong> – tracer values in river water are assumed equal
+to those in the cell into which the river flows. This can be customized
+further for individual <a class="reference internal" href="#mbw.tracer.Tracer.rivers" title="mbw.tracer.Tracer.rivers"><code class="xref py py-attr docutils literal notranslate"><span class="pre">rivers</span></code></a> by setting
+<a class="reference internal" href="mbw.rivers.html#mbw.rivers.RiverTracer.follow_target_cell" title="mbw.rivers.RiverTracer.follow_target_cell"><code class="xref py py-attr docutils literal notranslate"><span class="pre">mbw.rivers.RiverTracer.follow_target_cell</span></code></a>
+and/or calling <code class="xref py py-meth docutils literal notranslate"><span class="pre">mbw.rivers.RiverTracer.set()</span></code>.</p></li>
+<li><p><strong>precipitation_follows_target_cell</strong> – tracer values in precipitation are
+assumed equal to surface values in the cell into which the
+precipitation falls. If not set, tracer values in precipitation are
+assumed to be 0. This can be adjusted afterwards with
+<a class="reference internal" href="#mbw.tracer.Tracer.precipitation_follows_target_cell" title="mbw.tracer.Tracer.precipitation_follows_target_cell"><code class="xref py py-attr docutils literal notranslate"><span class="pre">precipitation_follows_target_cell</span></code></a></p></li>
+<li><p><strong>molecular_diffusivity</strong> – molecular diffusivity (m2 s-1)</p></li>
+<li><p><strong>**kwargs</strong> – keyword arguments to be passed to <a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.core.Array</span></code></a></p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.Tracer.molecular_diffusivity">
+<span class="sig-name descname"><span class="pre">molecular_diffusivity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#mbw.tracer.Tracer.molecular_diffusivity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.Tracer.open_boundaries">
+<span class="sig-name descname"><span class="pre">open_boundaries</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="mbw.open_boundaries.html#mbw.open_boundaries.ArrayOpenBoundaries" title="mbw.open_boundaries.ArrayOpenBoundaries"><span class="pre">ArrayOpenBoundaries</span></a></span><a class="headerlink" href="#mbw.tracer.Tracer.open_boundaries" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.Tracer.precipitation_follows_target_cell">
+<span class="sig-name descname"><span class="pre">precipitation_follows_target_cell</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#mbw.tracer.Tracer.precipitation_follows_target_cell" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.Tracer.river_follow">
+<span class="sig-name descname"><span class="pre">river_follow</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#mbw.tracer.Tracer.river_follow" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.Tracer.river_values">
+<span class="sig-name descname"><span class="pre">river_values</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#mbw.tracer.Tracer.river_values" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.Tracer.rivers">
+<span class="sig-name descname"><span class="pre">rivers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Mapping" title="(in Python v3.15)"><span class="pre">Mapping</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="mbw.rivers.html#mbw.rivers.RiverTracer" title="mbw.rivers.RiverTracer"><span class="pre">RiverTracer</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mbw.tracer.Tracer.rivers" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.Tracer.source">
+<span class="sig-name descname"><span class="pre">source</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.tracer.Tracer.source" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.Tracer.source_scale">
+<span class="sig-name descname"><span class="pre">source_scale</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#mbw.tracer.Tracer.source_scale" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.Tracer.surface_flux">
+<span class="sig-name descname"><span class="pre">surface_flux</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.tracer.Tracer.surface_flux" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.Tracer.vertical_velocity">
+<span class="sig-name descname"><span class="pre">vertical_velocity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.tracer.Tracer.vertical_velocity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.tracer.TracerCollection">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.tracer.</span></span><span class="sig-name descname"><span class="pre">TracerCollection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><span class="pre">Logger</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">advection_scheme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.operators.html#mbw.operators.AdvectionScheme" title="mbw.operators.AdvectionScheme"><span class="pre">AdvectionScheme</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">AdvectionScheme.SUPERBEE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cnpar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ah_prandtl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.tracer.TracerCollection" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference internal" href="#mbw.tracer.Tracer" title="mbw.tracer.Tracer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tracer</span></code></a>]</p>
+<p>Collection of all tracers that are subject to advection and diffusion.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>grid</strong> – the T grid the tracers live on (<a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.core.Grid</span></code></a>)</p></li>
+<li><p><strong>logger</strong> – logger for diagnostic messages</p></li>
+<li><p><strong>advection_scheme</strong> – the tracers’ advection scheme
+(<code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.AdvectionScheme</span></code>)</p></li>
+<li><p><strong>cnpar</strong> – the Crank-Nicolson parameter of the vertical diffusion (1: fully
+implicit, the default; 0.5: Crank-Nicolson)</p></li>
+<li><p><strong>Ah_prandtl</strong> – if given, the tracers’ horizontal diffusivity follows the
+Smagorinsky viscosity of the 3D momentum (<code class="docutils literal notranslate"><span class="pre">Momentum(Cs=...)</span></code>):
+<code class="docutils literal notranslate"><span class="pre">Ah</span> <span class="pre">+</span> <span class="pre">Am</span> <span class="pre">/</span> <span class="pre">Ah_prandtl</span></code> at the U and V faces in every layer (GETM’s
+<code class="docutils literal notranslate"><span class="pre">salt_AH_method</span> <span class="pre">=</span> <span class="pre">2</span></code>, <code class="docutils literal notranslate"><span class="pre">AH</span> <span class="pre">=</span> <span class="pre">Am</span> <span class="pre">/</span> <span class="pre">AH_Prt</span></code>; GETM’s
+<code class="docutils literal notranslate"><span class="pre">Am_method</span> <span class="pre">=</span> <span class="pre">2</span></code> has no background viscosity, so use <code class="docutils literal notranslate"><span class="pre">Am=0</span></code> with
+Cs for the same). <code class="xref py py-attr docutils literal notranslate"><span class="pre">Ah</span></code> is then the background; Am is the
+viscosity of the latest 3D momentum step, averaged from the T points
+to the faces. Also settable as the attribute <a class="reference internal" href="#mbw.tracer.TracerCollection.Ah_prandtl" title="mbw.tracer.TracerCollection.Ah_prandtl"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Ah_prandtl</span></code></a>
+before the simulation starts.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.TracerCollection.Ah_prandtl">
+<span class="sig-name descname"><span class="pre">Ah_prandtl</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.tracer.TracerCollection.Ah_prandtl" title="Link to this definition"></a></dt>
+<dd><p>Prandtl number of the horizontal diffusivity from the Smagorinsky viscosity
+(None: Ah alone)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.tracer.TracerCollection.add">
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#mbw.tracer.Tracer" title="mbw.tracer.Tracer"><span class="pre">Tracer</span></a></span></span><a class="headerlink" href="#mbw.tracer.TracerCollection.add" title="Link to this definition"></a></dt>
+<dd><p>Add a tracer that will be subject to advection and diffusion.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> – short name for the tracer (letters, digits, underscores only)</p></li>
+<li><p><strong>**kwargs</strong> – keyword arguments to be passed to <a class="reference internal" href="#mbw.tracer.Tracer" title="mbw.tracer.Tracer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tracer</span></code></a></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>tracer instance</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.tracer.TracerCollection.add_sweep_observer">
+<span class="sig-name descname"><span class="pre">add_sweep_observer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tracers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Sequence" title="(in Python v3.15)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#mbw.tracer.Tracer" title="mbw.tracer.Tracer"><span class="pre">Tracer</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">callback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="mbw.operators.html#mbw.operators.Sweep" title="mbw.operators.Sweep"><span class="pre">Sweep</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.tracer.TracerCollection.add_sweep_observer" title="Link to this definition"></a></dt>
+<dd><p>Have <code class="docutils literal notranslate"><span class="pre">callback</span></code> called after every sweep of the tracers’ advection with an
+<a class="reference internal" href="mbw.operators.html#mbw.operators.Sweep" title="mbw.operators.Sweep"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.operators.Sweep</span></code></a>: for each of <code class="docutils literal notranslate"><span class="pre">tracers</span></code> its values before the
+sweep and the amounts through the faces, advection and horizontal diffusion
+together (the discretely consistent per-sweep diagnostics of the coincidence
+index and the total exchange flow; Klingbeil et al. 2014). Off without
+observers; the tracers are advected exactly as without (bit-identical).
+Components call it from their <code class="docutils literal notranslate"><span class="pre">start</span></code> hook. Keys of <code class="docutils literal notranslate"><span class="pre">Sweep.before</span></code>,
+<code class="docutils literal notranslate"><span class="pre">flux</span></code> and <code class="docutils literal notranslate"><span class="pre">volume</span></code> are <code class="docutils literal notranslate"><span class="pre">id(tracer)</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.tracer.TracerCollection.advance">
+<span class="sig-name descname"><span class="pre">advance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">u</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">diffusivity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">after_advection</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.tracer.TracerCollection.advance" title="Link to this definition"></a></dt>
+<dd><p>Advance tracers through advection, diffusion and time integration of
+optional source terms and/or surface fluxes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>timestep</strong> – time step (s)</p></li>
+<li><p><strong>u</strong> – velocity in x-direction (m s-1)</p></li>
+<li><p><strong>v</strong> – velocity in y-direction (m s-1)</p></li>
+<li><p><strong>w</strong> – velocity in z-direction (m s-1)</p></li>
+<li><p><strong>diffusivity</strong> – vertical turbulent diffusivity (m2 s-1)</p></li>
+</ul>
+</dd>
+</dl>
+<p>This uses operator splitting: advection and horizontal diffusion is done first,
+vertical diffusion (and sources and surface fluxes, if provided) after.</p>
+<p>Velocities <code class="docutils literal notranslate"><span class="pre">u</span></code>, <code class="docutils literal notranslate"><span class="pre">v</span></code>, <code class="docutils literal notranslate"><span class="pre">w</span></code> are expected to be positioned halfway in time
+between the old and new tracer values (i.e., they should be 1/2 a timestep ahead
+of the tracers upon entry). <code class="docutils literal notranslate"><span class="pre">diffusivity</span></code> is expected to be positioned at the
+same time as the new tracer values, and should thus be 1/2 a timestep ahead of
+the advection velocities.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.TracerCollection.between_sweeps">
+<span class="sig-name descname"><span class="pre">between_sweeps</span></span><a class="headerlink" href="#mbw.tracer.TracerCollection.between_sweeps" title="Link to this definition"></a></dt>
+<dd><p>called between the advection’s sweeps
+(<a class="reference internal" href="mbw.operators.html#mbw.operators.Advection.apply_3d_batch" title="mbw.operators.Advection.apply_3d_batch"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mbw.operators.Advection.apply_3d_batch()</span></code></a>; nesting: the ring and
+rim refreshed, <code class="xref py py-class docutils literal notranslate"><span class="pre">mbw_nesting.nested3d.Nested3D</span></code>)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>optional <code class="docutils literal notranslate"><span class="pre">between_sweeps(phase)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.TracerCollection.cnpar">
+<span class="sig-name descname"><span class="pre">cnpar</span></span><a class="headerlink" href="#mbw.tracer.TracerCollection.cnpar" title="Link to this definition"></a></dt>
+<dd><p>fully implicit)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Crank-Nicolson parameter of the vertical diffusion (1</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.TracerCollection.get_flux">
+<span class="sig-name descname"><span class="pre">get_flux</span></span><a class="headerlink" href="#mbw.tracer.TracerCollection.get_flux" title="Link to this definition"></a></dt>
+<dd><p>None or (flux_u, flux_v), 3D arrays on
+the U and V grid to which advection adds the amount through every face
+and layer (nesting flux matching, <code class="xref py py-class docutils literal notranslate"><span class="pre">mbw_nesting.nested3d.Nested3D</span></code>)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>optional <code class="docutils literal notranslate"><span class="pre">get_flux(tracer)</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.TracerCollection.grid">
+<span class="sig-name descname"><span class="pre">grid</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span><a class="headerlink" href="#mbw.tracer.TracerCollection.grid" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.tracer.TracerCollection.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">momentum</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.tracer.TracerCollection.start" title="Link to this definition"></a></dt>
+<dd><p>Prepare the horizontal diffusivity at the start of the simulation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>momentum</strong> – the 3D momentum (<a class="reference internal" href="mbw.momentum.html#mbw.momentum.Momentum" title="mbw.momentum.Momentum"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.momentum.Momentum</span></code></a>), whose
+Smagorinsky viscosity gives the diffusivity with <a class="reference internal" href="#mbw.tracer.TracerCollection.Ah_prandtl" title="mbw.tracer.TracerCollection.Ah_prandtl"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Ah_prandtl</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.tracer.TracerTotal">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.tracer.</span></span><span class="sig-name descname"><span class="pre">TracerTotal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">array</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale_factor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">long_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">per_mass</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.tracer.TracerTotal" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.NamedTuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">NamedTuple</span></code></a></p>
+<p>Create new instance of TracerTotal(array, scale_factor, offset, units, long_name, per_mass)</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.TracerTotal.array">
+<span class="sig-name descname"><span class="pre">array</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span><a class="headerlink" href="#mbw.tracer.TracerTotal.array" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 0</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.TracerTotal.long_name">
+<span class="sig-name descname"><span class="pre">long_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.tracer.TracerTotal.long_name" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 4</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.TracerTotal.offset">
+<span class="sig-name descname"><span class="pre">offset</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#mbw.tracer.TracerTotal.offset" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 2</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.TracerTotal.per_mass">
+<span class="sig-name descname"><span class="pre">per_mass</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#mbw.tracer.TracerTotal.per_mass" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 5</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.TracerTotal.scale_factor">
+<span class="sig-name descname"><span class="pre">scale_factor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#mbw.tracer.TracerTotal.scale_factor" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 1</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.tracer.TracerTotal.units">
+<span class="sig-name descname"><span class="pre">units</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mbw.tracer.TracerTotal.units" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 3</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mbw.teos10.html" class="btn btn-neutral float-left" title="mbw.teos10 module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mbw.vertical_coordinates.html" class="btn btn-neutral float-right" title="mbw.vertical_coordinates module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, Bolding &amp; Bruggeman ApS.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

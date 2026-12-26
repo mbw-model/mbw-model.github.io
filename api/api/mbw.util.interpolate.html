@@ -1,0 +1,204 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mbw.util.interpolate module &mdash; mbw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="mbw.util.nctools module" href="mbw.util.nctools.html" />
+    <link rel="prev" title="mbw.util.fill module" href="mbw.util.fill.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            mbw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="mbw.html">mbw package</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="mbw.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="mbw.input.html">mbw.input package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.output.html">mbw.output package</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="mbw.util.html">mbw.util package</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="mbw.util.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mbw.util.html#module-mbw.util">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#module-mbw">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">mbw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mbw.html">mbw package</a></li>
+          <li class="breadcrumb-item"><a href="mbw.util.html">mbw.util package</a></li>
+      <li class="breadcrumb-item active">mbw.util.interpolate module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-mbw.util.interpolate">
+<span id="mbw-util-interpolate-module"></span><h1>mbw.util.interpolate module<a class="headerlink" href="#module-mbw.util.interpolate" title="Link to this heading"></a></h1>
+<p>Linear interpolation for the input framework.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#mbw.util.interpolate.Linear2DGridInterpolator" title="mbw.util.interpolate.Linear2DGridInterpolator"><code class="xref py py-class docutils literal notranslate"><span class="pre">Linear2DGridInterpolator</span></code></a>: bilinear interpolation from a rectilinear source
+grid (1D x and y, increasing or decreasing) to arbitrary target points; the weights
+are computed once and reused for every record of a time series, masked source points
+are handled. This is the horizontal interpolation of <a class="reference internal" href="mbw.input.html#module-mbw.input" title="mbw.input"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mbw.input</span></code></a>.</p></li>
+<li><p><a class="reference internal" href="#mbw.util.interpolate.LinearVectorized1D" title="mbw.util.interpolate.LinearVectorized1D"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinearVectorized1D</span></code></a>: linear interpolation along one axis with source
+coordinates that vary in the other dimensions (e.g. from model layer depths to fixed
+depths).</p></li>
+<li><p><a class="reference internal" href="#mbw.util.interpolate.interp_1d" title="mbw.util.interpolate.interp_1d"><code class="xref py py-func docutils literal notranslate"><span class="pre">interp_1d()</span></code></a>: linear interpolation along one axis from 1D source coordinates to
+target coordinates that vary in the other dimensions (e.g. a climatology on fixed
+depths to the model’s layers), skipping missing values at either end.</p></li>
+</ul>
+<p>Outside the source range <a class="reference internal" href="#mbw.util.interpolate.LinearVectorized1D" title="mbw.util.interpolate.LinearVectorized1D"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinearVectorized1D</span></code></a> gives missing values by default
+(<code class="docutils literal notranslate"><span class="pre">edges</span></code>, <a class="reference internal" href="mbw.constants.html#mbw.constants.EdgeTreatment" title="mbw.constants.EdgeTreatment"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.constants.EdgeTreatment</span></code></a>: also clamped, periodic or
+extrapolated); <a class="reference internal" href="#mbw.util.interpolate.interp_1d" title="mbw.util.interpolate.interp_1d"><code class="xref py py-func docutils literal notranslate"><span class="pre">interp_1d()</span></code></a> takes the nearest valid value.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.util.interpolate.Linear2DGridInterpolator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.util.interpolate.</span></span><span class="sig-name descname"><span class="pre">Linear2DGridInterpolator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">yp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">preslice</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(Ellipsis,)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ndim_trailing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.util.interpolate.Linear2DGridInterpolator" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.util.interpolate.LinearVectorized1D">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.util.interpolate.</span></span><span class="sig-name descname"><span class="pre">LinearVectorized1D</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fill_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">nan</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edges</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.constants.html#mbw.constants.EdgeTreatment" title="mbw.constants.EdgeTreatment"><span class="pre">EdgeTreatment</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">EdgeTreatment.MISSING</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.util.interpolate.LinearVectorized1D" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>One-dimensional linear interpolation along a given axis,
+for nD source coordinates and 1D target coordinates.
+For instance, to go from 3D depths to a z grid (1D)</p>
+<p>Initialize the interpolator. It can subsequently be called multiple times
+with different source values but the same coordinates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> – Target coordinate values (1D)</p></li>
+<li><p><strong>xp</strong> – Source coordinate values (nD)</p></li>
+<li><p><strong>axis</strong> – Axis along which to interpolate</p></li>
+<li><p><strong>fill_value</strong> – Value to use for out-of-bounds target coordinates
+(if <cite>edges</cite> is <cite>MISSING</cite>) and for locations where there
+are no valid source points along the interpolated dimension
+(if <cite>mask</cite> is given)</p></li>
+<li><p><strong>mask</strong> – Optional boolean array of the same shape as <cite>xp</cite> indicating
+masked (invalid) source points. It is currently only used
+to detect locations where there are no valid source points
+along the interpolated dimension. There, <cite>fill_value</cite> will be used
+independent of the <cite>edges</cite> setting.</p></li>
+<li><p><strong>edges</strong> – How to treat target coordinates that fall outside the range
+of valid source coordinates. If <cite>MISSING</cite>, these will be assigned <cite>fill_value</cite>.
+If <cite>CLAMP</cite>, these will be assigned the nearest valid source value.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.util.interpolate.interp_1d">
+<span class="sig-prename descclassname"><span class="pre">mbw.util.interpolate.</span></span><span class="sig-name descname"><span class="pre">interp_1d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></span><a class="headerlink" href="#mbw.util.interpolate.interp_1d" title="Link to this definition"></a></dt>
+<dd><p>One-dimensional linear interpolation along a given axis
+for 1D source coordinates and nD target coordinates.
+For instance, to interpolate from 3D values defined at z coordinates (1D)
+to 3D values at depth coordinates that vary in the horizontal.</p>
+<p>Source values may contain NaNs or masked values at the beginning or end
+of the interpolated dimension; these will be skipped during interpolation.</p>
+<p>Where target coordinates fall outside the range of valid source coordinates,
+the corresponding output values will be equal to the nearest valid source value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> – Target coordinate values (nD, matching shape of fp except at <cite>axis</cite>)</p></li>
+<li><p><strong>xp</strong> – Source coordinate values (1D)</p></li>
+<li><p><strong>fp</strong> – Source values to interpolate (nD, matching the size of xp at <cite>axis</cite>)</p></li>
+<li><p><strong>axis</strong> – Axis along which to interpolate</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Interpolated values at target coordinates</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mbw.util.fill.html" class="btn btn-neutral float-left" title="mbw.util.fill module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mbw.util.nctools.html" class="btn btn-neutral float-right" title="mbw.util.nctools module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, Bolding &amp; Bruggeman ApS.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

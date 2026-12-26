@@ -1,0 +1,482 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mbw.operators module &mdash; mbw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="mbw.parallel module" href="mbw.parallel.html" />
+    <link rel="prev" title="mbw.open_boundaries module" href="mbw.open_boundaries.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            mbw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="mbw.html">mbw package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="mbw.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="mbw.airsea.html">mbw.airsea module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.callgraph.html">mbw.callgraph module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.cli.html">mbw.cli module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component.html">mbw.component module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component_schema.html">mbw.component_schema module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.constants.html">mbw.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.core.html">mbw.core module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.debug.html">mbw.debug module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.density.html">mbw.density module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.domain.html">mbw.domain module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.envmanager.html">mbw.envmanager module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.ice.html">mbw.ice module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.internal_pressure.html">mbw.internal_pressure module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.legacy.html">mbw.legacy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.momentum.html">mbw.momentum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.open_boundaries.html">mbw.open_boundaries module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">mbw.operators module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.operators.Advection"><code class="docutils literal notranslate"><span class="pre">Advection</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.operators.AdvectionScheme"><code class="docutils literal notranslate"><span class="pre">AdvectionScheme</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.operators.AdvectionSplit"><code class="docutils literal notranslate"><span class="pre">AdvectionSplit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.operators.Sweep"><code class="docutils literal notranslate"><span class="pre">Sweep</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.operators.VerticalAdvection"><code class="docutils literal notranslate"><span class="pre">VerticalAdvection</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.operators.VerticalDiffusion"><code class="docutils literal notranslate"><span class="pre">VerticalDiffusion</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.parallel.html">mbw.parallel module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.radiation.html">mbw.radiation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.rivers.html">mbw.rivers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.simulation.html">mbw.simulation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.sources.html">mbw.sources module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.subdiv.html">mbw.subdiv module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.teos10.html">mbw.teos10 module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.tracer.html">mbw.tracer module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_coordinates.html">mbw.vertical_coordinates module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_mixing.html">mbw.vertical_mixing module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.yaml_values.html">mbw.yaml_values module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#module-mbw">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">mbw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mbw.html">mbw package</a></li>
+      <li class="breadcrumb-item active">mbw.operators module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-mbw.operators">
+<span id="mbw-operators-module"></span><h1>mbw.operators module<a class="headerlink" href="#module-mbw.operators" title="Link to this heading"></a></h1>
+<p>Transport operators: advection and vertical diffusion on MBW’s grids.</p>
+<p>These classes wrap the Fortran kernels of the GETM numerics (<code class="docutils literal notranslate"><span class="pre">src/fortran/operators</span></code>,
+through <code class="xref py py-mod docutils literal notranslate"><span class="pre">mbw._mbw</span></code>) that move momentum and tracers:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#mbw.operators.Advection" title="mbw.operators.Advection"><code class="xref py py-class docutils literal notranslate"><span class="pre">Advection</span></code></a>: finite-volume advection on a C grid, one direction per sweep
+(dimensional splitting, <a class="reference internal" href="#mbw.operators.AdvectionSplit" title="mbw.operators.AdvectionSplit"><code class="xref py py-class docutils literal notranslate"><span class="pre">AdvectionSplit</span></code></a>: full or Strang splitting; in 3D
+u/2, v/2, w, v/2, u/2). The face values are reconstructed with one of the schemes of
+<a class="reference internal" href="#mbw.operators.AdvectionScheme" title="mbw.operators.AdvectionScheme"><code class="xref py py-class docutils literal notranslate"><span class="pre">AdvectionScheme</span></code></a>: first-order <code class="docutils literal notranslate"><span class="pre">UPSTREAM</span></code>, the flux limiters <code class="docutils literal notranslate"><span class="pre">SUPERBEE</span></code> (the
+default), <code class="docutils literal notranslate"><span class="pre">MUSCL</span></code> and <code class="docutils literal notranslate"><span class="pre">SPLMAX13</span></code>, the third-order <code class="docutils literal notranslate"><span class="pre">P2_PDM</span></code> (P2 with the PDM
+limiter), and <code class="docutils literal notranslate"><span class="pre">HSIMT</span></code> (Wu &amp; Zhu 2010). The limited schemes keep tracers within
+their bounds (TVD; Pietrzak 1998). Horizontal diffusion with diffusivity <code class="docutils literal notranslate"><span class="pre">Ah</span></code> is done
+in the same sweeps. Sweeps also update the layer heights, so that the advection is
+consistent with the continuity equation.</p></li>
+<li><p><a class="reference internal" href="#mbw.operators.VerticalAdvection" title="mbw.operators.VerticalAdvection"><code class="xref py py-class docutils literal notranslate"><span class="pre">VerticalAdvection</span></code></a>: the vertical sweep alone, with the water’s and a
+variable’s own vertical velocity.</p></li>
+<li><p><a class="reference internal" href="#mbw.operators.VerticalDiffusion" title="mbw.operators.VerticalDiffusion"><code class="xref py py-class docutils literal notranslate"><span class="pre">VerticalDiffusion</span></code></a>: implicit vertical diffusion (tridiagonal solver,
+Crank-Nicolson parameter <code class="docutils literal notranslate"><span class="pre">cnpar</span></code>, 1 = fully implicit), with optional sources.</p></li>
+</ul>
+<p><a class="reference internal" href="#mbw.operators.Sweep" title="mbw.operators.Sweep"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sweep</span></code></a> carries what happened in one sweep to observers
+(<a class="reference internal" href="mbw.tracer.html#mbw.tracer.TracerCollection.add_sweep_observer" title="mbw.tracer.TracerCollection.add_sweep_observer"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mbw.tracer.TracerCollection.add_sweep_observer()</span></code></a>): the values before and the
+amounts through the faces, for per-sweep diagnostics of numerical mixing (Klingbeil et
+al. 2014).</p>
+<p class="rubric">References</p>
+<p>Pietrzak, J. (1998): The use of TVD limiters for forward-in-time upstream-biased
+advection schemes in ocean modeling. Monthly Weather Review 126, 812–830.</p>
+<p>Wu, H., and J. Zhu (2010): Advection scheme with 3rd high-order spatial
+interpolation at the middle temporal level and its application to saltwater
+intrusion in the Changjiang Estuary. Ocean Modelling 33, doi:10.1016/j.ocemod.2009.12.001.</p>
+<p>Klingbeil, K., M. Mohammadi-Aragh, U. Gräwe and H. Burchard (2014): Quantification
+of spurious dissipation and mixing – discrete variance decay in a finite-volume
+framework. Ocean Modelling 81, 49–64.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.operators.Advection">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.operators.</span></span><span class="sig-name descname"><span class="pre">Advection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#mbw.operators.AdvectionScheme" title="mbw.operators.AdvectionScheme"><span class="pre">AdvectionScheme</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">AdvectionScheme.SUPERBEE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">split_2d</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#mbw.operators.AdvectionSplit" title="mbw.operators.AdvectionSplit"><span class="pre">AdvectionSplit</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">AdvectionSplit.HALF</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.operators.Advection" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Advection</span></code></p>
+<p>Horizontal and vertical advection of quantities on one grid, with a chosen scheme
+(Fortran kernels through <code class="xref py py-mod docutils literal notranslate"><span class="pre">mbw._mbw</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>grid</strong> – the grid of the advected quantity (<a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.core.Grid</span></code></a>)</p></li>
+<li><p><strong>scheme</strong> – the advection scheme (<a class="reference internal" href="#mbw.operators.AdvectionScheme" title="mbw.operators.AdvectionScheme"><code class="xref py py-class docutils literal notranslate"><span class="pre">AdvectionScheme</span></code></a>)</p></li>
+<li><p><strong>split_2d</strong> – how a 2D advection step is split into its x and y sweeps
+(<a class="reference internal" href="#mbw.operators.AdvectionSplit" title="mbw.operators.AdvectionSplit"><code class="xref py py-class docutils literal notranslate"><span class="pre">AdvectionSplit</span></code></a>; <code class="docutils literal notranslate"><span class="pre">HALF</span></code>: x/2, y, x/2)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.operators.Advection.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">u</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ah_u</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ah_v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_initial_halo_exchange</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flux_u</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flux_v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.operators.Advection.__call__" title="Link to this definition"></a></dt>
+<dd><p>Advect <code class="docutils literal notranslate"><span class="pre">var</span></code> over one time step.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>flux_u</strong> – optional array on the U grid to which the tracer amount
+transported through every U face (timestep * face flux) is
+added, summed over all x sweeps of this step. Used to match
+fluxes at nesting interfaces.</p></li>
+<li><p><strong>flux_v</strong> – as <code class="docutils literal notranslate"><span class="pre">flux_u</span></code>, for V faces and y sweeps</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.operators.Advection.apply_3d">
+<span class="sig-name descname"><span class="pre">apply_3d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">u</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ah_u</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ah_v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_h</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_initial_halo_exchange</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.operators.Advection.apply_3d" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.operators.Advection.apply_3d_batch">
+<span class="sig-name descname"><span class="pre">apply_3d_batch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">u</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Iterable" title="(in Python v3.15)"><span class="pre">Iterable</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ah_u</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ah_v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_h</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_initial_halo_exchange</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">get_w</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">get_flux</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Tuple" title="(in Python v3.15)"><span class="pre">Tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">between_sweeps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Iterable" title="(in Python v3.15)"><span class="pre">Iterable</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#mbw.operators.Sweep" title="mbw.operators.Sweep"><span class="pre">Sweep</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.operators.Advection.apply_3d_batch" title="Link to this definition"></a></dt>
+<dd><p>Advect several 3D tracers over one time step (Strang splitting).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>get_flux</strong> – optional; for each tracer None or a pair of 3D arrays on
+the U and V grid (layer centres) to which the tracer amount
+transported through every face and layer (timestep * face
+flux) is added, summed over all sweeps of this step. Used to
+match the fluxes at nesting interfaces.</p></li>
+<li><p><strong>between_sweeps</strong> – optional; called with 0 before the first sweep and
+with 1, 2, 3 after the first horizontal sweep, the second
+horizontal and the vertical sweep, and the third horizontal
+sweep, each time before the halos are exchanged for the next
+sweep (e.g. to update cells that are not computed, such as a
+nested domain’s boundary cells, from another model). Default:
+none, as before.</p></li>
+<li><p><strong>observed</strong> – optional; after every sweep <code class="docutils literal notranslate"><span class="pre">observer</span></code> is called
+with a <a class="reference internal" href="#mbw.operators.Sweep" title="mbw.operators.Sweep"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sweep</span></code></a> that holds, for each tracer in <code class="docutils literal notranslate"><span class="pre">observed</span></code>, its
+values before the sweep and the amounts through the faces (for the
+coincidence index and the total exchange flow). The tracers are
+advected exactly as without (bit-identical).</p></li>
+<li><p><strong>observer</strong> – optional; after every sweep <code class="docutils literal notranslate"><span class="pre">observer</span></code> is called
+with a <a class="reference internal" href="#mbw.operators.Sweep" title="mbw.operators.Sweep"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sweep</span></code></a> that holds, for each tracer in <code class="docutils literal notranslate"><span class="pre">observed</span></code>, its
+values before the sweep and the amounts through the faces (for the
+coincidence index and the total exchange flow). The tracers are
+advected exactly as without (bit-identical).</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.Advection.halo1">
+<span class="sig-name descname"><span class="pre">halo1</span></span><a class="headerlink" href="#mbw.operators.Advection.halo1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.Advection.halo2">
+<span class="sig-name descname"><span class="pre">halo2</span></span><a class="headerlink" href="#mbw.operators.Advection.halo2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.Advection.split_2d">
+<span class="sig-name descname"><span class="pre">split_2d</span></span><a class="headerlink" href="#mbw.operators.Advection.split_2d" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mbw.operators.Advection.ufirst">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ufirst</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#mbw.operators.Advection.ufirst" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.operators.AdvectionScheme">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.operators.</span></span><span class="sig-name descname"><span class="pre">AdvectionScheme</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.operators.AdvectionScheme" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.IntEnum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.AdvectionScheme.DEFAULT">
+<span class="sig-name descname"><span class="pre">DEFAULT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#mbw.operators.AdvectionScheme.DEFAULT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.AdvectionScheme.HSIMT">
+<span class="sig-name descname"><span class="pre">HSIMT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#mbw.operators.AdvectionScheme.HSIMT" title="Link to this definition"></a></dt>
+<dd><p><a class="reference external" href="https://doi.org/10.1016/j.ocemod.2009.12.001">Wu &amp; Zhu (2010)</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.AdvectionScheme.MUSCL">
+<span class="sig-name descname"><span class="pre">MUSCL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#mbw.operators.AdvectionScheme.MUSCL" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.AdvectionScheme.P2_PDM">
+<span class="sig-name descname"><span class="pre">P2_PDM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#mbw.operators.AdvectionScheme.P2_PDM" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.AdvectionScheme.SPLMAX13">
+<span class="sig-name descname"><span class="pre">SPLMAX13</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#mbw.operators.AdvectionScheme.SPLMAX13" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.AdvectionScheme.SUPERBEE">
+<span class="sig-name descname"><span class="pre">SUPERBEE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#mbw.operators.AdvectionScheme.SUPERBEE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.AdvectionScheme.UPSTREAM">
+<span class="sig-name descname"><span class="pre">UPSTREAM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></span><a class="headerlink" href="#mbw.operators.AdvectionScheme.UPSTREAM" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.operators.AdvectionSplit">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.operators.</span></span><span class="sig-name descname"><span class="pre">AdvectionSplit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.operators.AdvectionSplit" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.Enum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.AdvectionSplit.FULL">
+<span class="sig-name descname"><span class="pre">FULL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#mbw.operators.AdvectionSplit.FULL" title="Link to this definition"></a></dt>
+<dd><p>u-v in 2D, u-v-w in 3D</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>full splitting (first order in time)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.AdvectionSplit.HALF">
+<span class="sig-name descname"><span class="pre">HALF</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#mbw.operators.AdvectionSplit.HALF" title="Link to this definition"></a></dt>
+<dd><p>u/2-v-u/2 in 2D, u/2-v/2-w-v/2-u/2 in 3D</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Strang splitting (second order in time)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.AdvectionSplit.HALF_ALWAYS">
+<span class="sig-name descname"><span class="pre">HALF_ALWAYS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#mbw.operators.AdvectionSplit.HALF_ALWAYS" title="Link to this definition"></a></dt>
+<dd><p>u/2-v/2-v/2-u/2 in 2D, u/2-v/2-w-v/2-u/2 in 3D</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Strang splitting (second order in time)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.operators.Sweep">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.operators.</span></span><span class="sig-name descname"><span class="pre">Sweep</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">direction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestep</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h_before</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ah</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.operators.Sweep" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>One sweep of the 3D tracer advection, for diagnostics
+(<a class="reference internal" href="#mbw.operators.Advection.apply_3d_batch" title="mbw.operators.Advection.apply_3d_batch"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Advection.apply_3d_batch()</span></code></a> <code class="docutils literal notranslate"><span class="pre">observer</span></code>): what each observed tracer had
+before the sweep and what crossed each face during it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>direction</strong> – <code class="docutils literal notranslate"><span class="pre">&quot;u&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;v&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;w&quot;</span></code></p></li>
+<li><p><strong>timestep</strong> – the sweep’s time step (s): half the macrostep for <code class="docutils literal notranslate"><span class="pre">u</span></code> and <code class="docutils literal notranslate"><span class="pre">v</span></code></p></li>
+<li><p><strong>h_after</strong> (<a class="reference internal" href="#mbw.operators.Sweep.h_before" title="mbw.operators.Sweep.h_before"><em>h_before</em></a><em>,</em>) – layer heights (m) before and after the sweep (<code class="docutils literal notranslate"><span class="pre">all_values</span></code>
+layout of the T grid, layer centres)</p></li>
+<li><p><strong>before</strong> – per observed tracer (keyed by <code class="docutils literal notranslate"><span class="pre">id(array)</span></code>), its values before the
+sweep (a copy, halos included)</p></li>
+<li><p><strong>flux</strong> – per observed tracer, the amount through every face during the sweep,
+advection and horizontal diffusion together: on the U or V grid (layer
+centres, tracer unit m3, positive towards increasing index) for <code class="docutils literal notranslate"><span class="pre">u</span></code> and
+<code class="docutils literal notranslate"><span class="pre">v</span></code>; on the T grid’s interfaces for <code class="docutils literal notranslate"><span class="pre">w</span></code> (index 0 the bottom, upward
+positive, tracer unit m per m2 of the cell), recovered from the column’s
+change (the vertical sweep is conservative per column)</p></li>
+<li><p><strong>volume</strong> – per observed tracer, the water through every face (m3; <code class="docutils literal notranslate"><span class="pre">w</span></code>:
+<code class="docutils literal notranslate"><span class="pre">timestep</span> <span class="pre">*</span> <span class="pre">w_var</span></code>, m, with the tracer’s own vertical velocity)</p></li>
+<li><p><strong>Ah</strong> – the horizontal diffusivity at the faces as used (U or V grid, 2D or per
+layer), or None</p></li>
+<li><p><strong>face_h</strong> – the layer heights at the faces during the sweep (U or V grid; None
+for <code class="docutils literal notranslate"><span class="pre">w</span></code>); with <code class="docutils literal notranslate"><span class="pre">Ah</span></code> they give the diffusive part of <code class="docutils literal notranslate"><span class="pre">flux</span></code>:
+<code class="docutils literal notranslate"><span class="pre">-timestep</span> <span class="pre">*</span> <span class="pre">Ah</span> <span class="pre">*</span> <span class="pre">face_h</span> <span class="pre">*</span> <span class="pre">(f[i+1]</span> <span class="pre">-</span> <span class="pre">f[i])</span> <span class="pre">/</span> <span class="pre">dx</span> <span class="pre">*</span> <span class="pre">dy</span></code> (u; v alike)</p></li>
+</ul>
+</dd>
+</dl>
+<p>Made by <a class="reference internal" href="#mbw.operators.Advection.apply_3d_batch" title="mbw.operators.Advection.apply_3d_batch"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Advection.apply_3d_batch()</span></code></a>, not by users.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>direction</strong> – <code class="docutils literal notranslate"><span class="pre">&quot;u&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;v&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;w&quot;</span></code></p></li>
+<li><p><strong>timestep</strong> – the sweep’s time step (s)</p></li>
+<li><p><strong>h_before</strong> – the layer heights before the sweep</p></li>
+<li><p><strong>Ah</strong> – the horizontal diffusivity at the faces, or None</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.Sweep.Ah">
+<span class="sig-name descname"><span class="pre">Ah</span></span><a class="headerlink" href="#mbw.operators.Sweep.Ah" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.Sweep.before">
+<span class="sig-name descname"><span class="pre">before</span></span><a class="headerlink" href="#mbw.operators.Sweep.before" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.Sweep.direction">
+<span class="sig-name descname"><span class="pre">direction</span></span><a class="headerlink" href="#mbw.operators.Sweep.direction" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.Sweep.face_h">
+<span class="sig-name descname"><span class="pre">face_h</span></span><a class="headerlink" href="#mbw.operators.Sweep.face_h" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.Sweep.flux">
+<span class="sig-name descname"><span class="pre">flux</span></span><a class="headerlink" href="#mbw.operators.Sweep.flux" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.Sweep.h_after">
+<span class="sig-name descname"><span class="pre">h_after</span></span><a class="headerlink" href="#mbw.operators.Sweep.h_after" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.Sweep.h_before">
+<span class="sig-name descname"><span class="pre">h_before</span></span><a class="headerlink" href="#mbw.operators.Sweep.h_before" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.Sweep.timestep">
+<span class="sig-name descname"><span class="pre">timestep</span></span><a class="headerlink" href="#mbw.operators.Sweep.timestep" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.operators.Sweep.volume">
+<span class="sig-name descname"><span class="pre">volume</span></span><a class="headerlink" href="#mbw.operators.Sweep.volume" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.operators.VerticalAdvection">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.operators.</span></span><span class="sig-name descname"><span class="pre">VerticalAdvection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#mbw.operators.AdvectionScheme" title="mbw.operators.AdvectionScheme"><span class="pre">AdvectionScheme</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">AdvectionScheme.SUPERBEE</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.operators.VerticalAdvection" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">VerticalAdvection</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.operators.VerticalAdvection.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">w</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">w_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_h</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.operators.VerticalAdvection.__call__" title="Link to this definition"></a></dt>
+<dd><p>Perform vertical advection on the given variable.
+This method updates the vertical distribution of the variable
+based on the vertical velocity of the water and the variable itself.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>w</strong> – Vertical velocity of the water at layer interfaces (m s-1)</p></li>
+<li><p><strong>w_var</strong> – Vertical velocity of the variable at interfaces (m s-1).
+This is the sum of the vertical velocity of the water and of
+the variable moving through the water (e.g. floating or sinking)</p></li>
+<li><p><strong>timestep</strong> – Time step (s)</p></li>
+<li><p><strong>var</strong> – Variable to be advected</p></li>
+<li><p><strong>new_h</strong> – Whether to start from the grid’s new layer thicknesses (<cite>hn</cite>)
+or the old ones (<cite>ho</cite>, default)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.operators.VerticalDiffusion">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.operators.</span></span><span class="sig-name descname"><span class="pre">VerticalDiffusion</span></span><a class="headerlink" href="#mbw.operators.VerticalDiffusion" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">VerticalDiffusion</span></code></p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mbw.open_boundaries.html" class="btn btn-neutral float-left" title="mbw.open_boundaries module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mbw.parallel.html" class="btn btn-neutral float-right" title="mbw.parallel module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, Bolding &amp; Bruggeman ApS.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

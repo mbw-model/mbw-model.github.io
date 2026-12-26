@@ -1,0 +1,903 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mbw.momentum module &mdash; mbw  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="mbw.open_boundaries module" href="mbw.open_boundaries.html" />
+    <link rel="prev" title="mbw.legacy module" href="mbw.legacy.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            mbw
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="mbw.html">mbw package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="mbw.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="mbw.airsea.html">mbw.airsea module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.callgraph.html">mbw.callgraph module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.cli.html">mbw.cli module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component.html">mbw.component module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.component_schema.html">mbw.component_schema module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.constants.html">mbw.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.core.html">mbw.core module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.debug.html">mbw.debug module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.density.html">mbw.density module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.domain.html">mbw.domain module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.envmanager.html">mbw.envmanager module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.ice.html">mbw.ice module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.internal_pressure.html">mbw.internal_pressure module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.legacy.html">mbw.legacy module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">mbw.momentum module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.momentum.CoriolisScheme"><code class="docutils literal notranslate"><span class="pre">CoriolisScheme</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.momentum.Momentum"><code class="docutils literal notranslate"><span class="pre">Momentum</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mbw.momentum.lagrangian_velocities"><code class="docutils literal notranslate"><span class="pre">lagrangian_velocities()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.open_boundaries.html">mbw.open_boundaries module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.operators.html">mbw.operators module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.parallel.html">mbw.parallel module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.radiation.html">mbw.radiation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.rivers.html">mbw.rivers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.simulation.html">mbw.simulation module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.sources.html">mbw.sources module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.subdiv.html">mbw.subdiv module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.teos10.html">mbw.teos10 module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.tracer.html">mbw.tracer module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_coordinates.html">mbw.vertical_coordinates module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.vertical_mixing.html">mbw.vertical_mixing module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mbw.yaml_values.html">mbw.yaml_values module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mbw.html#module-mbw">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">mbw</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mbw.html">mbw package</a></li>
+      <li class="breadcrumb-item active">mbw.momentum module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-mbw.momentum">
+<span id="mbw-momentum-module"></span><h1>mbw.momentum module<a class="headerlink" href="#module-mbw.momentum" title="Link to this heading"></a></h1>
+<p>Momentum: the depth-integrated (2D) transports and the layer (3D) velocities.</p>
+<p>MBW integrates the momentum equations with GETM’s mode splitting (Burchard &amp; Bolding
+2002; Klingbeil et al. 2018). The fast, depth-integrated mode runs with the short
+(micro) time step: the transports <a class="reference internal" href="#mbw.momentum.Momentum.U" title="mbw.momentum.Momentum.U"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Momentum.U</span></code></a>, <a class="reference internal" href="#mbw.momentum.Momentum.V" title="mbw.momentum.Momentum.V"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Momentum.V</span></code></a> are advanced in
+<a class="reference internal" href="#mbw.momentum.Momentum.advance_depth_integrated" title="mbw.momentum.Momentum.advance_depth_integrated"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Momentum.advance_depth_integrated()</span></code></a>, and the surface elevation follows from them
+in the simulation. The slow terms of the 2D equations (advection, horizontal diffusion,
+bottom friction, internal pressure of the 3D flow) are computed once per macro time step
+and held fixed over its micro steps. The 3D mode runs with the macro time step:
+<a class="reference internal" href="#mbw.momentum.Momentum.advance" title="mbw.momentum.Momentum.advance"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Momentum.advance()</span></code></a> updates the layer transports <code class="docutils literal notranslate"><span class="pre">pk</span></code>, <code class="docutils literal notranslate"><span class="pre">qk</span></code> (velocities <code class="docutils literal notranslate"><span class="pre">uk</span></code>,
+<code class="docutils literal notranslate"><span class="pre">vk</span></code>), with the vertical viscosity of the turbulence closure (implicit in the
+vertical, Crank-Nicolson parameter <code class="docutils literal notranslate"><span class="pre">cnpar</span></code>), and corrects them so that their sum
+equals the time-averaged 2D transport. The vertical velocity <code class="docutils literal notranslate"><span class="pre">ww</span></code> follows from
+continuity (<a class="reference internal" href="#mbw.momentum.Momentum.advance_3d_transport" title="mbw.momentum.Momentum.advance_3d_transport"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Momentum.advance_3d_transport()</span></code></a>).</p>
+<p class="rubric">What is computed</p>
+<ul class="simple">
+<li><p>Advection of momentum with the same flux-limited finite-volume schemes as the tracers
+(<a class="reference internal" href="mbw.operators.html#mbw.operators.AdvectionScheme" title="mbw.operators.AdvectionScheme"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.operators.AdvectionScheme</span></code></a>), directionally split
+(<a class="reference internal" href="mbw.operators.html#mbw.operators.AdvectionSplit" title="mbw.operators.AdvectionSplit"><code class="xref py py-class docutils literal notranslate"><span class="pre">mbw.operators.AdvectionSplit</span></code></a>).</p></li>
+<li><p>Horizontal viscosity: a constant <code class="docutils literal notranslate"><span class="pre">Am</span></code> and/or a Smagorinsky (1963) viscosity
+<code class="docutils literal notranslate"><span class="pre">Am</span> <span class="pre">+</span> <span class="pre">Cs²</span> <span class="pre">Δx</span> <span class="pre">Δy</span> <span class="pre">|D|</span></code>, with <code class="docutils literal notranslate"><span class="pre">|D|</span></code> either Smagorinsky’s tension and shear (the
+default) or GETM’s form with the horizontal divergence (<code class="docutils literal notranslate"><span class="pre">smagorinsky_form=&quot;getm&quot;</span></code>).
+Its value can also set the tracers’ horizontal diffusivity
+(<a class="reference internal" href="mbw.tracer.html#mbw.tracer.TracerCollection.Ah_prandtl" title="mbw.tracer.TracerCollection.Ah_prandtl"><code class="xref py py-attr docutils literal notranslate"><span class="pre">mbw.tracer.TracerCollection.Ah_prandtl</span></code></a>).</p></li>
+<li><p>Coriolis force with a choice of velocity reconstruction
+(<a class="reference internal" href="#mbw.momentum.CoriolisScheme" title="mbw.momentum.CoriolisScheme"><code class="xref py py-class docutils literal notranslate"><span class="pre">CoriolisScheme</span></code></a>; Espelid et al. 2000), and the optional curvature term on
+curvilinear grids.</p></li>
+<li><p>Quadratic bottom friction from the logarithmic law with roughness <code class="docutils literal notranslate"><span class="pre">z0</span></code>
+(<a class="reference internal" href="#mbw.momentum.Momentum.bottom_friction" title="mbw.momentum.Momentum.bottom_friction"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Momentum.bottom_friction()</span></code></a>), giving <code class="docutils literal notranslate"><span class="pre">ustar_b</span></code> and <code class="docutils literal notranslate"><span class="pre">taub</span></code> for the turbulence
+closure and the components.</p></li>
+<li><p>Terms that components add through hooks: momentum forcing (river momentum, wave
+forcing), drag (structures), extra transports (Stokes drift) and bottom-stress factors
+(<a class="reference internal" href="mbw.component.html#module-mbw.component" title="mbw.component"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mbw.component</span></code></a>).</p></li>
+</ul>
+<p class="rubric">Use</p>
+<p>The simulation creates a <a class="reference internal" href="#mbw.momentum.Momentum" title="mbw.momentum.Momentum"><code class="xref py py-class docutils literal notranslate"><span class="pre">Momentum</span></code></a> with the defaults; pass your own to change
+the viscosity or schemes:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sim</span> <span class="o">=</span> <span class="n">mbw</span><span class="o">.</span><span class="n">Simulation</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="n">momentum</span><span class="o">=</span><span class="n">mbw</span><span class="o">.</span><span class="n">momentum</span><span class="o">.</span><span class="n">Momentum</span><span class="p">(</span><span class="n">Am</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">Cs</span><span class="o">=</span><span class="mf">0.2</span><span class="p">),</span> <span class="o">...</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="rubric">References</p>
+<p>Burchard, H., and K. Bolding (2002): GETM – a general estuarine transport model.
+Scientific documentation. Technical Report EUR 20253 EN, European Commission.</p>
+<p>Klingbeil, K., F. Lemarié, L. Debreu and H. Burchard (2018): The numerics of
+hydrostatic structured-grid coastal ocean models: state of the art and future
+perspectives. Ocean Modelling 125, 80–105.</p>
+<p>Smagorinsky, J. (1963): General circulation experiments with the primitive
+equations. I. The basic experiment. Monthly Weather Review 91, 99–164.</p>
+<p>Griffies, S. M., and R. W. Hallberg (2000): Biharmonic friction with a
+Smagorinsky-like viscosity for use in large-scale eddy-permitting ocean models.
+Monthly Weather Review 128, 2935–2946.</p>
+<p>Espelid, T. O., J. Berntsen and K. Barthel (2000): Conservation of energy for
+schemes applied to the propagation of shallow-water inertia-gravity waves in
+regions with varying depth. International Journal for Numerical Methods in
+Engineering 49, 1521–1545.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.momentum.CoriolisScheme">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.momentum.</span></span><span class="sig-name descname"><span class="pre">CoriolisScheme</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.momentum.CoriolisScheme" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.IntEnum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.CoriolisScheme.DEFAULT">
+<span class="sig-name descname"><span class="pre">DEFAULT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#mbw.momentum.CoriolisScheme.DEFAULT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.CoriolisScheme.ESPELID">
+<span class="sig-name descname"><span class="pre">ESPELID</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#mbw.momentum.CoriolisScheme.ESPELID" title="Link to this definition"></a></dt>
+<dd><p><a class="reference external" href="https://doi.org/10.1002/1097-0207(20001230)49%3A12%3C1521%3A%3AAID-NME9%3E3.0.CO%3B2-F">Espelid et al. (2000)</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.CoriolisScheme.OFF">
+<span class="sig-name descname"><span class="pre">OFF</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#mbw.momentum.CoriolisScheme.OFF" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mbw.momentum.</span></span><span class="sig-name descname"><span class="pre">Momentum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Am</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">An</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Cs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cnpar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">advection_scheme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.operators.html#mbw.operators.AdvectionScheme" title="mbw.operators.AdvectionScheme"><span class="pre">AdvectionScheme</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">advection_split_2d</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.operators.html#mbw.operators.AdvectionSplit" title="mbw.operators.AdvectionSplit"><span class="pre">AdvectionSplit</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">AdvectionSplit.FULL</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coriolis_scheme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#mbw.momentum.CoriolisScheme" title="mbw.momentum.CoriolisScheme"><span class="pre">CoriolisScheme</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">CoriolisScheme.DEFAULT</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">avmmol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.8e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">curvature</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">An_timestep_once</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smagorinsky_form</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'smagorinsky'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.momentum.Momentum" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Create momentum handler</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Am</strong> – horizontal viscosity (m2 s-1)
+If provided, this must be a constant. With <code class="docutils literal notranslate"><span class="pre">Cs</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> it is the
+background viscosity added to the Smagorinsky viscosity.</p></li>
+<li><p><strong>An</strong> – horizontal diffusivity (m2 s-1)
+If provided, this must be a constant.
+It can subsequently be changed through attribute <a class="reference internal" href="#mbw.momentum.Momentum.An" title="mbw.momentum.Momentum.An"><code class="xref py py-attr docutils literal notranslate"><span class="pre">An</span></code></a>, which also
+allows spatially varying diffusivities to be set.</p></li>
+<li><p><strong>Cs</strong> – Smagorinsky coefficient (-). If &gt; 0, the horizontal viscosity is
+<code class="docutils literal notranslate"><span class="pre">Am</span> <span class="pre">+</span> <span class="pre">Cs**2</span> <span class="pre">dx</span> <span class="pre">dy</span> <span class="pre">sqrt(DT**2</span> <span class="pre">+</span> <span class="pre">DS**2)</span></code> with tension
+<code class="docutils literal notranslate"><span class="pre">DT</span> <span class="pre">=</span> <span class="pre">du/dx</span> <span class="pre">-</span> <span class="pre">dv/dy</span></code> and shear <code class="docutils literal notranslate"><span class="pre">DS</span> <span class="pre">=</span> <span class="pre">du/dy</span> <span class="pre">+</span> <span class="pre">dv/dx</span></code>
+(Smagorinsky, 1963; Griffies and Hallberg, 2000), computed every
+time step from the velocities it diffuses. Typical values 0.1-0.2
+(GETM’s default 0.28 with <code class="docutils literal notranslate"><span class="pre">smagorinsky_form=&quot;getm&quot;</span></code>).</p></li>
+<li><p><strong>smagorinsky_form</strong> – the deformation rate of the Smagorinsky viscosity.
+<code class="docutils literal notranslate"><span class="pre">&quot;smagorinsky&quot;</span></code> (default): Smagorinsky’s (1963)
+<code class="docutils literal notranslate"><span class="pre">sqrt(DT**2</span> <span class="pre">+</span> <span class="pre">DS**2)</span></code>. <code class="docutils literal notranslate"><span class="pre">&quot;getm&quot;</span></code>: GETM’s
+<code class="docutils literal notranslate"><span class="pre">sqrt(2</span> <span class="pre">(du/dx)**2</span> <span class="pre">+</span> <span class="pre">2</span> <span class="pre">(dv/dy)**2</span> <span class="pre">+</span> <span class="pre">DS**2)</span></code> (<code class="docutils literal notranslate"><span class="pre">les_smagorinsky</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Am_method</span> <span class="pre">=</span> <span class="pre">2</span></code>), i.e. with the horizontal divergence
+<code class="docutils literal notranslate"><span class="pre">du/dx</span> <span class="pre">+</span> <span class="pre">dv/dy</span></code> added under the root: the same for a horizontally
+non-divergent flow, larger otherwise (by sqrt(2) in a 2DV slice).</p></li>
+<li><p><strong>cnpar</strong> – parameter for the Crank–Nicolson vertical diffusion solver</p></li>
+<li><p><strong>advection_scheme</strong> – advection scheme</p></li>
+<li><p><strong>advection_split_2d</strong> – directional splitting for advection solver</p></li>
+<li><p><strong>coriolis_scheme</strong> – interpolation method to use to recontruct velocities for
+Coriolis terms</p></li>
+<li><p><strong>avmmol</strong> – molecular viscosity (m2 s-1)</p></li>
+<li><p><strong>curvature</strong> – include the curvature term of the momentum equations on grids
+whose metrics vary (<code class="docutils literal notranslate"><span class="pre">cord_curv</span></code> in legacy GETM): it is added to the
+Coriolis parameter. <code class="docutils literal notranslate"><span class="pre">False</span></code> (default, as upstream MBW): off;
+<code class="docutils literal notranslate"><span class="pre">None</span></code>: on for curvilinear grids, off for rectilinear
+longitude/latitude grids (on those the term is u tan(lat) / R);
+<code class="docutils literal notranslate"><span class="pre">True</span></code>: on wherever the metrics vary. On Cartesian grids with
+constant (or only i-dependent dx and j-dependent dy) metrics the
+term is zero.</p></li>
+<li><p><strong>An_timestep_once</strong> – apply the time step to the transport damping (An)
+once: <a class="reference internal" href="#mbw.momentum.Momentum.dampU" title="mbw.momentum.Momentum.dampU"><code class="xref py py-attr docutils literal notranslate"><span class="pre">dampU</span></code></a>, <a class="reference internal" href="#mbw.momentum.Momentum.dampV" title="mbw.momentum.Momentum.dampV"><code class="xref py py-attr docutils literal notranslate"><span class="pre">dampV</span></code></a> are tendencies that the 2D
+transport update multiplies by the time step, so their increment is
+taken for a unit step. <code class="docutils literal notranslate"><span class="pre">False</span></code> (default, as upstream MBW): the
+increment for the time step, multiplied by it again.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.Am_uu">
+<span class="sig-name descname"><span class="pre">Am_uu</span></span><a class="headerlink" href="#mbw.momentum.Momentum.Am_uu" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.Am_uv">
+<span class="sig-name descname"><span class="pre">Am_uv</span></span><a class="headerlink" href="#mbw.momentum.Momentum.Am_uv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.Am_vv">
+<span class="sig-name descname"><span class="pre">Am_vv</span></span><a class="headerlink" href="#mbw.momentum.Momentum.Am_vv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.Amk_uu">
+<span class="sig-name descname"><span class="pre">Amk_uu</span></span><a class="headerlink" href="#mbw.momentum.Momentum.Amk_uu" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.Amk_uv">
+<span class="sig-name descname"><span class="pre">Amk_uv</span></span><a class="headerlink" href="#mbw.momentum.Momentum.Amk_uv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.Amk_vv">
+<span class="sig-name descname"><span class="pre">Amk_vv</span></span><a class="headerlink" href="#mbw.momentum.Momentum.Amk_vv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.An">
+<span class="sig-name descname"><span class="pre">An</span></span><a class="headerlink" href="#mbw.momentum.Momentum.An" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.An_uu">
+<span class="sig-name descname"><span class="pre">An_uu</span></span><a class="headerlink" href="#mbw.momentum.Momentum.An_uu" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.An_uv">
+<span class="sig-name descname"><span class="pre">An_uv</span></span><a class="headerlink" href="#mbw.momentum.Momentum.An_uv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.An_vu">
+<span class="sig-name descname"><span class="pre">An_vu</span></span><a class="headerlink" href="#mbw.momentum.Momentum.An_vu" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.An_vv">
+<span class="sig-name descname"><span class="pre">An_vv</span></span><a class="headerlink" href="#mbw.momentum.Momentum.An_vv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.SS">
+<span class="sig-name descname"><span class="pre">SS</span></span><a class="headerlink" href="#mbw.momentum.Momentum.SS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.SxA">
+<span class="sig-name descname"><span class="pre">SxA</span></span><a class="headerlink" href="#mbw.momentum.Momentum.SxA" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.SxB">
+<span class="sig-name descname"><span class="pre">SxB</span></span><a class="headerlink" href="#mbw.momentum.Momentum.SxB" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.SxD">
+<span class="sig-name descname"><span class="pre">SxD</span></span><a class="headerlink" href="#mbw.momentum.Momentum.SxD" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.SxF">
+<span class="sig-name descname"><span class="pre">SxF</span></span><a class="headerlink" href="#mbw.momentum.Momentum.SxF" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.SyA">
+<span class="sig-name descname"><span class="pre">SyA</span></span><a class="headerlink" href="#mbw.momentum.Momentum.SyA" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.SyB">
+<span class="sig-name descname"><span class="pre">SyB</span></span><a class="headerlink" href="#mbw.momentum.Momentum.SyB" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.SyD">
+<span class="sig-name descname"><span class="pre">SyD</span></span><a class="headerlink" href="#mbw.momentum.Momentum.SyD" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.SyF">
+<span class="sig-name descname"><span class="pre">SyF</span></span><a class="headerlink" href="#mbw.momentum.Momentum.SyF" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.U">
+<span class="sig-name descname"><span class="pre">U</span></span><a class="headerlink" href="#mbw.momentum.Momentum.U" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.U_cum">
+<span class="sig-name descname"><span class="pre">U_cum</span></span><a class="headerlink" href="#mbw.momentum.Momentum.U_cum" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.Ui">
+<span class="sig-name descname"><span class="pre">Ui</span></span><a class="headerlink" href="#mbw.momentum.Momentum.Ui" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.V">
+<span class="sig-name descname"><span class="pre">V</span></span><a class="headerlink" href="#mbw.momentum.Momentum.V" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.V_cum">
+<span class="sig-name descname"><span class="pre">V_cum</span></span><a class="headerlink" href="#mbw.momentum.Momentum.V_cum" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.Vi">
+<span class="sig-name descname"><span class="pre">Vi</span></span><a class="headerlink" href="#mbw.momentum.Momentum.Vi" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.advU">
+<span class="sig-name descname"><span class="pre">advU</span></span><a class="headerlink" href="#mbw.momentum.Momentum.advU" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.advV">
+<span class="sig-name descname"><span class="pre">advV</span></span><a class="headerlink" href="#mbw.momentum.Momentum.advV" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.advance">
+<span class="sig-name descname"><span class="pre">advance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">split_factor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">tausx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">tausy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dpdx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dpdy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">idpdx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">idpdy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">viscosity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">before_diagnostics</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable[[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">None]</span> <span class="pre">|</span> <span class="pre">None</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forcing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">advection</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slow_forcing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;object</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom_stress</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable[[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tuple</span> <span class="pre">|</span> <span class="pre">None]</span> <span class="pre">|</span> <span class="pre">None</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.momentum.Momentum.advance" title="Link to this definition"></a></dt>
+<dd><p>Update depth-explicit transports (<a class="reference internal" href="#mbw.momentum.Momentum.pk" title="mbw.momentum.Momentum.pk"><code class="xref py py-attr docutils literal notranslate"><span class="pre">pk</span></code></a>, <a class="reference internal" href="#mbw.momentum.Momentum.qk" title="mbw.momentum.Momentum.qk"><code class="xref py py-attr docutils literal notranslate"><span class="pre">qk</span></code></a>) and velocities
+(<a class="reference internal" href="#mbw.momentum.Momentum.uk" title="mbw.momentum.Momentum.uk"><code class="xref py py-attr docutils literal notranslate"><span class="pre">uk</span></code></a>, <a class="reference internal" href="#mbw.momentum.Momentum.vk" title="mbw.momentum.Momentum.vk"><code class="xref py py-attr docutils literal notranslate"><span class="pre">vk</span></code></a>). This will also update their halos.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>timestep</strong> – (macro) time step (s)</p></li>
+<li><p><strong>split_factor</strong> – number of microtimesteps per macrotimestep</p></li>
+<li><p><strong>tausx</strong> – surface stress (Pa) in x-direction</p></li>
+<li><p><strong>tausy</strong> – surface stress (Pa) in y-direction</p></li>
+<li><p><strong>dpdx</strong> – surface pressure gradient (dimensionless) in x-direction</p></li>
+<li><p><strong>dpdy</strong> – surface pressure gradient (dimensionless) in y-direction</p></li>
+<li><p><strong>idpdx</strong> – internal pressure gradient (m2 s-2) in x-direction</p></li>
+<li><p><strong>idpdy</strong> – internal pressure gradient (m2 s-2) in y-direction</p></li>
+<li><p><strong>viscosity</strong> – turbulent viscosity (m2 s-1)</p></li>
+<li><p><strong>before_diagnostics</strong> – optional; called after the transports are updated and
+before the diagnostics (<a class="reference internal" href="#mbw.momentum.Momentum.update_diagnostics" title="mbw.momentum.Momentum.update_diagnostics"><code class="xref py py-meth docutils literal notranslate"><span class="pre">update_diagnostics()</span></code></a>), which then follow
+whatever it changed, the Coriolis term included (couplers, e.g. nesting,
+may replace transports there)</p></li>
+<li><p><strong>forcing</strong> – optional (U array, V array): explicit forcing of the layer
+transports by components (layer-integrated tendency, m2 s-2); its depth
+integral is added to the slow term SxA/SyA, so the 2D momentum has it too</p></li>
+<li><p><strong>drag</strong> – optional (U array, V array): implicit drag coefficient r (1/s) per
+layer, d(transport)/dt = -r transport; its depth integral is added to the
+slow friction term SxF/SyF</p></li>
+<li><p><strong>advection</strong> – optional (U array, V array, lagrangian): extra layer transports
+(m2 s-1) that, added to the layer transports, advect momentum (see
+<a class="reference internal" href="#mbw.momentum.Momentum.update_diagnostics" title="mbw.momentum.Momentum.update_diagnostics"><code class="xref py py-meth docutils literal notranslate"><span class="pre">update_diagnostics()</span></code></a>)</p></li>
+<li><p><strong>slow_forcing</strong> – the part of <code class="docutils literal notranslate"><span class="pre">forcing</span></code> whose depth integral is added to the
+slow term SxA/SyA here (default: all of it); None: none (the rest is
+already in the 2D momentum of this macrostep)</p></li>
+<li><p><strong>bottom_stress</strong> – optional; called just after the bottom friction (see
+<a class="reference internal" href="#mbw.momentum.Momentum.update_diagnostics" title="mbw.momentum.Momentum.update_diagnostics"><code class="xref py py-meth docutils literal notranslate"><span class="pre">update_diagnostics()</span></code></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.advance_3d_transport">
+<span class="sig-name descname"><span class="pre">advance_3d_transport</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tp3d</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">tp2d</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">vel3d</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">adv</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">idp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">taus</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">rr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">viscosity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dev</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">forcing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.momentum.Momentum.advance_3d_transport" title="Link to this definition"></a></dt>
+<dd><p>Advance 3D transports (layer-integrated velocities in m2 s-1) in x-
+or y-direction, using all relevant tendencies supplied as arguments.
+This also updates the halos.</p>
+<p>Note that 3D velocities (transports divided by thicknesses) are not
+updated here and therefore will be out of sync with transports after
+this function returns.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.advance_depth_integrated">
+<span class="sig-name descname"><span class="pre">advance_depth_integrated</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">tausx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">tausy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dpdx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dpdy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.momentum.Momentum.advance_depth_integrated" title="Link to this definition"></a></dt>
+<dd><p>Update depth-integrated transports (<a class="reference internal" href="#mbw.momentum.Momentum.U" title="mbw.momentum.Momentum.U"><code class="xref py py-attr docutils literal notranslate"><span class="pre">U</span></code></a>, <a class="reference internal" href="#mbw.momentum.Momentum.V" title="mbw.momentum.Momentum.V"><code class="xref py py-attr docutils literal notranslate"><span class="pre">V</span></code></a>) and depth-averaged
+velocities (<a class="reference internal" href="#mbw.momentum.Momentum.u1" title="mbw.momentum.Momentum.u1"><code class="xref py py-attr docutils literal notranslate"><span class="pre">u1</span></code></a>, <a class="reference internal" href="#mbw.momentum.Momentum.v1" title="mbw.momentum.Momentum.v1"><code class="xref py py-attr docutils literal notranslate"><span class="pre">v1</span></code></a>). This will also update their halos.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>timestep</strong> – time step (s)</p></li>
+<li><p><strong>tausx</strong> – surface stress (Pa) in x-direction</p></li>
+<li><p><strong>tausy</strong> – surface stress (Pa) in y-direction</p></li>
+<li><p><strong>dpdx</strong> – surface pressure gradient (dimensionless) in x-direction</p></li>
+<li><p><strong>dpdy</strong> – surface pressure gradient (dimensionless) in y-direction</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.advection_scheme">
+<span class="sig-name descname"><span class="pre">advection_scheme</span></span><a class="headerlink" href="#mbw.momentum.Momentum.advection_scheme" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.advection_split_2d">
+<span class="sig-name descname"><span class="pre">advection_split_2d</span></span><a class="headerlink" href="#mbw.momentum.Momentum.advection_split_2d" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.advpk">
+<span class="sig-name descname"><span class="pre">advpk</span></span><a class="headerlink" href="#mbw.momentum.Momentum.advpk" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.advqk">
+<span class="sig-name descname"><span class="pre">advqk</span></span><a class="headerlink" href="#mbw.momentum.Momentum.advqk" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.apply_bottom_friction">
+<span class="sig-name descname"><span class="pre">apply_bottom_friction</span></span><a class="headerlink" href="#mbw.momentum.Momentum.apply_bottom_friction" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.avmmol">
+<span class="sig-name descname"><span class="pre">avmmol</span></span><a class="headerlink" href="#mbw.momentum.Momentum.avmmol" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.bottom_friction">
+<span class="sig-name descname"><span class="pre">bottom_friction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">u</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">DU</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">DV</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ru</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">rv</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">update_z0b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.momentum.Momentum.bottom_friction" title="Link to this definition"></a></dt>
+<dd><p>Calculate bottom friction</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>u</strong> – velocity in x-direction (m s-1) in bottom layer [U grid]</p></li>
+<li><p><strong>v</strong> – velocity in y-direction (m s-1) in bottom layer [V grid]</p></li>
+<li><p><strong>DU</strong> – thickness (m) of bottom layer on the U grid</p></li>
+<li><p><strong>DV</strong> – thickness (m) of bottom layer on the V grid</p></li>
+<li><p><strong>ru</strong> – the square of friction velocity (= stress in Pa divided by density),
+per actual velocity at the layer center on the U grid</p></li>
+<li><p><strong>rv</strong> – the square of friction velocity (= stress in Pa divided by density),
+per actual velocity at the layer center on the V grid</p></li>
+<li><p><strong>update_z0b</strong> – whether to iteratively update the hydrodynamic bottom roughness</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.cnpar">
+<span class="sig-name descname"><span class="pre">cnpar</span></span><a class="headerlink" href="#mbw.momentum.Momentum.cnpar" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.corU">
+<span class="sig-name descname"><span class="pre">corU</span></span><a class="headerlink" href="#mbw.momentum.Momentum.corU" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.corV">
+<span class="sig-name descname"><span class="pre">corV</span></span><a class="headerlink" href="#mbw.momentum.Momentum.corV" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.coriolis">
+<span class="sig-name descname"><span class="pre">coriolis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">U</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_direction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.momentum.Momentum.coriolis" title="Link to this definition"></a></dt>
+<dd><p>Calculate change in transport due to Coriolis force</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>U</strong> – 2d or 3d transport in x- or y-direction (m2 s-1)
+This will be interpolated to the complementary velocity grid,
+and therefore needs to be valid in the halos.</p></li>
+<li><p><strong>out</strong> – array to store change in complementary transport (y or x-direction)
+due to Coriolis force (m2 s-2)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.coriolis_scheme">
+<span class="sig-name descname"><span class="pre">coriolis_scheme</span></span><a class="headerlink" href="#mbw.momentum.Momentum.coriolis_scheme" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.corpk">
+<span class="sig-name descname"><span class="pre">corpk</span></span><a class="headerlink" href="#mbw.momentum.Momentum.corpk" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.corqk">
+<span class="sig-name descname"><span class="pre">corqk</span></span><a class="headerlink" href="#mbw.momentum.Momentum.corqk" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.curvature">
+<span class="sig-name descname"><span class="pre">curvature</span></span><a class="headerlink" href="#mbw.momentum.Momentum.curvature" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.dampU">
+<span class="sig-name descname"><span class="pre">dampU</span></span><a class="headerlink" href="#mbw.momentum.Momentum.dampU" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.dampV">
+<span class="sig-name descname"><span class="pre">dampV</span></span><a class="headerlink" href="#mbw.momentum.Momentum.dampV" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.diffU">
+<span class="sig-name descname"><span class="pre">diffU</span></span><a class="headerlink" href="#mbw.momentum.Momentum.diffU" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.diffV">
+<span class="sig-name descname"><span class="pre">diffV</span></span><a class="headerlink" href="#mbw.momentum.Momentum.diffV" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.diffpk">
+<span class="sig-name descname"><span class="pre">diffpk</span></span><a class="headerlink" href="#mbw.momentum.Momentum.diffpk" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.diffqk">
+<span class="sig-name descname"><span class="pre">diffqk</span></span><a class="headerlink" href="#mbw.momentum.Momentum.diffqk" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.diffuse_momentum">
+<span class="sig-name descname"><span class="pre">diffuse_momentum</span></span><a class="headerlink" href="#mbw.momentum.Momentum.diffuse_momentum" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.ea2">
+<span class="sig-name descname"><span class="pre">ea2</span></span><a class="headerlink" href="#mbw.momentum.Momentum.ea2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.ea4">
+<span class="sig-name descname"><span class="pre">ea4</span></span><a class="headerlink" href="#mbw.momentum.Momentum.ea4" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.hU_bot">
+<span class="sig-name descname"><span class="pre">hU_bot</span></span><a class="headerlink" href="#mbw.momentum.Momentum.hU_bot" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.hV_bot">
+<span class="sig-name descname"><span class="pre">hV_bot</span></span><a class="headerlink" href="#mbw.momentum.Momentum.hV_bot" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><span class="pre">Logger</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">tgrid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Grid" title="mbw.core.Grid"><span class="pre">Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">runtype</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.constants.html#mbw.constants.RunType" title="mbw.constants.RunType"><span class="pre">RunType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_advection_scheme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.operators.html#mbw.operators.AdvectionScheme" title="mbw.operators.AdvectionScheme"><span class="pre">AdvectionScheme</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.momentum.Momentum.initialize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.logger">
+<span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#mbw.momentum.Momentum.logger" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.pk">
+<span class="sig-name descname"><span class="pre">pk</span></span><a class="headerlink" href="#mbw.momentum.Momentum.pk" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.qk">
+<span class="sig-name descname"><span class="pre">qk</span></span><a class="headerlink" href="#mbw.momentum.Momentum.qk" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.rru">
+<span class="sig-name descname"><span class="pre">rru</span></span><a class="headerlink" href="#mbw.momentum.Momentum.rru" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.rrv">
+<span class="sig-name descname"><span class="pre">rrv</span></span><a class="headerlink" href="#mbw.momentum.Momentum.rrv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.ru">
+<span class="sig-name descname"><span class="pre">ru</span></span><a class="headerlink" href="#mbw.momentum.Momentum.ru" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.runtype">
+<span class="sig-name descname"><span class="pre">runtype</span></span><a class="headerlink" href="#mbw.momentum.Momentum.runtype" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.rv">
+<span class="sig-name descname"><span class="pre">rv</span></span><a class="headerlink" href="#mbw.momentum.Momentum.rv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.shear_frequency">
+<span class="sig-name descname"><span class="pre">shear_frequency</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uk</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">vk</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">viscosity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.momentum.Momentum.shear_frequency" title="Link to this definition"></a></dt>
+<dd><p>Calculate squared shear frequency</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>uk</strong> – depth-explicit velocity in x-direction (m s-1)</p></li>
+<li><p><strong>vk</strong> – depth-explicit velocity in y-direction (m s-1)</p></li>
+<li><p><strong>viscosity</strong> – vertical viscosity (m2 s-1)</p></li>
+<li><p><strong>out</strong> – array to store squared shear frequency (s-2)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#mbw.momentum.Momentum.start" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.taub">
+<span class="sig-name descname"><span class="pre">taub</span></span><a class="headerlink" href="#mbw.momentum.Momentum.taub" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.u1">
+<span class="sig-name descname"><span class="pre">u1</span></span><a class="headerlink" href="#mbw.momentum.Momentum.u1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.u_V">
+<span class="sig-name descname"><span class="pre">u_V</span></span><a class="headerlink" href="#mbw.momentum.Momentum.u_V" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.u_bot">
+<span class="sig-name descname"><span class="pre">u_bot</span></span><a class="headerlink" href="#mbw.momentum.Momentum.u_bot" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.uadv">
+<span class="sig-name descname"><span class="pre">uadv</span></span><a class="headerlink" href="#mbw.momentum.Momentum.uadv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.udev">
+<span class="sig-name descname"><span class="pre">udev</span></span><a class="headerlink" href="#mbw.momentum.Momentum.udev" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.uk">
+<span class="sig-name descname"><span class="pre">uk</span></span><a class="headerlink" href="#mbw.momentum.Momentum.uk" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.update_depth_integrated_diagnostics">
+<span class="sig-name descname"><span class="pre">update_depth_integrated_diagnostics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_coriolis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">update_z0b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.momentum.Momentum.update_depth_integrated_diagnostics" title="Link to this definition"></a></dt>
+<dd><p>Update 2D momentum diagnostics, including the Coriolis terms that will drive
+the next 2D update.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>timestep</strong> – time step (s) to calculate advection of momentum over</p></li>
+<li><p><strong>skip_coriolis</strong> – flag to indicate that Coriolis terms are already up-to-date
+and do not need recomputing, for instance, after a recent call to
+<a class="reference internal" href="#mbw.momentum.Momentum.advance_depth_integrated" title="mbw.momentum.Momentum.advance_depth_integrated"><code class="xref py py-meth docutils literal notranslate"><span class="pre">advance_depth_integrated()</span></code></a></p></li>
+<li><p><strong>update_z0b</strong> – whether to iteratively update hydrodynamic bottom roughness</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.update_diagnostics">
+<span class="sig-name descname"><span class="pre">update_diagnostics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">viscosity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mbw.core.html#mbw.core.Array" title="mbw.core.Array"><span class="pre">Array</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_coriolis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">advection</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom_stress</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.momentum.Momentum.update_diagnostics" title="Link to this definition"></a></dt>
+<dd><p>Update 3D momentum diagnostics, including the vertical velocity <a class="reference internal" href="#mbw.momentum.Momentum.ww" title="mbw.momentum.Momentum.ww"><code class="xref py py-attr docutils literal notranslate"><span class="pre">ww</span></code></a>,
+the slow terms that will drive the 2D updates over the next macrotimestep,
+and the bottom friction and Coriolis terms that will drive the next 3D update.
+NB the Coriolis update is already done as part of the momentum update itself,
+so needed only when starting from a restart.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>timestep</strong> – time step (s)</p></li>
+<li><p><strong>viscosity</strong> – turbulent viscosity (T grid, layer interfaces, m2 s-1)</p></li>
+<li><p><strong>skip_coriolis</strong> – flag to indicate that Coriolis terms are already up-to-date
+and do not need recomputing</p></li>
+<li><p><strong>advection</strong> – optional (U array, V array, lagrangian): extra layer transports
+(m2 s-1) that, added to the layer transports, advect momentum, with the
+vertical velocity from the continuity of the total (e.g. the Stokes
+drift: GETM’s waves advect momentum with the Lagrangian transport).
+<code class="docutils literal notranslate"><span class="pre">lagrangian</span></code>: the advected velocity is that of the total transport
+(GETM’s radiation stress form), else the layer velocity (vortex force)</p></li>
+<li><p><strong>bottom_stress</strong> – optional; called just after the bottom friction, it returns
+None or factors (U array, V array) for the drag coefficients rru, rrv
+(e.g. the waves’ enhancement of the bottom stress)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.ustar2_bx">
+<span class="sig-name descname"><span class="pre">ustar2_bx</span></span><a class="headerlink" href="#mbw.momentum.Momentum.ustar2_bx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.ustar2_by">
+<span class="sig-name descname"><span class="pre">ustar2_by</span></span><a class="headerlink" href="#mbw.momentum.Momentum.ustar2_by" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.ustar_b">
+<span class="sig-name descname"><span class="pre">ustar_b</span></span><a class="headerlink" href="#mbw.momentum.Momentum.ustar_b" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.uua">
+<span class="sig-name descname"><span class="pre">uua</span></span><a class="headerlink" href="#mbw.momentum.Momentum.uua" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.uua3d">
+<span class="sig-name descname"><span class="pre">uua3d</span></span><a class="headerlink" href="#mbw.momentum.Momentum.uua3d" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.uva">
+<span class="sig-name descname"><span class="pre">uva</span></span><a class="headerlink" href="#mbw.momentum.Momentum.uva" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.uva3d">
+<span class="sig-name descname"><span class="pre">uva3d</span></span><a class="headerlink" href="#mbw.momentum.Momentum.uva3d" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.v1">
+<span class="sig-name descname"><span class="pre">v1</span></span><a class="headerlink" href="#mbw.momentum.Momentum.v1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.v_U">
+<span class="sig-name descname"><span class="pre">v_U</span></span><a class="headerlink" href="#mbw.momentum.Momentum.v_U" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.v_bot">
+<span class="sig-name descname"><span class="pre">v_bot</span></span><a class="headerlink" href="#mbw.momentum.Momentum.v_bot" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.vadv">
+<span class="sig-name descname"><span class="pre">vadv</span></span><a class="headerlink" href="#mbw.momentum.Momentum.vadv" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.vdev">
+<span class="sig-name descname"><span class="pre">vdev</span></span><a class="headerlink" href="#mbw.momentum.Momentum.vdev" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.vk">
+<span class="sig-name descname"><span class="pre">vk</span></span><a class="headerlink" href="#mbw.momentum.Momentum.vk" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.vua">
+<span class="sig-name descname"><span class="pre">vua</span></span><a class="headerlink" href="#mbw.momentum.Momentum.vua" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.vua3d">
+<span class="sig-name descname"><span class="pre">vua3d</span></span><a class="headerlink" href="#mbw.momentum.Momentum.vua3d" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.vva">
+<span class="sig-name descname"><span class="pre">vva</span></span><a class="headerlink" href="#mbw.momentum.Momentum.vva" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.vva3d">
+<span class="sig-name descname"><span class="pre">vva3d</span></span><a class="headerlink" href="#mbw.momentum.Momentum.vva3d" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mbw.momentum.Momentum.ww">
+<span class="sig-name descname"><span class="pre">ww</span></span><a class="headerlink" href="#mbw.momentum.Momentum.ww" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mbw.momentum.lagrangian_velocities">
+<span class="sig-prename descclassname"><span class="pre">mbw.momentum.</span></span><span class="sig-name descname"><span class="pre">lagrangian_velocities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pk</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qk</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mbw.momentum.lagrangian_velocities" title="Link to this definition"></a></dt>
+<dd><p>The layer transports plus extra ones (the components’ <code class="docutils literal notranslate"><span class="pre">momentum_transport</span></code> or
+<code class="docutils literal notranslate"><span class="pre">transport_velocity</span></code>, e.g. the Stokes drift), zero on land, halos updated; the
+vertical velocity from the continuity of their sum (as <a class="reference internal" href="#mbw.momentum.Momentum.ww" title="mbw.momentum.Momentum.ww"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Momentum.ww</span></code></a>), and
+their velocities.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pk</strong> – the layer transports (U and V grids, m2 s-1)</p></li>
+<li><p><strong>qk</strong> – the layer transports (U and V grids, m2 s-1)</p></li>
+<li><p><strong>extra</strong> – (U array, V array) of extra layer transports</p></li>
+<li><p><strong>timestep</strong> – the time step of the continuity (the macrotimestep)</p></li>
+<li><p><strong>out</strong> – (p, q, u, v, w) arrays for the sums, their velocities and the vertical
+velocity (T grid, interfaces)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mbw.legacy.html" class="btn btn-neutral float-left" title="mbw.legacy module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mbw.open_boundaries.html" class="btn btn-neutral float-right" title="mbw.open_boundaries module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, Bolding &amp; Bruggeman ApS.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
