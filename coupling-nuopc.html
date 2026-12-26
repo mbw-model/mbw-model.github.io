@@ -338,7 +338,11 @@ the <code>forcing</code> of gotm-ensemble's settings file (the <code>config</cod
 atmosphere and the columns agree): <code>state</code> (default) exports the state fields and
 <code>sst_atm</code>, for GOTM's bulk formulae and the flux correction; <code>fluxes</code> exports ERA5's own
 fluxes <code>taux_east</code>, <code>tauy_north</code>, <code>nsf</code>, <code>swr</code> and <code>pe</code> (gotm-ensemble's
-<code>FLUX_VARIABLES</code>), for GOTM's prescribed fluxes, and no <code>sst_atm</code>.</p>
+<code>FLUX_VARIABLES</code>), for GOTM's prescribed fluxes, and no <code>sst_atm</code>.
+The water side is gotm-ensemble's own entry point, <code>factory: gotm_ensemble.coupling:make</code>
+with the same settings file as <code>config</code> (a run in the mode of <code>forcing</code>, with the daily means
+and output file of <code>gotm-ensemble run</code>). gotm-ensemble's <code>tests/test_coupling_nuopc.py</code> runs
+this pair through couplerkit's ESMX application (set <code>GOTM_ENSEMBLE_ESMX</code>).</p>
 <p>Tested (2026-12-26, ESMF 8.9.1, MPICH 5, 1 and 2 PETs): <code>tests/nuopc/run_datm.py</code>
 (Section 7) and gotm-ensemble's ERA5 atmosphere with GOTM columns in state and in fluxes
 mode, bit-identical to gotm-ensemble's standalone run with <code>units = model</code>. With

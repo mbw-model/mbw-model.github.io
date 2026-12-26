@@ -7,7 +7,7 @@
 <body>
 <header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="networks.html">River networks</a><a href="coupling.html">Coupling</a><a href="examples.html" aria-current="page">Examples</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a><a href="api/index.html">API</a></nav></div></header>
 <section class="band"><div class="bandin"><h1>Benguela upwelling system</h1><p>A realistic example: CROCO&#x27;s coupled test case for January 2005, with MBW in place of the ocean model CROCO, standalone with ERA5 and coupled to WRF through OASIS3-MCT</p></div></section>
-<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#where-it-comes-from">Where it comes from</a></li><li><a href="#components">Components</a></li><li><a href="#standalone-with-era5">Standalone with ERA5</a></li><li><a href="#coupled-to-wrf">Coupled to WRF</a></li><li><a href="#status-and-open-questions">Status and open questions</a></li></ul></aside><article class="doc"><p><a href="examples.html">Examples</a> › Realistic › Benguela</p>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#where-it-comes-from">Where it comes from</a></li><li><a href="#components">Components</a></li><li><a href="#standalone-with-era5">Standalone with ERA5</a></li><li><a href="#coupled-to-wrf">Coupled to WRF</a></li><li><a href="#starting-from-satellite-sst">Starting from satellite SST</a></li><li><a href="#status-and-open-questions">Status and open questions</a></li></ul></aside><article class="doc"><p><a href="examples.html">Examples</a> › Realistic › Benguela</p>
 <p>The Benguela current flows north along the coasts of South Africa and Namibia. Trade
 winds push the surface water offshore, and cold water wells up along the coast: one of
 the four big eastern boundary upwelling systems of the world ocean. In the south-east the
@@ -140,17 +140,45 @@ official WRF as it is. WRF couples only its water cells inside MBW's grid. The m
 </table>
 <p>Coupled, the coast north of 31 °S stays up to 1 K colder and the south-west gets about
 1 K warmer than with ERA5.</p>
+<h2 id="starting-from-satellite-sst">Starting from satellite SST</h2>
+<p>The test case's initial state (SODA) is about 2 K colder at the surface than satellite
+SST (NOAA OISST: 18.5 against 20.5 °C on 1 January). Started from it, MBW warms 2.3 K in
+January and ends 0.73 K below OISST. With the option <code>--initial_sst oisst</code> the
+mixed-layer temperature is corrected towards OISST (the surface difference added over
+SODA's mixed layer and tapered to zero 20 m below it, salinity unchanged, no inversions).
+The SST then ends 0.20 K below OISST, or 0.01 K below when the boundary data are corrected
+too (<code>--boundary_sst oisst</code>). MBW's surface heat flux then agrees with ERA5's own (+110
+against +106 W m⁻²): the warming was MBW catching up from a cold start, not a flux error.</p>
+<p><img alt="Mean SST in January 2005 from the SODA start and from OISST, against ERA5's SST and OISST; the difference to OISST on 1 February" src="fig/benguela_sst_initial.png" /></p>
+<table>
+<thead>
+<tr>
+<th>SST on 1 February, mean</th>
+<th>SODA start</th>
+<th>OISST start</th>
+<th>OISST start and boundaries</th>
+<th>OISST</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>standalone (ERA5)</td>
+<td>20.77 °C</td>
+<td>21.30 °C</td>
+<td>21.49 °C</td>
+<td>21.50 °C</td>
+</tr>
+</tbody>
+</table>
+<p>Coupled to WRF and started from OISST, MBW ends at 21.81 °C, 0.3 K above WRF's own SST
+input: WRF gives 25 W m⁻² more shortwave than ERA5.</p>
 <h2 id="status-and-open-questions">Status and open questions</h2>
 <p>This example is <strong>in development</strong>.</p>
 <ul>
-<li>Both MBW runs warm by 2.5–2.7 K in the month, more than the observations (about 1 K).
-  The cause is the initial state: the test case's SODA start is about 2 K colder at the
-  surface than satellite SST (NOAA OISST: 20.5 °C against 18.5 °C on 1 January). MBW
-  catches up and ends 0.7 K below OISST on 1 February. Its fluxes and mixing check out:
-  the air-sea formulae, run with ERA5's SST, reproduce ERA5's own fluxes; the mixed layer
-  is 20–30 m deep, as is typical in January; the open boundaries take heat out, not in.
-  Jerlov water type I (clear water) is used, as CROCO does; more turbid water would warm
-  the surface more (+2.8 K with type IB, +3.3 K with type III).</li>
+<li>The test case's own initial and boundary states are about 2 K too cold at the surface
+  (see above); <code>--initial_sst oisst</code> and <code>--boundary_sst oisst</code> correct them. Jerlov water
+  type I (clear water) is used, as CROCO does; more turbid water would warm the surface
+  more (+2.8 K with type IB, +3.3 K with type III over the month).</li>
 <li>At the Agulhas corner in the south-east the boundary elevation stays up to 0.8 m off
   the prescribed one: CROCO nudges the 3D currents at its open boundaries, MBW does not.</li>
 <li>The official WRF sends no surface pressure; MBW uses a constant 1013.25 hPa in the
