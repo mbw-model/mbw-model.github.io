@@ -61,5 +61,22 @@
 .band p { color: var(--band-lead); }
 .topbar { border-bottom-color: var(--cyan); }
 
+/* MBW's top bar (KB 2026-12-29): the icon MBW over its reflection on the left over the
+   bar's full height; on the right the B&B logo above the tabs, the light/dark button (the
+   theme's mode.js, after the last tab) just under the logo. */
+.topbar .topin { display: grid; grid-template-columns: auto 1fr; align-items: stretch; column-gap: 1.4rem;
+  padding-top: 0; padding-bottom: 0; }
+.mbw-icon { display: block; line-height: 0; align-self: center; }
+.mbw-icon img { display: block; height: 5rem; width: 5rem; }
+.mbw-right { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between;
+  gap: 0.35rem; padding: 0.55rem 0 0.45rem; min-width: 0; }
+.mbw-bb { line-height: 0; }
+.mbw-bb img { height: 26px; width: auto; }
+.mbw-right nav { margin-left: 0; justify-content: flex-end; align-items: center; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mbw-bb img { background: #FFFFFF; border-radius: 4px; padding: 3px 6px; box-sizing: content-box; }
+}
+:root[data-theme="dark"] .mbw-bb img { background: #FFFFFF; border-radius: 4px; padding: 3px 6px; box-sizing: content-box; }
+
 /* SPDX-FileCopyrightText: 2026 Bolding & Bruggeman ApS */
 /* SPDX-License-Identifier: EUPL-1.2 */
