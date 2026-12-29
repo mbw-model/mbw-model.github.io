@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratory lock exchange</title><meta name="description" content="An advanced theoretical example: the laboratory lock exchange at 2 mm resolution, non-hydrostatic and hydrostatic, against GETM&#x27;s non-hydrostatic results">
+<link rel="icon" href="theme/logo_stacked.png">
+<link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css"><link rel="stylesheet" href="mbw.css">
+<script src="theme/mode.js"></script></head>
+<body>
+<header class="topbar"><div class="topin"><a class="brand" href="index.html"><img src="theme/logo_wide.png" alt="Bolding &amp; Bruggeman"><span>MBW</span></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="networks.html">River networks</a><a href="coupling.html">Coupling</a><a href="examples.html" aria-current="page">Examples</a><a href="building.html">Building</a><a href="guide.html">Guide</a><a href="tests.html">Tests</a><a href="api/index.html">API</a></nav></div></header>
+<section class="band"><div class="bandin"><h1>Laboratory lock exchange</h1><p>An advanced theoretical example: the laboratory lock exchange at 2 mm resolution, non-hydrostatic and hydrostatic, against GETM&#x27;s non-hydrostatic results</p></div></section>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#where-it-comes-from">Where it comes from</a></li><li><a href="#components">Components</a></li><li><a href="#results">Results</a></li><li><a href="#references">References</a></li></ul></aside><article class="doc"><p><a href="examples.html">Examples</a> › Advanced theoretical › Lock exchange</p>
+<p>Salt water and fresh water side by side in a small tank, separated by a lock that is
+removed at t = 0. The dense water slides under the light water as two gravity currents. A
+non-hydrostatic model resolves the raised head of the currents and the Kelvin–Helmholtz
+billows on the interface between them. A hydrostatic model gives a vertical front wall
+and a smooth, sloping interface.</p>
+<p><img alt="Salinity after 11.25 s and 22.25 s: non-hydrostatic (left) and hydrostatic (right)" src="fig/lock_exchange_salinity.png" /></p>
+<p><img alt="The non-hydrostatic run, 25 s" src="fig/lock_exchange_nonhydrostatic.gif" /></p>
+<p><strong>Experimental.</strong> The non-hydrostatic pressure of mbw-network is experimental: settings,
+names and results may change.</p>
+<h2 id="where-it-comes-from">Where it comes from</h2>
+<p>The test case is that of Berntsen, Xing &amp; Alendal (2006), with the tank and density
+difference of Fringer, Gerritsen &amp; Street (2006). Klingbeil &amp; Burchard (2013) ran it with
+GETM's non-hydrostatic version; their results are in Klingbeil's thesis (2014, figure 5.3).
+No data are needed: the initial state is analytical.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tank</td>
+<td>0.8 m long, 0.1 m deep, flat bed, closed ends; the lock in the middle</td>
+</tr>
+<tr>
+<td>Water</td>
+<td>salt 0 and 1.345 g/kg at 20 °C: Δρ/ρ0 = 0.001</td>
+</tr>
+<tr>
+<td>Grid</td>
+<td>Δx 2 mm, Δz 1 mm (400 cells × 100 layers)</td>
+</tr>
+<tr>
+<td>Mixing</td>
+<td>ν = κ = 10⁻⁶ m² s⁻¹, no turbulence closure</td>
+</tr>
+<tr>
+<td>Time step</td>
+<td>0.025 s non-hydrostatic; 0.005 s hydrostatic (it blows up at 0.025 s)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="components">Components</h2>
+<ul>
+<li><strong>mbw-network</strong>: the tank is one channel of a 2DV network with closed ends. The
+  non-hydrostatic pressure is Casulli's pressure correction (Casulli &amp; Stelling 1998;
+  Casulli 1999), one solve per time step.</li>
+<li><strong>hypsometry</strong> (a GOTM add-on): the tank's cross-section.</li>
+</ul>
+<h2 id="results">Results</h2>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Dense front</th>
+<th>Light front</th>
+<th>Cost (one core)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Non-hydrostatic, Δt 0.025 s</td>
+<td>0.0146 m/s (Fr 0.463)</td>
+<td>0.0152 m/s (Fr 0.482)</td>
+<td>1.6 min</td>
+</tr>
+<tr>
+<td>Hydrostatic, Δt 0.005 s</td>
+<td>0.0143 m/s (Fr 0.451)</td>
+<td>0.0150 m/s (Fr 0.476)</td>
+<td>4.1 min</td>
+</tr>
+</tbody>
+</table>
+<p>Benjamin's (1968) theory gives Fr ½. All fronts are 4–10 % below it, and the
+non-hydrostatic ones are 2 % faster. Volume and salt are conserved to round-off.</p>
+<p><img alt="Front positions against Benjamin's speed" src="fig/lock_exchange_fronts.png" /></p>
+<p>Against GETM (Klingbeil 2014, figure 5.3, positions read off the figure):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>GETM (non-hydrostatic)</th>
+<th>MBW (non-hydrostatic)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>t = 11.25 s: dense, light front</td>
+<td>≈ 0.24, 0.57 m</td>
+<td>0.243, 0.565 m</td>
+</tr>
+<tr>
+<td>billows</td>
+<td>3 (x ≈ 0.34, 0.40, 0.46 m)</td>
+<td>3 (0.33, 0.40, 0.47 m)</td>
+</tr>
+<tr>
+<td>t = 22.25 s: dense, light front</td>
+<td>≈ 0.095, 0.75 m</td>
+<td>0.085, 0.729 m</td>
+</tr>
+<tr>
+<td>billows</td>
+<td>5 (≈ 0.22, 0.31, 0.40, 0.51, 0.59 m)</td>
+<td>5 (≈ 0.19, 0.29, 0.40, 0.50, 0.60 m)</td>
+</tr>
+</tbody>
+</table>
+<p>The number, size and spacing of the billows agree with GETM's, as does the raised head.
+The hydrostatic run has no billows. GETM iterates its non-hydrostatic pressure (30
+iterations per step for this case); Casulli's correction needs one solve.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Benjamin, T. B. (1968). Gravity currents and related phenomena. J. Fluid Mech. 31,
+  209–248. <a href="https://doi.org/10.1017/S0022112068000133">doi:10.1017/S0022112068000133</a></li>
+<li>Berntsen, J., Xing, J. &amp; Alendal, G. (2006). Assessment of non-hydrostatic ocean models
+  using laboratory scale problems. Cont. Shelf Res. 26, 1433–1447.
+  <a href="https://doi.org/10.1016/j.csr.2006.02.014">doi:10.1016/j.csr.2006.02.014</a></li>
+<li>Casulli, V. &amp; Stelling, G. S. (1998). Numerical simulation of 3D quasi-hydrostatic,
+  free-surface flows. J. Hydraul. Eng. 124(7), 678–686.
+  <a href="https://doi.org/10.1061/(ASCE)0733-9429(1998)124:7(678)">doi:10.1061/(ASCE)0733-9429(1998)124:7(678)</a></li>
+<li>Casulli, V. (1999). A semi-implicit finite difference method for non-hydrostatic,
+  free-surface flows. Int. J. Numer. Methods Fluids 30, 425–440.</li>
+<li>Fringer, O. B., Gerritsen, M. &amp; Street, R. L. (2006). An unstructured-grid, finite-volume,
+  nonhydrostatic, parallel coastal ocean simulator. Ocean Model. 14, 139–173.
+  <a href="https://doi.org/10.1016/j.ocemod.2006.03.006">doi:10.1016/j.ocemod.2006.03.006</a></li>
+<li>Klingbeil, K. &amp; Burchard, H. (2013). Implementation of a direct nonhydrostatic pressure
+  gradient discretisation into a layered ocean model. Ocean Model. 65, 64–77.
+  <a href="https://doi.org/10.1016/j.ocemod.2013.02.002">doi:10.1016/j.ocemod.2013.02.002</a></li>
+<li>Klingbeil, K. (2014). Approaches for the improvement of physical transport processes in
+  numerical models of coastal oceans. Dissertation, Universität Rostock.
+  <a href="https://rosdok.uni-rostock.de/file/rosdok_disshab_0000001158/rosdok_derivate_0000005291/Dissertation_Klingbeil_2014.pdf">PDF</a></li>
+</ul></article></div></main>
+<footer class="foot"><div class="footin"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"><div><p>Bolding &amp; Bruggeman · <a href="https://www.bolding-bruggeman.com">www.bolding-bruggeman.com</a></p><!-- <p class="bb-related" data-self="mbw-docs"></p> --><p class="note">MBW: Model for Bodies of Water. Built from the MBW repository (docs/site). The code repositories are private for now. Text and figures of this site: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; code on it: EUPL-1.2, as MBW; logos excepted (<a href="LICENSE.md">details</a>).</p></div></div></footer><!-- <script src="theme/related.js" defer></script> -->
+</body></html>
