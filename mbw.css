@@ -61,23 +61,19 @@
 .band p { color: var(--band-lead); }
 .topbar { border-bottom-color: var(--cyan); }
 
-/* MBW's top bar (KB 2026-12-29): the icon MBW over its reflection on the left over the
-   bar's full height; on the right the stacked B&B logo above the tabs, together also the
-   full height, the light/dark button (the theme's mode.js, after the last tab) just under
-   the logo. */
-.topbar .topin { display: grid; grid-template-columns: auto 1fr; align-items: stretch; column-gap: 1.4rem;
-  padding-top: 0; padding-bottom: 0; }
-.mbw-icon { display: block; line-height: 0; align-self: center; }
+/* MBW's top bar (KB 2026-12-29): the icon MBW over its reflection at the far left and the
+   stacked B&B logo at the far right, both over the bar's full height; the tabs centred between
+   them (both ways), the light/dark button (the theme's mode.js) after the last tab. */
+.topbar .topin { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 1.2rem;
+  padding-top: 0; padding-bottom: 0; max-width: calc(var(--wide) + 10rem); }   /* room for both logos and the tabs on one line */
+.mbw-icon, .mbw-bb { display: block; line-height: 0; }
 .mbw-icon img { display: block; height: 5rem; width: 5rem; }
-.mbw-right { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between;
-  gap: 0; padding: 0; min-width: 0; }
-.mbw-bb { line-height: 0; }
-.mbw-bb img { height: 46px; width: auto; }   /* the stacked logo; with the tabs the bar's full height */
-.mbw-right nav { margin-left: 0; justify-content: flex-end; align-items: center; }
+.mbw-bb img { display: block; height: 5rem; width: auto; }
+.topbar .topin nav { margin-left: 0; justify-content: center; align-items: center; align-self: center; min-width: 0; column-gap: 0.95rem; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .mbw-bb img { background: #FFFFFF; border-radius: 4px; padding: 3px 6px; box-sizing: border-box; }
+  :root:not([data-theme="light"]) .mbw-bb img { background: #FFFFFF; border-radius: 4px; padding: 6px 10px; box-sizing: border-box; }
 }
-:root[data-theme="dark"] .mbw-bb img { background: #FFFFFF; border-radius: 4px; padding: 3px 6px; box-sizing: border-box; }
+:root[data-theme="dark"] .mbw-bb img { background: #FFFFFF; border-radius: 4px; padding: 6px 10px; box-sizing: border-box; }
 
 /* SPDX-FileCopyrightText: 2026 Bolding & Bruggeman ApS */
 /* SPDX-License-Identifier: EUPL-1.2 */
