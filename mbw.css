@@ -62,8 +62,8 @@
 .topbar { border-bottom-color: var(--cyan); }
 
 /* MBW's top bar (KB 2026-12-29): the icon MBW over its reflection at the far left and the
-   stacked B&B logo at the far right; the MBW icon sets the bar's height and the B&B logo is
-   scaled to it (fixed sizes: never
+   stacked B&B logo at the far right; the MBW icon sets the bar's height, the B&B logo is
+   80 % of it, centred (fixed sizes: never
    squeezed by the theme's img max-width); the tabs centred between them both ways, the
    light/dark button (the theme's mode.js) after the last tab. The tabs' text gets smaller
    as the window narrows, so that they stay on one line as long as possible. */
@@ -71,7 +71,7 @@
   padding-top: 0; padding-bottom: 0; max-width: calc(var(--wide) + 10rem); }
 .mbw-icon, .mbw-bb { display: block; flex: none; line-height: 0; }
 .mbw-icon img { display: block; height: 5rem; width: 5rem; max-width: none; }
-.mbw-bb img { display: block; height: 5rem; width: calc(5rem * 724 / 225); max-width: none; }
+.mbw-bb img { display: block; height: 4rem; width: calc(4rem * 724 / 225); max-width: none; }   /* 80 % of the icon (KB 2026-12-29) */
 .topbar .topin nav { flex: 1 1 auto; min-width: 0; margin: 0; justify-content: center; align-items: center;
   column-gap: 0.9rem; row-gap: 0.1rem; }
 .topbar nav a { font-size: 0.95rem; }
