@@ -70,8 +70,8 @@
 .topbar .topin { display: flex; flex-wrap: nowrap; align-items: center; gap: 1.2rem;
   padding-top: 0; padding-bottom: 0; max-width: calc(var(--wide) + 10rem); }
 .mbw-icon, .mbw-bb { display: block; flex: none; line-height: 0; }
-.mbw-icon img { display: block; height: 5rem; width: 5rem; max-width: none; }
-.mbw-bb img { display: block; height: 4rem; width: calc(4rem * 724 / 225); max-width: none; }   /* 80 % of the icon (KB 2026-12-29) */
+.mbw-icon img { display: block; height: 4rem; width: 4rem; max-width: none; }   /* sets the bar's height */
+.mbw-bb img { display: block; height: 3.2rem; width: calc(3.2rem * 724 / 225); max-width: none; }   /* 80 % of the icon (KB 2026-12-29) */
 .topbar .topin nav { flex: 1 1 auto; min-width: 0; margin: 0; justify-content: center; align-items: center;
   column-gap: 0.9rem; row-gap: 0.1rem; }
 .topbar nav a { font-size: 0.95rem; }
