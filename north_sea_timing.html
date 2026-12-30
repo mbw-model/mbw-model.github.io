@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speed: North Sea</title><meta name="description" content="How fast MBW runs a realistic setup, against legacy GETM and pyGETM: the North Sea, 10 days, on 1 to 8 processes">
+<link rel="icon" href="theme/logo_stacked.png">
+<link rel="stylesheet" href="theme/style.css"><link rel="stylesheet" href="theme/code.css"><link rel="stylesheet" href="mbw.css?v=f651d9cee2">
+<script src="theme/mode.js"></script></head>
+<body>
+<header class="topbar"><div class="topin"><a class="mbw-icon" href="index.html"><img src="fig/mbw_icon3.png" alt="MBW: Model for Bodies of Water"></a><nav aria-label="Site"><a href="index.html">Overview</a><a href="history.html">History</a><a href="core.html">Pluggable core</a><a href="components.html">Components</a><a href="networks.html">River networks</a><a href="coupling.html">Coupling</a><a href="examples.html" aria-current="page">Examples</a><a href="building.html">Building</a><a href="guide.html">Guides</a><a href="tests.html">Tests</a><a href="api/index.html">API</a></nav><a class="mbw-bb" href="https://www.bolding-bruggeman.com"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"></a></div></header>
+<section class="band"><div class="bandin"><h1>Speed: North Sea</h1><p>How fast MBW runs a realistic setup, against legacy GETM and pyGETM: the North Sea, 10 days, on 1 to 8 processes</p></div></section>
+<main><div class="layout"><aside class="side"><h2>On this page</h2><ul><li><a href="#the-setup">The setup</a></li><li><a href="#how-it-was-timed">How it was timed</a></li><li><a href="#the-results">The results</a></li><li><a href="#what-made-mbw-faster">What made MBW faster</a></li></ul></aside><article class="doc"><p><a href="examples.html">Examples</a> › Realistic › Speed: North Sea</p>
+<p>MBW, pyGETM and legacy GETM (the Fortran model) run the same setup: legacy GETM's North
+Sea test case, with the same grid, input, physics and time steps. Legacy GETM is the
+reference. In the same software environment, MBW takes 2–6 % less time than pyGETM, and
+2–19 % more than legacy GETM.</p>
+<p><img alt="Extra run time over legacy GETM, North Sea, 10 days" src="fig/north_sea_timing.png" /></p>
+<h2 id="the-setup">The setup</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Domain</td>
+<td>the North Sea, 3D, spherical grid, 25 layers (the setup of legacy GETM's test cases)</td>
+</tr>
+<tr>
+<td>Run</td>
+<td>10 days: 14 400 microsteps</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>legacy GETM's: bathymetry, open boundaries, meteorology, initial state</td>
+</tr>
+<tr>
+<td>Machine</td>
+<td>one workstation; the models run in turn (see below)</td>
+</tr>
+</tbody>
+</table>
+<p>MBW runs with its components mbw-gotm (turbulence from GOTM) and mbw-airsea. pyGETM uses
+its own turbulence and air-sea packages.</p>
+<h2 id="how-it-was-timed">How it was timed</h2>
+<ul>
+<li><strong>The same environment.</strong> MBW and pyGETM were built once, as wheels, in one Python
+  environment (Python 3.15, numpy 2.5, gfortran 16.2, MPICH 4.3), and the same wheels were
+  installed into a second copy that differs only in its MPI (Open MPI 5.0).</li>
+<li><strong>In turn.</strong> For each repeat and each number of processes, all models run one after
+  the other, so a change in the machine's load hits them alike. Each time is the fastest
+  of three repeats; the repeats agree within 0–6 %.</li>
+<li><strong>Nothing else running.</strong> Other jobs on the machine were held for the time of the runs.</li>
+</ul>
+<h2 id="the-results">The results</h2>
+<p>Run time in seconds, 10 days:</p>
+<table>
+<thead>
+<tr>
+<th>processes</th>
+<th>legacy GETM</th>
+<th>pyGETM</th>
+<th>MBW, gfortran 16</th>
+<th>MBW, ifx 2026.3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>115.0</td>
+<td>126.6</td>
+<td>119.5</td>
+<td>132.5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>70.1</td>
+<td>75.9</td>
+<td>71.8</td>
+<td>77.7</td>
+</tr>
+<tr>
+<td>4</td>
+<td>41.6</td>
+<td>46.7</td>
+<td>45.3</td>
+<td>49.0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>24.5</td>
+<td>29.8</td>
+<td>29.1</td>
+<td>31.4</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>MBW and pyGETM.</strong> MBW is 2–6 % faster than pyGETM in the same environment. In its
+  own, older environment (Python 3.12, gfortran 15) pyGETM is up to 7.5 % faster than in
+  the new one: environments matter as much as the code.</li>
+<li><strong>Legacy GETM</strong> stays ahead, serially by 4 % and on 8 processes by 19 %. The Python
+  models' cost per time step that does not shrink with the subdomain (several hundred
+  Python calls and eleven halo exchanges per microstep) weighs more as the subdomains
+  get smaller. Giving the Python models legacy GETM's subdomain layout does not close
+  the gap.</li>
+<li><strong>MPI.</strong> Open MPI is 1–6 % slower than MPICH, more so with more processes. Switching
+  off its UCX transport changes nothing measurable. On one machine, MPICH is the better
+  choice.</li>
+<li><strong>Compiler.</strong> MBW built by Intel's ifx 2026.3 is 8–11 % slower than by gfortran 16,
+  with ifx's default and with reproducible floating-point settings.</li>
+</ul>
+<h2 id="what-made-mbw-faster">What made MBW faster</h2>
+<p>The first timing (29 December) had MBW, built by gfortran 16, up to 11 % behind pyGETM. Three changes, each checked
+to leave the results bit for bit as they were:</p>
+<ul>
+<li><strong>TEOS-10 with gfortran 16.</strong> gfortran 16 no longer inlined the TEOS-10 routines for
+  density and buoyancy into MBW's wrapper; one compiler setting for that wrapper restores
+  it (density and N² took twice the time before).</li>
+<li><strong>Turbulence.</strong> GOTM's 3D turbulence driver copies only the water columns of each block,
+  and only the arrays it reads.</li>
+<li><strong>Air-sea exchange.</strong> The humidity and transfer-coefficient routines take the land mask
+  and skip land in the same pass.</li>
+</ul>
+<p>The rest of the difference to pyGETM was the environment, as the results above show.</p></article></div></main>
+<footer class="foot"><div class="footin"><img src="theme/logo_stacked.png" alt="Bolding &amp; Bruggeman"><div><p>Bolding &amp; Bruggeman · <a href="https://www.bolding-bruggeman.com">www.bolding-bruggeman.com</a></p><!-- <p class="bb-related" data-self="mbw-docs"></p> --><p class="note">MBW: Model for Bodies of Water. Built from the MBW repository (docs/site). The code repositories are private for now. Text and figures of this site: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; code on it: EUPL-1.2, as MBW; logos excepted (<a href="LICENSE.md">details</a>).</p></div></div></footer><!-- <script src="theme/related.js" defer></script> -->
+</body></html>
